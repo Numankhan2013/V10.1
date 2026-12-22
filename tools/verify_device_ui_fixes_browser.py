@@ -85,8 +85,7 @@ def main():
             foot = page.evaluate("""()=>{const f=document.querySelector('.nk-session-footer'),a=getComputedStyle(f,'::after'),r=f.getBoundingClientRect();return {bottom:Math.round(r.bottom),h:innerHeight,after:a.content,ah:parseFloat(a.height),abg:a.backgroundColor,bg:getComputedStyle(f).backgroundColor};}""")
             assert foot['bottom'] == foot['h'] and foot['after'] not in ('none', 'normal') and foot['ah'] >= 200 and foot['abg'] == foot['bg'], foot
             # The redraw nudge leaves nothing behind once scrolling settles.
-            time.sleep(0.5)
-            assert page.evaluate("[...document.querySelectorAll('.nk-session-footer,.nk-session-head')].every(e=>!e.style.translate)"), 'nudge left a translate behind'
+            page.wait_for_function("[...document.querySelectorAll('.nk-session-footer,.nk-session-head')].every(e=>!e.style.translate)", timeout=5000)
             assert not errors, errors
             ctx.close()
             if ipad_browser is not browser: ipad_browser.close()

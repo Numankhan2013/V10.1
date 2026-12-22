@@ -92,12 +92,22 @@ def estimate_seconds(entry):
     return MEASURED_SECONDS.get(script, DEFAULT_SECONDS)
 
 
+WEBKIT_SCRIPTS = {
+    'tools/verify_device_ui_fixes_browser.py',
+    'tools/verify_scheduled_mock_ipad_browser.py',
+}
+
+
 def shard_scripts(scripts, shard, shards):
-    """Greedy longest-processing-time assignment into balanced shards."""
-    ordered = sorted(scripts, key=lambda entry: (-estimate_seconds(entry), entry))
+    """Greedy longest-processing-time assignment, pinning WebKit scripts together."""
     buckets = [[] for _ in range(shards)]
     loads = [0] * shards
-    for entry in ordered:
+    pinned = [entry for entry in scripts if entry.split(':')[0] in WEBKIT_SCRIPTS]
+    rest = [entry for entry in scripts if entry.split(':')[0] not in WEBKIT_SCRIPTS]
+    for entry in sorted(pinned, key=lambda item: (-estimate_seconds(item), item)):
+        buckets[shards - 1].append(entry)
+        loads[shards - 1] += estimate_seconds(entry)
+    for entry in sorted(rest, key=lambda item: (-estimate_seconds(item), item)):
         idx = min(range(shards), key=lambda i: (loads[i], len(buckets[i]), i))
         buckets[idx].append(entry)
         loads[idx] += estimate_seconds(entry)
