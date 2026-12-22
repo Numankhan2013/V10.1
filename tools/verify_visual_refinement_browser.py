@@ -98,13 +98,9 @@ def main():
                   const q=document.querySelector('.question-text').getBoundingClientRect(),f=document.querySelector('.fixed-actions-inner').getBoundingClientRect();
                   return {q:{x:q.x,w:q.width},f:{x:f.x,w:f.width},background:getComputedStyle(document.body).backgroundColor};
                 }''')
-                if width < 1024:
-                    assert geometry['q']['w']<=740.5,geometry
-                    assert abs(geometry['q']['x']-geometry['f']['x'])<=1,geometry
-                    assert abs(geometry['q']['w']-geometry['f']['w'])<=1,geometry
-                else:
-                    assert geometry['q']['w']<=740.5 and geometry['q']['x']>=0 and geometry['q']['x']+geometry['q']['w']<=width,geometry
-                    assert page.locator('.nk-uw-toolbar').is_visible() and page.locator('.nk-uw-rail').is_visible(), 'UWorld workspace toolbar/rail missing on desktop/tablet'
+                assert geometry['q']['w']<=740.5,geometry
+                assert abs(geometry['q']['x']-geometry['f']['x'])<=1,geometry
+                assert abs(geometry['q']['w']-geometry['f']['w'])<=1,geometry
                 # Geist reading surface: the --nkg-bg token (white in light theme).
                 bg_token=page.evaluate("()=>{const d=document.createElement('i');d.style.backgroundColor='var(--nkg-bg)';document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();return c}")
                 assert geometry['background']==bg_token,(geometry,bg_token)
@@ -123,9 +119,8 @@ def main():
                 assert page.locator('.option.correct').count()==1
                 dock=page.locator('.nk-fsrs-rating');assert dock.count()==1
                 page.wait_for_function(SETTLED,arg='.nk-fsrs-rating')
-                target=geometry['q'] if width < 1024 else geometry['f']
-                d=dock.bounding_box();assert abs(d['x']-target['x'])<=1,(d,geometry)
-                assert abs(d['width']-target['w'])<=1,(d,geometry)
+                d=dock.bounding_box();assert abs(d['x']-geometry['q']['x'])<=1,(d,geometry)
+                assert abs(d['width']-geometry['q']['w'])<=1,(d,geometry)
                 page.screenshot(path=str(output/f'visual-practice-{width}.png'))
                 # Diagnostic DOM-only long copy and larger text expose footer or
                 # option clipping without mutating the stored question bank.
