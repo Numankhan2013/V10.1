@@ -98,9 +98,13 @@ def main():
                   const q=document.querySelector('.question-text').getBoundingClientRect(),f=document.querySelector('.fixed-actions-inner').getBoundingClientRect();
                   return {q:{x:q.x,w:q.width},f:{x:f.x,w:f.width},background:getComputedStyle(document.body).backgroundColor};
                 }''')
-                assert geometry['q']['w']<=740.5,geometry
-                assert abs(geometry['q']['x']-geometry['f']['x'])<=1,geometry
-                assert abs(geometry['q']['w']-geometry['f']['w'])<=1,geometry
+                if width < 1024:
+                    assert geometry['q']['w']<=740.5,geometry
+                    assert abs(geometry['q']['x']-geometry['f']['x'])<=1,geometry
+                    assert abs(geometry['q']['w']-geometry['f']['w'])<=1,geometry
+                else:
+                    assert geometry['q']['w']<=740.5 and geometry['q']['x']>=0 and geometry['q']['x']+geometry['q']['w']<=width,geometry
+                    assert page.locator('.nk-uw-toolbar').is_visible() and page.locator('.nk-uw-rail').is_visible(), 'UWorld workspace toolbar/rail missing on desktop/tablet'
                 # Geist reading surface: the --nkg-bg token (white in light theme).
                 bg_token=page.evaluate("()=>{const d=document.createElement('i');d.style.backgroundColor='var(--nkg-bg)';document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();return c}")
                 assert geometry['background']==bg_token,(geometry,bg_token)

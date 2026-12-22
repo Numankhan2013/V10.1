@@ -427,7 +427,12 @@
         const rail = nkUwBuildRail(s);
         if (rail) {
           bodyWrap.insertBefore(rail, qShell);
-          rail.querySelector('.is-active')?.scrollIntoView?.({ block: 'nearest' });
+          const act = rail.querySelector('.is-active');
+          if (act && rail.clientHeight > 0) {
+            const top = act.offsetTop, h = act.offsetHeight;
+            if (top < rail.scrollTop) rail.scrollTop = top;
+            else if (top + h > rail.scrollTop + rail.clientHeight) rail.scrollTop = top + h - rail.clientHeight;
+          }
         }
       }
     }
@@ -439,13 +444,28 @@
     nkUwSyncStrikethrough();
   }
 
-  // Wrap render() so every session route gets the shared workspace automatically.
+  // Wrap render() so every session route gets the shared workspace automatically,
+  // skipping mid-transaction calls so focus and scroll preservation remain intact.
   const nkUwOriginalRender = render;
   render = function () {
     const out = nkUwOriginalRender.apply(this, arguments);
+    if (typeof nkInteractionTransaction !== 'undefined' && nkInteractionTransaction) return out;
     try { nkUwApplySessionChrome(); } catch (_) {}
     return out;
   };
+  if (typeof nkPatchPracticeOutcome === 'function') {
+    const nkUwOriginalPatch = nkPatchPracticeOutcome;
+    nkPatchPracticeOutcome = function () {
+      const ok = nkUwOriginalPatch.apply(this, arguments);
+      if (ok) {
+        try {
+          const wrap = document.querySelector('.qbank-session-page .nk-v114-session');
+          if (wrap) { nkUwGroupFigures(wrap); nkUwSyncStrikethrough(); }
+        } catch (_) {}
+      }
+      return ok;
+    };
+  }
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') nkUwCloseOverlays();
   });

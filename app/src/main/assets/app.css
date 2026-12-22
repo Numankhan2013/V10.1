@@ -7521,11 +7521,14 @@ html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-sessi
 html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-session-head::before {
   background: var(--nk-uw-blue) !important;
 }
-html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session {
-  padding-top: calc(54px + env(safe-area-inset-top, 0px)) !important;
+html.nk-ios[data-nk-ui] body #app .qbank-session-page .nk-v114-session {
+  padding-top: calc(55px + env(safe-area-inset-top, 0px)) !important;
 }
-html[data-nk-ui] body #app .qbank-session-page .nk-session-head .icon-btn {
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .icon-btn:not([aria-pressed="true"]) {
   color: #f4f8fc !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head :is(.nk-ns-toggle, .bookmark-toggle)[aria-pressed="true"] {
+  color: #fcd34d !important;
 }
 html[data-nk-ui] body #app .qbank-session-page .nk-session-head .icon-btn:hover {
   background: rgba(255, 255, 255, 0.14) !important;
@@ -7722,27 +7725,41 @@ html[data-nk-ui] body #app .qbank-session-page .nk-uw-body > .question-shell {
 
 /* Single-column readable card (phone / portrait tablet / Stack mode). */
 html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
-  max-width: 780px !important;
+  box-sizing: border-box !important;
+  max-width: 782px !important;
   margin: 0 auto !important;
-  padding: 20px 18px !important;
+  padding: 20px 20px !important;
   background: var(--nk-uw-surface) !important;
   border: 1px solid var(--nk-uw-border) !important;
   border-radius: 12px !important;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
 }
+@media (max-width: 1023px) {
+  html[data-nk-ui] body #app .qbank-session-page .nk-uw-body > .question-shell {
+    padding: 18px 16px 32px !important;
+  }
+}
 @media (max-width: 639px) {
+  html[data-nk-ui] body #app .qbank-session-page .nk-uw-body > .question-shell {
+    padding: 16px 16px 28px !important;
+  }
   html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
-    padding: 16px 14px !important;
-    border-radius: 10px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
   }
 }
 
 /* Consistent-width Split View on iPad landscape & desktop (>= 1024px).
-   Unanswered cards use the EXACT same column width as the left column of the
-   answered 2-column grid so .option-text never reflows when feedback opens. */
+   Unanswered cards use the EXACT same border-box width, horizontal padding and
+   side borders as the left column of the answered 2-column grid so
+   .option-text never reflows when feedback opens. */
 @media (min-width: 1024px) {
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card {
     --nk-uw-gap: 24px;
+    box-sizing: border-box !important;
     max-width: 1480px !important;
     background: transparent !important;
     border: 0 !important;
@@ -7756,21 +7773,24 @@ html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
   }
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:not(:has(> .nk-study-support)) {
     display: block !important;
-    width: calc((100% - var(--nk-uw-gap)) / 2.08);
+    box-sizing: border-box !important;
+    width: calc((min(1480px, 100%) - var(--nk-uw-gap)) / 2.08) !important;
     max-width: calc((min(1480px, 100%) - var(--nk-uw-gap)) / 2.08) !important;
     margin: 0 auto !important;
     background: var(--nk-uw-surface) !important;
     border: 1px solid var(--nk-uw-border) !important;
     border-radius: 12px !important;
-    padding: 24px 24px 26px !important;
+    padding: 22px 22px 24px !important;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
   }
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > :not(.nk-study-support) {
     grid-column: 1;
+    box-sizing: border-box !important;
   }
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nk-study-support {
     grid-column: 2;
     grid-row: 1 / span 12;
+    box-sizing: border-box !important;
     margin-top: 0 !important;
     background: var(--nk-uw-surface) !important;
     border: 1px solid var(--nk-uw-border) !important;
@@ -7786,6 +7806,7 @@ html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .question-text,
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .option-list,
   html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nk-module-session-context {
+    box-sizing: border-box !important;
     background: var(--nk-uw-surface);
     padding-left: 22px !important;
     padding-right: 22px !important;
