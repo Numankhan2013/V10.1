@@ -123,8 +123,9 @@ def main():
                 assert page.locator('.option.correct').count()==1
                 dock=page.locator('.nk-fsrs-rating');assert dock.count()==1
                 page.wait_for_function(SETTLED,arg='.nk-fsrs-rating')
-                d=dock.bounding_box();assert abs(d['x']-geometry['q']['x'])<=1,(d,geometry)
-                assert abs(d['width']-geometry['q']['w'])<=1,(d,geometry)
+                target=geometry['q'] if width < 1024 else geometry['f']
+                d=dock.bounding_box();assert abs(d['x']-target['x'])<=1,(d,geometry)
+                assert abs(d['width']-target['w'])<=1,(d,geometry)
                 page.screenshot(path=str(output/f'visual-practice-{width}.png'))
                 # Diagnostic DOM-only long copy and larger text expose footer or
                 # option clipping without mutating the stored question bank.

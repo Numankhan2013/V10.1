@@ -7513,8 +7513,9 @@ html[data-nk-ui] body #app .qbank-session-page .nk-v114-session > .nk-session-he
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-session-head {
+html.nk-ios[data-nk-ui="geist"] body #app .qbank-session-page .nk-v114-session > .nk-session-head {
   background: var(--nk-uw-blue) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
   padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
   padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
 }
