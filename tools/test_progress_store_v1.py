@@ -195,22 +195,94 @@ console.log('PROGRESS_STORE_UNMIRRORED_OK');
 """
 
 
+# Existing IndexedDB installs gain qbank_sync_* migration on upgrade, and
+# over-quota sync metadata stays safe in IndexedDB without losing the outbox.
+SYNC_META = r"""
+const events=[];
+global.CustomEvent=function(type){this.type=type;};global.StorageEvent=function(type){this.type=type;};
+global.dispatchEvent=event=>events.push(event.type);
+const baseState=JSON.stringify({stateRevision:5,bookmarks:{}});
+const syncPrimary=JSON.stringify({metaRevision:10,deviceId:'dev-1',boundUid:'u1',outbox:{'bookmarks/q1':{kind:'bookmarks',entityId:'q1'}},winners:{}});
+const syncPending=JSON.stringify({metaRevision:11,deviceId:'dev-1',boundUid:'u1',outbox:{'bookmarks/q2':{kind:'bookmarks',entityId:'q2'}},winners:{}});
+const syncLkg=JSON.stringify({metaRevision:9,deviceId:'dev-1',boundUid:'u1',outbox:{},winners:{}});
+db.stores.kv.set('qbank_state_v1',baseState);
+localData['qbank_state_v1']=baseState;
+localData['qbank_sync_v1']=syncPrimary;
+localData['qbank_sync_pending_v2']=syncPending;
+localData['qbank_sync_lkg_v2']=syncLkg;
+const origProtoSet=localStorage.setItem;
+let quotaFailKey='';
+localStorage.setItem=(k,v)=>{if(quotaFailKey&&k===quotaFailKey)throw new Error('QuotaExceededError');return origProtoSet(k,v);};
+global.Storage.prototype=localStorage;
+eval(SOURCE);
+const Store=global.window.NKStore;
+(async()=>{
+await Store.ready;
+await new Promise(r=>setTimeout(r,40));
+assert(db.stores.kv.get('qbank_sync_v1')===syncPrimary,'existing IndexedDB install must migrate qbank_sync_v1');
+assert(db.stores.kv.get('qbank_sync_pending_v2')===syncPending,'existing IndexedDB install must migrate stranded qbank_sync_pending_v2');
+assert(db.stores.kv.get('qbank_sync_lkg_v2')===syncLkg,'existing IndexedDB install must migrate qbank_sync_lkg_v2');
+assert(!Object.hasOwn(localData,'qbank_sync_pending_v2')&&!Object.hasOwn(localData,'qbank_sync_lkg_v2'),'redundant sync copies must be freed from localStorage');
+assert(Object.hasOwn(localData,'qbank_sync_v1'),'single sync primary mirror remains readable');
+assert(events.includes('nk-store-sync-recovered'),'newer migrated pending/lkg copy must notify cross_device_sync');
+// Simulate localStorage quota exhaustion on qbank_sync_v1 writes: IndexedDB keeps it and sets the marker.
+quotaFailKey='qbank_sync_v1';
+const nextSync=JSON.stringify({metaRevision:12,deviceId:'dev-1',outbox:{'bookmarks/q3':{kind:'bookmarks',entityId:'q3'}}});
+localStorage.setItem('qbank_sync_v1',nextSync);
+await new Promise(r=>setTimeout(r,40));
+assert(db.stores.kv.get('qbank_sync_v1')===nextSync,'over-quota sync metadata must still commit to IndexedDB');
+assert(!Object.hasOwn(localData,'qbank_sync_v1')&&localData['nk.store.sync_unmirrored']==='1','over-quota sync mirror must drop cleanly and set marker');
+quotaFailKey='';
+console.log('PROGRESS_STORE_SYNC_MIGRATION_OK');
+})().catch(error=>{console.error('PROGRESS_STORE_SYNC_MIGRATION_FAIL:',error&&error.message);process.exit(1);});
+"""
+
+SYNC_UNMIRRORED = r"""
+const events=[];
+global.CustomEvent=function(type){this.type=type;};global.StorageEvent=function(type){this.type=type;};
+global.dispatchEvent=event=>events.push(event.type);
+const realState=JSON.stringify({stateRevision:5,bookmarks:{}});
+const realSync=JSON.stringify({metaRevision:42,deviceId:'real-device',boundUid:'u1',outbox:{'bookmarks/q9':{kind:'bookmarks',entityId:'q9'}},winners:{}});
+db.stores.kv.set('qbank_state_v1',realState);
+db.stores.kv.set('qbank_sync_v1',realSync);
+localData['qbank_state_v1']=realState;
+localData['nk.store.sync_unmirrored']='1';
+eval(SOURCE);
+const Store=global.window.NKStore;
+(async()=>{
+assert(Store.syncRecovering===true&&Store.recovering===true,'sync recovery must hold cloud sync until IndexedDB answers');
+const empty=JSON.stringify({metaRevision:1,deviceId:'temp-device',outbox:{}});
+localStorage.setItem('qbank_sync_v1',empty);
+localStorage.setItem('qbank_sync_pending_v2',empty);
+assert(!Object.hasOwn(localData,'qbank_sync_v1')&&!Object.hasOwn(localData,'qbank_sync_pending_v2'),'boot write must not pollute localStorage while sync recovers');
+await Store.ready;
+await new Promise(r=>setTimeout(r,40));
+assert(localStorage.getItem('qbank_sync_v1')===realSync,'stored sync meta must replace empty boot copy');
+assert(db.stores.kv.get('qbank_sync_v1')===realSync,'empty boot sync meta must never overwrite IndexedDB');
+assert(Store.syncRecovering===false&&Store.recovering===false,'recovery ends once IndexedDB answers');
+assert(events.includes('nk-store-sync-recovered'),'app must be notified to reload recovered sync meta');
+console.log('PROGRESS_STORE_SYNC_UNMIRRORED_OK');
+})().catch(error=>{console.error('PROGRESS_STORE_SYNC_UNMIRRORED_FAIL:',error&&error.message);process.exit(1);});
+"""
+
+
 def main() -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
         handle.write(HARNESS)
         script = Path(handle.name)
     try:
-            subprocess.run(["node", str(script), str(STORE)], check=True)
-    finally:
-        script.unlink(missing_ok=True)
-    prefix = HARNESS.split("// --- the store's own starting point")[0]
-    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
-        handle.write(prefix + UNMIRRORED)
-        script = Path(handle.name)
-    try:
         subprocess.run(["node", str(script), str(STORE)], check=True)
     finally:
         script.unlink(missing_ok=True)
+    prefix = HARNESS.split("// --- the store's own starting point")[0]
+    for block in (UNMIRRORED, SYNC_META, SYNC_UNMIRRORED):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+            handle.write(prefix + block)
+            script = Path(handle.name)
+        try:
+            subprocess.run(["node", str(script), str(STORE)], check=True)
+        finally:
+            script.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
