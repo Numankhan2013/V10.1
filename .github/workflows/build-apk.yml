@@ -189,13 +189,32 @@ jobs:
           retention-days: 14
       - name: Require Linux PDF dependencies (never skip in CI)
         run: python3 tools/verification_preflight.py --require-pdf
+      # Solution maps, source visuals and audit sheets are pure functions of the
+      # PDFs, source data, review ledger and these four scripts.
+      - name: Restore generated PDF solution maps and source visuals
+        id: source_visuals_cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            app/src/main/assets/biochemistry_source_solution_map.js
+            app/src/main/assets/subject_source_solution_maps.js
+            app/src/main/assets/source_visual_metadata.js
+            app/src/main/assets/source_visual_mapping_report.json
+            app/src/main/assets/source_visual_inventory.json
+            app/src/main/assets/source_visuals
+            build/prepladder-visual-audit
+          key: source-visuals-v1-${{ hashFiles('app/src/main/assets/*.pdf', 'app/src/main/assets/qbank_data.js', 'app/src/main/assets/subjects_qbank_data.js', 'data/subjects_qbank_lzma.b64.*', 'data/prepladder_visual_reviews.json', 'tools/build_biochem_solution_map.py', 'tools/final_hardening.py', 'tools/build_source_visual_metadata.py', 'tools/improve_source_visual_assets_v1.py') }}
       - name: Build exact Biochemistry solution map
+        if: ${{ steps.source_visuals_cache.outputs.cache-hit != 'true' }}
         run: python3 tools/build_biochem_solution_map.py
       - name: Map source-PDF solution regions
+        if: ${{ steps.source_visuals_cache.outputs.cache-hit != 'true' }}
         run: python3 tools/final_hardening.py
       - name: Generate source visual metadata and lossless figure assets
+        if: ${{ steps.source_visuals_cache.outputs.cache-hit != 'true' }}
         run: python3 tools/build_source_visual_metadata.py
       - name: Improve source figures without inventing detail
+        if: ${{ steps.source_visuals_cache.outputs.cache-hit != 'true' }}
         run: python3 tools/improve_source_visual_assets_v1.py
       - name: Upload PrepLadder visual audit diagnostics
         if: always()
@@ -388,76 +407,110 @@ jobs:
         run: python3 tools/verify_cbt_invariants.py
       - name: Verify final generated app
         run: |
-          grep -q 'NK_QUESTION_PRESENTATION_V1_START' build/app/index.html app/src/main/assets/app.css
-          grep -q 'SOURCE_PDF_EXPLANATION_V18' build/app/index.html app/src/main/assets/app.css
-          grep -q 'BIOCHEM_SOURCE_SOLUTIONS' build/app/index.html app/src/main/assets/app.css
-          grep -q 'SUBJECT_SOURCE_SOLUTIONS' build/app/index.html app/src/main/assets/app.css
-          grep -q 'anatomy-' build/app/index.html app/src/main/assets/app.css
-          grep -q 'NK_THIN_SHELL_V1' app/src/main/java/com/qbank/biochemistry/MainActivity.java
-          grep -q 'qbank-question-ui-v2' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-practice-analysis-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-ui-polish-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-ui-polish-v2' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-home-insights-polish-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-option-feedback-polish-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-practice-cleanup-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qbank-option-hole-cleanup-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-home-v4' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-home-v4-style' build/app/index.html app/src/main/assets/app.css
-          grep -q 'NK_HOME_V5_FIXES' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-topics-v2' build/app/index.html app/src/main/assets/app.css
-          grep -q 'openSubjectTopics' build/app/index.html app/src/main/assets/app.css
-          grep -q 'resetScrollPosition' build/app/index.html app/src/main/assets/app.css
-          grep -q 'requestAnimationFrame(() => window.scrollTo(0,0)' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-home-streak-header-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-home-streak' build/app/index.html app/src/main/assets/app.css
-          grep -q 'currentStreak()' build/app/index.html app/src/main/assets/app.css
-          grep -q 'body:has(.nk-home-v4) .topbar' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-home-actions-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'Continue Practice' build/app/index.html app/src/main/assets/app.css
-          grep -q 'Build a test' build/app/index.html app/src/main/assets/app.css
-          grep -q 'Quick test' build/app/index.html app/src/main/assets/app.css
-          ! grep -q 'id="v102-streak-layer-script"' build/app/index.html app/src/main/assets/app.css
-          ! grep -q 'id="v102-streak-layer"' build/app/index.html app/src/main/assets/app.css
-          ! grep -q 'home_polish_v3.js' app/src/main/java/com/qbank/biochemistry/MainActivity.java
-          grep -q 'NK_SOURCE_VISUALS_V11' build/app/index.html app/src/main/assets/app.css
-          grep -q 'closeQuestionNavigator();' build/app/index.html app/src/main/assets/app.css
-          grep -q 'sessionShell' build/app/index.html app/src/main/assets/app.css
-          grep -q 'qb-nav-submit' build/app/index.html app/src/main/assets/app.css
-          grep -q "s.mode==='practice'" build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-session-review' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-cbt-review-footer-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'review-fixed-actions' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-review-solution-grid-style' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-session-experience-v114' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-whole-app-vision-v114' build/app/index.html app/src/main/assets/app.css
-          grep -q 'startAllSubjectPractice' build/app/index.html app/src/main/assets/app.css
-          grep -q 'openMultiSubjectTestBuilder' build/app/index.html app/src/main/assets/app.css
-          grep -q 'aria-label="NK QBank"' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-flame-svg' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nk-custom-study-modules-v1' build/app/index.html app/src/main/assets/app.css
-          grep -q 'openStudyModuleBuilder' build/app/index.html app/src/main/assets/app.css
-          grep -q 'nkSelectModuleQuestionIds' build/app/index.html app/src/main/assets/app.css
-          grep -q "route.page==='module-builder'" build/app/index.html app/src/main/assets/app.css
-          grep -q '&scale=4' build/app/index.html app/src/main/assets/app.css
-          grep -q 'id="cr-grid"' build/app/index.html app/src/main/assets/app.css
-          grep -q 'window.QB.openQuestionNavigator()' build/app/index.html app/src/main/assets/app.css
-          grep -q 'showToast(msg,type' build/app/index.html app/src/main/assets/app.css
-          grep -q 'root.innerHTML=' build/app/index.html app/src/main/assets/app.css
-          grep -q 'NK_MARROW_STRUCTURED_TABLE_RENDERER_V1' build/app/index.html app/src/main/assets/app.css
-          test -s app/src/main/assets/biochemistry_source_solution_map.js
-          test -s app/src/main/assets/subject_source_solution_maps.js
-          test -s app/src/main/assets/source_visual_metadata.js
-          test -s app/src/main/assets/source_visual_renderer.js
-          test -d app/src/main/assets/source_visuals
-          test -n "$(find app/src/main/assets/source_visuals -type f \( -name '*.png' -o -name '*.jpg' \) -print -quit)"
-          test -s app/src/main/assets/source_visual_inventory.json
-          test -f app/src/main/assets/Biochemistry_QBank_Source.pdf
-          test -f app/src/main/assets/Physiology_QBank_Source.pdf
-          test -f app/src/main/assets/Anatomy_QBank_Source.pdf
-          test -s app/src/main/assets/vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js
-          test -s app/src/main/assets/vendor/ts-fsrs/LICENSE
-          grep -q 'NK_FSRS_V6_START' build/app/index.html app/src/main/assets/app.css
+          python3 - <<'PY'
+          from pathlib import Path
+
+          html = Path('build/app/index.html').read_text(encoding='utf-8')
+          css = Path('app/src/main/assets/app.css').read_text(encoding='utf-8')
+          java = Path('app/src/main/java/com/qbank/biochemistry/MainActivity.java').read_text(encoding='utf-8')
+          combined = html + '\n' + css
+
+          required_combined = [
+              'NK_QUESTION_PRESENTATION_V1_START',
+              'SOURCE_PDF_EXPLANATION_V18',
+              'BIOCHEM_SOURCE_SOLUTIONS',
+              'SUBJECT_SOURCE_SOLUTIONS',
+              'anatomy-',
+              'qbank-question-ui-v2',
+              'qbank-practice-analysis-v1',
+              'qbank-ui-polish-v1',
+              'qbank-ui-polish-v2',
+              'qbank-home-insights-polish-v1',
+              'qbank-option-feedback-polish-v1',
+              'qbank-practice-cleanup-v1',
+              'qbank-option-hole-cleanup-v1',
+              'nk-home-v4',
+              'nk-home-v4-style',
+              'NK_HOME_V5_FIXES',
+              'nk-topics-v2',
+              'openSubjectTopics',
+              'resetScrollPosition',
+              'requestAnimationFrame(() => window.scrollTo(0,0)',
+              'nk-home-streak-header-v1',
+              'nk-home-streak',
+              'currentStreak()',
+              'body:has(.nk-home-v4) .topbar',
+              'nk-home-actions-v1',
+              'Continue Practice',
+              'Build a test',
+              'Quick test',
+              'NK_SOURCE_VISUALS_V11',
+              'closeQuestionNavigator();',
+              'sessionShell',
+              'qb-nav-submit',
+              "s.mode==='practice'",
+              'nk-session-review',
+              'nk-cbt-review-footer-v1',
+              'review-fixed-actions',
+              'nk-review-solution-grid-style',
+              'nk-session-experience-v114',
+              'nk-whole-app-vision-v114',
+              'startAllSubjectPractice',
+              'openMultiSubjectTestBuilder',
+              'aria-label="NK QBank"',
+              'nk-flame-svg',
+              'nk-custom-study-modules-v1',
+              'openStudyModuleBuilder',
+              'nkSelectModuleQuestionIds',
+              "route.page==='module-builder'",
+              '&scale=4',
+              'id="cr-grid"',
+              'window.QB.openQuestionNavigator()',
+              'showToast(msg,type',
+              'root.innerHTML=',
+              'NK_MARROW_STRUCTURED_TABLE_RENDERER_V1',
+              'NK_FSRS_V6_START',
+          ]
+          forbidden_combined = [
+              'id="v102-streak-layer-script"',
+              'id="v102-streak-layer"',
+          ]
+          missing = [m for m in required_combined if m not in combined]
+          if missing:
+              raise SystemExit(f'Missing generated app markers: {missing}')
+          present = [m for m in forbidden_combined if m in combined]
+          if present:
+              raise SystemExit(f'Forbidden generated app markers present: {present}')
+          if 'NK_THIN_SHELL_V1' not in java:
+              raise SystemExit('Missing NK_THIN_SHELL_V1 in MainActivity.java')
+          if 'home_polish_v3.js' in java:
+              raise SystemExit('Forbidden home_polish_v3.js in MainActivity.java')
+
+          nonempty_files = [
+              'app/src/main/assets/biochemistry_source_solution_map.js',
+              'app/src/main/assets/subject_source_solution_maps.js',
+              'app/src/main/assets/source_visual_metadata.js',
+              'app/src/main/assets/source_visual_renderer.js',
+              'app/src/main/assets/source_visual_inventory.json',
+              'app/src/main/assets/vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js',
+              'app/src/main/assets/vendor/ts-fsrs/LICENSE',
+          ]
+          for rel in nonempty_files:
+              p = Path(rel)
+              if not p.is_file() or p.stat().st_size == 0:
+                  raise SystemExit(f'Missing or empty file: {rel}')
+          for rel in [
+              'app/src/main/assets/Biochemistry_QBank_Source.pdf',
+              'app/src/main/assets/Physiology_QBank_Source.pdf',
+              'app/src/main/assets/Anatomy_QBank_Source.pdf',
+          ]:
+              if not Path(rel).is_file():
+                  raise SystemExit(f'Missing source PDF: {rel}')
+          vis_dir = Path('app/src/main/assets/source_visuals')
+          if not vis_dir.is_dir() or not any(p.is_file() and p.suffix.lower() in {'.png', '.jpg'} for p in vis_dir.rglob('*')):
+              raise SystemExit('No source_visuals images found')
+          print(f'FINAL_GENERATED_APP_OK markers={len(required_combined)}')
+          PY
       - name: Test unreachable CSS pruning
         run: python3 tools/test_prune_unreachable_css.py
       - name: Build Cloudflare Pages PWA artifact
@@ -471,126 +524,6 @@ jobs:
           test -s build/web/vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js
           test -s build/web/vendor/ts-fsrs/LICENSE
           grep -q 'NK_FSRS_V6_START' build/web/index.html
-      - name: Install Linux browser verification dependencies
-        id: browser_dependencies
-        run: |
-          python3 -m pip install --disable-pip-version-check playwright
-          python3 -m playwright install --with-deps chromium
-      # Safari's engine for the iPad verifier; if it cannot be installed the verifier says so and runs on Chromium.
-      - name: Install WebKit for the iPad verifier
-        if: ${{ !cancelled() && steps.browser_dependencies.outcome == 'success' }}
-        continue-on-error: true
-        run: python3 -m playwright install --with-deps webkit
-      # Every verifier serves build/web on its own port and writes its own
-      # build/ folder, so the suite runs four at a time instead of one by one.
-      - name: Verify every study flow in phone and tablet browsers
-        if: ${{ !cancelled() && steps.browser_dependencies.outcome == 'success' }}
-        run: >-
-          python3 tools/run_browser_suite.py
-          tools/verify_pwa_update_browser.py
-          tools/verify_recall_dock_browser.py
-          tools/verify_question_highlights_browser.py
-          tools/verify_not_studied_browser.py
-          tools/verify_session_abandon_browser.py
-          tools/verify_review_learning_queue_browser.py
-          tools/verify_submit_attempted_browser.py
-          tools/verify_marrow_bank_browser_v2.py
-          tools/verify_phys_final_images_browser.py
-          tools/verify_marrow_anatomy_ch06_q002_browser.py
-          tools/verify_marrow_anatomy_ch06_q018_browser.py
-          tools/verify_marrow_anatomy_ch07_q010_browser.py
-          tools/verify_marrow_anatomy_ch07_q019_browser.py
-          tools/verify_marrow_physio_ch11_q001_q006_browser.py
-          tools/verify_marrow_explanation_refinement_browser.py
-          tools/verify_uworld_biochemistry_browser.py:--widths=390
-          tools/verify_uworld_biochemistry_browser.py:--widths=820
-          tools/verify_uworld_biochemistry_browser.py:--widths=1194
-          tools/verify_uworld_biochemistry_browser.py:--widths=1440
-          tools/verify_marrow_content_hygiene_browser.py
-          tools/verify_marrow_structured_table_browser.py
-          tools/verify_microbiology_marrow_browser.py
-          tools/verify_prepladder_microbiology_browser.py
-          tools/verify_prepladder_pathology_browser.py
-          tools/verify_prepladder_pharmacology_browser.py
-          tools/verify_prepladder_biochemistry_browser.py
-          tools/verify_prepladder_physiology_browser.py
-          tools/verify_prepladder_anatomy_browser.py
-          tools/verify_prepladder_qbank_browser.py
-          tools/verify_question_presentation_browser.py
-          tools/verify_question_completeness_browser.py
-          tools/verify_continue_practice_browser.py
-          tools/verify_topic_continue_browser.py
-          tools/verify_question_interaction_browser.py
-          tools/verify_interaction_polish_browser.py
-          tools/verify_segment_slider_browser.py
-          tools/verify_interaction_quality_browser.py
-          tools/verify_visual_refinement_browser.py
-          tools/verify_study_flow_browser.py
-          tools/verify_return_flow_browser.py
-          tools/verify_question_notes_browser.py
-          tools/verify_progress_store_browser.py
-          tools/verify_question_note_media_browser.py
-          tools/verify_question_note_voice_browser.py
-          tools/verify_source_viewer_browser.py
-          tools/verify_preproduction_browser.py
-          tools/verify_revision_desk_browser.py
-          tools/verify_review_dues_browser.py
-          tools/verify_fsrs_rating_revision_browser.py
-          tools/verify_question_search_browser.py
-          tools/verify_practice_correction_browser.py
-          tools/verify_learning_insights_browser.py
-          tools/verify_refined_analysis_browser.py
-          tools/verify_study_plan_browser.py
-          tools/verify_scheduled_mock_ipad_browser.py
-          tools/verify_device_ui_fixes_browser.py
-          tools/verify_app_clarity_browser.py
-          tools/verify_bank_aware_cbt_builder_browser.py
-          tools/verify_pyq_exam_journey_browser.py
-          tools/verify_cbt_result_analysis_browser.py
-          tools/verify_study_journey_browser.py
-          tools/capture_study_ui_audit.py
-          tools/verify_prepladder_visuals_browser.py
-          tools/capture_marrow_image_review.py
-      - name: Upload study journey views
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        continue-on-error: true
-        with:
-          name: study-journey-views
-          path: build/study-journey/
-          retention-days: 3
-      - name: Upload study UI audit evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        continue-on-error: true
-        with:
-          name: study-ui-audit
-          path: build/study-ui-audit/
-          retention-days: 3
-          if-no-files-found: warn
-      - name: Upload recall dock and Marrow pilot screenshots
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        continue-on-error: true
-        with:
-          name: recall-dock-and-marrow-pilot-screenshots
-          path: |
-            build/ui-checks/*.png
-            build/ui-checks/question-completeness/
-            build/ui-checks/explanation-refinement/
-            build/ui-checks/session-abandon/
-            build/ui-checks/bc4-interaction-report.json
-            build/study-flow-checks/
-            build/return-flow-checks/
-            build/uworld-biochemistry-checks/
-            build/marrow-ui-checks/*.png
-            build/marrow-image-review/*.png
-            build/prepladder-visual-audit/*.png
-            build/prepladder-visual-audit/*.json
-            build/prepladder-visual-browser/*.png
-            build/prepladder-qbank-checks/*.png
-          retention-days: 3
-          if-no-files-found: warn
       - name: Verify packaged PWA product contract
         run: python3 tools/verify_product_contract.py --stage packaged --html build/web/index.html
       - name: Write PWA reproducibility manifest
@@ -600,6 +533,7 @@ jobs:
         continue-on-error: true
         with:
           name: V11.7-pwa
+          compression-level: 0
           retention-days: 3
           path: |
             build/web/**
@@ -734,6 +668,186 @@ jobs:
           retention-days: 3
           path: build/android-regression/*.apk
           if-no-files-found: error
+
+  browser-verify:
+    name: Browser suite (${{ matrix.shard + 1 }}/4)
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout verifier scripts (no LFS)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          lfs: false
+      - name: Set up Python for browser verification
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node for browser helpers
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '20'
+      - name: Download verified PWA artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: V11.7-pwa
+          path: build
+      - name: Restore Playwright browser cache
+        id: playwright_cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-browsers-v1-${{ runner.os }}
+      - name: Install Linux browser verification dependencies
+        id: browser_dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright
+          if [ "${{ steps.playwright_cache.outputs.cache-hit }}" = "true" ]; then
+            python3 -m playwright install-deps chromium
+          else
+            python3 -m playwright install --with-deps chromium
+          fi
+      # Safari's engine for the iPad verifier; if it cannot be installed the verifier says so and runs on Chromium.
+      - name: Install WebKit for the iPad verifier
+        if: ${{ !cancelled() && steps.browser_dependencies.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          if [ "${{ steps.playwright_cache.outputs.cache-hit }}" = "true" ]; then
+            python3 -m playwright install-deps webkit
+          else
+            python3 -m playwright install --with-deps webkit
+          fi
+      # Every verifier serves build/web on its own port and writes its own
+      # build/ folder, so the suite runs four shards of four workers in parallel.
+      - name: Verify every study flow in phone and tablet browsers
+        if: ${{ !cancelled() && steps.browser_dependencies.outcome == 'success' }}
+        run: >-
+          python3 tools/run_browser_suite.py
+          --shard ${{ matrix.shard }}
+          --shards 4
+          tools/verify_pwa_update_browser.py
+          tools/verify_recall_dock_browser.py
+          tools/verify_question_highlights_browser.py
+          tools/verify_not_studied_browser.py
+          tools/verify_session_abandon_browser.py
+          tools/verify_review_learning_queue_browser.py
+          tools/verify_submit_attempted_browser.py
+          tools/verify_marrow_bank_browser_v2.py
+          tools/verify_phys_final_images_browser.py
+          tools/verify_marrow_anatomy_ch06_q002_browser.py
+          tools/verify_marrow_anatomy_ch06_q018_browser.py
+          tools/verify_marrow_anatomy_ch07_q010_browser.py
+          tools/verify_marrow_anatomy_ch07_q019_browser.py
+          tools/verify_marrow_physio_ch11_q001_q006_browser.py
+          tools/verify_marrow_explanation_refinement_browser.py
+          tools/verify_uworld_biochemistry_browser.py:--widths=390
+          tools/verify_uworld_biochemistry_browser.py:--widths=820
+          tools/verify_uworld_biochemistry_browser.py:--widths=1194
+          tools/verify_uworld_biochemistry_browser.py:--widths=1440
+          tools/verify_marrow_content_hygiene_browser.py
+          tools/verify_marrow_structured_table_browser.py
+          tools/verify_microbiology_marrow_browser.py
+          tools/verify_prepladder_microbiology_browser.py
+          tools/verify_prepladder_pathology_browser.py
+          tools/verify_prepladder_pharmacology_browser.py
+          tools/verify_prepladder_biochemistry_browser.py
+          tools/verify_prepladder_physiology_browser.py
+          tools/verify_prepladder_anatomy_browser.py
+          tools/verify_prepladder_qbank_browser.py
+          tools/verify_question_presentation_browser.py
+          tools/verify_question_completeness_browser.py
+          tools/verify_continue_practice_browser.py
+          tools/verify_topic_continue_browser.py
+          tools/verify_question_interaction_browser.py
+          tools/verify_interaction_polish_browser.py
+          tools/verify_segment_slider_browser.py
+          tools/verify_interaction_quality_browser.py
+          tools/verify_visual_refinement_browser.py
+          tools/verify_study_flow_browser.py
+          tools/verify_return_flow_browser.py
+          tools/verify_question_notes_browser.py
+          tools/verify_progress_store_browser.py
+          tools/verify_question_note_media_browser.py
+          tools/verify_question_note_voice_browser.py
+          tools/verify_source_viewer_browser.py
+          tools/verify_preproduction_browser.py
+          tools/verify_revision_desk_browser.py
+          tools/verify_review_dues_browser.py
+          tools/verify_fsrs_rating_revision_browser.py
+          tools/verify_question_search_browser.py
+          tools/verify_practice_correction_browser.py
+          tools/verify_learning_insights_browser.py
+          tools/verify_refined_analysis_browser.py
+          tools/verify_study_plan_browser.py
+          tools/verify_scheduled_mock_ipad_browser.py
+          tools/verify_device_ui_fixes_browser.py
+          tools/verify_app_clarity_browser.py
+          tools/verify_bank_aware_cbt_builder_browser.py
+          tools/verify_pyq_exam_journey_browser.py
+          tools/verify_cbt_result_analysis_browser.py
+          tools/verify_study_journey_browser.py
+          tools/capture_study_ui_audit.py
+          tools/verify_prepladder_visuals_browser.py
+          tools/capture_marrow_image_review.py
+      - name: Upload study journey views
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        continue-on-error: true
+        with:
+          name: study-journey-views-${{ matrix.shard }}
+          path: build/study-journey/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Upload study UI audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        continue-on-error: true
+        with:
+          name: study-ui-audit-${{ matrix.shard }}
+          path: build/study-ui-audit/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Upload recall dock and Marrow pilot screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        continue-on-error: true
+        with:
+          name: recall-dock-and-marrow-pilot-screenshots-${{ matrix.shard }}
+          path: |
+            build/ui-checks/*.png
+            build/ui-checks/question-completeness/
+            build/ui-checks/explanation-refinement/
+            build/ui-checks/session-abandon/
+            build/ui-checks/bc4-interaction-report.json
+            build/study-flow-checks/
+            build/return-flow-checks/
+            build/uworld-biochemistry-checks/
+            build/marrow-ui-checks/*.png
+            build/marrow-image-review/*.png
+            build/prepladder-visual-audit/*.png
+            build/prepladder-visual-audit/*.json
+            build/prepladder-visual-browser/*.png
+            build/prepladder-qbank-checks/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+
+  deploy:
+    name: Deploy Cloudflare Pages
+    needs: [build, browser-verify]
+    if: ${{ (github.ref_name != 'main' && (github.ref_name != 'feature/marrow-bank-pilot' || github.event_name == 'workflow_dispatch')) || (github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.promote_production && inputs.release_sha == github.sha) }}
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Download verified PWA artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: V11.7-pwa
+          path: build
 
       - name: Deploy PWA preview to Cloudflare Pages
         if: ${{ github.ref_name != 'main' && (github.ref_name != 'feature/marrow-bank-pilot' || github.event_name == 'workflow_dispatch') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
