@@ -107,7 +107,7 @@
     if(value==null&&correct&&selection&&selection[correct]!=null)value=selection[correct];
     if(value==null)return '';
     const rarity=typeof nkQuestionRarity==='function'?nkQuestionRarity({source:'UWorld',percent:value,selection:selection||{},correct,optionCount:(q.options||[]).length}):null;
-    const attrs=rarity?` data-nk-tier="${rarity.tier}"${rarity.trap?' data-nk-trap="1"':''}`:'';
+    const attrs=rarity?` data-nk-tier="${rarity.tier}" data-nk-stars="${rarity.stars}" data-nk-diff="${esc(rarity.difficulty)}"${rarity.trap?' data-nk-trap="1"':''}`:'';
     return `<p class="nk-uworld-cohort"${attrs}><strong>${esc(value)}% answered correctly</strong><span>Reported in the UWorld source</span></p>`;
   }
   function nkUworldReading(q){

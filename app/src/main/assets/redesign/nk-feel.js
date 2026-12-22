@@ -1324,11 +1324,20 @@
     var labels = { legendary: 'Legendary', great: 'Great', rare: 'Rare', easy: 'Easy', review: 'Low signal' };
     if (!labels[tier]) tier = '';
     var trap = tier && c.getAttribute('data-nk-trap') === '1';
+    var rawStars = c.getAttribute('data-nk-stars');
+    var stars = rawStars !== null && rawStars !== '' ? Math.max(0, Math.min(5, parseInt(rawStars, 10) || 0)) : -1;
+    var diffLabel = c.getAttribute('data-nk-diff') || ({ 0: 'Unrated', 1: 'Very Easy', 2: 'Easy', 3: 'Moderate', 4: 'Hard', 5: 'Very Hard' })[stars] || '';
+    var starsHtml = '';
+    if (stars >= 0) {
+      var sIcons = '';
+      for (var si = 1; si <= 5; si++) sIcons += '<i class="' + (si <= stars ? 'is-on' : 'is-off') + '">★</i>';
+      starsHtml = '<span class="nkr-diff" aria-hidden="true"><span class="nkr-stars">' + sIcons + '</span><span class="nkr-diff-label">' + esc(diffLabel) + '</span></span>';
+    }
     c.classList.add('nkg-cohort', tier ? 'is-' + tier : (n >= 70 ? 'is-easy' : n < 40 ? 'is-hard' : 'is-mid'));
     if (trap) c.classList.add('is-trap');
     c.setAttribute('aria-label', n + '% of ' + (c.getAttribute('data-nk-source') || 'UWorld') + ' users answered correctly');
-    if (tier) c.setAttribute('aria-description', labels[tier] + ' question' + (trap ? '; most misses chose the same wrong option' : ''));
-    st.innerHTML = '<b>' + n + '%</b><small>got it right</small>' +
+    if (tier) c.setAttribute('aria-description', labels[tier] + ' question' + (stars > 0 ? ', ' + stars + ' of 5 difficulty (' + diffLabel + ')' : '') + (trap ? '; most misses chose the same wrong option' : ''));
+    st.innerHTML = '<b>' + n + '%</b><small>got it right</small>' + starsHtml +
       (tier ? '<em class="nkr-tags" aria-hidden="true">' + (trap ? '<i class="nkr-trap">Trap</i>' : '') + '<i class="nkr-tier">' + labels[tier] + '</i></em>' : '');
     var bar = el('span', 'nkg-cohort-bar', '<i></i>'); bar.setAttribute('aria-hidden', 'true'); bar.style.setProperty('--nkg-p', String(n));
     c.appendChild(bar);

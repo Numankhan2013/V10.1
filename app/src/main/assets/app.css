@@ -7442,6 +7442,737 @@ html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-sessi
   html[data-nk-ui="geist"]:not([style*="overflow"]), html[data-nk-ui="geist"]:not([style*="overflow"]) body { overflow-x: visible !important; }
 }
 
+/* ── nk-uworld-workspace-v1 ── */
+/* Shared UWorld-inspired clinical session workspace for Practice, Timed CBT and Review.
+   iPad/desktop first (split view + collapsible left item rail); clean responsive phone layout.
+   Zero tutorial bloat. High-contrast light and dark tokens throughout. */
+:root {
+  --nk-uw-blue: #1e4b85;
+  --nk-uw-blue-dark: #153763;
+  --nk-uw-blue-soft: #e8eff8;
+  --nk-uw-blue-line: #c7d6ea;
+  --nk-uw-blue-ink: #163b6d;
+  --nk-uw-canvas: #f3f6fa;
+  --nk-uw-surface: #ffffff;
+  --nk-uw-surface-2: #edf2f7;
+  --nk-uw-border: #d5dde8;
+  --nk-uw-fg: #141c26;
+  --nk-uw-fg-2: #445368;
+  --nk-uw-fg-3: #64748b;
+  --nk-uw-star-on: #d98218;
+  --nk-uw-star-off: #cbd5e1;
+  --nk-uw-takeaway-bg: #eef6ff;
+  --nk-uw-takeaway-line: #bdd4f2;
+  --nk-uw-takeaway-head: #1b4f8a;
+  --nk-uw-takeaway-fg: #142235;
+  --nk-uw-font-size: 16px;
+}
+html[data-nk-theme="dark"] {
+  --nk-uw-blue: #16263a;
+  --nk-uw-blue-dark: #0e1927;
+  --nk-uw-blue-soft: #1a2a3f;
+  --nk-uw-blue-line: #2e4563;
+  --nk-uw-blue-ink: #8dc0f7;
+  --nk-uw-canvas: #0b1119;
+  --nk-uw-surface: #121b26;
+  --nk-uw-surface-2: #182433;
+  --nk-uw-border: #2a394d;
+  --nk-uw-fg: #e8eff7;
+  --nk-uw-fg-2: #b4c4d8;
+  --nk-uw-fg-3: #8fa3bc;
+  --nk-uw-star-on: #f3b854;
+  --nk-uw-star-off: #364559;
+  --nk-uw-takeaway-bg: #162436;
+  --nk-uw-takeaway-line: #315078;
+  --nk-uw-takeaway-head: #86bcf8;
+  --nk-uw-takeaway-fg: #edf3fb;
+}
+
+/* Session outer shell: clinical canvas and edge-to-edge workspace width. */
+html[data-nk-ui] body #app .qbank-session-page:has(.nk-v114-session) {
+  background: var(--nk-uw-canvas) !important;
+  color: var(--nk-uw-fg);
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-v114-session {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--nk-uw-canvas);
+}
+
+/* Clinical blue top session header (keeps iOS fixed-header geometry). */
+html[data-nk-ui] body #app .qbank-session-page .nk-v114-session > .nk-session-head {
+  background: linear-gradient(180deg, var(--nk-uw-blue) 0%, var(--nk-uw-blue-dark) 100%) !important;
+  color: #f4f8fc !important;
+  margin: 0 !important;
+  padding: 0 max(12px, env(safe-area-inset-left, 0px)) 0 max(12px, env(safe-area-inset-right, 0px)) !important;
+  height: 52px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-session-head {
+  background: var(--nk-uw-blue) !important;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
+}
+html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-session-head::before {
+  background: var(--nk-uw-blue) !important;
+}
+html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session {
+  padding-top: calc(54px + env(safe-area-inset-top, 0px)) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .icon-btn {
+  color: #f4f8fc !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .nk-session-count {
+  color: rgba(244, 248, 252, 0.78) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .nk-session-count strong {
+  color: #ffffff !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-session-head .nk-rlq-round {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-v114-session > .nk-session-progress {
+  margin: 0 !important;
+  height: 3px !important;
+  background: rgba(16, 40, 72, 0.22) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-v114-session > .nk-session-progress > i {
+  height: 3px !important;
+  background: #5ca4f7 !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-exam-strip {
+  margin: 0 !important;
+  padding: 6px 16px !important;
+  background: var(--nk-uw-blue-dark) !important;
+  color: #e6eef8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  font-size: 13px !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-exam-strip strong {
+  color: #ffffff !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-exam-strip strong.warn {
+  color: #fcd34d !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-exam-strip strong.danger {
+  color: #fca5a5 !important;
+}
+
+/* Slim single-row tool strip. */
+.nk-uw-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px;
+  background: var(--nk-uw-surface);
+  border-bottom: 1px solid var(--nk-uw-border);
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+.nk-uw-tb-left,
+.nk-uw-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.nk-uw-tb-meta {
+  font: 500 12px/1 var(--nkg-font-sans, system-ui, sans-serif);
+  color: var(--nk-uw-fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.nk-uw-tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-height: 30px !important;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--nk-uw-border);
+  background: var(--nk-uw-surface-2);
+  color: var(--nk-uw-fg);
+  font: 600 12px/1 var(--nkg-font-sans, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.nk-uw-tb-btn:hover {
+  background: var(--nk-uw-blue-soft);
+  border-color: var(--nk-uw-blue-line);
+  color: var(--nk-uw-blue-ink);
+}
+.nk-uw-tb-btn.is-on {
+  background: var(--nk-uw-blue-soft);
+  border-color: var(--nk-uw-blue-line);
+  color: var(--nk-uw-blue-ink);
+}
+.nk-uw-tb-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+@media (max-width: 639px) {
+  .nk-uw-hide-mobile { display: none !important; }
+  .nk-uw-toolbar { padding: 4px 10px; gap: 6px; }
+  .nk-uw-tb-btn { padding: 0 8px; font-size: 11.5px; }
+  .nk-uw-tb-meta { font-size: 11.5px; }
+}
+@media (max-width: 1023px) {
+  .nk-uw-hide-compact { display: none !important; }
+}
+
+/* Workspace body + collapsible left item rail (desktop / landscape iPad). */
+.nk-uw-body {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 154px);
+  width: 100%;
+}
+.nk-uw-rail {
+  display: none;
+}
+@media (min-width: 960px) {
+  .qbank-session-page.nk-uw-rail-on .nk-uw-rail {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 60px;
+    width: 60px;
+    max-height: calc(100vh - 152px);
+    position: sticky;
+    top: 55px;
+    overflow-y: auto;
+    background: var(--nk-uw-surface);
+    border-right: 1px solid var(--nk-uw-border);
+    padding: 6px 0;
+    gap: 2px;
+  }
+}
+.nk-uw-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  width: calc(100% - 8px);
+  min-height: 30px;
+  margin: 0 4px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nk-uw-fg-2);
+  font: 600 12px/1 var(--nkg-font-mono, ui-monospace, monospace);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.nk-uw-rail-item:hover {
+  background: var(--nk-uw-surface-2);
+  color: var(--nk-uw-fg);
+}
+.nk-uw-rail-item.is-active {
+  background: var(--nk-uw-blue-soft);
+  border-color: var(--nk-uw-blue-line);
+  color: var(--nk-uw-blue-ink);
+}
+.nk-uw-rail-item i {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1;
+}
+.nk-uw-rail-item i.is-ok { color: #16a34a; }
+.nk-uw-rail-item i.is-bad { color: #dc2626; }
+.nk-uw-rail-item i.is-ans { color: #2563eb; }
+.nk-uw-rail-item i.is-flag,
+.nk-uw-rail-item i.is-ns { color: #d97706; }
+html[data-nk-theme="dark"] .nk-uw-rail-item i.is-ok { color: #4ade80; }
+html[data-nk-theme="dark"] .nk-uw-rail-item i.is-bad { color: #f87171; }
+html[data-nk-theme="dark"] .nk-uw-rail-item i.is-ans { color: #60a5fa; }
+html[data-nk-theme="dark"] .nk-uw-rail-item i.is-flag,
+html[data-nk-theme="dark"] .nk-uw-rail-item i.is-ns { color: #fbbf24; }
+
+/* Question shell inside the workspace body. */
+html[data-nk-ui] body #app .qbank-session-page .nk-uw-body > .question-shell {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block !important;
+  margin: 0 !important;
+  padding: 18px 16px 28px !important;
+}
+@media (min-width: 640px) {
+  html[data-nk-ui] body #app .qbank-session-page .nk-uw-body > .question-shell {
+    padding: 22px 24px 36px !important;
+  }
+}
+
+/* Single-column readable card (phone / portrait tablet / Stack mode). */
+html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  padding: 20px 18px !important;
+  background: var(--nk-uw-surface) !important;
+  border: 1px solid var(--nk-uw-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+@media (max-width: 639px) {
+  html[data-nk-ui] body #app .qbank-session-page .nk-uw-body .question-card {
+    padding: 16px 14px !important;
+    border-radius: 10px !important;
+  }
+}
+
+/* Consistent-width Split View on iPad landscape & desktop (>= 1024px).
+   Unanswered cards use the EXACT same column width as the left column of the
+   answered 2-column grid so .option-text never reflows when feedback opens. */
+@media (min-width: 1024px) {
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card {
+    --nk-uw-gap: 24px;
+    max-width: 1480px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: var(--nk-uw-gap);
+    align-items: start;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:not(:has(> .nk-study-support)) {
+    display: block !important;
+    width: calc((100% - var(--nk-uw-gap)) / 2.08);
+    max-width: calc((min(1480px, 100%) - var(--nk-uw-gap)) / 2.08) !important;
+    margin: 0 auto !important;
+    background: var(--nk-uw-surface) !important;
+    border: 1px solid var(--nk-uw-border) !important;
+    border-radius: 12px !important;
+    padding: 24px 24px 26px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > :not(.nk-study-support) {
+    grid-column: 1;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nk-study-support {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    margin-top: 0 !important;
+    background: var(--nk-uw-surface) !important;
+    border: 1px solid var(--nk-uw-border) !important;
+    border-radius: 12px !important;
+    padding: 22px 24px 26px !important;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    position: sticky;
+    top: 68px;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nkg-q-eyebrow,
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nk-question-context,
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .question-text,
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .option-list,
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .nk-module-session-context {
+    background: var(--nk-uw-surface);
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+    border-left: 1px solid var(--nk-uw-border);
+    border-right: 1px solid var(--nk-uw-border);
+    margin-bottom: 0 !important;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > :first-child {
+    padding-top: 22px !important;
+    border-top: 1px solid var(--nk-uw-border);
+    border-radius: 12px 12px 0 0;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .question-text {
+    padding-bottom: 18px !important;
+  }
+  html[data-nk-ui] body #app .qbank-session-page.nk-uw-split-on .nk-uw-body .question-card:has(> .nk-study-support) > .option-list {
+    padding-bottom: 22px !important;
+    border-bottom: 1px solid var(--nk-uw-border);
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* Adjustable reading font scale bound to stem, options, and explanations. */
+html[data-nk-ui] body #app .qbank-session-page .question-card .question-text,
+html[data-nk-ui] body #app .qbank-session-page .question-card .question-text :is(p, span, div) {
+  font-size: var(--nk-uw-font-size, 16px) !important;
+  line-height: 1.66 !important;
+  color: var(--nk-uw-fg) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .nk-uworld-reading,
+html[data-nk-ui] body #app .qbank-session-page .nk-uworld-reading > p,
+html[data-nk-ui] body #app .qbank-session-page .nk-source-section.is-marrow .nk-marrow-ordered > p {
+  font-size: var(--nk-uw-font-size, 16px) !important;
+  line-height: 1.68 !important;
+  max-width: 68ch;
+  color: var(--nk-uw-fg) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .question-card .option:not(.correct):not(.wrong):not(.selected) {
+  position: relative;
+  background: var(--nk-uw-surface) !important;
+  border-color: var(--nk-uw-border) !important;
+}
+html[data-nk-ui] body #app .qbank-session-page .question-card .option {
+  position: relative;
+}
+html[data-nk-ui] body #app .qbank-session-page .question-card .option .option-text {
+  font-size: calc(var(--nk-uw-font-size, 16px) - 0.5px) !important;
+  line-height: 1.48 !important;
+  color: var(--nk-uw-fg) !important;
+}
+
+/* Non-destructive strikethrough sits inside the reserved right percent slot
+   so unanswered option text width never shifts when percentages appear. */
+.nk-uw-strike {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--nk-uw-fg-3);
+  font: 600 16px/1 system-ui, sans-serif;
+  opacity: 0.45;
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.option:hover .nk-uw-strike,
+.nk-uw-strike:focus-visible,
+.option.nk-uw-struck .nk-uw-strike {
+  opacity: 1;
+}
+.nk-uw-strike:hover {
+  background: var(--nk-uw-surface-2);
+  border-color: var(--nk-uw-border);
+  color: var(--nk-uw-fg);
+}
+.option.nk-uw-struck .option-text {
+  text-decoration: line-through !important;
+  text-decoration-thickness: 1.5px;
+  opacity: 0.48 !important;
+}
+.option.nk-uw-struck .nk-uw-strike {
+  color: var(--nk-uw-blue-ink);
+  background: var(--nk-uw-blue-soft);
+  border-color: var(--nk-uw-blue-line);
+}
+
+/* Difficulty stars coexisting cleanly with existing rarity tiers & Trap badge. */
+.nkr-diff {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  line-height: 1;
+}
+.nkr-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  letter-spacing: 0;
+}
+.nkr-stars i {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1;
+}
+.nkr-stars i.is-on { color: var(--nk-uw-star-on); }
+.nkr-stars i.is-off { color: var(--nk-uw-star-off); }
+.nkr-diff-label {
+  font: 600 11px/1 var(--nkg-font-sans, system-ui, sans-serif);
+  color: var(--nk-uw-fg-2);
+  letter-spacing: 0.02em;
+}
+html[data-nk-ui] :is(body,#nkg-root) .nk-study-support > .nk-uworld-cohort.nk-uworld-cohort .nkg-cohort-bar {
+  grid-row: 3;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-study-support > .nk-uworld-cohort.nk-uworld-cohort {
+  background: var(--nk-uw-surface-2) !important;
+  border-color: var(--nk-uw-border) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-study-support > .nk-uworld-cohort.nk-uworld-cohort small {
+  color: var(--nk-uw-fg-2) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-study-support > .nk-uworld-cohort.nk-uworld-cohort .nkr-tags .nkr-trap {
+  background: #233044 !important;
+  color: #e2e8f0 !important;
+  box-shadow: inset 0 0 0 1px #3b4f6b !important;
+}
+
+/* Multi-figure 2-column gallery grid + index badge. */
+.nk-uw-fig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+@media (max-width: 560px) {
+  .nk-uw-fig-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.nk-uw-fig-grid .nk-uworld-figure,
+.nk-uw-fig-grid .nk-marrow-figure {
+  margin: 0 !important;
+}
+.nk-uw-fig-grid .nk-uworld-figure > button img,
+.nk-uw-fig-grid .nk-marrow-figure > button img {
+  max-height: 280px;
+  object-fit: contain;
+  background: #ffffff;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-figure > button > span.nk-uw-fig-count,
+.nk-uw-fig-count {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: auto;
+  width: auto;
+  height: 22px;
+  padding: 0 7px !important;
+  display: inline-grid !important;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc !important;
+  font: 600 11px/1 var(--nkg-font-mono, ui-monospace, monospace) !important;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* High-contrast Educational Objective / Key Takeaway, choice discussions & tables in light & dark. */
+html[data-nk-ui] body #app .nk-key-takeaway,
+html[data-nk-ui] body #app .nk-uworld-objective {
+  background: var(--nk-uw-takeaway-bg) !important;
+  border: 1px solid var(--nk-uw-takeaway-line) !important;
+  border-left: 4px solid var(--nk-uw-takeaway-head) !important;
+  border-radius: 10px !important;
+  color: var(--nk-uw-takeaway-fg) !important;
+}
+html[data-nk-ui] body #app .nk-takeaway-icon {
+  color: var(--nk-uw-takeaway-head) !important;
+  border-right-color: var(--nk-uw-takeaway-line) !important;
+}
+html[data-nk-ui] body #app .nk-takeaway-label,
+html[data-nk-ui] body #app .nk-uworld-objective > h3 {
+  color: var(--nk-uw-takeaway-head) !important;
+}
+html[data-nk-ui] body #app .nk-key-takeaway p,
+html[data-nk-ui] body #app .nk-uworld-objective p {
+  color: var(--nk-uw-takeaway-fg) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-uworld-choice-discussion {
+  background: var(--nk-uw-surface-2) !important;
+  border-color: var(--nk-uw-border) !important;
+  color: var(--nk-uw-fg) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-uworld-choice-discussion::before {
+  background: #223247 !important;
+  border-color: #364b68 !important;
+  color: #e2ecf8 !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-uworld-choice-discussion p {
+  color: var(--nk-uw-fg) !important;
+}
+.nk-uworld-table th,
+.nk-marrow-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) :is(.nk-uworld-table, .nk-marrow-table) {
+  border-color: var(--nk-uw-border) !important;
+  background: var(--nk-uw-surface-2) !important;
+  color: var(--nk-uw-fg) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) :is(.nk-uworld-table, .nk-marrow-table) th {
+  background: #1c2b40 !important;
+  color: #e8f0fa !important;
+  border-color: var(--nk-uw-border) !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) :is(.nk-uworld-table, .nk-marrow-table) td {
+  color: var(--nk-uw-fg) !important;
+  border-color: var(--nk-uw-border) !important;
+}
+
+/* Lab Values drawer & safe Calculator overlay. */
+.nk-uw-drawer,
+.nk-uw-calc {
+  position: fixed;
+  right: 16px;
+  top: 102px;
+  z-index: 80;
+  background: var(--nk-uw-surface);
+  color: var(--nk-uw-fg);
+  border: 1px solid var(--nk-uw-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nk-uw-drawer {
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(74vh, 620px);
+}
+.nk-uw-calc {
+  width: min(268px, calc(100vw - 24px));
+}
+.nk-uw-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--nk-uw-blue);
+  color: #ffffff;
+  font: 600 13px/1 var(--nkg-font-sans, system-ui, sans-serif);
+}
+.nk-uw-drawer-close {
+  width: 28px;
+  height: 28px;
+  min-height: 28px !important;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nk-uw-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.nk-uw-drawer-search {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--nk-uw-border);
+  background: var(--nk-uw-surface-2);
+}
+.nk-uw-drawer-search input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--nk-uw-border);
+  background: var(--nk-uw-surface);
+  color: var(--nk-uw-fg);
+  font-size: 14px;
+}
+.nk-uw-drawer-body {
+  padding: 10px 12px 14px;
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+}
+.nk-uw-lab-group h4 {
+  margin: 0 0 6px;
+  font: 700 11px/1.2 var(--nkg-font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nk-uw-blue-ink);
+}
+.nk-uw-lab-group table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.nk-uw-lab-group td {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--nk-uw-border);
+  color: var(--nk-uw-fg);
+  vertical-align: top;
+}
+.nk-uw-lab-group td:last-child {
+  text-align: right;
+  font-family: var(--nkg-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--nk-uw-fg-2);
+  white-space: nowrap;
+}
+.nk-uw-lab-empty {
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--nk-uw-fg-3);
+}
+.nk-uw-calc-disp {
+  margin: 10px 10px 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--nk-uw-border);
+  background: var(--nk-uw-surface-2);
+  color: var(--nk-uw-fg);
+  font: 600 20px/1.2 var(--nkg-font-mono, ui-monospace, monospace);
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.nk-uw-calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+.nk-uw-calc-keys button {
+  height: 40px;
+  min-height: 40px !important;
+  border-radius: 8px;
+  border: 1px solid var(--nk-uw-border);
+  background: var(--nk-uw-surface-2);
+  color: var(--nk-uw-fg);
+  font: 600 15px/1 var(--nkg-font-mono, ui-monospace, monospace);
+  cursor: pointer;
+}
+.nk-uw-calc-keys button:hover {
+  background: var(--nk-uw-blue-soft);
+  border-color: var(--nk-uw-blue-line);
+  color: var(--nk-uw-blue-ink);
+}
+.nk-uw-calc-keys button[data-k="="] {
+  background: var(--nk-uw-blue);
+  border-color: var(--nk-uw-blue);
+  color: #ffffff;
+}
+
+/* Clinical blue bottom footer bar accent. */
+html[data-nk-ui] body #app .nk-session-footer {
+  background: var(--nk-uw-surface) !important;
+  border-top: 1px solid var(--nk-uw-border) !important;
+}
+html[data-nk-ui] body #app .nk-session-footer .fixed-actions-inner > .primary-btn {
+  background: var(--nk-uw-blue) !important;
+  border-color: var(--nk-uw-blue) !important;
+  color: #ffffff !important;
+}
+html[data-nk-theme="dark"] .nk-session-footer .fixed-actions-inner > .primary-btn {
+  background: #2b6cb0 !important;
+  border-color: #2b6cb0 !important;
+  color: #ffffff !important;
+}
+
 /* ── nk-visual-refinement-v1 ── */
 /* NK QBank: the incumbent violet identity, composed for long study sessions. */
 :root{
