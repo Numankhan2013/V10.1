@@ -739,6 +739,7 @@ jobs:
       - name: Install WebKit for the iPad verifiers
         if: ${{ !cancelled() && steps.browser_dependencies.outcome == 'success' && matrix.webkit }}
         continue-on-error: true
+        timeout-minutes: 5
         run: |
           if [ "${{ steps.playwright_cache.outputs.cache-hit }}" = "true" ]; then
             python3 -m playwright install-deps webkit
