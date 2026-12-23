@@ -165,9 +165,17 @@ def local_flow(browser, origin: str, wav: Path, output: Path, width: int, height
     player.locator(".nk-nv-play").click()
     page.screenshot(path=str(output / f"note-voice-player-{width}.png"))
 
-    # ⋮ → Rename caption.
-    block_menu(page, sheet, 0, "Rename caption")
-    page.wait_for_function("id => window.QB.getState().questionNotes[id].blocks[0].caption==='Murmur at the apex'", arg=QUESTION_ID)
+    # ⋮ → Rename caption (retry if a tap lands during the menu's morph animation, as in open_recorder).
+    renamed = False
+    for _ in range(3):
+        block_menu(page, sheet, 0, "Rename caption")
+        try:
+            page.wait_for_function("id => window.QB.getState().questionNotes[id].blocks[0].caption==='Murmur at the apex'", arg=QUESTION_ID, timeout=5000)
+            renamed = True
+            break
+        except Exception:
+            page.wait_for_timeout(400)
+    assert renamed, f"Rename caption did not save (width={width}, prompts={prompts}, errors={errors}, blocks={note_blocks(page)})"
     assert prompts and sheet.locator(".nk-nb.is-audio .nk-nb-title").inner_text() == "Murmur at the apex"
 
     # An existing audio file becomes a voice block; a text block can sit between clips.
