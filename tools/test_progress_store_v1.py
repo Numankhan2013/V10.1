@@ -135,26 +135,33 @@ const usage=await Store.usage();
 assert(typeof usage.progressBytes==='number','usage must report progress bytes');
 assert(usage.progressBytes>=0,'usage bytes must not be negative');
 
-// --- 3. a restore freezes the store, so a later flush commits nothing ------
-await Store.snapshot('before-restore');
-const points=await Store.snapshots();
-assert(points.length>0,'the store must keep restore points');
-// A restore whose own write fails leaves the pending batch queued; the store
-// freezes anyway, so that batch must never be committed afterwards.
-db.failTxMatching=names=>names.includes('kv')&&names.includes('snapshotMeta');
-await Store.restore(points[0].id).catch(()=>{});
-await new Promise(r=>setTimeout(r,40));
-const writesBefore=db.kvWrites();
-await Store.flush();
-await new Promise(r=>setTimeout(r,40));
-assert(db.kvWrites()===writesBefore,'a flush after a restore must not commit the frozen store');
-
-// --- 4. a corrupt save announces no revision -------------------------------
+// --- 3. a corrupt save announces no revision -------------------------------
 posted.length=0;
 localStorage.setItem(KEY,'{broken');
 await new Promise(r=>setTimeout(r,60));
 assert(!posted.some(m=>m&&m.type==='state'&&Number(m.revision)<0),
   'a corrupt save must not announce a negative revision: '+JSON.stringify(posted));
+
+// --- 4. A11: failed restore rejects without freezing; successful restore freezes
+localStorage.setItem(KEY,JSON.stringify({stateRevision:9,answers:{ok:1}}));
+assert((await Store.flush())===true,'flush must resolve true when transaction commits');
+await Store.snapshot('before-restore');
+const points=await Store.snapshots();
+assert(points.length>0,'the store must keep restore points');
+db.failTxMatching=names=>names.includes('kv');
+let restoreFailed=false;
+try{await Store.restore(points[0].id);}catch(_){restoreFailed=true;}
+assert(restoreFailed,'A11: failed restore must reject');
+localStorage.setItem(KEY,JSON.stringify({stateRevision:10,answers:{ok:2}}));
+assert((await Store.flush())===true,'A11: store must stay writable after failed restore');
+db.failTxMatching=null;
+assert((await Store.restore(points[0].id))===true,'A11: restore must resolve true when committed');
+await new Promise(r=>setTimeout(r,40));
+const writesBefore=db.kvWrites();
+localStorage.setItem(KEY,JSON.stringify({stateRevision:11,answers:{ok:3}}));
+assert((await Store.flush())===false,'A11: flush after committed restore must not commit');
+await new Promise(r=>setTimeout(r,40));
+assert(db.kvWrites()===writesBefore,'a flush after a restore must not commit the frozen store');
 
 console.log('PROGRESS_STORE_BEHAVIOR_OK checks=4');
 })().catch(error=>{console.error('PROGRESS_STORE_BEHAVIOR_FAIL:',error&&error.message);process.exit(1);});
@@ -315,6 +322,52 @@ console.log('PROGRESS_STORE_SWITCH_SNAPSHOT_OK');
 """
 
 
+# A8: missing mirror with stored IndexedDB progress recovers even when unmirrored flag was lost.
+MIRROR_LOSS_NO_FLAG = r"""
+const events=[];
+global.CustomEvent=function(type){this.type=type;};global.StorageEvent=function(type){this.type=type;};
+global.dispatchEvent=event=>events.push(event.type);
+const saved=JSON.stringify({stateRevision:12,bookmarks:{b1:true}});
+db.stores.kv.set('qbank_state_v1',saved);
+eval(SOURCE);
+const Store=global.window.NKStore;
+(async()=>{
+await Store.ready;
+assert(events.includes('nk-store-recovered'),'A8: missing mirror with stored progress must fire nk-store-recovered even without flag');
+assert(!events.includes('storage'),'A8: must not fire cross-tab storage event on mirror loss');
+assert(localStorage.getItem('qbank_state_v1')===saved,'A8: recovered state must be readable');
+assert(localData['qbank_state_v1']===saved,'A8: recovered state must re-journal mirror');
+console.log('PROGRESS_STORE_MIRROR_LOSS_OK');
+})().catch(error=>{console.error('PROGRESS_STORE_MIRROR_LOSS_FAIL:',error&&error.message);process.exit(1);});
+"""
+
+# A13: removeItem clears pre-ready sync keys and ready primary mirrors + unmirrored flags.
+REMOVE_ITEM_CLEANUP = r"""
+const st=JSON.stringify({stateRevision:1,bookmarks:{}});
+const sy=JSON.stringify({metaRevision:2,deviceId:'d1'});
+db.stores.kv.set('qbank_state_v1',st);
+db.stores.kv.set('qbank_sync_v1',sy);
+localData['qbank_state_v1']=st;
+localData['qbank_sync_v1']=sy;
+localData['qbank_sync_pending_v2']=sy;
+localData['nk.store.unmirrored']='1';
+localData['nk.store.sync_unmirrored']='1';
+eval(SOURCE);
+const Store=global.window.NKStore;
+localStorage.removeItem('qbank_sync_pending_v2');
+assert(!Object.hasOwn(localData,'qbank_sync_pending_v2'),'A13: pre-ready removeItem must clear qbank_sync_pending_v2');
+(async()=>{
+await Store.ready;
+localStorage.removeItem('qbank_state_v1');
+localStorage.removeItem('qbank_sync_v1');
+assert(!Object.hasOwn(localData,'qbank_state_v1')&&!Object.hasOwn(localData,'nk.store.unmirrored'),'A13: ready removeItem(PRIMARY) must clear mirror and flag');
+assert(!Object.hasOwn(localData,'qbank_sync_v1')&&!Object.hasOwn(localData,'nk.store.sync_unmirrored'),'A13: ready removeItem(SYNC_PRIMARY) must clear mirror and flag');
+assert((await Store.flush())===true,'A13: deletions must flush cleanly');
+console.log('PROGRESS_STORE_REMOVE_CLEANUP_OK');
+})().catch(error=>{console.error('PROGRESS_STORE_REMOVE_CLEANUP_FAIL:',error&&error.message);process.exit(1);});
+"""
+
+
 def main() -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
         handle.write(HARNESS)
@@ -324,7 +377,7 @@ def main() -> None:
     finally:
         script.unlink(missing_ok=True)
     prefix = HARNESS.split("// --- the store's own starting point")[0]
-    for block in (UNMIRRORED, SYNC_META, SYNC_UNMIRRORED, SYNC_PENDING_IN_DB, SWITCH_SNAPSHOT):
+    for block in (UNMIRRORED, SYNC_META, SYNC_UNMIRRORED, SYNC_PENDING_IN_DB, SWITCH_SNAPSHOT, MIRROR_LOSS_NO_FLAG, REMOVE_ITEM_CLEANUP):
         with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
             handle.write(prefix + block)
             script = Path(handle.name)

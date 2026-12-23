@@ -112,12 +112,19 @@
     if (!ready) {
       if (key === PRIMARY) { if (!unmirrored) try { nativeRemove.call(local, key); } catch (_) {} }
       else if (key === SYNC_PRIMARY) { if (!syncUnmirrored) try { nativeRemove.call(local, key); } catch (_) {} }
-      else if (!unmirrored && !isSyncKey(key)) { try { nativeRemove.call(local, key); } catch (_) {} }
+      else if (isSyncKey(key)) { if (!syncUnmirrored) try { nativeRemove.call(local, key); } catch (_) {} }
+      else if (!unmirrored) { try { nativeRemove.call(local, key); } catch (_) {} }
       mem.delete(key); return;
     }
-    mem.delete(key); dirty.set(key, null); schedule();
+    mem.delete(key); dirty.set(key, null);
+    if (local) {
+      if (key === PRIMARY) try { nativeRemove.call(local, PRIMARY); nativeRemove.call(local, UNMIRRORED); } catch (_) {}
+      else if (key === SYNC_PRIMARY) try { nativeRemove.call(local, SYNC_PRIMARY); nativeRemove.call(local, SYNC_UNMIRRORED); } catch (_) {}
+    }
+    schedule();
   };
 
+  var inFlightFlush = null;
   function schedule() {
     if (flushQueued) return;
     flushQueued = true;
@@ -126,29 +133,36 @@
   }
   function flush() {
     flushQueued = false;
-    if (frozen || !db || !dirty.size) return Promise.resolve();
+    if (frozen) return Promise.resolve(false);
+    if (!db) return Promise.resolve(false);
+    if (!dirty.size) return inFlightFlush || Promise.resolve(true);
     var batch = dirty, tx;
     // A closed connection (another tab upgraded the database) throws here; keep the batch for the next save.
     try { tx = db.transaction(['kv', 'snapshotMeta', 'snapshotData'], 'readwrite'); }
     catch (error) {
       note('Progress could not be written to on-device storage', error);
       try { window.dispatchEvent(new CustomEvent('nk-store-error', { detail: lastError })); } catch (_) {}
-      return Promise.resolve();
+      return Promise.resolve(false);
     }
     dirty = new Map();
     var kv = tx.objectStore('kv');
     batch.forEach(function (value, key) { if (value === null) kv.delete(key); else kv.put(value, key); });
     var primary = batch.get(PRIMARY);
     if (primary && Date.now() - lastSnapshotAt >= SNAPSHOT_EVERY) addSnapshot(tx, primary, 'auto');
-    return done(tx).then(function () {
+    var p = done(tx).then(function () {
       if (primary) announce(primary);
       if (lastError) lastError = '';
+      return true;
     }, function (error) {
       // Put the batch back so the next save retries it, and surface the failure.
       batch.forEach(function (value, key) { if (!dirty.has(key)) dirty.set(key, value); });
       note('Progress could not be written to on-device storage', error);
       try { window.dispatchEvent(new CustomEvent('nk-store-error', { detail: lastError })); } catch (_) {}
+      return false;
     });
+    inFlightFlush = p;
+    p.then(function () { if (inFlightFlush === p) inFlightFlush = null; });
+    return p;
   }
   // Over quota the stale copy is dropped rather than left behind; IndexedDB still has the save.
   function journal(raw) {
@@ -226,12 +240,26 @@
       return req(db.transaction('snapshotData').objectStore('snapshotData').get(Number(id)));
     }).then(function (raw) {
       if (raw == null) throw new Error('That restore point no longer exists');
+      if (!db) throw new Error('On-device storage is unavailable');
       var state = JSON.parse(raw), current = revisionOf(mem.get(PRIMARY) || '{}');
       // A newer revision so this copy wins over the backups at the next boot.
       state.stateRevision = Math.max(current, Number(state.stateRevision) || 0) + 1;
       var next = JSON.stringify(state);
-      local.setItem(PRIMARY, next); local.setItem('qbank_state_lkg_v2', next); local.removeItem('qbank_state_pending_v2');
-      return flush().then(function () { frozen = true; return true; });
+      var tx = db.transaction(['kv'], 'readwrite'), kv = tx.objectStore('kv');
+      kv.put(next, PRIMARY);
+      kv.put(next, 'qbank_state_lkg_v2');
+      kv.delete('qbank_state_pending_v2');
+      return done(tx).then(function () {
+        mem.set(PRIMARY, next);
+        mem.set('qbank_state_lkg_v2', next);
+        mem.delete('qbank_state_pending_v2');
+        dirty.delete(PRIMARY);
+        dirty.delete('qbank_state_lkg_v2');
+        dirty.delete('qbank_state_pending_v2');
+        journal(next);
+        frozen = true;
+        return true;
+      });
     });
   }
   function usage() {
@@ -307,6 +335,7 @@
         else if (earlySync != null && (!hasStoredSync || earlySyncRev > storedSyncRev)) { mem.set(SYNC_PRIMARY, earlySync); dirty.set(SYNC_PRIMARY, earlySync); }
         if (syncRecovered && bestSyncRaw != null) syncJournal(bestSyncRaw);
         if (unmirrored) { if (stored[PRIMARY] != null) recovered = true; return; }
+        if (early == null && stored[PRIMARY] != null) { recovered = true; journal(stored[PRIMARY]); return; }
         // The app booted from the localStorage mirror before IndexedDB answered
         // and IndexedDB holds newer progress: reload once to show it.
         if (bootRead && early !== stored[PRIMARY] && revisionOf(stored[PRIMARY]) > revisionOf(early || '{}')) {
@@ -352,7 +381,7 @@
     snapshots: snapshots,
     restore: restore,
     usage: usage,
-    flush: function () { flushNow(); return flush(); },
+    flush: flush,
     onChange: function (fn) { listeners.push(fn); }
   };
   api.ready = hydrate().then(function () {
