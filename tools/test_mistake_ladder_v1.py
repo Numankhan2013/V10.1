@@ -341,10 +341,16 @@ assert.equal(sched.nextDueAt, T0 + 2 * DAY);
 const anatOnly = nkLadderSchedule({ subject: 'Anatomy' }, 30, T0);
 assert.equal(anatOnly.active, 2);
 assert.equal(anatOnly.graduated, 0);
+// C9: horizon=1 must not crash reading days[1].at when future-due cards exist.
+const oneDay = nkLadderSchedule({}, 1, T0);
+assert.equal(oneDay.days.length, 1);
+assert.equal(oneDay.due, 1);
+assert.equal(oneDay.nextDueAt, T0 + 2 * DAY);
 
 console.log('MISTAKE_LADDER_V1_OK');
 '''
     assert "skippedBefore=skip?.reason==='skipped'&&Number(skip.at||0)<t0" in (ROOT / "app/src/main/modules/today_plan.js").read_text(encoding="utf-8"), "Today's Plan must include due skipped questions from before today"
+    assert "waits in Revision. It joins" in (ROOT / "app/src/main/modules/today_plan.js").read_text(encoding="utf-8"), "C12 singular waits grammar in today_plan.js"
     assert "if(typeof nkReviewDuesStart==='function')return nkReviewDuesStart({subject});" in page, "nkStartReviewOnly must delegate to nkReviewDuesStart so due reviews tag revisionQueueKind='due'"
     # Run behavioral checks for both High fixes alongside the core ladder harness.
     today_src = (ROOT / "app/src/main/modules/today_plan.js").read_text(encoding="utf-8")
@@ -368,6 +374,11 @@ console.log('MISTAKE_LADDER_V1_OK');
   assert.equal(carried.due(questions[2]), false, 'skip created today waits until tomorrow');
   nkFsrsRecordAttempt('q00', 1, 500, 'fsrs-review', 3, T0);
   assert.equal(nkTodayCarried().due(questions[0]), false, 'skip reviewed today clears from Today Plan');
+  // C12: deleted/non-bank attempt IDs do not count in nkTodayCounts.
+  const nkAllStudyQuestions = () => questions;
+  state.attempts.deleted_q = [{ id: 'del1', correct: true, selected: 1, at: T0 + 1000, source: 'practice' }];
+  const withDeleted = nkTodayCounts();
+  assert.equal(withDeleted.answered, 1, 'C12 must ignore deleted/non-bank attempt IDs');
   let delegated = null;
   function nkReviewDuesStart(scope) { delegated = scope; return true; }
   let nkFsrsSubjectFilter = 'Anatomy';

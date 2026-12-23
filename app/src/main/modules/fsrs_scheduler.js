@@ -112,7 +112,7 @@
       }else{
         const at=Number(st.due||0);
         if(at>0&&(!nextDueAt||at<nextDueAt))nextDueAt=at;
-        if(at>=days[1].at&&at<endHorizon){
+        if(len>1&&at>=days[1].at&&at<endHorizon){
           const idx=days.findIndex((b,i)=>i>=1&&at>=b.at&&at<b.end);
           if(idx>=1){
             const bucket=days[idx];
@@ -333,7 +333,7 @@
     if(hit.isRatingRevision)state.fsrsRatingRevisions[qid].push({...event,isRatingRevision:true,ratingOf:hit.ratingOf,rating:hit.rating,revisedAt:now});else state.attempts[qid].push(event);
     nkFsrsReplay(qid,false);saveState();showToast('Most recent rating undone.');render();
   }
-  function nkFsrsSetPreference(name,value){const p=nkFsrsPreferences(),n=Number(value),bounds={desiredRetention:[80,97],dailyCap:[20,300],maximumInterval:[30,3650],ladderStep1Days:[3,14],ladderStep2Days:[14,60]},b=bounds[name];if(!b)return;p[name]=name==='desiredRetention'?Math.min(b[1],Math.max(b[0],n))/100:Math.round(Math.min(b[1],Math.max(b[0],n)));state.fsrsPreferencesAt={...(state.fsrsPreferencesAt||{}),[name]:Date.now()};}
+  function nkFsrsSetPreference(name,value){const p=nkFsrsPreferences(),bounds={desiredRetention:[80,97],dailyCap:[20,300],maximumInterval:[30,3650],ladderStep1Days:[3,14],ladderStep2Days:[14,60]},b=bounds[name];if(!b)return;const s=typeof value==='string'?value.trim():value;if((typeof s!=='number'&&typeof s!=='string')||s==='')return;const n=Number(s);if(!Number.isFinite(n))return;p[name]=name==='desiredRetention'?Math.min(b[1],Math.max(b[0],n))/100:Math.round(Math.min(b[1],Math.max(b[0],n)));state.fsrsPreferencesAt={...(state.fsrsPreferencesAt||{}),[name]:Date.now()};}
   let nkFsrsDraft=null,nkFsrsPendingRoute=null;
   const nkFsrsFields=[['desiredRetention','Desired retention','%',80,97,'How often you aim to remember a card. Higher retention means more reviews.'],['dailyCap','Daily review limit','cards',20,300,'Limits due review work. Excess due questions roll forward.'],['maximumInterval','Longest review interval','days',30,3650,'The maximum gap before a question returns for review.']];
   const nkLadderFields=[['ladderStep1Days','First cooldown','days',3,14,'Wait before retrying a miss, guess, or genuine skip.'],['ladderStep2Days','Second cooldown','days',14,60,'Wait after one correct retry before the final check.']];

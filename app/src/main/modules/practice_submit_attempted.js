@@ -14,7 +14,7 @@
   function nkSaAnswered(s,id){id=String(id);return Boolean(s?.answers?.[id])&&Boolean(s?.submitted?.[id]);}
   function nkSaFlagged(id){return typeof nkNsIsFlagged==='function'&&Boolean(nkNsIsFlagged(String(id)));}
   function nkSaPlan(s){
-    if(!s||s.mode!=='practice'||typeof nkPracticeResumeEligible!=='function'||!nkPracticeResumeEligible(s))return null;
+    if(!s||s.mode!=='practice'||typeof nkPracticeResumeEligible!=='function'||!nkPracticeResumeEligible(s)||(typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s)))return null;
     const ids=nkPracticeSessionIds(s);let last=-1;
     ids.forEach((id,i)=>{if(nkSaAnswered(s,id))last=i;});
     const cut=last<0?[]:ids.slice(0,last+1),rest=ids.slice(last+1);

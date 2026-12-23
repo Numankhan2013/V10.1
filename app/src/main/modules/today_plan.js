@@ -20,7 +20,10 @@
   }
   function nkTodayCounts(){
     const t0=nkTodayStart();let reviewed=0,mistakes=0,fresh=0,answered=0;
+    const hasById=typeof nkBankQuestionById==='function';
+    const bankIds=!hasById&&typeof nkAllStudyQuestions==='function'?new Set(nkAllStudyQuestions().map(q=>String(q.id))):null;
     Object.keys(state.attempts||{}).forEach(qid=>{
+      if(hasById?!nkBankQuestionById(qid):bankIds&&!bankIds.has(String(qid)))return;
       const list=nkTodayAttempts(qid),today=list.filter(a=>Number(a.at)>=t0);if(!today.length)return;
       answered++;
       const before=list.filter(a=>Number(a.at)<t0);
@@ -101,7 +104,7 @@
       <header class="nk-today-head"><div><h2 id="nk-today-title">Today’s plan</h2><p>${lead}</p></div><button type="button" class="nk-today-link" onclick="window.QB.nkOpenRevisionHub()">Revision ${navIcon('chevron',15)}</button></header>
       <div class="nk-today-meter" role="progressbar" aria-label="Today’s plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}"><i style="--nk-today-fill:${fill}%"></i></div>
       <ol class="nk-today-steps">${plan.steps.map((step,i)=>nkTodayStepMarkup(step,i,plan,Boolean(band))).join('')}</ol>
-      ${plan.later.due||plan.later.wrong?`<p class="nk-today-later">From today’s answers: ${[plan.later.wrong?`${fmtNum(plan.later.wrong)} mistake${plan.later.wrong===1?'':'s'}`:'',plan.later.due?`${fmtNum(plan.later.due)} review${plan.later.due===1?'':'s'}`:''].filter(Boolean).join(' and ')} wait in Revision. They join tomorrow’s plan.</p>`:''}
+      ${plan.later.due||plan.later.wrong?`<p class="nk-today-later">From today’s answers: ${[plan.later.wrong?`${fmtNum(plan.later.wrong)} mistake${plan.later.wrong===1?'':'s'}`:'',plan.later.due?`${fmtNum(plan.later.due)} review${plan.later.due===1?'':'s'}`:''].filter(Boolean).join(' and ')} ${plan.later.due+plan.later.wrong===1?'waits in Revision. It joins':'wait in Revision. They join'} tomorrow’s plan.</p>`:''}
       </div>
     </section>`;
   }

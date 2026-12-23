@@ -8,7 +8,8 @@
     const records=nkModuleBankRecords();
     const banks=records.map(record=>{
       const subject=String(record.subject),bank=nkModuleBankName(record),key=JSON.stringify([subject,bank]);
-      const questions=new Map((record.questions||[]).map(q=>[String(q.id),q]));
+      const eligible=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q))&&(typeof nkCountable!=='function'||nkCountable(q));
+      const questions=new Map((record.questions||[]).filter(eligible).map(q=>[String(q.id),q]));
       const byTopic=new Map();
       questions.forEach(q=>{
         const topicId=String(q.chapterId);

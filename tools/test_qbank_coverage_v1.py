@@ -71,7 +71,12 @@ assert.equal(opened,null,'unavailable topic must not open');
 history.m1.push({id:'m1b',correct:true});
 data=call('nkCoverageData()');
 assert.equal(data.banks[1].topics[0].latestMisses,0);
-console.log('QBANK_COVERAGE_BEHAVIOR_OK exactBanks=true activeAttempts=true latest=true navigation=true');
+// C8: ineligible/unanswerable questions are excluded when eligibility helpers exist.
+ctx.nkUworldEligible=q=>q.id!=='p2';
+ctx.nkFsrsAnswerable=q=>q.id!=='m4';
+data=call('nkCoverageData()');
+assert.equal(data.total,5,'ineligible p2 and unanswerable m4 must not inflate coverage total');
+console.log('QBANK_COVERAGE_BEHAVIOR_OK exactBanks=true activeAttempts=true latest=true navigation=true c8=true');
 '''.replace("SOURCE", repr(CORE.read_text(encoding="utf-8")), 1)
     subprocess.run(["node", "-e", script], cwd=ROOT, check=True)
     print("QBANK_COVERAGE_INSTALL_OK")

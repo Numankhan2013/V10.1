@@ -24,7 +24,7 @@
   function nkInsightsFocusSection(){
     const {recommended,hasEnoughHistory}=nkInsightsFocusRows();
     const rows=recommended.slice(0,3).map(row=>{
-      const key=encodeURIComponent(row.key),count=Math.min(20,row.missed.length);
+      const key=encodeURIComponent(row.key).replace(/'/g,'%27'),count=Math.min(20,row.missed.length);
       return '<article class="nk-insights-focus-row"><div><small>'+esc(row.subject)+' · '+esc(row.bank)+'</small><h3>'+esc(row.title)+'</h3><p>'+fmtNum(row.missed.length)+' still missed · '+fmtNum(row.answered)+' answered</p></div><button type="button" onclick="window.QB.nkPracticeInsightFocus(\''+key+'\')">Practice '+fmtNum(count)+' missed '+navIcon('chevron',16)+'</button></article>';
     }).join('');
     const empty=hasEnoughHistory
@@ -39,9 +39,12 @@
     if(state.activeSession?.mode==='exam'){showToast('Finish or leave your timed test before starting Practice.','bad');return;}
     const pool=row.missed.slice();
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-    const selected=pool.slice(0,20),ids=selected.map(q=>String(q.id));
-    if(typeof openBank==='function')openBank(row.subject,row.bank);
-    BY_ID={...BY_ID,...Object.fromEntries(selected.map(q=>[String(q.id),q]))};
-    startSession(ids,'practice','Insights · '+row.title,'wrong');
+    const selected=pool.slice(0,20),ids=selected.map(q=>String(q.id)),extra=Object.fromEntries(selected.map(q=>[String(q.id),q]));
+    BY_ID={...BY_ID,...extra};
+    const started=startSession(ids,'practice','Insights · '+row.title,'wrong');
+    if(started!==false){
+      if(typeof applySubject==='function'&&(typeof nkBankRecord!=='function'||nkBankRecord(row.subject,row.bank))){applySubject(row.subject,row.bank);BY_ID={...BY_ID,...extra};}
+      else if(typeof openBank==='function')openBank(row.subject,row.bank);
+    }
   }
   /* NK_INSIGHTS_FOCUS_V1_END */

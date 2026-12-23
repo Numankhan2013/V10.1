@@ -48,4 +48,25 @@ context.cp={sessionId:'unsupported',context:{revisionQueueKind:'unknown'}};asser
 console.log('REVISION_SESSION_SOURCE_OK fullSnapshot=true taggedOnly=true restoredKind=true answeredOnly=true dueQuietFinish=true');
 '''.replace('SOURCE',repr(source),1)
     subprocess.run(['node','-e',script],check=True,cwd=ROOT)
+    # C1: Submit attempted must never enter or truncate Revision sessions (wrong, bookmarks, due).
+    sa_source=(ROOT/'app/src/main/modules/practice_submit_attempted.js').read_text()
+    c1_script=r'''
+const assert=require('node:assert/strict'),vm=require('node:vm');
+const ctx={state:{activeSession:null,tests:[]},Date,Set,Object,Array,String,Boolean,
+  nkPracticeResumeEligible:()=>true,nkPracticeSessionIds:s=>s.questionIds,
+  nkRevisionSessionKind:s=>['wrong','bookmarks','due'].includes(s?.revisionQueueKind)?s.revisionQueueKind:'',
+  nkNsIsFlagged:()=>false,openSessionReview:()=>'',chapterPage:()=>'',resultPage:()=>'',
+  showToast:()=>{},finishPracticeSession:()=>{throw new Error('must not finish revision via submit-attempted');},
+  nkSubmitPracticeSession:()=>{throw new Error('must not submit revision via submit-attempted');}};
+vm.createContext(ctx);vm.runInContext(SA,ctx);
+for(const kind of ['wrong','bookmarks','due']){
+  ctx.state.activeSession={id:'rev-'+kind,mode:'practice',revisionQueueKind:kind,questionIds:['q0','q1'],answers:{q0:1},submitted:{q0:true}};
+  assert.equal(vm.runInContext('nkSaPlan(state.activeSession)',ctx),null,'C1 must block '+kind);
+  assert.equal(vm.runInContext('nkSubmitAttemptedPractice()',ctx),false,'C1 must refuse submit-attempted on '+kind);
+}
+ctx.state.activeSession={id:'norm',mode:'practice',questionIds:['q0','q1'],answers:{q0:1},submitted:{q0:true}};
+assert.deepEqual(Array.from(vm.runInContext('nkSaPlan(state.activeSession).cut',ctx)),['q0']);
+console.log('SUBMIT_ATTEMPTED_REVISION_GUARD_OK c1=true');
+'''.replace('SA',repr(sa_source),1)
+    subprocess.run(['node','-e',c1_script],check=True,cwd=ROOT)
 if __name__=='__main__':main()

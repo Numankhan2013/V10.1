@@ -241,6 +241,7 @@ CHECK('S9 per-attempt preferences stored',()=>{const a=state.attempts.q27;assert
 CHECK('S9 cache == replay with mixed prefs',()=>{const cached=JSON.stringify(state.reviews.q27);nkFsrsReplay('q27',false);assert.equal(JSON.stringify(state.reviews.q27),cached);});
 CHECK('S9 settings clamps',()=>{nkFsrsSetPreference('desiredRetention',99);assert.equal(nkFsrsPreferences().desiredRetention,0.97);nkFsrsSetPreference('desiredRetention',50);assert.equal(nkFsrsPreferences().desiredRetention,0.8);nkFsrsSetPreference('dailyCap',9999);assert.equal(nkFsrsPreferences().dailyCap,300);nkFsrsSetPreference('maximumInterval',5);assert.equal(nkFsrsPreferences().maximumInterval,30);});
 CHECK('S9 preference writes stamp per field',()=>{const s=state.fsrsPreferencesAt;assert.equal(s.desiredRetention,T);assert.equal(s.dailyCap,T);assert.equal(s.maximumInterval,T);});
+CHECK('S9 C10 rejects invalid preference values',()=>{const prev=JSON.stringify(nkFsrsPreferences()),prevAt=JSON.stringify(state.fsrsPreferencesAt);for(const bad of ['abc','','   ',NaN,Infinity,-Infinity,null,undefined,true,false,{},[]])nkFsrsSetPreference('desiredRetention',bad);assert.equal(JSON.stringify(nkFsrsPreferences()),prev);assert.equal(JSON.stringify(state.fsrsPreferencesAt),prevAt);nkFsrsSetPreference('dailyCap','45');assert.equal(nkFsrsPreferences().dailyCap,45);});
 }
 
 // ---------- S10 eligibility ----------
