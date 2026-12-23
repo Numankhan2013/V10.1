@@ -420,6 +420,61 @@ async function testRequests(){
   state.fsrsPreferences={desiredRetention:0.95,dailyCap:150,maximumInterval:365};state.fsrsPreferencesAt=null;
   nkApplyCloudEnvelope(nkEnvelope('preferences','main',{activeSubject:null,studyStartedAt:null,fsrsPreferences:{desiredRetention:0.9,dailyCap:200,maximumInterval:365}},Date.now()+30000));
   assert(state.fsrsPreferences.desiredRetention===0.9&&state.fsrsPreferences.dailyCap===200,'legacy payload must keep the whole-block merge');
+  // Compact winners: no payload bloat stored, legacy full winners compact on load,
+  // stale remotes stay rejected, and equal revisions re-apply without losing payload.
+  const bloated={metaRevision:7,deviceId:'dev-c',outbox:{},localHashes:{},known:{},cursors:{},winners:{'notes/q7':{kind:'notes',entityId:'q7',ownerDevice:'ipad',updatedAt:500,deleted:false,payload:JSON.stringify({text:'huge '.repeat(200),deleted:false}),schemaVersion:1}}};
+  const compacted=nkNormalizeSyncMeta(bloated);
+  assert(nkSyncNeedsBootSave&&compacted.winners['notes/q7'].payload===undefined&&compacted.winners['notes/q7'].sig,'legacy full winners must compact on load and flag migration save');
+  nkSyncMeta=compacted;
+  const staleNote=nkEnvelope('notes','q7',{text:'old',deleted:false},400);staleNote.ownerDevice='android';
+  assert(nkApplyCloudEnvelope(staleNote)===false,'stale remote must stay rejected against compact winner');
+  const newerNote=nkEnvelope('notes','q7',{text:'fresh',deleted:false},600);newerNote.ownerDevice='android';
+  assert(nkApplyCloudEnvelope(newerNote)===true&&state.questionNotes.q7.text==='fresh','newer remote must apply over compact winner');
+  assert(nkSyncMeta.winners['notes/q7'].payload===undefined&&nkSyncMeta.winners['notes/q7'].updatedAt===600,'stored winner must remain compact');
+  assert(nkApplyCloudEnvelope(newerNote)===true&&state.questionNotes.q7.text==='fresh','equal revision matching compact winner must still apply using remote payload');
+  // Outbox quota fallback: clears stranded pending copy and drops LKG before failing.
+  const savedSet=localStorage.setItem,savedRemove=localStorage.removeItem;
+  const removed=[];let failPending=true,failLkg=true;
+  localStorage.removeItem=k=>{removed.push(k);return savedRemove(k);};
+  localStorage.setItem=(k,v)=>{
+    if(failPending&&k===NK_SYNC_META_PENDING_KEY)throw new Error('QuotaExceededError');
+    if(failLkg&&k===NK_SYNC_META_LKG_KEY)throw new Error('QuotaExceededError');
+    return savedSet(k,v);
+  };
+  assert(nkSaveSyncMeta()===true,'nkSaveSyncMeta must survive quota pressure by writing a single primary copy');
+  assert(removed.includes(NK_SYNC_META_PENDING_KEY)&&removed.includes(NK_SYNC_META_LKG_KEY),'nkSaveSyncMeta must clean up pending and LKG copies during fallback');
+  localStorage.setItem=savedSet;localStorage.removeItem=savedRemove;
+  // Batched saves in nkPushOutbox: one save per batch of up to 20, not one per PATCH.
+  nkAuth={uid:'batch-user'};nkSyncMeta.outbox={};
+  for(let i=0;i<5;i++)nkSyncMeta.outbox['bookmarks/b'+i]=nkEnvelope('bookmarks','b'+i,{active:true},700+i);
+  let metaSaves=0;const origSaveMeta=localStorage.setItem;
+  localStorage.setItem=(k,v)=>{if(k===NK_SYNC_META_KEY)metaSaves++;return origSaveMeta(k,v);};
+  globalThis.fetch=async()=>({ok:true,text:async()=>'{}'});
+  await nkPushOutbox('test-token');
+  localStorage.setItem=origSaveMeta;
+  assert(metaSaves===1,'nkPushOutbox must save sync meta once per batch instead of once per item, got '+metaSaves);
+  // Pre-hydration edits queued before nk-store-sync-recovered must survive recovery and persist.
+  nkSyncMeta=nkNormalizeSyncMeta({deviceId:'temp-boot',metaRevision:1,outbox:{
+    'bookmarks/live':nkEnvelope('bookmarks','live',{active:true},950),
+    'bookmarks/same':nkEnvelope('bookmarks','same',{active:true},960),
+    'bookmarks/stale':nkEnvelope('bookmarks','stale',{active:true},100),
+  },localHashes:{'bookmarks/live':'h-live','bookmarks/same':'h-same','bookmarks/stale':'h-stale'}});
+  const idbRecovered={metaRevision:42,deviceId:'real-dev',boundUid:'u-real',outbox:{
+    'bookmarks/idb':nkEnvelope('bookmarks','idb',{active:true},900),
+    'bookmarks/same':nkEnvelope('bookmarks','same',{active:false},800),
+  },winners:{
+    'bookmarks/stale':{ownerDevice:'real-dev',updatedAt:500,deleted:false,sig:'sig-500'},
+  },localHashes:{'bookmarks/idb':'h-idb','bookmarks/same':'h-old'},known:{},cursors:{}};
+  localStorage.setItem(NK_SYNC_META_KEY,JSON.stringify(idbRecovered));
+  localStorage.removeItem(NK_SYNC_META_PENDING_KEY);localStorage.removeItem(NK_SYNC_META_LKG_KEY);
+  const recHandler=winEvents['nk-store-sync-recovered'];
+  assert(typeof recHandler==='function','cross_device_sync must register nk-store-sync-recovered listener');
+  recHandler();
+  assert(nkSyncMeta.deviceId==='real-dev'&&nkSyncMeta.boundUid==='u-real','recovered identity must stay intact');
+  assert(nkSyncMeta.outbox['bookmarks/idb']&&nkSyncMeta.outbox['bookmarks/live'],'both IndexedDB and pre-hydration outbox entries must be retained');
+  assert(nkSyncMeta.outbox['bookmarks/same'].updatedAt===960&&nkSyncMeta.localHashes['bookmarks/same']==='h-same','newer pre-hydration entry and hash must beat older IndexedDB entry');
+  assert(!nkSyncMeta.outbox['bookmarks/stale'],'stale pre-hydration entry older than a recovered winner must not resurrect');
+  assert(JSON.parse(localStorage.getItem(NK_SYNC_META_KEY)).outbox['bookmarks/live'],'merged pre-hydration entry must be persisted immediately');
   console.log('CROSS_DEVICE_SYNC_BEHAVIOR_OK');
 }
 // Restoring an account snapshot must not adopt the other device's identity:
@@ -438,8 +493,9 @@ testRequests().catch(error=>{console.error(error);process.exitCode=1;});
 '''
     prelude = r'''
 const storage={};
+const winEvents={};
 const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(storage,k)?storage[k]:null,setItem:(k,v)=>storage[k]=String(v),removeItem:k=>delete storage[k]};
-const window={NK_QBANK_FIREBASE_CONFIG:{}};
+const window={NK_QBANK_FIREBASE_CONFIG:{},addEventListener:(t,fn)=>{winEvents[t]=fn;}};
 const navigator={onLine:true};
 const location={hostname:'qbank.local'};
 const document={querySelector:()=>null,getElementById:()=>null};

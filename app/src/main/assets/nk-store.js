@@ -16,21 +16,23 @@
 (function () {
   'use strict';
   if (window.NKStore) return;
-  var DB_NAME = 'nk-qbank', DB_VERSION = 1, PRIMARY = 'qbank_state_v1';
-  // Keys whose values are whole copies of the progress state.
-  var HEAVY = /^(qbank_state_|qbank_pre_fsrs_backup_v1$|qbank_account_snapshot_v1_)/;
+  var DB_NAME = 'nk-qbank', DB_VERSION = 1, PRIMARY = 'qbank_state_v1', SYNC_PRIMARY = 'qbank_sync_v1', SYNC_PREFIX = 'qbank_sync_';
+  // Keys whose values are whole copies of the progress state or sync metadata/outbox.
+  var HEAVY = /^(qbank_state_|qbank_sync_|qbank_pre_fsrs_backup_v1$|qbank_account_snapshot_v1_)/;
   var SNAPSHOT_EVERY = 30 * 60 * 1000, RECENT_KEEP = 12, DAILY_KEEP = 14;
   var proto = Storage.prototype, nativeGet = proto.getItem, nativeSet = proto.setItem, nativeRemove = proto.removeItem;
   var local = null;
   try { local = window.localStorage; } catch (_) {}
-  // Set while progress is too large for the localStorage mirror. A boot that
+  // Set while progress or sync metadata is too large for its localStorage mirror. A boot that
   // then finds no mirror runs on an empty state until IndexedDB answers: its
-  // writes stay in memory and are discarded, and the stored progress is
-  // handed to the app in place (a reload would boot without a mirror again).
+  // writes stay in memory and are discarded, and the stored copy is handed to
+  // the app in place.
   var UNMIRRORED = 'nk.store.unmirrored', unmirrored = false;
+  var SYNC_UNMIRRORED = 'nk.store.sync_unmirrored', syncUnmirrored = false;
   try { unmirrored = !!local && nativeGet.call(local, PRIMARY) == null && nativeGet.call(local, UNMIRRORED) != null; } catch (_) {}
+  try { syncUnmirrored = !!local && nativeGet.call(local, SYNC_PRIMARY) == null && nativeGet.call(local, SYNC_UNMIRRORED) != null; } catch (_) {}
 
-  var mem = new Map(), dirty = new Map(), ready = false, failed = false, db = null, bootRead = false, recovered = false;
+  var mem = new Map(), dirty = new Map(), ready = false, failed = false, db = null, bootRead = false, recovered = false, syncRecovered = false;
   // Set once a restore commits: the page is about to reload and its in-memory
   // state is older than the restored copy, so its unload save must not land.
   var frozen = false;
@@ -38,7 +40,9 @@
   var listeners = [];
 
   function heavy(store, key) { return store === local && HEAVY.test(String(key)); }
+  function isSyncKey(key) { return String(key).indexOf(SYNC_PREFIX) === 0; }
   function revisionOf(raw) { try { return Number(JSON.parse(raw).stateRevision) || 0; } catch (_) { return -1; } }
+  function metaRevisionOf(raw) { try { return Number(JSON.parse(raw).metaRevision) || 0; } catch (_) { return -1; } }
   function note(message, error) {
     lastError = message + (error && error.message ? ': ' + error.message : '');
     try { console.warn('[NKStore]', lastError); } catch (_) {}
@@ -91,15 +95,26 @@
     if (!heavy(this, key)) return nativeSet.call(this, key, value);
     if (frozen) return;
     key = String(key); value = String(value);
-    if (!ready) { if (!unmirrored) nativeSet.call(this, key, value); mem.set(key, value); return; }
+    if (!ready) {
+      if (key === PRIMARY) { if (!unmirrored) try { nativeSet.call(local, key, value); } catch (_) {} }
+      else if (key === SYNC_PRIMARY) { if (!syncUnmirrored) try { nativeSet.call(local, key, value); } catch (_) {} }
+      else if (!unmirrored && !isSyncKey(key)) { try { nativeSet.call(local, key, value); } catch (_) {} }
+      mem.set(key, value); return;
+    }
     mem.set(key, value); dirty.set(key, value); schedule();
     if (key === PRIMARY) journal(value);
+    else if (key === SYNC_PRIMARY) syncJournal(value);
   };
   proto.removeItem = function (key) {
     if (!heavy(this, key)) return nativeRemove.call(this, key);
     if (frozen) return;
     key = String(key);
-    if (!ready) { if (!unmirrored) nativeRemove.call(this, key); mem.delete(key); return; }
+    if (!ready) {
+      if (key === PRIMARY) { if (!unmirrored) try { nativeRemove.call(local, key); } catch (_) {} }
+      else if (key === SYNC_PRIMARY) { if (!syncUnmirrored) try { nativeRemove.call(local, key); } catch (_) {} }
+      else if (!unmirrored && !isSyncKey(key)) { try { nativeRemove.call(local, key); } catch (_) {} }
+      mem.delete(key); return;
+    }
     mem.delete(key); dirty.set(key, null); schedule();
   };
 
@@ -140,6 +155,11 @@
     if (!local) return;
     try { nativeSet.call(local, PRIMARY, raw); nativeRemove.call(local, UNMIRRORED); }
     catch (_) { try { nativeRemove.call(local, PRIMARY); nativeSet.call(local, UNMIRRORED, '1'); } catch (__) {} }
+  }
+  function syncJournal(raw) {
+    if (!local) return;
+    try { nativeSet.call(local, SYNC_PRIMARY, raw); nativeRemove.call(local, SYNC_UNMIRRORED); }
+    catch (_) { try { nativeRemove.call(local, SYNC_PRIMARY); nativeSet.call(local, SYNC_UNMIRRORED, '1'); } catch (__) {} }
   }
   function announce(raw) {
     try { var revision = revisionOf(raw); if (channel && revision >= 0) channel.postMessage({ type: 'state', revision: revision }); } catch (_) {}
@@ -234,23 +254,63 @@
       var keys = Object.keys(stored);
       if (!keys.length) return migrateFromLocal();
       var early = mem.get(PRIMARY) != null ? mem.get(PRIMARY) : nativeGet.call(local, PRIMARY);
-      // Heavy keys written to localStorage before this point are already superseded by IndexedDB.
-      if (local) for (var i = local.length - 1; i >= 0; i--) { var key = local.key(i); if (HEAVY.test(key) && key !== PRIMARY) try { nativeRemove.call(local, key); } catch (_) {} }
-      mem.clear();
-      keys.forEach(function (key) { mem.set(key, stored[key]); });
-      if (unmirrored) { if (stored[PRIMARY] != null) recovered = true; return; }
-      // The app booted from the localStorage mirror before IndexedDB answered
-      // and IndexedDB holds newer progress: reload once to show it.
-      if (bootRead && early !== stored[PRIMARY] && revisionOf(stored[PRIMARY]) > revisionOf(early || '{}')) {
-        var flag = 'nk.store.reloaded';
-        try { if (!sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, '1'); location.reload(); return; } } catch (_) {}
-        // Already reloaded once: stop this copy from overwriting the newer progress.
-        try { window.dispatchEvent(new StorageEvent('storage', { key: PRIMARY, newValue: stored[PRIMARY] })); } catch (_) {}
-        return;
+      var earlySync = mem.get(SYNC_PRIMARY) != null ? mem.get(SYNC_PRIMARY) : nativeGet.call(local, SYNC_PRIMARY);
+      // Existing IndexedDB installs created before qbank_sync_* joined HEAVY
+      // have no sync keys in kv yet: copy them into IndexedDB before freeing localStorage.
+      var hasSyncInDb = keys.some(function (k) { return isSyncKey(k); });
+      var syncToMigrate = {};
+      if (!hasSyncInDb && local) {
+        for (var j = 0; j < local.length; j++) {
+          var sk = local.key(j);
+          if (sk && isSyncKey(sk)) syncToMigrate[sk] = nativeGet.call(local, sk);
+        }
       }
-      // Writes made from the mirror before hydration finished but newer than IndexedDB still count.
-      if (early != null && (stored[PRIMARY] == null || revisionOf(early) > revisionOf(stored[PRIMARY]))) { mem.set(PRIMARY, early); dirty.set(PRIMARY, early); }
-      try { sessionStorage.removeItem('nk.store.reloaded'); } catch (_) {}
+      var migrateKeys = Object.keys(syncToMigrate);
+      var migrateDone = migrateKeys.length ? (function () {
+        var mtx = db.transaction(['kv'], 'readwrite'), mkv = mtx.objectStore('kv');
+        migrateKeys.forEach(function (k) { stored[k] = syncToMigrate[k]; mkv.put(syncToMigrate[k], k); });
+        return done(mtx);
+      })() : Promise.resolve();
+      return migrateDone.then(function () {
+        // Heavy keys written to localStorage before this point are already superseded by IndexedDB.
+        if (local) for (var i = local.length - 1; i >= 0; i--) {
+          var key = local.key(i);
+          if (HEAVY.test(key) && key !== PRIMARY && key !== SYNC_PRIMARY) try { nativeRemove.call(local, key); } catch (_) {}
+        }
+        mem.clear();
+        Object.keys(stored).forEach(function (key) { mem.set(key, stored[key]); });
+        var syncKeys = [SYNC_PRIMARY, 'qbank_sync_pending_v2', 'qbank_sync_lkg_v2'];
+        var hasStoredSync = false, storedSyncRev = -1, bestSyncRaw = null;
+        for (var si = 0; si < syncKeys.length; si++) {
+          var sv = stored[syncKeys[si]];
+          if (sv != null) {
+            hasStoredSync = true;
+            var sr = metaRevisionOf(sv);
+            if (sr > storedSyncRev || bestSyncRaw == null) { storedSyncRev = sr; bestSyncRaw = sv; }
+          }
+        }
+        var primarySyncRev = stored[SYNC_PRIMARY] != null ? metaRevisionOf(stored[SYNC_PRIMARY]) : -1;
+        var earlySyncRev = earlySync != null ? metaRevisionOf(earlySync) : -1;
+        if (syncUnmirrored) { if (hasStoredSync) syncRecovered = true; }
+        else if (hasStoredSync && earlySync == null) { syncRecovered = true; }
+        else if (migrateKeys.length && storedSyncRev > primarySyncRev) { syncRecovered = true; }
+        else if (bestSyncRaw != null && earlySync !== bestSyncRaw && storedSyncRev > earlySyncRev) { syncRecovered = true; }
+        else if (earlySync != null && (!hasStoredSync || earlySyncRev > storedSyncRev)) { mem.set(SYNC_PRIMARY, earlySync); dirty.set(SYNC_PRIMARY, earlySync); }
+        if (syncRecovered && bestSyncRaw != null) syncJournal(bestSyncRaw);
+        if (unmirrored) { if (stored[PRIMARY] != null) recovered = true; return; }
+        // The app booted from the localStorage mirror before IndexedDB answered
+        // and IndexedDB holds newer progress: reload once to show it.
+        if (bootRead && early !== stored[PRIMARY] && revisionOf(stored[PRIMARY]) > revisionOf(early || '{}')) {
+          var flag = 'nk.store.reloaded';
+          try { if (!sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, '1'); location.reload(); return; } } catch (_) {}
+          // Already reloaded once: stop this copy from overwriting the newer progress.
+          try { window.dispatchEvent(new StorageEvent('storage', { key: PRIMARY, newValue: stored[PRIMARY] })); } catch (_) {}
+          return;
+        }
+        // Writes made from the mirror before hydration finished but newer than IndexedDB still count.
+        if (early != null && (stored[PRIMARY] == null || revisionOf(early) > revisionOf(stored[PRIMARY]))) { mem.set(PRIMARY, early); dirty.set(PRIMARY, early); }
+        try { sessionStorage.removeItem('nk.store.reloaded'); } catch (_) {}
+      });
     }).then(function () {
       return req(db.transaction('snapshotMeta').objectStore('snapshotMeta').index('at').openCursor(null, 'prev')).then(function (cursor) {
         lastSnapshotAt = cursor ? cursor.value.at : 0;
@@ -258,17 +318,17 @@
     });
   }
   // First run on IndexedDB: copy every state-sized key over in one transaction,
-  // then free localStorage of everything but the primary mirror.
+  // then free localStorage of everything but the primary mirrors.
   function migrateFromLocal() {
     var moved = {};
     if (local) for (var i = 0; i < local.length; i++) { var key = local.key(i); if (HEAVY.test(key)) moved[key] = nativeGet.call(local, key); }
-    Object.keys(moved).forEach(function (key) { mem.set(key, moved[key]); });
+    Object.keys(moved).forEach(function (key) { if (!mem.has(key)) mem.set(key, moved[key]); });
     mem.forEach(function (value, key) { moved[key] = value; });
     var tx = db.transaction(['kv', 'snapshotMeta', 'snapshotData'], 'readwrite'), kv = tx.objectStore('kv');
     Object.keys(moved).forEach(function (key) { kv.put(moved[key], key); });
     if (moved[PRIMARY]) addSnapshot(tx, moved[PRIMARY], 'migration');
     return done(tx).then(function () {
-      Object.keys(moved).forEach(function (key) { if (key !== PRIMARY) try { nativeRemove.call(local, key); } catch (_) {} });
+      Object.keys(moved).forEach(function (key) { if (key !== PRIMARY && key !== SYNC_PRIMARY) try { nativeRemove.call(local, key); } catch (_) {} });
     });
   }
 
@@ -277,7 +337,8 @@
     get backend() { return failed ? 'localStorage' : (ready ? 'indexeddb' : 'starting'); },
     get lastError() { return lastError; },
     // True while the app runs on its empty boot state, before the stored progress arrives.
-    get recovering() { return unmirrored && !ready && !failed; },
+    get recovering() { return (unmirrored || syncUnmirrored) && !ready && !failed; },
+    get syncRecovering() { return syncUnmirrored && !ready && !failed; },
     snapshot: snapshot,
     snapshots: snapshots,
     restore: restore,
@@ -288,6 +349,7 @@
   api.ready = hydrate().then(function () {
     ready = true;
     if (dirty.size) schedule();
+    if (syncRecovered) try { window.dispatchEvent(new CustomEvent('nk-store-sync-recovered')); } catch (_) {}
     if (recovered) try { window.dispatchEvent(new CustomEvent('nk-store-recovered')); } catch (_) {}
     try {
       channel = new BroadcastChannel('nk-qbank-store');
