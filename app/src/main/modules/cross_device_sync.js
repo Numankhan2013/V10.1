@@ -97,7 +97,26 @@
     }
   }
   if(nkSyncNeedsBootSave&&!window.NKStore?.syncRecovering)nkSaveSyncMeta();
-  try{window.addEventListener?.('nk-store-sync-recovered',()=>{const localDeviceId=nkSyncMeta?.deviceId;nkSyncMeta=nkLoadSyncMeta();if(!nkSyncMeta.deviceId&&localDeviceId)nkSyncMeta.deviceId=localDeviceId;if(typeof nkCloudRenderStatus==='function')nkCloudRenderStatus();});}catch(_){}
+  try{window.addEventListener?.('nk-store-sync-recovered',()=>{
+    const prior=nkSyncMeta;
+    const recovered=nkLoadSyncMeta();
+    let mergedOutbox=false;
+    if(!recovered.deviceId&&prior?.deviceId)recovered.deviceId=prior.deviceId;
+    if(!recovered.boundUid&&prior?.boundUid)recovered.boundUid=prior.boundUid;
+    Object.entries(prior?.outbox&&typeof prior.outbox==='object'?prior.outbox:{}).forEach(([key,env])=>{
+      if(!env||typeof env!=='object')return;
+      const existing=recovered.outbox[key],winner=recovered.winners[key];
+      const envAt=Number(env.updatedAt||0);
+      if((!existing||envAt>Number(existing.updatedAt||0))&&(!winner||envAt>=Number(winner.updatedAt||0))){
+        recovered.outbox[key]=env;
+        if(prior.localHashes&&Object.prototype.hasOwnProperty.call(prior.localHashes,key))recovered.localHashes[key]=prior.localHashes[key];
+        mergedOutbox=true;
+      }
+    });
+    nkSyncMeta=recovered;
+    if(mergedOutbox)nkSaveSyncMeta();
+    if(typeof nkCloudRenderStatus==='function')nkCloudRenderStatus();
+  });}catch(_){}
 
   function nkFirebaseConfig(){const c=window.NK_QBANK_FIREBASE_CONFIG||{};return {apiKey:String(c.apiKey||''),projectId:String(c.projectId||''),anatomyPdfUrl:String(c.anatomyPdfUrl||'')};}
   function nkCloudConfigured(){const c=nkFirebaseConfig();return Boolean(c.apiKey&&c.projectId);}

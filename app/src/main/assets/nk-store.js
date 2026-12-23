@@ -279,18 +279,24 @@
         }
         mem.clear();
         Object.keys(stored).forEach(function (key) { mem.set(key, stored[key]); });
-        var hasStoredSync = stored[SYNC_PRIMARY] != null || stored['qbank_sync_pending_v2'] != null || stored['qbank_sync_lkg_v2'] != null;
-        var storedSyncRev = Math.max(
-          stored[SYNC_PRIMARY] != null ? metaRevisionOf(stored[SYNC_PRIMARY]) : -1,
-          stored['qbank_sync_pending_v2'] != null ? metaRevisionOf(stored['qbank_sync_pending_v2']) : -1,
-          stored['qbank_sync_lkg_v2'] != null ? metaRevisionOf(stored['qbank_sync_lkg_v2']) : -1
-        );
+        var syncKeys = [SYNC_PRIMARY, 'qbank_sync_pending_v2', 'qbank_sync_lkg_v2'];
+        var hasStoredSync = false, storedSyncRev = -1, bestSyncRaw = null;
+        for (var si = 0; si < syncKeys.length; si++) {
+          var sv = stored[syncKeys[si]];
+          if (sv != null) {
+            hasStoredSync = true;
+            var sr = metaRevisionOf(sv);
+            if (sr > storedSyncRev || bestSyncRaw == null) { storedSyncRev = sr; bestSyncRaw = sv; }
+          }
+        }
+        var primarySyncRev = stored[SYNC_PRIMARY] != null ? metaRevisionOf(stored[SYNC_PRIMARY]) : -1;
         var earlySyncRev = earlySync != null ? metaRevisionOf(earlySync) : -1;
         if (syncUnmirrored) { if (hasStoredSync) syncRecovered = true; }
         else if (hasStoredSync && earlySync == null) { syncRecovered = true; }
-        else if (migrateKeys.length && storedSyncRev > (stored[SYNC_PRIMARY] != null ? metaRevisionOf(stored[SYNC_PRIMARY]) : -1)) { syncRecovered = true; }
-        else if (stored[SYNC_PRIMARY] != null && earlySync !== stored[SYNC_PRIMARY] && storedSyncRev > earlySyncRev) { syncRecovered = true; }
+        else if (migrateKeys.length && storedSyncRev > primarySyncRev) { syncRecovered = true; }
+        else if (bestSyncRaw != null && earlySync !== bestSyncRaw && storedSyncRev > earlySyncRev) { syncRecovered = true; }
         else if (earlySync != null && (!hasStoredSync || earlySyncRev > storedSyncRev)) { mem.set(SYNC_PRIMARY, earlySync); dirty.set(SYNC_PRIMARY, earlySync); }
+        if (syncRecovered && bestSyncRaw != null) syncJournal(bestSyncRaw);
         if (unmirrored) { if (stored[PRIMARY] != null) recovered = true; return; }
         // The app booted from the localStorage mirror before IndexedDB answered
         // and IndexedDB holds newer progress: reload once to show it.
