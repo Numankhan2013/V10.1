@@ -7468,9 +7468,13 @@ html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladde
   color: var(--nkg-fg, #171717);
 }
 html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label small {
+  display: block !important;
   font-size: 12px;
   line-height: 1.2;
   color: var(--nkg-fg-3, #666666);
+}
+.nk-fsrs-settings #fsrs-reviewMode {
+  grid-template-columns: 1fr 1fr;
 }
 html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-ladder-guess {
   min-width: 96px !important;

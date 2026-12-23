@@ -352,7 +352,8 @@ def main():
             page.locator('.nk-fsrs-settings-entry').click();page.wait_for_timeout(100)
             assert page.url.endswith('#fsrs-settings')
             assert page.locator('input[name="fsrs-reviewMode"][value="ladder"]').is_checked()
-            page.get_by_text('Classic FSRS',exact=True).click();page.wait_for_selector('#fsrs-desiredRetention')
+            page.wait_for_function("(()=>{const p=document.querySelector('.page');return p&&getComputedStyle(p).opacity==='1'&&p.getAnimations().every(a=>a.playState!=='running');})()")
+            page.locator('label.nk-fsrs-segment-option').filter(has_text='Classic FSRS').click();page.wait_for_selector('#fsrs-desiredRetention')
             before=page.evaluate("window.QB.getState().fsrsPreferences.desiredRetention")
             value='85' if before != .85 else '90'
             page.locator('#fsrs-desiredRetention').fill(value)

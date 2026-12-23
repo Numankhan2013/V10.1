@@ -73,10 +73,11 @@
     // Keep the rating group and focused button mounted during edits.
     const template=document.createElement('template');template.innerHTML=markup;
     const next=template.content.firstElementChild;
+    dock.className=next.className;
     dock.querySelector('.nk-fsrs-recall-label').innerHTML=next.querySelector('.nk-fsrs-recall-label').innerHTML;
     const buttons=dock.querySelectorAll('button'),updated=next.querySelectorAll('button');
     if(buttons.length!==updated.length)return false;
-    buttons.forEach((button,i)=>{button.className=updated[i].className;button.setAttribute('aria-pressed',updated[i].getAttribute('aria-pressed'));button.title=updated[i].title;});
+    buttons.forEach((button,i)=>{button.className=updated[i].className;button.setAttribute('aria-pressed',updated[i].getAttribute('aria-pressed'));button.title=updated[i].title;if(next.classList.contains('is-ladder')){button.textContent=updated[i].textContent;const oc=updated[i].getAttribute('onclick');if(oc!==null)button.setAttribute('onclick',oc);}});
     nkPlayFeedback('choice');return true;
   }
   function nkQuestionTransaction(action,paintAfterCommit){

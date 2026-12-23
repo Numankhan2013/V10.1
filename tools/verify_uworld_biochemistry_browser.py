@@ -365,7 +365,7 @@ def main():
                 assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
                 if width<=820:
                     # Execute a real scheduled-review failure; it changes FSRS only.
-                    page.evaluate("id=>{const s=QB.getState(),history=s.attempts[id];s.activeSession=null;s.attempts={[id]:history.filter(a=>a.correct===true)};s.reviews={[id]:{...s.reviews[id],nextReviewAt:Date.now()-1000,due:Date.now()-1000}};s.fsrsReviewEligible={};QB.saveState();QB.nav('quick-revision');}",first['id'])
+                    page.evaluate("id=>{const s=QB.getState(),history=s.attempts[id];s.activeSession=null;s.attempts={[id]:history.filter(a=>a.correct===true)};s.reviews={[id]:{...s.reviews[id],nextReviewAt:Date.now()-1000,due:Date.now()-1000}};s.fsrsReviewEligible={};s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};QB.saveState();QB.nav('quick-revision');}",first['id'])
                     assert page.evaluate('__uworldTest.wrong().length')==0
                     before_review=page.evaluate('(id)=>QB.getState().reviews[id].repetitions',first['id'])
                     page.get_by_role('button',name='Review due',exact=True).click()

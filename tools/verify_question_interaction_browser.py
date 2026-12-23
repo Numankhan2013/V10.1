@@ -138,7 +138,7 @@ def main():
                     cp = page.evaluate('window.QB.getState().normalPracticeCheckpoint')
                     assert cp['sessionId'] == original['id'] and cp['answers'] == saved['answers']
                 # Due skipped fixture, with no invented attempt, enters real FSRS.
-                page.evaluate('''ids=>{const st=window.QB.getState();st.fsrsReviewEligible=st.fsrsReviewEligible||{};ids.forEach(id=>st.fsrsReviewEligible[id]={reason:'skipped',at:Date.now()});window.QB.saveState();window.QB.nkStartTodaysReview();}''', ids[4:7])
+                page.evaluate('''ids=>{const st=window.QB.getState();st.fsrsReviewEligible=st.fsrsReviewEligible||{};ids.forEach(id=>st.fsrsReviewEligible[id]={reason:'skipped',at:Date.now()-8*86400000});window.QB.saveState();window.QB.nkStartTodaysReview();}''', ids[4:7])
                 page.wait_for_function("window.QB.getState().activeSession?.context==='spaced-review'")
                 settle(page)
                 assert page.evaluate('window.QB.getState().normalPracticeCheckpoint.sessionId') == original['id']

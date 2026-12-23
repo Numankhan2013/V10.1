@@ -59,11 +59,18 @@ def main():
                         assert page.locator('.nk-li-card').count()==4
                         assert page.get_by_role('heading',name='Missed-question revision',exact=True).count()==0
                     if route=='fsrs-settings':
-                        # Three numeric scheduling values, plus the review-session choices (learning-cards segmented control, advance switch).
-                        assert page.locator('.nk-fsrs-field input[type="number"]').count()==3
-                        assert page.locator('.nk-fsrs-session-settings input[type="radio"]').count()==2 and page.locator('.nk-fsrs-session-settings input[type="checkbox"]').count()==1
+                        # Default Mistake ladder mode shows 2 cooldown inputs and 2 review-mode radios.
+                        assert page.locator('.nk-fsrs-field input[type="number"]').count()==2
+                        assert page.locator('#fsrs-reviewMode input[type="radio"]').count()==2
                         expect(page.get_by_role('button',name='Save changes',exact=True)).to_be_visible()
                         assert page.locator('.nk-clarity-help').count()==1
+                        # Switching to Classic FSRS reveals its 3 numeric values plus learning-card radios and advance switch.
+                        page.locator('label.nk-fsrs-segment-option').filter(has_text='Classic FSRS').click()
+                        page.wait_for_selector('#fsrs-desiredRetention')
+                        assert page.locator('.nk-fsrs-field input[type="number"]').count()==3
+                        assert page.locator('#fsrs-learningInSession input[type="radio"]').count()==2 and page.locator('.nk-fsrs-session-settings input[type="checkbox"]').count()==1
+                        page.locator('label.nk-fsrs-segment-option').filter(has_text='Mistake ladder').click()
+                        page.wait_for_selector('#fsrs-ladderStep1Days')
                     page.screenshot(path=str(output/f'clarity-{route}-{width}.png'),full_page=True)
                 page.evaluate('window.QB.openMultiSubjectTestBuilder()')
                 expect(page.locator('.nk-cbt-builder')).to_be_visible()
