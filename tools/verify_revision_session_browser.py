@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 SEED='''(kind)=>{
  const s=QB.getState(),qs=__nkLearningTest.questions().filter(q=>q.subject==='Biochemistry'&&q.bank==='Marrow').slice(0,27),now=Date.now();
- Object.assign(s,{attempts:{},bookmarks:{},tests:[],activeSession:null,reviews:{},fsrsReviewEligible:{},fsrsRatingRevisions:{},normalPracticeCheckpoints:[],normalPracticeCheckpoint:null,fsrsPreferences:{desiredRetention:.9,dailyCap:23,maximumInterval:365}});
+ Object.assign(s,{attempts:{},bookmarks:{},tests:[],activeSession:null,reviews:{},fsrsReviewEligible:{},fsrsRatingRevisions:{},normalPracticeCheckpoints:[],normalPracticeCheckpoint:null,fsrsPreferences:{reviewMode:'fsrs',desiredRetention:.9,dailyCap:23,maximumInterval:365}});
  for(const q of qs){if(kind==='bookmarks')s.bookmarks[q.id]={addedAt:now};else s.attempts[q.id]=[{id:'revision-seed-'+q.id,selected:Number(q.correctOption)%q.options.length+1,correct:false,at:now-86400000,reviewedAt:now-86400000,source:'practice',rating:1}];}
  QB.saveState();QB.nkOpenRevisionHub();return qs.map(q=>q.id);
 }'''

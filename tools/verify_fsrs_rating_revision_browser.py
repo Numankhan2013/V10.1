@@ -47,6 +47,7 @@ def main():
                     page.wait_for_function('window.QB && window.__nkFsrsTest')
                     return context,page
                 context,page=open_page()
+                page.evaluate("()=>{const s=window.QB.getState();s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};window.QB.saveState();}")
                 questions=page.evaluate("window.__nkFsrsTest.questions().filter(q=>q.subject==='Biochemistry'&&q.bank==='PrepLadder').slice(0,24)")
                 assert len(questions)==24
                 by_id={q['id']:q for q in questions};ids=list(by_id)

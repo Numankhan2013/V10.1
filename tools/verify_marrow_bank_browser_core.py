@@ -351,9 +351,11 @@ def main():
             page.evaluate("window.QB.nav('more')");page.wait_for_timeout(100)
             page.locator('.nk-fsrs-settings-entry').click();page.wait_for_timeout(100)
             assert page.url.endswith('#fsrs-settings')
+            assert page.locator('input[name="fsrs-reviewMode"][value="ladder"]').is_checked()
+            page.get_by_text('Classic FSRS',exact=True).click();page.wait_for_selector('#fsrs-desiredRetention')
             before=page.evaluate("window.QB.getState().fsrsPreferences.desiredRetention")
             value='85' if before != .85 else '90'
-            page.locator('.nk-fsrs-settings input').first.fill(value)
+            page.locator('#fsrs-desiredRetention').fill(value)
             assert page.evaluate("window.QB.getState().fsrsPreferences.desiredRetention") == before
             page.screenshot(path=str(OUT/'08-fsrs-customization.png'),full_page=True)
             print('SETTINGS_SAVE_POSITION',page.locator('.nk-fsrs-settings-save').evaluate('(n)=>({position:getComputedStyle(n).position,rect:n.getBoundingClientRect().toJSON()})'),flush=True)
@@ -362,7 +364,7 @@ def main():
             page.screenshot(path=str(OUT/'08a-fsrs-first-viewport.png'))
             page.evaluate("window.QB.nav('more')")
             page.get_by_role('button',name='Keep editing',exact=True).click()
-            assert page.locator('.nk-fsrs-settings input').first.input_value()==value
+            assert page.locator('#fsrs-desiredRetention').input_value()==value
             page.go_back();page.wait_for_timeout(100)
             page.get_by_role('button',name='Keep editing',exact=True).click()
             assert page.url.endswith('#fsrs-settings')
@@ -371,11 +373,11 @@ def main():
             page.reload(wait_until='networkidle');page.wait_for_function('window.QB&&window.QB.getState',timeout=15000)
             assert page.evaluate("window.QB.getState().fsrsPreferences.desiredRetention") == int(value)/100
             # Cancel discards drafts, Save persists across route changes and reload.
-            page.locator('.nk-fsrs-settings input').first.fill('91')
+            page.locator('#fsrs-desiredRetention').fill('91')
             page.get_by_role('button',name='Cancel',exact=True).click();page.wait_for_timeout(100)
             assert page.url.endswith('#more')
             page.locator('.nk-fsrs-settings-entry').click();page.wait_for_timeout(100)
-            assert page.locator('.nk-fsrs-settings input').first.input_value()==value
+            assert page.locator('#fsrs-desiredRetention').input_value()==value
             page.set_viewport_size({'width':1024,'height':768})
             page.screenshot(path=str(OUT/'08b-fsrs-tablet.png'))
             page.evaluate("window.QB.nav('topics')");page.wait_for_timeout(100)

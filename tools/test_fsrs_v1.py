@@ -26,7 +26,7 @@ required = [
     "function nkFsrsSessionAttemptSource(s)", "return'fsrs-review'",
     "['fsrs-review','spaced-review'].includes(a.source)",
     "typeof nkAllBankQuestions==='function'?nkAllBankQuestions()",
-    "repeatIds=new Set", "[1,3].includes(Number(state.reviews?.[q.id]?.state))",
+    "repeatIds=ladder?new Set():new Set", "[1,3].includes(Number(state.reviews?.[q.id]?.state))",
 ]
 missing = [marker for marker in required if marker not in core]
 if missing:
@@ -51,7 +51,7 @@ const LS_KEY='qbank_state_v1',now=Date.now(),questions=Array.from({{length:190}}
 const bankExtra={{id:'marrow-extra',subject:'Physiology',bank:'Marrow',chapterId:'9',chapter:'Expanded Marrow Topic',correctOption:1}};
 const SUBJECTS=[{{subject:'Anatomy',topics:[{{id:'0',title:'Topic 0'}}],questions:questions.slice(0,95)}},{{subject:'Physiology',topics:[{{id:'0',title:'Topic 0'}}],questions:questions.slice(95)}}];
 function nkAllBankQuestions(){{return [...questions,bankExtra];}}
-let state={{attempts:{{q0:[{{id:'legacy',selected:1,correct:true,at:now-86400000}}]}},reviews:{{q0:{{nextReviewAt:now+123456}}}},fsrsPreferences:null,fsrsReviewEligible:{{}},activeSession:null}};
+let state={{attempts:{{q0:[{{id:'legacy',selected:1,correct:true,at:now-86400000}}]}},reviews:{{q0:{{nextReviewAt:now+123456}}}},fsrsPreferences:{{reviewMode:'fsrs'}},fsrsReviewEligible:{{}},activeSession:null}};
 let lastRoute='',route={{page:'practice'}};let BY_ID=Object.fromEntries(questions.map(q=>[q.id,q])),dashboard=()=>'<main></main>',morePage=()=>'<main></main>',practicePage=()=>'<main></main>',practiceActionBar=()=>'<div class="fixed-actions nk-session-footer"><div class="fixed-actions-inner"><button>Previous</button><button>Next</button></div></div>',submitPractice=()=>{{}},nextQ=()=>{{}},prevQ=()=>{{}},goIndex=()=>{{}},retryCurrent=()=>{{}},endSession=()=>{{}},navigate=page=>{{lastRoute=page;}},recordAttempt=()=>{{}},qAttempts=()=>[],nkRebuildReviews=()=>{{}};
 function nkQuestionPresentationFor(q){{return {{valid:q.id!=='q183'}};}}
 const saveState=()=>localStorage.setItem(LS_KEY,JSON.stringify(state)),startSession=()=>{{}},render=()=>{{}},showToast=()=>{{}},savePracticeElapsed=()=>{{}},haptic=()=>{{}},esc=x=>String(x),shell=x=>x,navIcon=()=>'',windowQB={{}};window.QB=windowQB;global.document={{getElementById:()=>null,querySelector:()=>null,body:{{insertAdjacentHTML:()=>{{}}}}}};window.addEventListener=()=>{{}};

@@ -206,7 +206,9 @@ def main():
                 page.screenshot(path=str(output / f'ocr-explanation-{width}.png'))
                 reading.locator('.nk-uworld-choices h3').scroll_into_view_if_needed()
                 page.screenshot(path=str(output / f'choice-discussions-{width}.png'))
-                page.locator('.nk-fsrs-rating').get_by_role('button', name='Good', exact=True).click()
+                dock = page.locator('.nk-fsrs-rating')
+                good = dock.get_by_role('button', name='Good', exact=True)
+                (good if good.count() else dock.get_by_role('button', name='Guess?', exact=True)).click()
                 assert page.evaluate('(id)=>!!QB.getState().reviews[id]', first['id']), 'Rated UWorld answer did not enter shared FSRS'
                 page.evaluate('(id)=>QB.toggleBookmark(id)', first['id'])
                 assert page.evaluate('(id)=>!!QB.getState().bookmarks[id]', first['id'])

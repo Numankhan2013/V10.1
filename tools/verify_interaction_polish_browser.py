@@ -67,13 +67,13 @@ def main():
                 assert page.evaluate("__stem===document.querySelector('.question-text')"),'bookmark rebuilt question'
                 assert page.locator('.bookmark-toggle').get_attribute('aria-pressed')=='true'
                 # Real visible rating changes retain the group, question and one attempt.
-                page.get_by_role('button',name='Hard',exact=True).tap();page.get_by_role('button',name='Easy',exact=True).tap()
+                page.get_by_role('button',name='Guess?',exact=True).tap()
                 assert page.evaluate("__dock===document.querySelector('.nk-fsrs-rating')&&__stem===document.querySelector('.question-text')")
-                assert page.get_by_role('button',name='Easy',exact=True).get_attribute('aria-pressed')=='true'
+                assert page.get_by_role('button',name='Guessed',exact=True).get_attribute('aria-pressed')=='true'
                 state=page.evaluate('QB.getState()');qid=state['activeSession']['questionIds'][0];assert len(state['attempts'][qid])==1
                 # Failure never publishes a new rating or outcome pulse.
-                page.evaluate("window.__NK_STORAGE_ADAPTER={getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k),setItem:()=>{throw Error('quota QA')}}");previous=page.evaluate('JSON.stringify(QB.getState())');vibrations=page.evaluate('__vibrations.length');page.get_by_role('button',name='Good',exact=True).tap()
-                assert page.evaluate('JSON.stringify(QB.getState())')==previous;assert page.get_by_role('button',name='Easy',exact=True).get_attribute('aria-pressed')=='true';assert page.evaluate('__vibrations.length')==vibrations;page.evaluate('delete window.__NK_STORAGE_ADAPTER;QB.nkRetryPersistence()')
+                page.evaluate("window.__NK_STORAGE_ADAPTER={getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k),setItem:()=>{throw Error('quota QA')}}");previous=page.evaluate('JSON.stringify(QB.getState())');vibrations=page.evaluate('__vibrations.length');page.get_by_role('button',name='Guessed',exact=True).tap()
+                assert page.evaluate('JSON.stringify(QB.getState())')==previous;assert page.get_by_role('button',name='Guessed',exact=True).get_attribute('aria-pressed')=='true';assert page.evaluate('__vibrations.length')==vibrations;page.evaluate('delete window.__NK_STORAGE_ADAPTER;QB.nkRetryPersistence()')
                 page.locator('.nk-grid-trigger').tap();page.wait_for_selector('#nk-session-review');assert page.evaluate("document.body.style.overflow==='hidden'")
                 page.keyboard.press('Shift+Tab');assert page.evaluate("document.querySelector('#nk-session-review').contains(document.activeElement)")
                 page.get_by_role('button',name='Pause',exact=True).tap();page.wait_for_url('**/#dashboard');page.wait_for_function("document.body.style.overflow!=='hidden'")

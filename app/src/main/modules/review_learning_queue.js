@@ -33,8 +33,8 @@
   function nkRlqDueSession(s=state.activeSession){
     return Boolean(s)&&s.mode==='practice'&&typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s)==='due'&&!(typeof nkPracticeTerminal==='function'&&nkPracticeTerminal(s));
   }
-  function nkRlqMode(){return nkFsrsPreferences().learningInSession==='off'?'off':'end';}
-  function nkRlqAdvanceOn(){return nkFsrsPreferences().advanceAfterRating!==false;}
+  function nkRlqMode(){return (typeof nkReviewMode==='function'&&nkReviewMode()==='ladder')?'off':(nkFsrsPreferences().learningInSession==='off'?'off':'end');}
+  function nkRlqAdvanceOn(){return (typeof nkReviewMode==='function'&&nkReviewMode()==='ladder')?false:(nkFsrsPreferences().advanceAfterRating!==false);}
   function nkRlqRounds(s,qid){return Array.isArray(s?.roundHistory?.[String(qid)])?s.roundHistory[String(qid)]:[];}
   function nkRlqRound(s,qid){return nkRlqRounds(s,qid).length+1;}
   function nkRlqFlagged(qid){return typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(String(qid));}

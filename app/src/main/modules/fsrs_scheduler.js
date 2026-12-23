@@ -2,9 +2,10 @@
   const NK_FSRS_BACKUP_KEY='qbank_pre_fsrs_backup_v1';
   const NK_FSRS_VERSION='fsrs6';
   const NK_FSRS_DAY=86400000;
-  const NK_FSRS_DEFAULTS={desiredRetention:.90,dailyCap:150,maximumInterval:365,learningInSession:'end',advanceAfterRating:true};
+  const NK_FSRS_DEFAULTS={desiredRetention:.90,dailyCap:150,maximumInterval:365,learningInSession:'end',advanceAfterRating:true,reviewMode:'ladder',ladderStep1Days:7,ladderStep2Days:28};
   // 'due' is the value older builds saved (cards interleaved as they came due); it now means 'end'.
   const NK_FSRS_LEARNING_MODES=['end','off','due'];
+  const NK_REVIEW_MODES=['ladder','fsrs'];
   // Anki-style availability: learning/relearning steps may be studied up to 20
   // minutes early; review cards (day-scale intervals) are due for their whole
   // local calendar day instead of trickling in minute by minute.
@@ -36,8 +37,46 @@
       // Due-review sessions only (review_learning_queue.js): whether a card a rating left in
       // learning/relearning comes back as Round 2, 3… of the same session, and whether Hard/Good/Easy moves on.
       learningInSession:raw.learningInSession==='off'?'off':NK_FSRS_DEFAULTS.learningInSession,
-      advanceAfterRating:raw.advanceAfterRating==null?NK_FSRS_DEFAULTS.advanceAfterRating:raw.advanceAfterRating!==false&&raw.advanceAfterRating!=='0'
+      advanceAfterRating:raw.advanceAfterRating==null?NK_FSRS_DEFAULTS.advanceAfterRating:raw.advanceAfterRating!==false&&raw.advanceAfterRating!=='0',
+      reviewMode:raw.reviewMode==='fsrs'?'fsrs':'ladder',
+      ladderStep1Days:Math.min(14,Math.max(3,Math.round(Number(raw.ladderStep1Days||NK_FSRS_DEFAULTS.ladderStep1Days)))),
+      ladderStep2Days:Math.min(60,Math.max(14,Math.round(Number(raw.ladderStep2Days||NK_FSRS_DEFAULTS.ladderStep2Days))))
     };
+  }
+  function nkReviewMode(){return nkFsrsPreferences().reviewMode==='fsrs'?'fsrs':'ladder';}
+  // 3-step mistake/guess/skip ladder derived solely from immutable attempts,
+  // rating revisions (rating 2 = Guess, 3/4 = Solid) and genuine skips.
+  // Solid correct answers on unenrolled questions never enter review.
+  function nkLadderReplay(qid,now=Date.now(),excludeAttemptId=''){
+    const id=String(qid||''),prefs=nkFsrsPreferences();
+    const step1Ms=prefs.ladderStep1Days*NK_FSRS_DAY,step2Ms=prefs.ladderStep2Days*NK_FSRS_DAY;
+    let enrolled=false,graduated=false,step=0,misses=0,lastAt=0,due=0,reason='';
+    const skip=state.fsrsReviewEligible?.[id];
+    if(skip?.reason==='skipped'){
+      const stAt=Number(skip.at||0);
+      enrolled=true;step=0;misses=1;lastAt=stAt;due=stAt?stAt+step1Ms:0;reason='skipped';
+    }
+    const attempts=nkFsrsActiveAttempts(id);
+    for(const a of attempts){
+      if(excludeAttemptId&&String(a.id)===String(excludeAttemptId))continue;
+      if(Number(a.learningRound)>1)continue;
+      const t=Number(a.reviewedAt||a.at||0);
+      if(a.correct===false){
+        enrolled=true;graduated=false;step=0;misses++;lastAt=t;due=t+step1Ms;reason='wrong';
+      }else if(nkFsrsRating(a)===2){
+        enrolled=true;graduated=false;step=0;misses++;lastAt=t;due=t+step1Ms;reason='guess';
+      }else if(enrolled&&!graduated){
+        if(step===0){step=1;lastAt=t;due=t+step2Ms;reason='step1';}
+        else{step=2;graduated=true;lastAt=t;due=0;reason='graduated';}
+      }
+    }
+    const active=enrolled&&!graduated;
+    return {enrolled,active,graduated,step,misses,recurring:active&&misses>=2,lastAt,due,isDue:active&&due<nkFsrsDayEnd(now),reason};
+  }
+  function nkLadderState(qid,now=Date.now()){return nkLadderReplay(qid,now,'');}
+  function nkReviewIsDueFor(q,now=Date.now()){
+    if(!q)return false;
+    return nkReviewMode()==='ladder'?nkLadderState(q.id,now).isDue:nkFsrsIsDue(state.reviews?.[q.id],now);
   }
   // What an attempt records as the preferences it was scheduled with: only the
   // three scheduling values (session behaviour settings never change a card).
@@ -87,7 +126,13 @@
   }
   function nkFsrsEligibility(q){
     if(!nkFsrsAnswerable(q))return '';
-    const id=String(q?.id||''),history=nkFsrsActiveAttempts(id);
+    const id=String(q?.id||'');
+    if(nkReviewMode()==='ladder'){
+      const st=nkLadderState(id);
+      if(!st.active)return '';
+      return st.reason==='skipped'?'skipped':st.reason==='guess'?'guess':'wrong';
+    }
+    const history=nkFsrsActiveAttempts(id);
     if(history.some(a=>a?.correct===false))return 'wrong';
     if(history.length)return 'attempted';
     if(state.fsrsReviewEligible?.[id]?.reason==='skipped')return 'skipped';
@@ -140,6 +185,13 @@
   function nkFsrsRatingMarkup(qid){
     const s=state.activeSession,p=s?.pendingRating?.[qid],attempt=nkFsrsSessionRating(qid);if(!p&&!attempt)return '';
     const reviewedAt=Number(attempt?.reviewedAt||attempt?.at||p?.reviewedAt||Date.now()),grade=attempt?nkFsrsRating(attempt):3;
+    if(nkReviewMode()==='ladder'){
+      const prefs=nkFsrsPreferences(),isGuess=grade===2;
+      const prior=nkLadderReplay(qid,reviewedAt,attempt?.id||'');
+      const sub=isGuess?`Back in ${prefs.ladderStep1Days}d`:!prior.active?'Done':prior.step===0?`Next in ${prefs.ladderStep2Days}d`:'Clears review';
+      const title=isGuess?'Guess':'Solid';
+      return `<div class="nk-fsrs-rating is-ladder${isGuess?' is-guess':''}" role="group" aria-label="Review status"><div class="nk-fsrs-recall-label"><span><strong>${title}</strong><small>${esc(sub)}</small></span></div><button type="button" class="nk-fsrs-pill nk-ladder-guess${isGuess?' is-default':''}" aria-pressed="${isGuess}" onclick="window.QB.nkRateCurrent(${isGuess?3:2},'${esc(qid)}','${esc(String(s.id||''))}')">${isGuess?'Guessed':'Guess?'}</button></div>`;
+    }
     const previews=nkFsrsPreview(qid,reviewedAt,attempt?.id);
     const brain='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.8-1A3.5 3.5 0 0 0 3 9a4 4 0 0 0 0 6 3.5 3.5 0 0 0 3.2 5A3 3 0 0 0 12 19V5Zm0 0a3 3 0 0 1 5.8-1A3.5 3.5 0 0 1 21 9a4 4 0 0 1 0 6 3.5 3.5 0 0 1-3.2 5A3 3 0 0 1 12 19"/><path d="M7 4v4m-4 1h4l2 3m-6 3h4v5m10-16v4m4 1h-4l-2 3m6 3h-4v5"/></svg>';
     return `<div class="nk-fsrs-rating" role="group" aria-label="Rate recall"><div class="nk-fsrs-recall-label"><span class="nk-fsrs-medallion">${brain}</span><span><strong>Rate recall</strong><small>${attempt?'Saved: '+['','Again','Hard','Good','Easy'][grade]:'Default: Good'}</small></span></div>${[2,3,4].map(r=>`<button type="button" class="nk-fsrs-pill ${r===grade?'is-default':''}" aria-pressed="${r===grade}" title="Review in ${nkFsrsFormatInterval(new Date(previews[r].card.due)-reviewedAt)}" onclick="window.QB.nkRateCurrent(${r},'${esc(qid)}','${esc(String(s.id||''))}')">${['','','Hard','Good','Easy'][r]}<small class="nk-fsrs-ivl" aria-hidden="true">${nkFsrsFormatInterval(new Date(previews[r].card.due)-reviewedAt)}</small></button>`).join('')}</div>`;
@@ -173,24 +225,31 @@
   function nkFsrsRetrievability(review,now=Date.now(),engine){try{return (engine||nkFsrsEngine()).get_retrievability(nkFsrsCardFromReview(review,now),new Date(now),false);}catch(_){return 1;}}
   function nkFsrsQueue(filters={}){
     const now=Date.now(),prefs=nkFsrsPreferences(),all=nkFsrsAllQuestions().filter(q=>(!filters.subject||q.subject===filters.subject)&&(!filters.bank||q.bank===filters.bank)&&(!filters.topic||String(q.chapterId)===String(filters.topic))&&nkFsrsEligibility(q)),due=[];
-    all.forEach(q=>{if(nkFsrsIsDue(state.reviews[q.id],now))due.push(q);});
-    // Learning steps first (by due time), then reviews from least to most
-    // retrievable, then submitted-as-skipped questions that have never been
-    // answered (no memory to protect yet, so they never crowd out real reviews).
-    const rank=r=>!r?2:nkFsrsIsLearning(r)?0:1;
-    // One engine and one retrievability value per card: the comparator used to
-    // build an engine per comparison, which cost hundreds of milliseconds on a
-    // large due backlog (the queue is rebuilt on every Home/Revision render).
-    const retrEngine=nkFsrsEngine(prefs),retrOf=new Map();
-    due.forEach(q=>{const r=state.reviews[q.id];retrOf.set(String(q.id),rank(r)===0?0:Number(nkFsrsRetrievability(r,now,retrEngine))||0);});
-    due.sort((a,b)=>{const ar=state.reviews[a.id],br=state.reviews[b.id],ak=rank(ar),bk=rank(br);if(ak!==bk)return ak-bk;if(ak===0)return Number(ar?.due||0)-Number(br?.due||0)||String(a.id).localeCompare(String(b.id));return retrOf.get(String(a.id))-retrOf.get(String(b.id))||Number(ar?.due||0)-Number(br?.due||0)||String(a.id).localeCompare(String(b.id));});
+    const ladder=nkReviewMode()==='ladder';
+    const ladderMap=ladder?new Map():null;
+    if(ladder){
+      all.forEach(q=>{const st=nkLadderState(q.id,now);if(st.isDue){ladderMap.set(String(q.id),st);due.push(q);}});
+      due.sort((a,b)=>{const sa=ladderMap.get(String(a.id)),sb=ladderMap.get(String(b.id));if(sa.recurring!==sb.recurring)return sa.recurring?-1:1;if(sa.step!==sb.step)return sa.step-sb.step;return Number(sa.due||0)-Number(sb.due||0)||String(a.id).localeCompare(String(b.id));});
+    }else{
+      all.forEach(q=>{if(nkFsrsIsDue(state.reviews[q.id],now))due.push(q);});
+      // Learning steps first (by due time), then reviews from least to most
+      // retrievable, then submitted-as-skipped questions that have never been
+      // answered (no memory to protect yet, so they never crowd out real reviews).
+      const rank=r=>!r?2:nkFsrsIsLearning(r)?0:1;
+      // One engine and one retrievability value per card: the comparator used to
+      // build an engine per comparison, which cost hundreds of milliseconds on a
+      // large due backlog (the queue is rebuilt on every Home/Revision render).
+      const retrEngine=nkFsrsEngine(prefs),retrOf=new Map();
+      due.forEach(q=>{const r=state.reviews[q.id];retrOf.set(String(q.id),rank(r)===0?0:Number(nkFsrsRetrievability(r,now,retrEngine))||0);});
+      due.sort((a,b)=>{const ar=state.reviews[a.id],br=state.reviews[b.id],ak=rank(ar),bk=rank(br);if(ak!==bk)return ak-bk;if(ak===0)return Number(ar?.due||0)-Number(br?.due||0)||String(a.id).localeCompare(String(b.id));return retrOf.get(String(a.id))-retrOf.get(String(b.id))||Number(ar?.due||0)-Number(br?.due||0)||String(a.id).localeCompare(String(b.id));});
+    }
     const today=new Date(now).toDateString(),seen=new Set();
     // `seen` counts every card reviewed today, including those a review just
     // moved out of `due`: the daily cap is spent by them. Only questions with
     // attempts can count, so scan those instead of the whole pool.
     const pool=new Set(nkFsrsAllQuestions().map(q=>String(q.id)));
     Object.keys(state.attempts||{}).forEach(id=>{if(!pool.has(String(id)))return;const daily=nkFsrsActiveAttempts(id).filter(a=>a.schedulerVersion===NK_FSRS_VERSION&&['fsrs-review','spaced-review'].includes(a.source)&&new Date(a.at).toDateString()===today);if(daily.length)seen.add(String(id));});
-    const repeatIds=new Set(due.filter(q=>seen.has(String(q.id))&&[1,3].includes(Number(state.reviews?.[q.id]?.state))).map(q=>String(q.id)));
+    const repeatIds=ladder?new Set():new Set(due.filter(q=>seen.has(String(q.id))&&[1,3].includes(Number(state.reviews?.[q.id]?.state))).map(q=>String(q.id)));
     const firstToday=due.filter(q=>!seen.has(String(q.id))),remaining=Math.max(0,prefs.dailyCap-seen.size),admittedIds=new Set(firstToday.slice(0,remaining).map(q=>String(q.id)));
     const cards=due.filter(q=>repeatIds.has(String(q.id))||admittedIds.has(String(q.id)));
     return {cards,due,totalDue:due.length,rolledOver:Math.max(0,firstToday.length-admittedIds.size)};
@@ -198,9 +257,17 @@
   if(typeof nkMemoByState==='function')nkFsrsQueue=nkMemoByState(nkFsrsQueue,(filters={})=>JSON.stringify(filters||{}),queue=>({...queue,cards:queue.cards.slice(),due:queue.due.slice()}));
   function nkFsrsCounts(now=Date.now()){
     const counts={eligible:0,due:0,learning:0,relearning:0,young:0,mature:0,overdue:0,attention:0};
+    if(nkReviewMode()==='ladder'){
+      nkFsrsAllQuestions().forEach(q=>{if(!nkFsrsEligibility(q))return;const st=nkLadderState(q.id,now);if(!st.active)return;counts.eligible++;if(st.isDue){counts.due++;if(st.due&&now-st.due>=NK_FSRS_DAY)counts.overdue++;}if(st.step===0){counts.learning++;counts.young++;}else counts.mature++;if(st.recurring){counts.relearning++;counts.attention++;}});
+      return counts;
+    }
     nkFsrsAllQuestions().forEach(q=>{if(!nkFsrsEligibility(q))return;counts.eligible++;const r=state.reviews[q.id],at=Number(r?.due||r?.nextReviewAt||0);if(nkFsrsIsDue(r,now)){counts.due++;if(r&&now-at>=NK_FSRS_DAY)counts.overdue++;}if(Number(r?.state)===1)counts.learning++;else if(Number(r?.state)===3)counts.relearning++;else if(r&&Number(r.stability)>=21)counts.mature++;else if(r)counts.young++;if(r?.needsAttention)counts.attention++;});return counts;
   }
-  function nkFsrsForecast(){const out=Array(7).fill(0),edges=[];for(let i=1;i<=7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);edges.push(d.getTime());}nkFsrsAllQuestions().forEach(q=>{if(!nkFsrsEligibility(q))return;const r=state.reviews[q.id],at=Number(r?.due||r?.nextReviewAt||0);if(!at){out[0]++;return;}const day=edges.findIndex(edge=>at<edge);if(day>=0)out[day]++;});return out;}
+  function nkFsrsForecast(){
+    const out=Array(7).fill(0),edges=[];for(let i=1;i<=7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);edges.push(d.getTime());}
+    const ladder=nkReviewMode()==='ladder';
+    nkFsrsAllQuestions().forEach(q=>{if(!nkFsrsEligibility(q))return;const at=ladder?Number(nkLadderState(q.id).due||0):Number(state.reviews[q.id]?.due||state.reviews[q.id]?.nextReviewAt||0);if(!at){out[0]++;return;}const day=edges.findIndex(edge=>at<edge);if(day>=0)out[day]++;});return out;
+  }
   function nkStartTodaysReview(subject='',topic=''){
     const queue=nkFsrsQueue({subject,topic});if(!queue.cards.length){showToast('No attempted or submitted-as-skipped questions are due for this selection.');return;}
     BY_ID=nkFsrsAllById();startSession(queue.cards.map(q=>q.id),'practice',"Today's Review",'spaced-review');if(queue.rolledOver)showToast(`${queue.rolledOver} due cards roll forward.`);
@@ -217,25 +284,40 @@
     if(hit.isRatingRevision)state.fsrsRatingRevisions[qid].push({...event,isRatingRevision:true,ratingOf:hit.ratingOf,rating:hit.rating,revisedAt:now});else state.attempts[qid].push(event);
     nkFsrsReplay(qid,false);saveState();showToast('Most recent rating undone.');render();
   }
-  function nkFsrsSetPreference(name,value){const p=nkFsrsPreferences(),n=Number(value),bounds={desiredRetention:[80,97],dailyCap:[20,300],maximumInterval:[30,3650]},b=bounds[name];if(!b)return;p[name]=name==='desiredRetention'?Math.min(b[1],Math.max(b[0],n))/100:Math.round(Math.min(b[1],Math.max(b[0],n)));state.fsrsPreferencesAt={...(state.fsrsPreferencesAt||{}),[name]:Date.now()};}
+  function nkFsrsSetPreference(name,value){const p=nkFsrsPreferences(),n=Number(value),bounds={desiredRetention:[80,97],dailyCap:[20,300],maximumInterval:[30,3650],ladderStep1Days:[3,14],ladderStep2Days:[14,60]},b=bounds[name];if(!b)return;p[name]=name==='desiredRetention'?Math.min(b[1],Math.max(b[0],n))/100:Math.round(Math.min(b[1],Math.max(b[0],n)));state.fsrsPreferencesAt={...(state.fsrsPreferencesAt||{}),[name]:Date.now()};}
   let nkFsrsDraft=null,nkFsrsPendingRoute=null;
   const nkFsrsFields=[['desiredRetention','Desired retention','%',80,97,'How often you aim to remember a card. Higher retention means more reviews.'],['dailyCap','Daily review limit','cards',20,300,'Limits due review work. Excess due questions roll forward.'],['maximumInterval','Longest review interval','days',30,3650,'The maximum gap before a question returns for review.']];
-  function nkFsrsReadSettings(){const p=nkFsrsPreferences();return {desiredRetention:String(Math.round(p.desiredRetention*100)),dailyCap:String(p.dailyCap),maximumInterval:String(p.maximumInterval),learningInSession:p.learningInSession,advanceAfterRating:p.advanceAfterRating?'1':'0'};}
+  const nkLadderFields=[['ladderStep1Days','First cooldown','days',3,14,'Wait before retrying a miss, guess, or genuine skip.'],['ladderStep2Days','Second cooldown','days',14,60,'Wait after one correct retry before the final check.']];
+  function nkFsrsReadSettings(){const p=nkFsrsPreferences();return {desiredRetention:String(Math.round(p.desiredRetention*100)),dailyCap:String(p.dailyCap),maximumInterval:String(p.maximumInterval),learningInSession:p.learningInSession,advanceAfterRating:p.advanceAfterRating?'1':'0',reviewMode:p.reviewMode,ladderStep1Days:String(p.ladderStep1Days),ladderStep2Days:String(p.ladderStep2Days)};}
   // Review-session choices (not numbers): stamped per field like the others so sync merges each one.
   const nkFsrsSessionFields=[['learningInSession','Learning cards',[['end','Round 2 at the end'],['off','Off']],'Cards you miss, or rate Hard while still learning, come back once the rest of the set is done. Off keeps one pass.'],['advanceAfterRating','Advance after rating',null,'Hard, Good or Easy saves the rating and moves on. A wrong answer waits for Next.']];
   function nkFsrsSetSessionPreference(name,value){
     const p=nkFsrsPreferences();
     if(name==='learningInSession'){if(!NK_FSRS_LEARNING_MODES.includes(String(value)))return false;p.learningInSession=String(value)==='off'?'off':'end';}
     else if(name==='advanceAfterRating')p.advanceAfterRating=value===true||value==='1'||value==='true';
+    else if(name==='reviewMode'){if(!NK_REVIEW_MODES.includes(String(value)))return false;p.reviewMode=String(value)==='fsrs'?'fsrs':'ladder';}
     else return false;
     state.fsrsPreferencesAt={...(state.fsrsPreferencesAt||{}),[name]:Date.now()};return true;
   }
   function nkFsrsDirty(){return nkFsrsDraft&&JSON.stringify(nkFsrsDraft)!==JSON.stringify(nkFsrsReadSettings());}
-  function nkFsrsEditSetting(key,value){if(!nkFsrsDraft)nkFsrsDraft=nkFsrsReadSettings();nkFsrsDraft[key]=value;const status=document.getElementById('nk-fsrs-save-status');if(status)status.textContent=nkFsrsDirty()?'Unsaved changes':'All changes saved';const warning=document.getElementById('nk-fsrs-high-retention');if(warning)warning.hidden=Number(nkFsrsDraft.desiredRetention)<=95;}
+  function nkFsrsEditSetting(key,value){
+    if(!nkFsrsDraft)nkFsrsDraft=nkFsrsReadSettings();
+    const prevMode=nkFsrsDraft.reviewMode;
+    nkFsrsDraft[key]=value;
+    if(key==='reviewMode'&&value!==prevMode&&route.page==='fsrs-settings'){render();return;}
+    const status=document.getElementById('nk-fsrs-save-status');if(status)status.textContent=nkFsrsDirty()?'Unsaved changes':'All changes saved';
+    const warning=document.getElementById('nk-fsrs-high-retention');if(warning)warning.hidden=Number(nkFsrsDraft.desiredRetention)<=95;
+  }
   function nkFsrsSaveSettings(){
     if(!nkFsrsDraft)return true;
-    if(nkFsrsFields.some(([key,label,unit,min,max])=>!String(nkFsrsDraft[key]).trim()||!Number.isInteger(Number(nkFsrsDraft[key]))||Number(nkFsrsDraft[key])<min||Number(nkFsrsDraft[key])>max)){showToast('Enter a whole number within each displayed range.','bad');document.querySelector('.nk-fsrs-settings input:invalid')?.reportValidity();return false;}
-    const saved=nkFsrsReadSettings();nkFsrsFields.forEach(([key])=>nkFsrsSetPreference(key,nkFsrsDraft[key]));nkFsrsSessionFields.forEach(([key])=>{if(String(nkFsrsDraft[key])!==saved[key])nkFsrsSetSessionPreference(key,nkFsrsDraft[key]);});saveState();nkFsrsDraft=nkFsrsReadSettings();showToast('Review settings saved.','good');render();return true;
+    const isLadder=nkFsrsDraft.reviewMode!=='fsrs';
+    const activeFields=isLadder?nkLadderFields:nkFsrsFields;
+    if(activeFields.some(([key,label,unit,min,max])=>!String(nkFsrsDraft[key]).trim()||!Number.isInteger(Number(nkFsrsDraft[key]))||Number(nkFsrsDraft[key])<min||Number(nkFsrsDraft[key])>max)){showToast('Enter a whole number within each displayed range.','bad');document.querySelector('.nk-fsrs-settings input:invalid')?.reportValidity();return false;}
+    const saved=nkFsrsReadSettings();
+    if(nkFsrsDraft.reviewMode!==saved.reviewMode)nkFsrsSetSessionPreference('reviewMode',nkFsrsDraft.reviewMode);
+    activeFields.forEach(([key])=>nkFsrsSetPreference(key,nkFsrsDraft[key]));
+    if(!isLadder)nkFsrsSessionFields.forEach(([key])=>{if(String(nkFsrsDraft[key])!==saved[key])nkFsrsSetSessionPreference(key,nkFsrsDraft[key]);});
+    saveState();nkFsrsDraft=nkFsrsReadSettings();showToast('Review settings saved.','good');render();return true;
   }
   function nkFsrsCancelSettings(){nkFsrsDraft=null;navigate('more');}
   function nkFsrsLeaveSettings(choice){
@@ -263,8 +345,13 @@
   }
   function nkFsrsSettingsMarkup(){
     if(!nkFsrsDraft)nkFsrsDraft=nkFsrsReadSettings();
+    const isLadder=nkFsrsDraft.reviewMode!=='fsrs';
     const field=([key,label,unit,min,max,help])=>`<label class="nk-fsrs-field" for="fsrs-${key}"><span><strong>${label}</strong><small id="fsrs-${key}-help">${help}</small><em>${min}–${max} ${unit}</em></span><span class="nk-fsrs-value"><input id="fsrs-${key}" aria-describedby="fsrs-${key}-help" type="number" inputmode="numeric" required step="1" min="${min}" max="${max}" value="${esc(nkFsrsDraft[key])}" oninput="window.QB.nkFsrsEditSetting('${key}',this.value)"><b>${unit}</b></span></label>`;
-    return shell(`<div class="nk-app-v114 nk-fsrs-customization nk-fsrs-settings"><button class="nk-back-link" onclick="window.QB.nav('more')">${navIcon('back',18)} More</button><header class="nk-fsrs-settings-hero"><span class="nk-fsrs-settings-mark">${navIcon('clock',28)}</span><div class="nk-kicker">Make it yours</div><h1>Your review rhythm</h1><p>Build lasting recall at a pace that works for you.</p></header><section class="nk-fsrs-settings-section"><header><span>01</span><div><h2>Memory goal</h2><p>Balance confidence and workload</p></div></header>${field(nkFsrsFields[0])}<p id="nk-fsrs-high-retention" class="nk-fsrs-warning" ${Number(nkFsrsDraft.desiredRetention)<=95?'hidden':''}>Above 95% can increase your review workload sharply.</p></section><section class="nk-fsrs-settings-section"><header><span>02</span><div><h2>Daily pace</h2><p>Keep review work bounded</p></div></header>${field(nkFsrsFields[1])}</section><section class="nk-fsrs-settings-section"><header><span>03</span><div><h2>Long-term recall</h2><p>Keep knowledge within reach</p></div></header>${field(nkFsrsFields[2])}</section><section class="nk-fsrs-settings-section nk-fsrs-session-settings" aria-labelledby="nk-fsrs-session-title"><h2 class="nk-fsrs-group-title" id="nk-fsrs-session-title">During a review</h2>${nkFsrsSessionSettingsMarkup()}</section><p class="nk-fsrs-settings-note">FSRS schedules every answered question. When you finish a session, an unanswered question enters review if you moved past it (it comes before your last answered question) or spent real time on it; questions you never opened are never added, and pausing adds nothing.</p><button class="nk-text-link" onclick="window.QB.nkFsrsUndo()">Undo most recent rating</button><footer class="nk-fsrs-settings-save"><small id="nk-fsrs-save-status" role="status">${nkFsrsDirty()?'Unsaved changes':'All changes saved'}</small><div><button class="ghost-btn" onclick="window.QB.nkFsrsCancelSettings()">Cancel</button><button class="primary-btn" onclick="window.QB.nkFsrsSaveSettings()">Save changes</button></div></footer></div>`,'more');
+    const modePicker=`<section class="nk-fsrs-settings-section nk-fsrs-session-settings" aria-labelledby="nk-review-mode-title"><div class="nk-fsrs-choice" role="group" aria-labelledby="nk-review-mode-title" aria-describedby="nk-review-mode-help"><div class="nk-fsrs-choice-copy"><strong id="nk-review-mode-title">Review mode</strong><small id="nk-review-mode-help">Mistake ladder schedules only misses, guesses, and genuine skips. Classic FSRS schedules every answered question.</small></div><div class="nk-fsrs-segment" id="fsrs-reviewMode" role="radiogroup" aria-labelledby="nk-review-mode-title">${[['ladder','Mistake ladder'],['fsrs','Classic FSRS']].map(([v,label])=>`<label class="nk-fsrs-segment-option"><input type="radio" name="fsrs-reviewMode" value="${v}" ${v===nkFsrsDraft.reviewMode?'checked':''} onchange="window.QB.nkFsrsEditSetting('reviewMode',this.value)"><span>${label}</span></label>`).join('')}</div></div></section>`;
+    const body=isLadder
+      ? `<section class="nk-fsrs-settings-section"><header><span>01</span><div><h2>Cooldown steps</h2><p>Two checks before a missed question clears</p></div></header>${field(nkLadderFields[0])}${field(nkLadderFields[1])}</section><p class="nk-fsrs-settings-note">Only misses, answers marked Guess, and genuine skips (between answered questions or studied 15s+) enter review. Solid correct answers and unattempted questions never repeat.</p>`
+      : `<section class="nk-fsrs-settings-section"><header><span>01</span><div><h2>Memory goal</h2><p>Balance confidence and workload</p></div></header>${field(nkFsrsFields[0])}<p id="nk-fsrs-high-retention" class="nk-fsrs-warning" ${Number(nkFsrsDraft.desiredRetention)<=95?'hidden':''}>Above 95% can increase your review workload sharply.</p></section><section class="nk-fsrs-settings-section"><header><span>02</span><div><h2>Daily pace</h2><p>Keep review work bounded</p></div></header>${field(nkFsrsFields[1])}</section><section class="nk-fsrs-settings-section"><header><span>03</span><div><h2>Long-term recall</h2><p>Keep knowledge within reach</p></div></header>${field(nkFsrsFields[2])}</section><section class="nk-fsrs-settings-section nk-fsrs-session-settings" aria-labelledby="nk-fsrs-session-title"><h2 class="nk-fsrs-group-title" id="nk-fsrs-session-title">During a review</h2>${nkFsrsSessionSettingsMarkup()}</section><p class="nk-fsrs-settings-note">FSRS schedules every answered question. When you finish a session, an unanswered question enters review if you moved past it (it comes before your last answered question) or spent real time on it; questions you never opened are never added, and pausing adds nothing.</p>`;
+    return shell(`<div class="nk-app-v114 nk-fsrs-customization nk-fsrs-settings"><button class="nk-back-link" onclick="window.QB.nav('more')">${navIcon('back',18)} More</button><header class="nk-fsrs-settings-hero"><span class="nk-fsrs-settings-mark">${navIcon('clock',28)}</span><div class="nk-kicker">Review</div><h1>Your review rhythm</h1><p>${isLadder?'Revisit only misses, guesses, and genuine skips.':'Build lasting recall at a pace that works for you.'}</p></header>${modePicker}${body}<button class="nk-text-link" onclick="window.QB.nkFsrsUndo()">Undo most recent rating</button><footer class="nk-fsrs-settings-save"><small id="nk-fsrs-save-status" role="status">${nkFsrsDirty()?'Unsaved changes':'All changes saved'}</small><div><button class="ghost-btn" onclick="window.QB.nkFsrsCancelSettings()">Cancel</button><button class="primary-btn" onclick="window.QB.nkFsrsSaveSettings()">Save changes</button></div></footer></div>`,'more');
   }
   const nkFsrsOriginalMore=morePage;morePage=function(){return nkFsrsOriginalMore().replace('</main>',`<button class="nk-fsrs-settings-entry" onclick="window.QB.nav('fsrs-settings')"><span class="nk-fsrs-settings-mark">${navIcon('clock',24)}</span><span><strong>FSRS customization</strong><small>Your memory goal, daily review cap and review intervals</small></span>${navIcon('chevron',20)}</button></main>`);};
   const nkFsrsOriginalActionBar=practiceActionBar;

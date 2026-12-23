@@ -26,7 +26,7 @@ PROBE = '''window.__rlq={
 SEED = '''(qs)=>{
  const s=QB.getState(),now=Date.now();
  Object.assign(s,{attempts:{},bookmarks:{},tests:[],activeSession:null,reviews:{},fsrsReviewEligible:{},fsrsRatingRevisions:{},notStudied:{},normalPracticeCheckpoints:[],normalPracticeCheckpoint:null,
-  fsrsPreferences:{desiredRetention:.9,dailyCap:150,maximumInterval:365,learningInSession:'end',advanceAfterRating:true}});
+  fsrsPreferences:{reviewMode:'fsrs',desiredRetention:.9,dailyCap:150,maximumInterval:365,learningInSession:'end',advanceAfterRating:true}});
  qs.forEach(q=>{s.attempts[q.id]=[{id:'rlq-seed-'+q.id,selected:q.correctOption%q.count+1,correct:false,at:now-3*86400000,reviewedAt:now-3*86400000,source:'practice',rating:1}];});
  QB.saveState();return QB.nkStartRevisionQueue('due');
 }'''

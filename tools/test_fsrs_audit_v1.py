@@ -48,7 +48,7 @@ global.document={getElementById:()=>null,querySelector:()=>null,body:{insertAdja
 window.addEventListener=()=>{};
 const FAILED=[];
 function CHECK(name,fn){try{fn();console.log('ok -',name);}catch(e){FAILED.push(name+': '+e.message);console.log('FAIL -',name,'::',e.message);}}
-function freshState(attempts,reviews,prefs,extra){T=T0;state={attempts:attempts||{},reviews:reviews||{},fsrsPreferences:prefs||null,fsrsReviewEligible:{},activeSession:null,tests:[],bookmarks:{},...(extra||{})};store.clear();store.set(LS_KEY,JSON.stringify(state));}
+function freshState(attempts,reviews,prefs,extra){T=T0;state={attempts:attempts||{},reviews:reviews||{},fsrsPreferences:prefs||{reviewMode:'fsrs'},fsrsReviewEligible:{},activeSession:null,tests:[],bookmarks:{},...(extra||{})};store.clear();store.set(LS_KEY,JSON.stringify(state));}
 function card(review){return JSON.parse(JSON.stringify(state.reviews[review||'']||null));}
 function reviewOf(qid){return state.reviews[qid];}
 function chain(qid,ratings,times){const idi=questions.findIndex(q=>q.id===qid);const q=questions[idi<0?0:idi];const hist=times.map((t,i)=>({id:'a'+i,selected:1,correct:ratings[i]!==1,at:t,reviewedAt:t,source:'practice',rating:ratings[i],schedulerVersion:'fsrs6',schedulerPreferences:null}));let c=window.FSRS.createEmptyCard(new Date(times[0]));hist.forEach((a,i)=>{c=nkFsrsEngine(hist[i].schedulerPreferences||NK_FSRS_DEFAULTS).next(c,new Date(times[i]),ratings[i]).card;});return JSON.parse(JSON.stringify(nkFsrsCardSnapshot(c)));}
@@ -123,7 +123,7 @@ for(let i=10;i<=26;i++){const qid='q'+i;state.attempts[qid]=[mkAttempt('a'+i,T-2
 state.attempts.q27=[mkAttempt('a27',T-2*DAY,true),mkAttempt('a27t',T-3600000,true,'fsrs-review')];state.reviews.q27=mkReview({due:T+5*60000,state:1,lastReview:T-10*60000,stability:0.007});
 // 6 unseen review cards; low stability first after sorting by retrievability.
 for(let i=28;i<=33;i++){const qid='q'+i;state.attempts[qid]=[mkAttempt('a'+i,T-2*DAY,true)];state.reviews[qid]=mkReview({due:T-DAY,lastReview:T-2*DAY,stability:1<<(i-28)});}
-state.fsrsPreferences={desiredRetention:.9,dailyCap:20,maximumInterval:365};
+state.fsrsPreferences={reviewMode:'fsrs',desiredRetention:.9,dailyCap:20,maximumInterval:365};
 const q=nkFsrsQueue({});
 CHECK('S4 cap: 18 seen of 20 -> only 2 new admitted, learning repeat exempt',()=>{
 assert.deepEqual(q.cards.map(x=>x.id),['q27','q28','q29'],'got '+JSON.stringify(q.cards.map(x=>x.id)));
@@ -140,7 +140,7 @@ CHECK('S4b seen above cap -> no new admissions, repeat still exempt',()=>{assert
 {
 freshState({},{});
 for(let i=0;i<40;i++){const qid='q'+String(i).padStart(2,'0');state.attempts[qid]=[mkAttempt('a'+i,T-5*DAY,true)];state.reviews[qid]=mkReview({due:T-DAY,lastReview:T-5*DAY,stability:2+i,difficulty:5,state:2,scheduledDays:4,elapsedDays:4,repetitions:2});}
-state.fsrsPreferences={desiredRetention:.9,dailyCap:20,maximumInterval:365};
+state.fsrsPreferences={reviewMode:'fsrs',desiredRetention:.9,dailyCap:20,maximumInterval:365};
 const first=nkFsrsQueue({});
 first.cards.forEach(c=>{T+=1000;nkFsrsRecordAttempt(c.id,1,5,'fsrs-review',3,T);});
 const after=nkFsrsQueue({});
@@ -319,7 +319,7 @@ freshState();
 const N=2500;
 for(let i=0;i<N;i++){const qid='p'+i;questions.push({id:qid,subject:'Anatomy',bank:'PrepLadder',chapterId:'0',correctOption:1,options:[{letter:'A',text:'a'},{letter:'B',text:'b'}]});BY_ID[qid]=questions[questions.length-1];}
 for(let i=0;i<N;i++){const qid='p'+i,at=T-((i%400)+1)*DAY;state.attempts[qid]=[mkAttempt('pa'+i,at,true,'practice',3)];state.reviews[qid]=mkReview({due:T-3600000,lastReview:at,stability:0.8+(i%300),state:2});}
-state.fsrsPreferences={desiredRetention:.9,dailyCap:150,maximumInterval:365};
+state.fsrsPreferences={reviewMode:'fsrs',desiredRetention:.9,dailyCap:150,maximumInterval:365};
 const started=process.hrtime.bigint();
 const q=nkFsrsQueue({});
 const ms=Number(process.hrtime.bigint()-started)/1e6;

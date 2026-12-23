@@ -22,6 +22,7 @@ SEED = """([dueA,matureA,learnA,dueP])=>{
   const review=(stateNo,stability,due)=>({schemaVersion:2,due,nextReviewAt:due,state:stateNo,stability,difficulty:5,repetitions:2,lapses:0,elapsedDays:3,scheduledDays:3,lastReview:now-3*day});
   s.attempts={[dueA]:attempt(dueA,true),[matureA]:attempt(matureA,true),[learnA]:attempt(learnA,true),[dueP]:attempt(dueP,true)};
   s.reviews={[dueA]:review(2,5,now-1000),[matureA]:review(2,30,now+10*day),[learnA]:review(1,1,now-1000),[dueP]:review(2,4,now-1000)};
+  s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};
   s.activeSession=null;window.QB.saveState();
 }"""
 

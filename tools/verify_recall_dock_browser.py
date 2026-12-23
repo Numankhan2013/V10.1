@@ -33,26 +33,50 @@ def main():
                 page.evaluate("window.QB.practiceOne('1-1')")
                 assert page.locator('.nk-fsrs-rating').count() == 0, 'Dock appeared before answering'
                 page.evaluate("window.QB.selectPractice('1-1',2)")
-                dock = page.locator('.nk-session-footer .nk-fsrs-rating')
+                dock = page.locator('.nk-session-footer .nk-fsrs-rating.is-ladder')
+                dock.wait_for(state='visible')
+                guess_btn = dock.get_by_role('button', name='Guess?', exact=True)
+                assert guess_btn.get_attribute('aria-pressed') == 'false'
+                assert 'Solid' in dock.inner_text() and 'Done' in dock.inner_text()
+                box = dock.bounding_box()
+                nav = page.locator('.nk-session-footer .fixed-actions-inner').bounding_box()
+                assert box and nav and box['y'] + box['height'] <= nav['y'], 'Dock must sit above Previous/Next'
+                assert box['x'] >= 0 and box['x'] + box['width'] <= width + 1, 'Dock overflows viewport'
+                assert nav['y'] + nav['height'] <= 844, 'Navigation is below the viewport'
+                bounds = guess_btn.bounding_box()
+                assert bounds['width'] >= 44 and bounds['height'] >= 44, 'Guess toggle target too small'
+                page.locator('.nk-session-footer').screenshot(path=str(output / f'recall-dock-ladder-{width}.png'))
+                top = box['y']
+                page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+                assert abs(dock.bounding_box()['y'] - top) < 1, 'Dock moved with content'
+                guess_btn.click()
+                assert page.evaluate("window.QB.getState().attempts['1-1'].at(-1).rating") == 2
+                guessed_btn = dock.get_by_role('button', name='Guessed', exact=True)
+                assert guessed_btn.get_attribute('aria-pressed') == 'true'
+                assert 'Back in 7d' in dock.inner_text()
+                guessed_btn.click()
+                assert page.evaluate("window.QB.getState().attempts['1-1'].length") == 1
+                assert dock.get_by_role('button', name='Guess?', exact=True).get_attribute('aria-pressed') == 'false'
+                assert 'Done' in dock.inner_text()
+
+                # Switch to Classic FSRS and verify Hard/Good/Easy dock still works unchanged.
+                page.evaluate("""()=>{
+                  const s=window.QB.getState();
+                  delete s.attempts['1-1'];delete s.reviews['1-1'];delete s.fsrsRatingRevisions['1-1'];
+                  s.activeSession=null;s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};
+                  window.QB.saveState();window.QB.practiceOne('1-1');window.QB.selectPractice('1-1',2);
+                }""")
+                dock = page.locator('.nk-session-footer .nk-fsrs-rating:not(.is-ladder)')
                 dock.wait_for(state='visible')
                 buttons = dock.locator('button')
                 assert [b.split(chr(10))[0] for b in buttons.evaluate_all("els=>els.map(e=>e.firstChild.textContent+'\\n'+(e.querySelector('.nk-fsrs-ivl')?.textContent||''))")] == ['Hard', 'Good', 'Easy']
                 assert all(t for t in buttons.evaluate_all("els=>els.map(e=>e.querySelector('.nk-fsrs-ivl')?.textContent||'')")), 'Each rating shows its next interval'
                 assert dock.locator('svg').count() == 1
                 assert dock.get_by_role('button', name=re.compile(r'^Good\b')).get_attribute('aria-pressed') == 'true'
-                box = dock.bounding_box()
-                nav = page.locator('.nk-session-footer .fixed-actions-inner').bounding_box()
-                assert box and nav and box['y'] + box['height'] <= nav['y'], 'Dock must sit above Previous/Next'
-                assert box['x'] >= 0 and box['x'] + box['width'] <= width + 1, 'Dock overflows viewport'
-                assert nav['y'] + nav['height'] <= 844, 'Navigation is below the viewport'
                 for button in buttons.all():
                     bounds = button.bounding_box()
                     assert bounds['width'] >= 40 and bounds['height'] >= 44, 'Rating target too small'
                 page.locator('.nk-session-footer').screenshot(path=str(output / f'recall-dock-{width}.png'))
-                # Scroll through the explanation; the dock stays next to navigation.
-                top = box['y']
-                page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
-                assert abs(dock.bounding_box()['y'] - top) < 1, 'Dock moved with content'
                 dock.get_by_role('button', name=re.compile(r'^Hard\b')).click()
                 assert page.locator('.nk-fsrs-rating').count() == 1
                 assert page.evaluate("window.QB.getState().attempts['1-1'].at(-1).rating") == 2
@@ -65,7 +89,7 @@ def main():
             browser.close()
     finally:
         server.shutdown()
-    print('RECALL_DOCK_BROWSER_OK widths=320,390,768 pre-answer-hidden fixed-placement interval-pills rating-preserved')
+    print('RECALL_DOCK_BROWSER_OK widths=320,390,768 ladder-guess-toggle fsrs-classic-preserved pre-answer-hidden fixed-placement')
 
 
 if __name__ == '__main__':

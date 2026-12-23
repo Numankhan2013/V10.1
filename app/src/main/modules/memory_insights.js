@@ -78,7 +78,7 @@
       const id=String(q.id),r=state.reviews?.[id],v2=r?.schemaVersion===2;cards++;
       const st=!v2?'new':Number(r.state)===1?'learning':Number(r.state)===3?'relearning':Number(r.state)===2?(Number(r.stability)>=NK_MEMORY_MATURE_DAYS?'mature':'young'):'new';stages[st]++;
       // Today holds everything due now, overdue included; unscheduled cards stay out.
-      const isDue=nkFsrsIsDue(r,now),at=Number(r?.due||r?.nextReviewAt||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
+      const isDue=typeof nkReviewIsDueFor==='function'?nkReviewIsDueFor(q,now):nkFsrsIsDue(r,now),at=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder'&&typeof nkLadderState==='function'?Number(nkLadderState(id,now).due||0):Number(r?.due||r?.nextReviewAt||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
       if(isDue)due++;if(day>=0&&day<30)forecast[day]++;
       if(v2&&(st==='young'||st==='mature'||st==='relearning')&&r.lastReview){const p=Number(nkFsrsRetrievability(r,now,engine));if(Number.isFinite(p)){recall+=p;recallN++;buckets[NK_MEMORY_BUCKETS.findIndex(b=>p>=b[1]&&p<b[2])]++;}}
       const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'),stamp=a=>Number(a.reviewedAt||a.at||0);

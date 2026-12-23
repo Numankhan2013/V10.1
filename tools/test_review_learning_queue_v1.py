@@ -50,7 +50,7 @@ nkFsrsInit();
 const MIN=60000,DAY=86400000;
 const IDS=['q1','q2','q3','q4'],SIX=['q1','q2','q3','q4','q5','q6'];
 const S=()=>state.activeSession,pos=qid=>S().questionIds.indexOf(qid),go=qid=>{S().index=pos(qid);};
-function reset(prefs){state={attempts:{},reviews:{},tests:[],fsrsPreferences:prefs||null,fsrsReviewEligible:{},activeSession:null,bookmarks:{},fsrsMigratedAt:1};routes=[];toasts=[];TIMERS=[];reviewSheets=0;dialogs=[];route={page:'practice'};at(0);}
+function reset(prefs){state={attempts:{},reviews:{},tests:[],fsrsPreferences:{reviewMode:'fsrs',...(prefs||{})},fsrsReviewEligible:{},activeSession:null,bookmarks:{},fsrsMigratedAt:1};routes=[];toasts=[];TIMERS=[];reviewSheets=0;dialogs=[];route={page:'practice'};at(0);}
 // Earlier study: every question answered correctly once on day 0, so all are review cards due on day 5.
 function history(ids=IDS){at(0);state.activeSession={id:'s0',mode:'practice',title:'Upper limb',questionIds:[...ids],sessionQuestionIds:[...ids],index:0,answers:{},submitted:{},startedAt:NOW,questionTimes:{},context:'normal',originRoute:'topics',lifecycle:'active'};
   ids.forEach((q,i)=>{at(1000+i*100);go(q);S().answers[q]=1;submitPractice();});nkFsrsRecoverPending();state.activeSession=null;}

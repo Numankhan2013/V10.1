@@ -76,14 +76,17 @@
   }
   function nkOpenRevisionHub(){nkRevisionScope={subject:'',bank:'',topic:''};nkRevisionFocusOpen=false;navigate('quick-revision');}
   function nkRevisionForecastMarkup(){
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const pool=typeof nkReviewPool==='function'?nkReviewPool(nkRevisionScope.subject).filter(q=>nkRevisionScopeMatches(q)):[];
     const start=new Date();start.setHours(0,0,0,0);
     const days=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(day.getDate()+i);return day;});
     const end=new Date(days[6]);end.setDate(end.getDate()+1);
     const forecast=Array(7).fill(0);
-    for(const q of pool){const review=state.reviews?.[q.id],at=Number(review?.nextReviewAt||review?.due||0);if(!at||at<start.getTime())forecast[0]++;else if(at<end.getTime()){const index=days.reduce((index,day,i)=>at>=day.getTime()?i:index,0);forecast[index]++;}}
+    for(const q of pool){const at=ladder&&typeof nkLadderState==='function'?Number(nkLadderState(q.id).due||0):Number(state.reviews?.[q.id]?.nextReviewAt||state.reviews?.[q.id]?.due||0);if(!at||at<start.getTime())forecast[0]++;else if(at<end.getTime()){const index=days.reduce((index,day,i)=>at>=day.getTime()?i:index,0);forecast[index]++;}}
     const max=Math.max(1,...forecast),total=forecast.reduce((n,x)=>n+x,0);
-    return '<section class="nk-revision-forecast" aria-label="Spaced repetition forecast"><div class="nk-revision-forecast-head"><h2>Review forecast</h2><button type="button" onclick="window.QB.nav(\'fsrs\')">Open FSRS '+navIcon('chevron',16)+'</button></div><p>Scheduled reviews for this focus over the next seven days.</p><div class="nk-review-chart" role="img" aria-label="'+esc(forecast.map((n,i)=>(i===0?'Today':days[i].toLocaleDateString(undefined,{weekday:'short'}))+': '+n+' reviews').join('; '))+'">'+forecast.map((n,i)=>'<span><i style="height:'+(n?Math.max(4,Math.round(n/max*64)):0)+'px"></i><b>'+fmtNum(n)+'</b><small>'+(i===0?'Today':esc(days[i].toLocaleDateString(undefined,{weekday:'short'})))+'</small></span>').join('')+'</div><div class="nk-revision-forecast-foot"><small>'+(pool.length?fmtNum(total)+' scheduled · daily review limit applies':'Answer questions to build your review schedule')+'</small><button type="button" onclick="window.QB.nav(\'fsrs-settings\')">Review settings</button></div></section>';
+    const copy=ladder?'Misses, guesses, and genuine skips coming off cooldown over the next seven days.':'Scheduled reviews for this focus over the next seven days.';
+    const foot=ladder?(pool.length?fmtNum(total)+' in next 7 days':'Only misses, guesses, and genuine skips enter review'):(pool.length?fmtNum(total)+' scheduled · daily review limit applies':'Answer questions to build your review schedule');
+    return '<section class="nk-revision-forecast" aria-label="Spaced repetition forecast"><div class="nk-revision-forecast-head"><h2>Review forecast</h2><button type="button" onclick="window.QB.nav(\'fsrs\')">Open FSRS '+navIcon('chevron',16)+'</button></div><p>'+copy+'</p><div class="nk-review-chart" role="img" aria-label="'+esc(forecast.map((n,i)=>(i===0?'Today':days[i].toLocaleDateString(undefined,{weekday:'short'}))+': '+n+' reviews').join('; '))+'">'+forecast.map((n,i)=>'<span><i style="height:'+(n?Math.max(4,Math.round(n/max*64)):0)+'px"></i><b>'+fmtNum(n)+'</b><small>'+(i===0?'Today':esc(days[i].toLocaleDateString(undefined,{weekday:'short'})))+'</small></span>').join('')+'</div><div class="nk-revision-forecast-foot"><small>'+foot+'</small><button type="button" onclick="window.QB.nav(\'fsrs-settings\')">Review settings</button></div></section>';
   }
   if(typeof dashboard==='function'){
     const nkRevisionOriginalDashboard=dashboard;
@@ -102,10 +105,13 @@
   }
 
   function nkRevisionCards(data){
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
+    const dueCopy=data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':ladder?'Missed, guessed, and skipped questions after cooldown.':'Questions scheduled by spaced repetition.';
+    const dueDetail=data.rolledOver?fmtNum(data.dueCards.length)+' available today · '+fmtNum(data.rolledOver)+' roll forward under the daily limit.':ladder?'':'Daily review limit applies.';
     return nkRevisionCard('wrong','Mistakes','Questions you have answered incorrectly.',data.wrong.length,'Practice mistakes',!data.wrong.length,'A question leaves this list once you get it right.')
       +nkRevisionCard('bookmarks','Bookmarks','Questions you saved while studying.',data.bookmarked.length,'Practice bookmarks',!data.bookmarked.length,'Questions you saved while studying.')
       +nkRevisionCard('unseen','Unseen','Questions you have not attempted yet.',data.unseen.length,'Practice '+fmtNum(Math.min(20,data.unseen.length))+' unseen',!data.unseen.length,data.unseen.length>20?'20 questions per session · sampled from this focus':'')
-      +nkRevisionCard('due','Due review',data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':'Questions scheduled by spaced repetition.',data.due.length,'Review due',!data.dueCards.length,(data.rolledOver?fmtNum(data.dueCards.length)+' available today · '+fmtNum(data.rolledOver)+' roll forward under the daily limit.':'Daily review limit applies.'));
+      +nkRevisionCard('due','Due review',dueCopy,data.due.length,'Review due',!data.dueCards.length,dueDetail);
   }
 
   // "Review done": the quiet end of a due review. One calm note on Revision (no score, nothing
@@ -115,8 +121,9 @@
   function nkReviewDoneSet(count){nkReviewDoneNote={count:Math.max(0,Number(count)||0),at:Date.now()};}
   function nkReviewDoneDismiss(){nkReviewDoneNote=null;const el=document.querySelector('.nk-review-done');if(el)el.remove();}
   function nkReviewNextDueAt(){
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const pool=typeof nkReviewPool==='function'?nkReviewPool(nkRevisionScope.subject).filter(q=>nkRevisionScopeMatches(q)):[],now=Date.now();let next=0;
-    for(const q of pool){const r=state.reviews?.[q.id],at=Number(r?.nextReviewAt||r?.due||0);if(at>now&&(!next||at<next))next=at;}
+    for(const q of pool){const at=ladder&&typeof nkLadderState==='function'?Number(nkLadderState(q.id).due||0):Number(state.reviews?.[q.id]?.nextReviewAt||state.reviews?.[q.id]?.due||0);if(at>now&&(!next||at<next))next=at;}
     return next;
   }
   function nkReviewWhen(at){
@@ -232,22 +239,26 @@
   // Due reviews by subject, bank and topic, Anki-style: each row shows what is due now, what is still in
   // learning, and how much has matured (stability of 21 days or more), and can be reviewed on its own.
   function nkReviewDuesStats(){
-    const now=Date.now(),out=new Map(),blank=()=>({due:0,learning:0,young:0,mature:0,pool:0});
-    const add=(key,r,due)=>{let x=out.get(key);if(!x){x=blank();out.set(key,x);}x.pool++;if(due)x.due++;
-      if(r&&[1,3].includes(Number(r.state)))x.learning++;else if(r&&Number(r.stability)>=21)x.mature++;else x.young++;};
+    const now=Date.now(),ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder',out=new Map(),blank=()=>({due:0,learning:0,young:0,mature:0,pool:0});
+    const add=(key,r,due,st)=>{let x=out.get(key);if(!x){x=blank();out.set(key,x);}x.pool++;if(due)x.due++;
+      if(st){if(st.step===0)x.learning++;else x.mature++;}
+      else if(r&&[1,3].includes(Number(r.state)))x.learning++;else if(r&&Number(r.stability)>=21)x.mature++;else x.young++;};
     for(const q of (typeof nkFsrsAllQuestions==='function'?nkFsrsAllQuestions():[])){
       if(typeof nkFsrsEligibility==='function'&&!nkFsrsEligibility(q))continue;
-      const r=state.reviews?.[q.id],due=typeof nkFsrsIsDue==='function'?nkFsrsIsDue(r,now):false;
+      const st=ladder&&typeof nkLadderState==='function'?nkLadderState(q.id,now):null;
+      const r=state.reviews?.[q.id],due=typeof nkReviewIsDueFor==='function'?nkReviewIsDueFor(q,now):typeof nkFsrsIsDue==='function'?nkFsrsIsDue(r,now):false;
       const subject=String(q.subject||''),bank=String(q.bank||''),topic=String(q.chapterId??'');
-      add('',r,due);add(subject,r,due);add(subject+'\u001f'+bank,r,due);add(subject+'\u001f'+bank+'\u001f'+topic,r,due);
+      add('',r,due,st);add(subject,r,due,st);add(subject+'\u001f'+bank,r,due,st);add(subject+'\u001f'+bank+'\u001f'+topic,r,due,st);
     }
     return out;
   }
   if(typeof nkMemoByState==='function')nkReviewDuesStats=nkMemoByState(nkReviewDuesStats,()=>'all',map=>map);
   function nkReviewDuesCounts(x,label){
     x=x||{due:0,learning:0,mature:0,young:0,pool:0};
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const seg=n=>x.pool?(n/x.pool*100).toFixed(1)+'%':'0%';
-    return '<span class="nk-rd-counts" aria-label="'+esc(label+': '+x.due+' due, '+x.learning+' learning, '+x.mature+' mature of '+x.pool)+'"><b class="is-due">'+fmtNum(x.due)+'</b><b class="is-learn">'+fmtNum(x.learning)+'</b><b class="is-mature">'+fmtNum(x.mature)+'</b></span>'
+    const aria=ladder?label+': '+x.due+' ready, '+x.learning+' in Step 1, '+x.mature+' in Step 2 of '+x.pool:label+': '+x.due+' due, '+x.learning+' learning, '+x.mature+' mature of '+x.pool;
+    return '<span class="nk-rd-counts" aria-label="'+esc(aria)+'"><b class="is-due">'+fmtNum(x.due)+'</b><b class="is-learn">'+fmtNum(x.learning)+'</b><b class="is-mature">'+fmtNum(x.mature)+'</b></span>'
       +'<span class="nk-rd-bar" aria-hidden="true"><i class="is-mature" style="width:'+seg(x.mature)+'"></i><i class="is-young" style="width:'+seg(x.young)+'"></i><i class="is-learn" style="width:'+seg(x.learning)+'"></i></span>';
   }
   function nkReviewDuesGo(scope,x,label){
@@ -257,7 +268,11 @@
     if(capped)return '<button type="button" class="nk-rd-go" disabled aria-label="Daily limit reached for '+esc(label)+'">Review</button>';
     return x&&x.due?'<button type="button" class="nk-rd-go" aria-label="Review '+esc(fmtNum(x.due)+' due in '+label)+'" onclick="window.QB.nkReviewDuesStart('+arg+')">Review</button>':'<span class="nk-rd-go is-done" aria-label="Nothing due in '+esc(label)+'">'+navIcon('check',16)+'</span>';
   }
-  const nkReviewDuesLegend='<p class="nk-rd-legend"><span><i class="is-due"></i>Due</span><span><i class="is-learn"></i>Learning</span><span><i class="is-mature"></i>Mature</span></p>';
+  function nkReviewDuesLegend(){
+    return typeof nkReviewMode==='function'&&nkReviewMode()==='ladder'
+      ?'<p class="nk-rd-legend"><span><i class="is-due"></i>Ready</span><span><i class="is-learn"></i>Step 1</span><span><i class="is-mature"></i>Step 2</span></p>'
+      :'<p class="nk-rd-legend"><span><i class="is-due"></i>Due</span><span><i class="is-learn"></i>Learning</span><span><i class="is-mature"></i>Mature</span></p>';
+  }
   let nkReviewDuesFrom='quick-revision';
   function nkReviewDuesOpen(from){nkReviewDuesFrom=from==='analytics'?'analytics':'quick-revision';navigate('review-dues');}
   function nkReviewDuesScope(scope){return {subject:String(scope?.subject||''),bank:String(scope?.bank||''),topic:String(scope?.topic??'')};}
@@ -273,15 +288,18 @@
   }
   function nkReviewDuesPage(id){
     let subject='';try{subject=id?decodeURIComponent(String(id)):'';}catch(_error){subject='';}
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const stats=nkReviewDuesStats(),all=stats.get('')||null;
     if(subject&&!stats.get(subject))subject='';
     if(!subject){
       const subjects=[...new Set([...stats.keys()].filter(k=>k&&!k.includes('\u001f')))].sort((a,b)=>(stats.get(b).due-stats.get(a).due)||a.localeCompare(b));
       const rows=subjects.map(name=>{const x=stats.get(name);return '<li class="nk-rd-row"><button type="button" class="nk-rd-open" onclick="window.QB.nav(\'review-dues\','+esc(JSON.stringify(name))+')"><span class="nk-rd-icon">'+(typeof nkAppSubjectIcon==='function'?nkAppSubjectIcon(name,20):navIcon('book',20))+'</span><span class="nk-rd-name"><strong>'+esc(name)+'</strong>'+nkReviewDuesCounts(x,name)+'</span>'+navIcon('chevron',16)+'</button>'+nkReviewDuesGo({subject:name},x,name)+'</li>';}).join('');
       const from=nkReviewDuesFrom==='analytics'?['analytics','Insights']:['quick-revision','Revision'];
-      return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\''+from[0]+'\')">'+navIcon('back',17)+' '+from[1]+'</button><header class="nk-v3-page-hero"><div class="nk-kicker">Spaced repetition</div><h1>Due reviews</h1><p>'+(all?fmtNum(all.due)+' due · '+fmtNum(all.mature)+' of '+fmtNum(all.pool)+' cards mature':'Answer questions to build your review schedule.')+'</p></header>'
+      const heroSub=all?(ladder?fmtNum(all.due)+' ready · '+fmtNum(all.learning)+' in Step 1 · '+fmtNum(all.mature)+' in Step 2':fmtNum(all.due)+' due · '+fmtNum(all.mature)+' of '+fmtNum(all.pool)+' cards mature'):(ladder?'Missed, guessed, and skipped questions appear here after cooldown.':'Answer questions to build your review schedule.');
+      const emptyCopy=ladder?'Missed, guessed, and skipped questions appear here after cooldown.':'Questions you answer are scheduled here by subject and topic.';
+      return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\''+from[0]+'\')">'+navIcon('back',17)+' '+from[1]+'</button><header class="nk-v3-page-hero"><div class="nk-kicker">'+(ladder?'Mistake ladder':'Spaced repetition')+'</div><h1>Due reviews</h1><p>'+heroSub+'</p></header>'
         +nkReviewDuesAllButton({},all?all.due:0)+nkReviewDuesLimitNote({})
-        +(subjects.length?nkReviewDuesLegend+'<ul class="nk-rd-list">'+rows+'</ul>':nkAppEmpty('clock','No reviews yet','Questions you answer are scheduled here by subject and topic.'))+'</main>','quick-revision');
+        +(subjects.length?nkReviewDuesLegend()+'<ul class="nk-rd-list">'+rows+'</ul>':nkAppEmpty('clock','No reviews yet',emptyCopy))+'</main>','quick-revision');
     }
     const x=stats.get(subject),banks=[...new Set([...stats.keys()].filter(k=>k.startsWith(subject+'\u001f')&&k.split('\u001f').length===2).map(k=>k.split('\u001f')[1]))].sort((a,b)=>(stats.get(subject+'\u001f'+b).due-stats.get(subject+'\u001f'+a).due)||a.localeCompare(b));
     const sections=banks.map(bank=>{
@@ -291,8 +309,9 @@
       const rows=topics.map(topic=>{const tx=stats.get(subject+'\u001f'+bank+'\u001f'+topic),title=titles.get(topic)||(topic?'Topic '+topic:'Other questions');return '<li class="nk-rd-row is-topic'+(tx.due?'':' is-clear')+'"><span class="nk-rd-name"><strong>'+esc(title)+'</strong>'+nkReviewDuesCounts(tx,title)+'</span>'+(topic?nkReviewDuesGo({subject,bank,topic},tx,title):'')+'</li>';}).join('');
       return '<details class="nk-rd-bank"'+(bx.due||banks.length===1?' open':'')+'><summary><span class="nk-rd-name"><strong>'+esc(bank||'Question bank')+'</strong>'+nkReviewDuesCounts(bx,bank)+'</span>'+navIcon('chevron',16)+'</summary><div class="nk-rd-bank-go">'+(bx.due?nkReviewDuesAllButton({subject,bank},bx.due,' in '+esc(bank),'nk-rd-go is-wide'):'')+'</div><ul class="nk-rd-list">'+rows+'</ul></details>';
     }).join('');
-    return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\'review-dues\')">'+navIcon('back',17)+' Due reviews</button><header class="nk-v3-page-hero"><div class="nk-kicker">Due reviews</div><h1>'+esc(subject)+'</h1><p>'+fmtNum(x.due)+' due · '+fmtNum(x.learning)+' learning · '+fmtNum(x.mature)+' of '+fmtNum(x.pool)+' mature</p></header>'
-      +nkReviewDuesAllButton({subject},x.due)+nkReviewDuesLimitNote({subject})+nkReviewDuesLegend+sections+'</main>','quick-revision');
+    const subjSub=ladder?fmtNum(x.due)+' ready · '+fmtNum(x.learning)+' in Step 1 · '+fmtNum(x.mature)+' in Step 2':fmtNum(x.due)+' due · '+fmtNum(x.learning)+' learning · '+fmtNum(x.mature)+' of '+fmtNum(x.pool)+' mature';
+    return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\'review-dues\')">'+navIcon('back',17)+' Due reviews</button><header class="nk-v3-page-hero"><div class="nk-kicker">Due reviews</div><h1>'+esc(subject)+'</h1><p>'+subjSub+'</p></header>'
+      +nkReviewDuesAllButton({subject},x.due)+nkReviewDuesLimitNote({subject})+nkReviewDuesLegend()+sections+'</main>','quick-revision');
   }
   // Starts the due queue for one subject, bank or topic. It is the same pausable review session as Review due.
   function nkReviewDuesStart(scope){

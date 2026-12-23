@@ -122,6 +122,12 @@ def main() -> None:
               s.bookmarks[bookmark]={addedAt:now};
               window.QB.saveState();
             }""", [WRONG_ID, BOOKMARK_ID])
+            # Default Mistake ladder keeps a 1-day-old miss on 7-day cooldown.
+            page.evaluate("window.QB.nav('dashboard')")
+            page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
+            assert page.locator('.nk-home-revision .nk-count-due').inner_text() == '0'
+            assert page.locator('.nk-home-revision .nk-count-missed').inner_text() == '1'
+            page.evaluate("()=>{const s=window.QB.getState();s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};window.QB.saveState();}")
             page.evaluate("window.QB.nav('more')")
             page.get_by_role('heading',name='More',exact=True).wait_for()
             assert page.get_by_role('button',name='Quick revision').count()==0

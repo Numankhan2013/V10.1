@@ -71,7 +71,7 @@ let resultPage=testId=>{const t=state.tests.find(x=>String(x.id)===String(testId
 SCENARIOS = r'''
 nkFsrsInit();
 const IDS=['q1','q2','q3','q4','q5','q6','q7','q8'];
-function reset(){state={attempts:{},reviews:{},tests:[],fsrsPreferences:null,fsrsReviewEligible:{},activeSession:null,bookmarks:{},fsrsMigratedAt:1};routes=[];toasts=[];at(0);}
+function reset(){state={attempts:{},reviews:{},tests:[],fsrsPreferences:{reviewMode:'fsrs'},fsrsReviewEligible:{},activeSession:null,bookmarks:{},fsrsMigratedAt:1};routes=[];toasts=[];at(0);}
 const practice=(id,ids,t,extra={})=>{at(t);state.activeSession={id,mode:'practice',title:'Upper limb',questionIds:[...ids],sessionQuestionIds:[...ids],index:0,answers:{},submitted:{},startedAt:NOW,lastTick:NOW,elapsedMs:0,questionEnteredAt:NOW,questionTimes:{},context:'normal',originRoute:'topics',lifecycle:'active',...extra};return state.activeSession;};
 const exam=(id,ids,t)=>{at(t);state.activeSession={id,mode:'exam',title:'CBT',questionIds:[...ids],index:0,answers:{},submitted:{},startedAt:NOW,questionTimes:{},timerMode:'global',originRoute:'tests'};return state.activeSession;};
 const S=()=>state.activeSession,pos=qid=>S().questionIds.indexOf(qid);
