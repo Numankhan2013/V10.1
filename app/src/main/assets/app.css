@@ -7467,7 +7467,7 @@ html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladde
   line-height: 1.2;
   color: var(--nkg-fg, #171717);
 }
-html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label small {
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label small {
   display: block !important;
   font-size: 12px;
   line-height: 1.2;

@@ -39,6 +39,7 @@ def main() -> None:
     ladder_pos = css.index("/* ── nk-mistake-ladder-v1 ── */")
     visual_pos = css.index("/* ── nk-visual-refinement-v1 ── */")
     assert ladder_pos < visual_pos, "nk-mistake-ladder-v1 must precede nk-visual-refinement-v1"
+    assert ":is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label small {\n  display: block !important;" in css, "Ladder status sublabel must outrank Geist #nkg-root display:none rule"
     assert "fmtNum(ladder?c.learning:c.learning+c.relearning)" in page, "Avoid double-counting recurring Step 1 cards"
     assert "nkReviewDuesLegend()" in revision, "Due reviews legend must be ladder-aware"
     assert "NK_FSRS_V6_START" in page and "nkLadderState" in page
