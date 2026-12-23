@@ -344,6 +344,42 @@ assert.equal(anatOnly.graduated, 0);
 
 console.log('MISTAKE_LADDER_V1_OK');
 '''
+    assert "skippedBefore=skip?.reason==='skipped'&&Number(skip.at||0)<t0" in (ROOT / "app/src/main/modules/today_plan.js").read_text(encoding="utf-8"), "Today's Plan must include due skipped questions from before today"
+    assert "if(typeof nkReviewDuesStart==='function')return nkReviewDuesStart({subject});" in page, "nkStartReviewOnly must delegate to nkReviewDuesStart so due reviews tag revisionQueueKind='due'"
+    # Run behavioral checks for both High fixes alongside the core ladder harness.
+    today_src = (ROOT / "app/src/main/modules/today_plan.js").read_text(encoding="utf-8")
+    today_check = r'''
+// 12. High-bug regressions: Today's Plan includes due skips from before today (not today's skips),
+// and nkStartReviewOnly delegates to nkReviewDuesStart({subject}).
+{
+  reset();
+  state.fsrsReviewEligible.q00 = { reason: 'skipped', at: T0 - 8 * DAY };
+  state.fsrsReviewEligible.q01 = { reason: 'skipped' };
+  state.fsrsReviewEligible.q02 = { reason: 'skipped', at: T0 };
+  let nkHomeFocusSection = () => '';
+  function nkRevisionDeskData() {
+    const q = nkFsrsQueue({});
+    return { wrong: [], bookmarked: [], unseen: [], due: q.due, dueCards: q.cards, rolledOver: q.rolledOver };
+  }
+  TODAY_SRC_PLACEHOLDER
+  const carried = nkTodayCarried();
+  assert.equal(carried.due(questions[0]), true, '8d-old skip counts in Today Plan');
+  assert.equal(carried.due(questions[1]), true, 'legacy dateless skip counts in Today Plan');
+  assert.equal(carried.due(questions[2]), false, 'skip created today waits until tomorrow');
+  nkFsrsRecordAttempt('q00', 1, 500, 'fsrs-review', 3, T0);
+  assert.equal(nkTodayCarried().due(questions[0]), false, 'skip reviewed today clears from Today Plan');
+  let delegated = null;
+  function nkReviewDuesStart(scope) { delegated = scope; return true; }
+  let nkFsrsSubjectFilter = 'Anatomy';
+  eval(PAGE_SRC_PLACEHOLDER);
+  assert.equal(nkStartReviewOnly('Anatomy'), true);
+  assert.deepEqual(delegated, { subject: 'Anatomy' });
+}
+console.log('MISTAKE_LADDER_V1_OK');
+'''
+    import json as _json
+    start_fn_src = page[page.index("function nkStartReviewOnly("):page.index("function nkMarkSkippedFromSession(")]
+    harness = harness.replace("console.log('MISTAKE_LADDER_V1_OK');", today_check.replace("TODAY_SRC_PLACEHOLDER", today_src).replace("PAGE_SRC_PLACEHOLDER", _json.dumps(start_fn_src)))
     harness = harness.replace("VENDOR_PATH", vendor_path)
     # Double-check RLQ module itself also contains the ladder guard.
     assert "nkReviewMode()==='ladder'" in rlq, "review_learning_queue.js must disable RLQ in ladder mode"

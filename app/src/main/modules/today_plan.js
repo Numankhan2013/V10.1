@@ -37,7 +37,8 @@
     const t0=nkTodayStart(),cache=new Map();
     const info=qid=>{qid=String(qid);if(cache.has(qid))return cache.get(qid);
       const list=nkTodayAttempts(qid),before=list.filter(a=>Number(a.at)<t0),today=list.filter(a=>Number(a.at)>=t0);
-      const v={known:before.length>0,openAtStart:nkTodayOpenMistake(before),reviewedToday:today.some(a=>a.source==='fsrs-review'),touchedToday:today.length>0};
+      const skip=state.fsrsReviewEligible?.[qid],skippedBefore=skip?.reason==='skipped'&&Number(skip.at||0)<t0;
+      const v={known:before.length>0||skippedBefore,openAtStart:nkTodayOpenMistake(before),reviewedToday:today.some(a=>a.source==='fsrs-review'),touchedToday:today.length>0};
       cache.set(qid,v);return v;};
     return {
       due:q=>{const v=info(q.id);return v.known&&!v.reviewedToday;},
