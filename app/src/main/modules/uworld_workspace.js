@@ -10,75 +10,11 @@
   const NK_UW_RAIL_KEY = 'nk_uw_rail_v1';
   const nkUwStruckMap = new Map();
   let nkUwCalcExpr = '';
-  let nkUwLabQuery = '';
-  let nkUwLabTab = 'all';
-  let nkUwLabsOpen = false;
   let nkUwCalcOpen = false;
   let nkUwMobileRailOpen = false;
   let nkUwApplying = false;
   let nkUwObserver = null;
   let nkUwResizeObserver = null;
-
-  const NK_UW_LABS = [
-    ['serum', 'Serum', [
-      ['Sodium (Na⁺)', '136–146 mEq/L'],
-      ['Potassium (K⁺)', '3.5–5.0 mEq/L'],
-      ['Chloride (Cl⁻)', '95–105 mEq/L'],
-      ['Bicarbonate (HCO₃⁻)', '22–28 mEq/L'],
-      ['Calcium (total)', '8.4–10.2 mg/dL'],
-      ['Calcium (ionized)', '4.5–5.6 mg/dL'],
-      ['Magnesium (Mg²⁺)', '1.5–2.0 mEq/L'],
-      ['Phosphorus', '3.0–4.5 mg/dL'],
-      ['Osmolality', '275–295 mOsm/kg'],
-      ['BUN', '7–20 mg/dL'],
-      ['Creatinine', '0.6–1.2 mg/dL'],
-      ['Glucose (fasting)', '70–100 mg/dL'],
-      ['HbA1c', '<5.7%'],
-      ['Uric acid', '3.0–8.2 mg/dL'],
-      ['Albumin', '3.5–5.5 g/dL'],
-      ['Total protein', '6.0–7.8 g/dL'],
-    ]],
-    ['cbc', 'CBC', [
-      ['Hemoglobin (M / F)', '13.5–17.5 / 12.0–16.0 g/dL'],
-      ['Hematocrit (M / F)', '41–53% / 36–46%'],
-      ['MCV', '80–100 fL'],
-      ['WBC count', '4,500–11,000 /mm³'],
-      ['Platelets', '150,000–400,000 /mm³'],
-      ['Reticulocytes', '0.5–1.5%'],
-      ['PT / INR', '11–15 s / 0.8–1.2'],
-      ['aPTT', '25–40 s'],
-      ['ESR (M / F)', '0–15 / 0–20 mm/h'],
-      ['TSH', '0.5–5.0 μU/mL'],
-    ]],
-    ['abg', 'ABG', [
-      ['pH (arterial)', '7.35–7.45'],
-      ['PaCO₂', '33–45 mm Hg'],
-      ['PaO₂', '75–105 mm Hg'],
-      ['HCO₃⁻', '22–28 mEq/L'],
-      ['Lactate', '0.5–2.0 mEq/L'],
-      ['SaO₂', '95–100%'],
-    ]],
-    ['hepatic', 'Liver', [
-      ['AST (SGOT)', '12–38 U/L'],
-      ['ALT (SGPT)', '10–40 U/L'],
-      ['Alkaline phosphatase', '25–100 U/L'],
-      ['Bilirubin (total / direct)', '0.1–1.0 / 0.0–0.3 mg/dL'],
-      ['Amylase / Lipase', '25–125 / 13–60 U/L'],
-      ['Total cholesterol', '<200 mg/dL'],
-      ['LDL / HDL', '<100 / >40 mg/dL'],
-      ['Triglycerides', '<150 mg/dL'],
-    ]],
-    ['fluid', 'CSF/Urine', [
-      ['CSF Opening pressure', '70–180 mm H₂O'],
-      ['CSF WBC', '0–5 /mm³'],
-      ['CSF Protein', '15–45 mg/dL'],
-      ['CSF Glucose', '40–70 mg/dL (⅔ serum)'],
-      ['Urine Osmolality', '50–1,200 mOsm/kg'],
-      ['Urine Specific gravity', '1.003–1.030'],
-      ['Urine pH', '4.5–8.0'],
-      ['Urine Sodium', '20–40 mEq/L'],
-    ]],
-  ];
 
   function nkUwReadPref(key, fallback) {
     try { const v = localStorage.getItem(key); return v == null ? fallback : v; } catch (_) { return fallback; }
@@ -96,7 +32,6 @@
   function nkUwIcon(name) {
     const icons = {
       sidebar: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>',
-      labs: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18.4A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.6L14 9.5V3"/><line x1="7.5" y1="15" x2="16.5" y2="15"/></svg>',
       calc: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg>',
       split: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
       theme: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>',
@@ -231,68 +166,10 @@
   }
 
   function nkUwCloseOverlays() {
-    nkUwLabsOpen = false;
     nkUwCalcOpen = false;
     nkUwMobileRailOpen = false;
-    document.getElementById('nk-uw-labs')?.remove();
     document.getElementById('nk-uw-calc')?.remove();
-    document.documentElement.classList.remove('nk-uw-labs-on', 'nk-uw-mobile-rail-on');
-  }
-
-  function nkUwRenderLabsBody() {
-    const q = nkUwLabQuery.trim().toLowerCase();
-    const groups = nkUwLabTab === 'all' || q ? NK_UW_LABS : NK_UW_LABS.filter(([id]) => id === nkUwLabTab);
-    const sections = groups.map(([, label, rows]) => {
-      const filtered = q ? rows.filter(([k, v]) => k.toLowerCase().includes(q) || v.toLowerCase().includes(q) || label.toLowerCase().includes(q)) : rows;
-      if (!filtered.length) return '';
-      return `<section class="nk-uw-lab-group"><h4>${esc(label)}</h4><table><tbody>${filtered.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>`;
-    }).join('');
-    return sections || '<p class="nk-uw-lab-empty">No matching lab values.</p>';
-  }
-
-  function nkUwEnsureLabsDrawer() {
-    let drawer = document.getElementById('nk-uw-labs');
-    if (!nkUwLabsOpen) {
-      drawer?.remove();
-      document.documentElement.classList.remove('nk-uw-labs-on');
-      return;
-    }
-    document.documentElement.classList.add('nk-uw-labs-on');
-    if (drawer) return;
-    drawer = document.createElement('aside');
-    drawer.id = 'nk-uw-labs';
-    drawer.className = 'nk-uw-drawer';
-    drawer.setAttribute('role', 'dialog');
-    drawer.setAttribute('aria-label', 'Reference lab values');
-    const tabs = [['all', 'All'], ...NK_UW_LABS.map(([id, label]) => [id, label])];
-    drawer.innerHTML = `<div class="nk-uw-drawer-head"><strong>Lab Values</strong><button type="button" class="nk-uw-drawer-close" aria-label="Close lab values">${nkUwIcon('close')}</button></div>`
-      + `<div class="nk-uw-drawer-search"><input type="search" placeholder="Search labs (e.g. Na, pH, MCV)" value="${esc(nkUwLabQuery)}" aria-label="Search lab values"></div>`
-      + `<div class="nk-uw-lab-tabs" role="tablist" aria-label="Lab categories">${tabs.map(([id, label]) => `<button type="button" role="tab" data-lab-tab="${id}" aria-selected="${nkUwLabTab === id ? 'true' : 'false'}" class="${nkUwLabTab === id ? 'is-on' : ''}">${esc(label)}</button>`).join('')}</div>`
-      + `<div class="nk-uw-drawer-body">${nkUwRenderLabsBody()}</div>`;
-    drawer.querySelector('.nk-uw-drawer-close').onclick = () => { nkUwLabsOpen = false; nkUwEnsureLabsDrawer(); nkUwSyncToolStates(); };
-    drawer.querySelector('input').addEventListener('input', ev => {
-      nkUwLabQuery = ev.target.value;
-      drawer.querySelector('.nk-uw-drawer-body').innerHTML = nkUwRenderLabsBody();
-    });
-    drawer.querySelectorAll('[data-lab-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        nkUwLabTab = btn.dataset.labTab;
-        drawer.querySelectorAll('[data-lab-tab]').forEach(b => {
-          const on = b.dataset.labTab === nkUwLabTab;
-          b.classList.toggle('is-on', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        drawer.querySelector('.nk-uw-drawer-body').innerHTML = nkUwRenderLabsBody();
-      });
-    });
-    document.body.appendChild(drawer);
-  }
-
-  function nkUwToggleLabs() {
-    nkUwLabsOpen = !nkUwLabsOpen;
-    nkUwEnsureLabsDrawer();
-    nkUwSyncToolStates();
-    if (nkUwLabsOpen) setTimeout(() => document.querySelector('#nk-uw-labs input')?.focus?.(), 20);
+    document.documentElement.classList.remove('nk-uw-mobile-rail-on');
   }
 
   function nkUwEnsureCalcOverlay() {
@@ -371,7 +248,6 @@
     };
     set('rail', railOn, railOn ? 'Hide question list' : 'Show question list');
     set('layout', layout === 'split', layout === 'split' ? 'Split view on' : 'Stacked view on');
-    set('labs', nkUwLabsOpen, nkUwLabsOpen ? 'Close lab values' : 'Open lab values');
     set('calc', nkUwCalcOpen, nkUwCalcOpen ? 'Close calculator' : 'Open calculator');
     const fontBtn = bar.querySelector('[data-uw-act="font"]');
     if (fontBtn) fontBtn.setAttribute('aria-label', `Text size ${fontPx}`);
@@ -379,8 +255,28 @@
     if (layoutLabel) layoutLabel.textContent = layout === 'split' ? 'Split' : 'Stack';
   }
 
-  function nkUwGroupFigures(root) {
-    const container = root.querySelector('.nk-uworld-reading');
+  function nkUwUpdateGridItemLayout(grid) {
+    if (!grid) return;
+    const figs = [...grid.querySelectorAll(':scope > .nk-uworld-figure')];
+    let pairedCount = 0;
+    let lastSingle = null;
+    figs.forEach(fig => {
+      const img = fig.querySelector('img');
+      const wide = Boolean(img && img.naturalWidth > 0 && img.naturalHeight > 0 && (img.naturalWidth / img.naturalHeight) >= 1.55);
+      fig.classList.toggle('is-wide', wide);
+      if (wide) {
+        if (lastSingle && pairedCount % 2 === 1) lastSingle.classList.add('is-wide');
+        pairedCount = 0;
+        lastSingle = null;
+      } else {
+        pairedCount++;
+        lastSingle = fig;
+      }
+    });
+    if (lastSingle && pairedCount % 2 === 1) lastSingle.classList.add('is-wide');
+  }
+
+  function nkUwGroupFiguresInContainer(container) {
     if (!container) return;
     const allFigs = [...container.querySelectorAll('.nk-uworld-figure')];
     if (allFigs.length > 1) {
@@ -407,12 +303,26 @@
           grid.className = 'nk-uw-fig-grid';
           container.insertBefore(grid, run[0]);
           run.forEach(el => grid.appendChild(el));
+          nkUwUpdateGridItemLayout(grid);
         }
         node = next;
       } else {
         node = node.nextElementSibling;
       }
     }
+    container.querySelectorAll('.nk-uw-fig-grid').forEach(grid => {
+      nkUwUpdateGridItemLayout(grid);
+      grid.querySelectorAll('img').forEach(img => {
+        if (!img.complete && !img.dataset.nkUwLoadBound) {
+          img.dataset.nkUwLoadBound = '1';
+          img.addEventListener('load', () => nkUwUpdateGridItemLayout(grid), { once: true });
+        }
+      });
+    });
+  }
+
+  function nkUwGroupFigures(root) {
+    root.querySelectorAll('.nk-uworld-stem, .nk-uworld-exhibits, .nk-uworld-reading').forEach(nkUwGroupFiguresInContainer);
   }
 
   function nkUwBuildRail(session) {
@@ -486,7 +396,7 @@
 
   function nkUwTeardown() {
     const html = document.documentElement;
-    html.classList.remove('nk-uw-active', 'nk-uw-rail-on', 'nk-uw-split-on', 'nk-uw-has-support', 'nk-uw-labs-on', 'nk-uw-mobile-rail-on');
+    html.classList.remove('nk-uw-active', 'nk-uw-rail-on', 'nk-uw-split-on', 'nk-uw-has-support', 'nk-uw-mobile-rail-on');
     html.style.removeProperty('--nk-uw-top-h');
     html.style.removeProperty('--nk-uw-foot-h');
     html.style.removeProperty('--nk-uw-font-size');
@@ -496,17 +406,15 @@
     nkUwSyncStrikethrough(false);
   }
 
-  function nkUwBuildTools(s) {
+  function nkUwBuildTools() {
     const layout = nkUwLayout();
     const fontPx = NK_UW_FONT_SIZES[nkUwFontIndex()];
-    const railOn = window.innerWidth < 900 ? nkUwMobileRailOpen : nkUwRailOpen();
     const wrap = document.createElement('div');
     wrap.className = 'nk-uw-tools';
     wrap.setAttribute('role', 'toolbar');
     wrap.setAttribute('aria-label', 'Study tools');
     wrap.innerHTML =
       `<button type="button" class="nk-uw-tbtn nk-uw-hide-sm${layout === 'split' ? ' is-on' : ''}" data-uw-act="layout" aria-pressed="${layout === 'split'}" aria-label="${layout === 'split' ? 'Split view on' : 'Stacked view on'}">${nkUwIcon('split')}<span class="nk-uw-lbl">${layout === 'split' ? 'Split' : 'Stack'}</span></button>`
-      + `<button type="button" class="nk-uw-tbtn${nkUwLabsOpen ? ' is-on' : ''}" data-uw-act="labs" aria-pressed="${nkUwLabsOpen}" aria-label="Lab values">${nkUwIcon('labs')}<span class="nk-uw-lbl">Lab Values</span></button>`
       + `<button type="button" class="nk-uw-tbtn nk-uw-hide-xs${nkUwCalcOpen ? ' is-on' : ''}" data-uw-act="calc" aria-pressed="${nkUwCalcOpen}" aria-label="Calculator">${nkUwIcon('calc')}<span class="nk-uw-lbl">Calc</span></button>`
       + `<button type="button" class="nk-uw-tbtn" data-uw-act="font" aria-label="Text size ${esc(fontPx)}"><span class="nk-uw-aa">A</span></button>`
       + `<button type="button" class="nk-uw-tbtn" data-uw-act="theme" aria-label="Reverse color">${nkUwIcon('theme')}<span class="nk-uw-lbl nk-uw-hide-md">Color</span></button>`;
@@ -515,13 +423,12 @@
         ev.stopPropagation();
         const act = btn.dataset.uwAct;
         if (act === 'layout') nkUwToggleLayout();
-        else if (act === 'labs') nkUwToggleLabs();
         else if (act === 'calc') nkUwToggleCalc();
         else if (act === 'font') nkUwCycleFont();
         else if (act === 'theme') nkUwToggleTheme();
       });
     });
-    return { wrap, railOn };
+    return wrap;
   }
 
   function nkUwApplySessionChrome() {
@@ -573,7 +480,7 @@
           countEl.appendChild(qidEl);
         }
         const actions = head.querySelector('.q-actions');
-        const { wrap: tools } = nkUwBuildTools(s);
+        const tools = nkUwBuildTools();
         if (actions) head.insertBefore(tools, actions);
         else head.appendChild(tools);
       }
@@ -614,12 +521,11 @@
         if (nextBtn) footInner.insertBefore(meta, nextBtn); else footInner.appendChild(meta);
       }
 
-      // Restore persistent docked Lab Values drawer & Calculator if open.
-      nkUwEnsureLabsDrawer();
+      // Restore Calculator overlay if open.
       nkUwEnsureCalcOverlay();
       nkUwSyncToolStates();
 
-      // Group consecutive explanation figures into balanced 2-column grids.
+      // Group consecutive stem & explanation figures cleanly (tables/ECGs full width).
       nkUwGroupFigures(wrap);
 
       // Non-destructive strikethrough controls inside reserved right column.
@@ -649,7 +555,7 @@
 
   // Wrap render() and nkPatchPracticeOutcome(), plus observe #app child swaps so
   // transaction-committed renders (question_interaction.js nkInteractionRender)
-  // always keep the full UWorld workspace, rail, and docked Lab Values alive.
+  // always keep the full UWorld workspace and left rail alive.
   const nkUwOriginalRender = render;
   render = function () {
     const out = nkUwOriginalRender.apply(this, arguments);

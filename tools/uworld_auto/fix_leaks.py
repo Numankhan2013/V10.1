@@ -84,6 +84,9 @@ def main():
                 keep = [n for n in d['question_blocks'] if not panel_figure(doc, n)]
                 if len(keep) != len(d['question_blocks']):
                     changed['question_blocks'] = keep
+                keep_exp = [n for n in d['explanation'] if not panel_figure(doc, n)]
+                if len(keep_exp) != len(d['explanation']):
+                    changed['explanation'] = keep_exp
                 if not changed:
                     continue
                 probe = {**d, **changed}

@@ -58,34 +58,105 @@
     if(known)window.NKSourceVisualViewer?.({type:'asset',source:asset},'UWorld source figure');
   }
   function nkUworldOptionMarkup(q,o){const text=String(o.text).trim()===o.letter?'Label '+o.letter:o.text;return nkScientificMarkup(text)+(o.figure?nkUworldFigureMarkup(o.figure,q,true):'');}
+  function nkUworldCleanProse(raw){
+    return String(raw||'').replace(/^\s*(?:[CQO©0]\s*UWorld|©\s*UWorld)\b[:\s-]*/i,'').trim();
+  }
+  function nkUworldLineMarkup(text){
+    const parts=String(text||'').split(/\n+/);
+    return parts.map(p=>nkScientificMarkup(p.trim())).filter(Boolean).join('<br>');
+  }
   function nkUworldParagraph(text){
-    const label=String(text).match(/^(\(Choices?[^)]*\)|[1-9]\.\s+[A-Z][a-z]+:)(\s*)([\s\S]*)$/);
-    return label?`<p><strong>${nkScientificMarkup(label[1])}</strong> ${nkScientificMarkup(label[3])}</p>`:`<p>${nkScientificMarkup(text)}</p>`;
+    const cleaned=nkUworldCleanProse(text);
+    if(!cleaned)return '';
+    // Split flattened inline "Intro: • item 1 • item 2" bullets into semantic <ul> lists.
+    const bulletCount=(cleaned.match(/(?:^|\s)•\s+/g)||[]).length;
+    if(bulletCount>=2){
+      const idx=cleaned.indexOf('•');
+      const lead=cleaned.slice(0,idx).trim();
+      const rest=cleaned.slice(idx).split(/\s*•\s+/).map(s=>s.trim()).filter(Boolean);
+      if(rest.length>=2){
+        const leadHtml=lead?`<p>${nkUworldLineMarkup(lead)}</p>`:'';
+        const itemsHtml=rest.map(item=>{
+          const m=item.match(/^([A-Za-z0-9][^:]{1,42}:)\s+([\s\S]+)$/);
+          return m?`<li><strong>${nkScientificMarkup(m[1])}</strong> ${nkUworldLineMarkup(m[2])}</li>`:`<li>${nkUworldLineMarkup(item)}</li>`;
+        }).join('');
+        return `${leadHtml}<ul class="nk-uworld-list">${itemsHtml}</ul>`;
+      }
+    }
+    const label=cleaned.match(/^(\(Choices?[^)]*\)|[1-9]\.\s+[A-Z][a-z]+:)(\s*)([\s\S]*)$/);
+    return label?`<p><strong>${nkScientificMarkup(label[1])}</strong> ${nkUworldLineMarkup(label[3])}</p>`:`<p>${nkUworldLineMarkup(cleaned)}</p>`;
   }
   function nkUworldTable(node){
     return `<figure class="nk-uworld-table">${node.caption?`<figcaption>${nkScientificMarkup(node.caption)}</figcaption>`:''}<div class="nk-uworld-table-scroll" role="region" aria-label="${esc(node.caption||'Source table')}" tabindex="0"><table><thead><tr>${node.columns.map(c=>`<th scope="col">${nkScientificMarkup(c)}</th>`).join('')}</tr></thead><tbody>${node.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${nkScientificMarkup(cell)}</td>`:`<th scope="row">${nkScientificMarkup(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
   }
-  function nkUworldNodes(nodes,q){
+  function nkUworldNodes(nodes,q,opts){
     let discussion=false,heading=false;
     const out=[];
-    const blocks=nodes||[];
+    // Expand paragraphs that contain a sentence-ending "(Choice X) Body" heading
+    // glued onto the end of a preceding sentence (without splitting inline citations).
+    const splitChoice=new RegExp('([.!?])\\s+(?=\\(Choices?\\s+[A-I0O](?:,?\\s+[A-I0O]|,?\\s+(?:and|or)\\s+[A-I0O]|\\s*-\\s*[A-I0O]){0,8}\\s*\\)\\s+[A-Z])','g');
+    let blocks=[];
+    for(const n of (nodes||[])){
+      if(n?.type==='paragraph'&&typeof n.text==='string'&&splitChoice.test(n.text)){
+        splitChoice.lastIndex=0;
+        const marked=n.text.replace(splitChoice,'$1\n__NK_CHOICE_SPLIT__');
+        marked.split('\n__NK_CHOICE_SPLIT__').forEach(part=>{
+          const trimmed=part.trim();
+          if(trimmed)blocks.push({...n,text:trimmed});
+        });
+      }else{
+        blocks.push(n);
+      }
+      splitChoice.lastIndex=0;
+    }
+    // Auto-extracted collections prepend all uncaptioned figures at index 0 before sentence 1.
+    // Move that leading run directly after the main explanation prose (before choice discussions)
+    // so learners read the clinical reasoning first, matching real UWorld.
+    let trailingFigs=[];
+    if(opts?.proseFirst&&blocks.length>=2){
+      let leadCount=0;
+      while(leadCount<blocks.length&&blocks[leadCount]?.type==='figure'&&!String(blocks[leadCount]?.caption||'').trim())leadCount++;
+      if(leadCount>0&&leadCount<blocks.length){
+        const rest=blocks.slice(leadCount);
+        const hasLaterFig=rest.some(n=>n?.type==='figure');
+        if(!hasLaterFig&&rest.some(n=>n?.type==='paragraph')){
+          trailingFigs=blocks.slice(0,leadCount);
+          blocks=rest;
+        }
+      }
+    }
+    const emitTrailing=()=>{
+      if(!trailingFigs.length)return;
+      if(trailingFigs.length>=2){
+        out.push(`<section class="nk-uworld-exhibits"><h3>Exhibits &amp; summary tables (${trailingFigs.length})</h3>${trailingFigs.map(n=>nkUworldFigureMarkup(n,q)).join('')}</section>`);
+      }else{
+        out.push(`<section class="nk-uworld-exhibits">${nkUworldFigureMarkup(trailingFigs[0],q)}</section>`);
+      }
+      trailingFigs=[];
+    };
     for(let index=0;index<blocks.length;index++){
       let node=blocks[index];
-      // Some reviewed source paragraphs separate a choice label from its body.
-      // Keep that source discussion together without changing archival records.
-      if(node.type==='paragraph'&&/^\(Choices?\s+[^)]*\)\s*$/i.test(node.text)&&blocks[index+1]?.type==='paragraph'&&!/^\(Choices?\s+/i.test(blocks[index+1].text)){
-        node={...node,text:node.text+' '+blocks[++index].text};
+      // Some reviewed source paragraphs separate a choice label (with optional trailing ".") from its body.
+      if(node.type==='paragraph'&&/^\(Choices?\s+[^)]*\)[.:]?\s*$/i.test(node.text)&&blocks[index+1]?.type==='paragraph'&&!/^\(Choices?\s+/i.test(blocks[index+1].text)){
+        const cleanLabel=node.text.replace(/[.:]+\s*$/,'').trim();
+        node={...node,text:cleanLabel+' '+blocks[++index].text};
       }
       const choice=node.type==='paragraph'&&String(node.text).match(/^\(Choices?\s+([^)]*)\)\s*([\s\S]*)$/i);
       if(choice){
-        if(!discussion){out.push(`<section class="nk-uworld-choices">${heading?'':'<h3>Understanding the other choices</h3>'}`);discussion=true;heading=true;}
-        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-I])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4><p>${nkScientificMarkup(choice[2])}</p></article>`);
+        if(!discussion){
+          emitTrailing();
+          out.push(`<section class="nk-uworld-choices">${heading?'':'<h3>Understanding the other choices</h3>'}`);
+          discussion=true;heading=true;
+        }
+        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-I])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4><p>${nkUworldLineMarkup(nkUworldCleanProse(choice[2]))}</p></article>`);
       }else{
         if(discussion){out.push('</section>');discussion=false;}
         out.push(node.type==='table'?nkUworldTable(node):node.type==='figure'?nkUworldFigureMarkup(node,q):nkUworldParagraph(node.text));
       }
     }
-    if(discussion)out.push('</section>');return out.join('');
+    if(discussion)out.push('</section>');
+    emitTrailing();
+    return out.join('');
   }
   function nkUworldOptionPercentage(q,o,revealed=true){
     const values=q.uworldDocument?(q.uworldDocument.statistics?.selection_percent||{}):Object.fromEntries((q.uworldSource?.options||[]).map(item=>[item.label,item.selection_percent]));
@@ -114,7 +185,7 @@
     const doc=q.uworldDocument;
     if(!doc)return '<div class="nk-uworld-reading"><p class="nk-uworld-source-note">The source explanation is not available yet.</p></div>';
     const objective=doc.educational_objective;
-    return `<div class="nk-uworld-reading">${nkUworldNodes(doc.explanation,q)}${objective?`<section class="nk-uworld-objective"><h3>Educational objective</h3><p>${nkScientificMarkup(objective)}</p></section>`:'<p class="nk-uworld-source-note">The educational objective is unavailable or clipped in the supplied source.</p>'}<details class="nk-uworld-original"><summary>Source details</summary><p class="nk-uworld-source-note">Source PDF · pages ${esc(doc.reviewed_pages.join(', '))}</p>${doc.issues?.length?`<p class="nk-uworld-source-note">${nkScientificMarkup(doc.issues.join(' '))}</p>`:''}</details></div>`;
+    return `<div class="nk-uworld-reading">${nkUworldNodes(doc.explanation,q,{proseFirst:true})}${objective?`<section class="nk-uworld-objective"><h3>Educational objective</h3><p>${nkScientificMarkup(objective)}</p></section>`:'<p class="nk-uworld-source-note">The educational objective is unavailable or clipped in the supplied source.</p>'}<details class="nk-uworld-original"><summary>Source details</summary><p class="nk-uworld-source-note">Source PDF · pages ${esc(doc.reviewed_pages.join(', '))}</p>${doc.issues?.length?`<p class="nk-uworld-source-note">${nkScientificMarkup(doc.issues.join(' '))}</p>`:''}</details></div>`;
   }
   const nkUworldOriginalStem=nkQuestionStemMarkup;
   nkQuestionStemMarkup=function(q){

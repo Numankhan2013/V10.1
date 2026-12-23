@@ -7816,9 +7816,6 @@ html.nk-uw-active .nk-uw-body {
   min-width: 0;
   background: var(--nk-uw-canvas);
 }
-@media (min-width: 1024px) {
-  html.nk-uw-active.nk-uw-labs-on .nk-uw-body { margin-right: 340px; }
-}
 html.nk-uw-active body #app .nk-uw-body > .question-shell {
   margin: 0 !important;
   padding: 0 !important;
@@ -8155,21 +8152,55 @@ html.nk-uw-active body #app .nk-uworld-objective p {
   color: var(--nk-uw-fg) !important;
 }
 
-/* 2-column gallery for consecutive explanation figures. */
+/* Semantic bullet lists & post-prose Exhibits section inside UWorld explanations. */
+html.nk-uw-active body #app .nk-uworld-reading .nk-uworld-list {
+  margin: 6px 0 14px;
+  padding-left: 20px;
+  display: grid;
+  gap: 5px;
+  font-size: var(--nk-uw-font-size, 16px) !important;
+  line-height: 1.58 !important;
+  color: var(--nk-uw-fg) !important;
+  max-width: 72ch;
+}
+html.nk-uw-active body #app .nk-uworld-reading .nk-uworld-list li::marker {
+  color: var(--nk-uw-accent);
+}
+html.nk-uw-active body #app .nk-uworld-exhibits {
+  margin: 18px 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nk-uw-border);
+}
+html.nk-uw-active body #app .nk-uworld-exhibits > h3 {
+  margin: 0 0 10px;
+  font: 700 12px/1.2 var(--nkg-font-sans, system-ui, sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nk-uw-accent);
+}
+
+/* Responsive multi-figure gallery: photos 2-up, wide tables/ECGs & odd trailers full width. */
 html.nk-uw-active .nk-uw-fig-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin: 16px 0;
+  margin: 12px 0 16px;
+  align-items: start;
 }
 @media (max-width: 560px) {
   html.nk-uw-active .nk-uw-fig-grid { grid-template-columns: minmax(0, 1fr); }
 }
 html.nk-uw-active .nk-uw-fig-grid .nk-uworld-figure { margin: 0 !important; }
+html.nk-uw-active .nk-uw-fig-grid .nk-uworld-figure.is-wide { grid-column: 1 / -1; }
 html.nk-uw-active .nk-uw-fig-grid .nk-uworld-figure > button img {
-  max-height: 280px;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
   object-fit: contain;
   background: #ffffff;
+}
+html.nk-uw-active .nk-uw-fig-grid .nk-uworld-figure.is-wide > button img {
+  max-height: none;
 }
 html.nk-uw-active .nk-uw-fig-count {
   position: absolute;
@@ -8186,25 +8217,7 @@ html.nk-uw-active .nk-uw-fig-count {
   pointer-events: none;
 }
 
-/* Docked right-side tabbed Lab Values panel (persists across Next/Previous). */
-html.nk-uw-active .nk-uw-drawer {
-  position: fixed;
-  right: 0;
-  top: var(--nk-uw-top-h);
-  bottom: var(--nk-uw-foot-h);
-  width: min(340px, 100vw);
-  z-index: 32;
-  background: var(--nk-uw-canvas);
-  color: var(--nk-uw-fg);
-  border-left: 1px solid var(--nk-uw-border-strong);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: -8px 0 24px rgba(10, 20, 35, 0.14);
-}
-@media (min-width: 1024px) {
-  html.nk-uw-active .nk-uw-drawer { box-shadow: none; }
-}
+/* Safe Calculator overlay. */
 html.nk-uw-active .nk-uw-calc {
   position: fixed;
   right: 16px;
@@ -8243,86 +8256,6 @@ html.nk-uw-active .nk-uw-drawer-close {
   cursor: pointer;
 }
 html.nk-uw-active .nk-uw-drawer-close:hover { background: rgba(255, 255, 255, 0.26); }
-html.nk-uw-active .nk-uw-drawer-search {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--nk-uw-border);
-  background: var(--nk-uw-subtle);
-}
-html.nk-uw-active .nk-uw-drawer-search input {
-  width: 100%;
-  box-sizing: border-box;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 4px;
-  border: 1px solid var(--nk-uw-border-strong);
-  background: var(--nk-uw-canvas);
-  color: var(--nk-uw-fg);
-  font-size: 13px;
-}
-html.nk-uw-active .nk-uw-lab-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 2px;
-  padding: 6px 8px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--nk-uw-border);
-  background: var(--nk-uw-subtle);
-  scrollbar-width: none;
-}
-html.nk-uw-active .nk-uw-lab-tabs button {
-  flex: 0 0 auto;
-  height: 26px;
-  padding: 0 7px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--nk-uw-fg-2);
-  font: 600 11.5px/1 var(--nkg-font-sans, system-ui, sans-serif);
-  cursor: pointer;
-  white-space: nowrap;
-}
-html.nk-uw-active .nk-uw-lab-tabs button:hover {
-  background: var(--nk-uw-accent-soft);
-  color: var(--nk-uw-accent);
-}
-html.nk-uw-active .nk-uw-lab-tabs button.is-on {
-  background: var(--nk-uw-bar);
-  color: #ffffff;
-}
-html.nk-uw-active .nk-uw-drawer-body {
-  flex: 1 1 auto;
-  padding: 10px 12px 18px;
-  overflow-y: auto;
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
-html.nk-uw-active .nk-uw-lab-group h4 {
-  margin: 0 0 6px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--nk-uw-border);
-  font: 700 11px/1.2 var(--nkg-font-sans, system-ui, sans-serif);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--nk-uw-accent);
-}
-html.nk-uw-active .nk-uw-lab-group table { width: 100%; border-collapse: collapse; font-size: 12px; }
-html.nk-uw-active .nk-uw-lab-group tr:nth-child(even) td { background: var(--nk-uw-subtle); }
-html.nk-uw-active .nk-uw-lab-group td {
-  padding: 5px 6px;
-  border-bottom: 1px solid var(--nk-uw-border);
-  color: var(--nk-uw-fg);
-  vertical-align: top;
-}
-html.nk-uw-active .nk-uw-lab-group td:last-child {
-  text-align: right;
-  font-family: var(--nkg-font-mono, ui-monospace, monospace);
-  font-size: 11.5px;
-  color: var(--nk-uw-fg-2);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-html.nk-uw-active .nk-uw-lab-empty { margin: 12px 0; font-size: 13px; color: var(--nk-uw-fg-3); }
 html.nk-uw-active .nk-uw-calc-disp {
   margin: 10px 10px 8px;
   padding: 10px 12px;

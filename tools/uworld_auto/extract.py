@@ -543,7 +543,7 @@ def extract_question(views_all, pdf_sha):
         'id': 'UWORLD_' + str(qid), 'reviewed_pages': pages,
         'question': ' '.join(stem), 'options': [{k: o[k] for k in ('letter', 'text', 'selection_percent')} for o in options],
         'correct_label': correct, 'question_blocks': [node(m) for m in q_media],
-        'explanation': [node(m) for m in e_media] + [{'type': 'paragraph', 'text': p} for p in prose],
+        'explanation': [{'type': 'paragraph', 'text': p} for p in prose] + [node(m) for m in e_media],
         'educational_objective': objective,
         'statistics': {'answered_correctly_percent': answered_pct,
                        'selection_percent': {o['letter']: o['selection_percent'] for o in options}},
