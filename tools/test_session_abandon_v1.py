@@ -183,6 +183,34 @@ scenario('Entries are cleaned and capped; repeated abandon of the same id keeps 
   assert.strictEqual(nkAbClean({sessionId:"x'><script>",abandonedAt:1}),null);assert.strictEqual(nkAbClean({sessionId:'ok'}),null,'no time, no entry');
   assert.strictEqual(nkAbAddEntry(nkAbClean({sessionId:'x9',abandonedAt:5})),false,'an older copy does not replace');
 });
+scenario('B1: abandoning after answering a pre-flagged question restores prior attempt, card, and flag; manual unflag clears tracking',()=>{
+  reset();practice('s0',['q1'],0);ans('q1',2,1000);finish(2000);
+  const a0=nkFsrsActiveAttempts('q1').map(a=>a.id);assert.strictEqual(a0.length,1);
+  const card0=JSON.stringify(state.reviews.q1);
+  practice('s1',['q1'],3000);nkToggleNotStudied('q1','s1');finish(4000);
+  assert.strictEqual(state.notStudied.q1?.on,true);
+  practice('s2',['q1'],5000);ans('q1',1,5500);
+  assert(state.attempts.q1.some(a=>a.isUndo&&a.reason==='not-studied'),'answering pre-flagged emits not-studied undo');
+  abandon(6000);
+  assert.strictEqual(state.notStudied.q1?.on,true,'B1: prior flag restored');
+  assert.deepStrictEqual(nkFsrsActiveAttempts('q1').map(a=>a.id),a0,'B1: prior attempt a0 must survive abandon');
+  const stripMig=c=>{const x=JSON.parse(JSON.stringify(c));delete x.migratedAt;return x;};
+  assert.deepStrictEqual(stripMig(state.reviews.q1),stripMig(JSON.parse(card0)),'B1: prior card must be restored');
+  // Manual unflag after answering clears s.abandonFlags so abandon keeps it unflagged.
+  practice('s3',['q1'],7000);ans('q1',1,7500);nkToggleNotStudied('q1','s3');
+  if(state.notStudied?.q1?.on)nkToggleNotStudied('q1','s3');
+  assert(!state.activeSession.abandonFlags?.q1,'B1: manual unflag must delete abandonFlags entry');
+  abandon(8000);
+  assert(state.notStudied?.q1?.on!==true,'B1: abandoned manual unflag stays unflagged');
+});
+scenario('B2 & B7: Systematic Review topic stays practice and nkAbCloseSheet clears nkAbPending without DOM modal',()=>{
+  assert.strictEqual(nkAbSessionKind({mode:'practice',context:'normal',originRoute:'topics',title:'Systematic Review, Meta-Analysis, and Evidence-Based Studies'}),'practice');
+  assert.strictEqual(nkAbSessionKind({mode:'practice',context:'normal',originRoute:'fsrs',title:'Review'}),'review');
+  reset();practice('s_b7',['q1'],1000);
+  nkAbPending={requestId:'r1',sessionId:'s_b7',native:true};
+  nkAbCloseSheet();
+  assert.strictEqual(nkAbPending,null,'B7: nkAbCloseSheet must clear nkAbPending even without DOM dialog');
+});
 console.log('SESSION_ABANDON_SCENARIOS_OK '+results.length);
 results.forEach(name=>console.log('  ok · '+name));
 '''

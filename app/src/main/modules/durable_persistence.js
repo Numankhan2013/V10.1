@@ -18,8 +18,9 @@
   function nkCheckpointMembership(ids){let h=2166136261;for(const char of (ids||[]).map(String).join('\u001f')){h^=char.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
   function nkNormalPracticeSession(s){
     if(!s||s.mode!=='practice'||s.studyModuleId)return false;
-    const origin=[s.originRoute,s.context,s.title].filter(Boolean).join(' ').toLowerCase();
-    return !/(fsrs|spaced|review|wrong|bookmark)/.test(origin);
+    const origin=[s.originRoute,s.context].filter(Boolean).join(' ').toLowerCase();
+    const title=String(s.title||'').trim().toLowerCase();
+    return !/(fsrs|spaced|review|wrong|bookmark)/.test(origin)&&!/^(fsrs review|due review|today['’]s review|review schedule|quick revision\b|bookmarked questions|wrong questions)/.test(title);
   }
   // Due-review learning rounds (review_learning_queue.js): the queue of cards waiting
   // for another round and each question's earlier rounds. Optional, keyed by

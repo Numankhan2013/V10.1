@@ -50,8 +50,9 @@
     if(s?.mode==='exam')return 'test';
     if(s?.studyModuleId)return 'module';
     if(typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s))return 'revision';
-    const origin=[s?.originRoute,s?.context,s?.title].filter(Boolean).join(' ').toLowerCase();
-    return /(fsrs|spaced|review)/.test(origin)?'review':'practice';
+    const origin=[s?.originRoute,s?.context].filter(Boolean).join(' ').toLowerCase();
+    const title=String(s?.title||'').trim().toLowerCase();
+    return /(fsrs|spaced|review)/.test(origin)||/^(fsrs review|due review|today['’]s review|review schedule|quick revision\b)/.test(title)?'review':'practice';
   }
   function nkAbSessionIds(s){return [...new Set([...(s?.sessionQuestionIds||[]),...(s?.questionIds||[])].map(String))];}
   function nkAbCanAbandon(s){
@@ -90,26 +91,64 @@
 
   // Not-studied flags (not_studied_flags.js): a flag from elsewhere clears when its
   // question is answered. If this session is abandoned that answer never happened,
-  // so the flag is put back. Unflagging by hand stays the learner's choice.
+  // so the flag and any prior-attempt undo events it emitted are put back.
+  // Unflagging by hand stays the learner's choice.
   let nkAbManualFlag=false;
   if(typeof nkToggleNotStudied==='function'&&typeof nkNsClearEarlier==='function'){
     const nkAbOriginalToggle=nkToggleNotStudied,nkAbOriginalClearEarlier=nkNsClearEarlier;
-    nkToggleNotStudied=function(){nkAbManualFlag=true;try{return nkAbOriginalToggle.apply(this,arguments);}finally{nkAbManualFlag=false;}};
+    nkToggleNotStudied=function(questionId){
+      nkAbManualFlag=true;
+      try{
+        const out=nkAbOriginalToggle.apply(this,arguments);
+        const s=state.activeSession,id=String(questionId||'');
+        const unflagged=typeof nkNsIsFlagged==='function'?!nkNsIsFlagged(id):state.notStudied?.[id]?.on!==true;
+        if(out!==false&&id&&s?.abandonFlags&&unflagged)delete s.abandonFlags[id];
+        return out;
+      }finally{nkAbManualFlag=false;}
+    };
     nkNsClearEarlier=function(qid){
       const s=state.activeSession,id=String(qid),prior=state.notStudied?.[id];
-      if(!nkAbManualFlag&&s&&['practice','exam'].includes(s.mode)&&prior?.on===true){
+      const track=Boolean(!nkAbManualFlag&&s&&['practice','exam'].includes(s.mode)&&prior?.on===true);
+      const beforeIds=track?new Set((Array.isArray(state.attempts?.[id])?state.attempts[id]:[]).map(a=>String(a?.id||''))):null;
+      const priorFlag=track?JSON.parse(JSON.stringify(prior)):null;
+      const priorHeld=track&&state.notStudiedHeld&&Object.prototype.hasOwnProperty.call(state.notStudiedHeld,id)?JSON.parse(JSON.stringify(state.notStudiedHeld[id])):null;
+      const priorReview=track&&state.reviews&&Object.prototype.hasOwnProperty.call(state.reviews,id)?JSON.parse(JSON.stringify(state.reviews[id])):undefined;
+      const cleared=nkAbOriginalClearEarlier.apply(this,arguments);
+      if(track&&cleared===true){
+        const list=Array.isArray(state.attempts?.[id])?state.attempts[id]:[];
+        const added=list.filter(a=>a?.isUndo&&a.reason==='not-studied'&&!beforeIds.has(String(a.id||'')));
+        added.forEach(a=>{if(!a.sessionId)a.sessionId=String(s.id);});
         s.abandonFlags=s.abandonFlags&&typeof s.abandonFlags==='object'?s.abandonFlags:{};
-        if(!s.abandonFlags[id])s.abandonFlags[id]=JSON.parse(JSON.stringify(prior));
+        if(!s.abandonFlags[id])s.abandonFlags[id]={flag:priorFlag,undoIds:added.map(a=>String(a.id)),...(priorHeld?{held:priorHeld}:{}),...(priorReview!==undefined?{review:priorReview}:{})};
       }
-      return nkAbOriginalClearEarlier.apply(this,arguments);
+      return cleared;
     };
   }
   function nkAbRestoreFlags(s){
     let changed=false;
-    Object.entries(s?.abandonFlags||{}).forEach(([id,prior])=>{
-      const now=state.notStudied?.[id];if(now?.on===true||!prior||prior.on!==true)return;
+    Object.entries(s?.abandonFlags||{}).forEach(([id,raw])=>{
+      const flag=raw?.flag||raw,undoIds=Array.isArray(raw?.undoIds)?new Set(raw.undoIds.map(String)):null;
+      const now=state.notStudied?.[id];if(now?.on===true||!flag||flag.on!==true)return;
+      let replayed=false;
+      if(undoIds?.size&&Array.isArray(state.attempts?.[id])){
+        const prev=state.attempts[id],next=prev.filter(a=>!undoIds.has(String(a?.id||'')));
+        if(next.length!==prev.length){state.attempts[id]=next;replayed=true;}
+      }
+      if(raw?.held&&String(raw.held.session||'')!==String(s.id)){
+        state.notStudiedHeld=state.notStudiedHeld||{};
+        if(!Object.prototype.hasOwnProperty.call(state.notStudiedHeld,id))state.notStudiedHeld[id]=JSON.parse(JSON.stringify(raw.held));
+      }
       const stamp=Math.max(Date.now(),Number(now?.updatedAt||state.notStudiedCleared?.[id]||0)+1);
-      state.notStudied=state.notStudied||{};state.notStudied[id]={...prior,updatedAt:stamp};if(state.notStudiedCleared)delete state.notStudiedCleared[id];changed=true;
+      state.notStudied=state.notStudied||{};state.notStudied[id]={...flag,updatedAt:stamp};if(state.notStudiedCleared)delete state.notStudiedCleared[id];
+      if(replayed||raw?.held){
+        if(typeof nkFsrsReplay==='function')nkFsrsReplay(id,false);
+        const cur=state.reviews?.[id];
+        if(raw?.review&&Number(raw.review.legacyDueOverride||0)>0&&(!cur||!cur.legacyDueOverride)){
+          state.reviews=state.reviews||{};
+          state.reviews[id]={...(cur||{}),legacyDueOverride:raw.review.legacyDueOverride,due:raw.review.due,nextReviewAt:raw.review.nextReviewAt};
+        }
+      }
+      changed=true;
     });
     return changed;
   }
@@ -242,6 +281,7 @@
     return true;
   }
   function nkAbCloseSheet(restoreFocus=false){
+    nkAbPending=null;
     const root=typeof document!=='undefined'?document.getElementById?.('nk-abandon-confirm'):null;if(!root)return;
     root.remove();
     if(restoreFocus&&nkAbReturnFocus&&document.contains?.(nkAbReturnFocus))try{nkAbReturnFocus.focus({preventScroll:true});}catch(_){}

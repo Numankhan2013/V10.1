@@ -38,9 +38,12 @@
     let shown={correct:0,wrong:0,skipped:0};
     (box.querySelectorAll?.('.nk-session-review-q')||[]).forEach((cell,i)=>{
       const id=s.questionIds[i];if(id==null)return;
-      const last=(state.attempts?.[id]||[]).at(-1);
+      const active=typeof nkFsrsActiveAttempts==='function'?nkFsrsActiveAttempts(String(id)):(state.attempts?.[id]||[]).filter(a=>a&&!a.isUndo&&!a.isRatingRevision);
+      const mine=s.id?active.filter(a=>String(a.sessionId||'')===String(s.id)).at(-1):null;
+      const q=typeof nkPracticeResumeQuestion==='function'?nkPracticeResumeQuestion(id):(typeof BY_ID!=='undefined'?BY_ID?.[String(id)]:null);
+      const ok=s.pendingRating?.[id]?true:(q&&q.correctOption!=null?Number(q.correctOption)===Number(s.answers?.[id]):(mine&&typeof mine.correct==='boolean'?mine.correct:null));
       // A correct answer waits for its recall rating (pendingRating) before it is an attempt.
-      const outcome=s.answers?.[id]&&s.submitted?.[id]&&s.pendingRating?.[id]?'correct':s.answers?.[id]&&s.submitted?.[id]&&last?(last.correct?'correct':'wrong'):(!s.answers?.[id]&&i!==s.index&&Number(s.questionTimes?.[id]||0)>0?'skipped':'');
+      const outcome=s.answers?.[id]&&s.submitted?.[id]&&ok!==null?(ok?'correct':'wrong'):(!s.answers?.[id]&&i!==s.index&&Number(s.questionTimes?.[id]||0)>0?'skipped':'');
       if(!outcome)return;
       shown[outcome]++;cell.classList.add('is-'+outcome);
       cell.setAttribute('aria-label',`Question ${i+1} ${outcome}`);

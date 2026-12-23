@@ -486,6 +486,14 @@ scenario('fix 10: unflag rebuilds a card whose cache was missing instead of dele
   flag('q1',1200);assert(state.reviews.q1,'the card is rebuilt from the answers');
   const strip=r=>{const x=JSON.parse(JSON.stringify(r));delete x.migratedAt;return sortObj(x);};same(strip(state.reviews.q1),strip(base.m.reviews.q1),'the same card the answers build');
 });
+scenario('D16: nkNsDecorateGrid honors data-q-index when a missing BY_ID slot shifts cell order',()=>{
+  const classes=new Set(),attrs={};
+  const cell={classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},getAttribute:k=>k==='data-q-index'?'2':(attrs[k]||null),setAttribute:(k,v)=>{attrs[k]=v;},querySelector:()=>null,insertAdjacentHTML:()=>{}};
+  const root={querySelectorAll:()=>[cell]};
+  const count=nkNsDecorateGrid(root,'.cell',{questionIds:['q0','missing','q2']},id=>id==='q2');
+  assert.strictEqual(count,1,'D16: must decorate cell mapped to q2 via data-q-index');
+  assert(classes.has('is-ns')&&attrs['aria-label'].startsWith('Question 3, not studied'),'D16: aria-label must match original index');
+});
 console.log('NOT_STUDIED_SCENARIOS_OK '+results.length);
 results.forEach(name=>console.log('  ok · '+name));
 '''

@@ -1,6 +1,6 @@
   /* NK_CONTINUE_PRACTICE_RESUME_V1_START */
   function nkPracticeCloseOverlays(){
-    const close=()=>{document.getElementById('nk-session-review')?.remove();document.getElementById('qb-question-navigator')?.remove();};
+    const close=()=>{document.getElementById('nk-session-review')?.remove();document.getElementById('qb-question-navigator')?.remove();if(typeof nkAbCloseSheet==='function')nkAbCloseSheet();};
     if(typeof nkAfterQuestionCommit==='function')nkAfterQuestionCommit(close);else close();
   }
   function nkPracticeResumeQuestion(id){
@@ -9,8 +9,9 @@
   function nkPracticeTerminal(s){return ['submitted','completed','discarded'].includes(String(s?.lifecycle||''));}
   function nkPracticeResumeEligible(s){
     if(!s||nkPracticeTerminal(s)||s.mode!=='practice'||s.studyModuleId)return false;
-    const origin=[s.originRoute,s.context,s.title].filter(Boolean).join(' ').toLowerCase();
-    return !/(fsrs|spaced|review|wrong|bookmark)/.test(origin);
+    const origin=[s.originRoute,s.context].filter(Boolean).join(' ').toLowerCase();
+    const title=String(s.title||'').trim().toLowerCase();
+    return !/(fsrs|spaced|review|wrong|bookmark)/.test(origin)&&!/^(fsrs review|due review|today['’]s review|review schedule|quick revision\b|bookmarked questions|wrong questions)/.test(title);
   }
   function nkPracticeSessionIds(s){
     const ids=Array.isArray(s?.sessionQuestionIds)&&s.sessionQuestionIds.length?s.sessionQuestionIds:s?.questionIds;
@@ -49,7 +50,7 @@
       if(typeof nkStorageError==='function')nkStorageError(`Practice ${checkpoint.sessionId} cannot resume because ${missing.length||ids.length} saved question ID${(missing.length||ids.length)===1?' is':'s are'} unavailable`);
       return null;
     }
-    const savedOrigin=String(checkpoint.context?.originRoute||''),originRoute=['notes','question-search','dashboard','study-library'].includes(savedOrigin)?savedOrigin:'topics';
+    const savedOrigin=String(checkpoint.context?.originRoute||''),originRoute=['notes','question-search','dashboard','study-library','fsrs-insights'].includes(savedOrigin)?savedOrigin:'topics';
     const position=checkpoint.position||{},mapped=ids.indexOf(String(position.currentQuestionId||'')),index=mapped>=0?mapped:Math.max(0,Math.min(ids.length-1,Number(position.index)||0));
     return {id:String(checkpoint.sessionId),mode:'practice',title:String(checkpoint.context?.title||'Practice'),questionIds:[...ids],sessionQuestionIds:[...ids],index,
       answers:{...(checkpoint.answers||{})},submitted:{...(checkpoint.submitted||{})},startedAt:Number(checkpoint.startedAt||Date.now()),lastTick:Number(checkpoint.lastTick||Date.now()),
@@ -308,7 +309,7 @@
     if(choice==='resume'){navigate('exam');return true;}if(choice!=='abandon')return false;
     const before=typeof nkStateClone==='function'?nkStateClone(state):JSON.parse(JSON.stringify(state));if(state.activeSession?.mode==='exam')state.activeSession=null;
     if(saveState()===false){state=before;return false;}
-    if(pending?.studyModuleId)return startStudyModule(pending.studyModuleId);
+    if(pending?.studyModuleId)return pending.restart&&typeof restartStudyModule==='function'?restartStudyModule(pending.studyModuleId):startStudyModule(pending.studyModuleId);
     return pending?nkStartSessionReliably(pending.questionIds,pending.mode,pending.title,pending.context,true):navigate('dashboard');
   }
   const nkPracticeOriginalStartSession=startSession;
@@ -350,7 +351,7 @@
       const unattempted=Math.max(0,s.questionIds.length-attempted);if(typeof nkMarkSkippedFromSession==='function')nkMarkSkippedFromSession(s);
       const raw=now-Number(s.startedAt||now),totalTimeMs=strict?s.questionIds.reduce((total,id)=>total+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,(typeof nkExamTotalSeconds==='function'?nkExamTotalSeconds(s):Math.max(1,(s.questionIds||[]).length)*60)*1000);
       const testId=`exam_${String(s.id)}`;let test=(state.tests||[]).find(item=>String(item.id)===testId);
-      if(!test){test={id:testId,title:s.title,questionIds:[...s.questionIds],answers:{...(s.answers||{})},questionTimes:qt,markedForReview:{...(s.markedForReview||{})},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:now,autoSubmitted:Boolean(auto),timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof s.context==='string'&&s.context.startsWith('cbt-retake:'))test.retakeOf=s.context.slice('cbt-retake:'.length);state.tests.push(test);state.tests=state.tests.slice(-100);}
+      if(!test){test={id:testId,sessionId:String(s.id),title:s.title,questionIds:[...s.questionIds],answers:{...(s.answers||{})},questionTimes:qt,markedForReview:{...(s.markedForReview||{})},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:now,autoSubmitted:Boolean(auto),timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof s.context==='string'&&s.context.startsWith('cbt-retake:'))test.retakeOf=s.context.slice('cbt-retake:'.length);state.tests.push(test);state.tests=state.tests.slice(-100);}
       // Stamp the outcome on a scheduled-mock booking too (the page's own submitExam did; this owner had lost it).
       if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);
       s.lifecycle='submitted';s.submittedAt=now;state.activeSession=null;
@@ -400,7 +401,7 @@
       Object.entries(answers).forEach(([id,selected])=>{if(!selected)return;attempted++;const q=nkPracticeResumeQuestion(id);if(q&&Number(q.correctOption)===Number(selected))correct++;else incorrect++;});
       const testId=`practice_${String(s.id)}`,complete=allIds.length>0&&allIds.every(id=>Boolean(s.submitted?.[id]));
       let test=(state.tests||[]).find(item=>String(item.id)===testId);
-      if(!test){test={id:testId,title:s.title,kind:'practice',questionIds:[...allIds],answers,questionTimes:qt,correct,incorrect,unattempted:Math.max(0,allIds.length-attempted),total:allIds.length,attempted,totalTimeMs:Object.values(qt).reduce((sum,value)=>sum+Number(value||0),0),createdAt:now,autoSubmitted:false};state.tests.push(test);state.tests=state.tests.slice(-100);}
+      if(!test){test={id:testId,sessionId:String(s.id),originRoute:s.originRoute||'topics',title:s.title,kind:'practice',questionIds:[...allIds],answers,questionTimes:qt,correct,incorrect,unattempted:Math.max(0,allIds.length-attempted),total:allIds.length,attempted,totalTimeMs:Object.values(qt).reduce((sum,value)=>sum+Number(value||0),0),createdAt:now,autoSubmitted:false};state.tests.push(test);state.tests=state.tests.slice(-100);}
       if(identity)test.practiceContext={subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...allIds],completed:complete};
       const correctionOf=nkPracticeCorrectionParent(s);if(correctionOf)test.correctionOf=correctionOf;
       // Submit attempted (practice_submit_attempted.js): the set was cut at the last answer.
@@ -431,13 +432,17 @@
       let routeId=String(route.id||'');try{routeId=decodeURIComponent(routeId);}catch(_){}
       if(route.page!=='review-test'||String(live.sourceTestId)!==routeId){state.activeSession=null;changed=true;}
     }
+    if(state.activeSession&&['practice','exam'].includes(state.activeSession.mode)&&(!state.activeSession.lifecycle||state.activeSession.lifecycle==='active')){
+      if(state.activeSession.mode==='exam'&&state.activeSession.timerMode==='per-question'&&!state.activeSession.strictQuestionStartedAt)state.activeSession.strictQuestionStartedAt=state.activeSession.questionEnteredAt||state.activeSession.startedAt;
+      state.activeSession.questionEnteredAt=Date.now();
+    }
     if(state.activeSession?.mode==='exam'){
       if(nkTimedSessionExpired(state.activeSession))setTimeout(()=>{if(state.activeSession?.timerMode==='per-question')nkExpireTopicQuestion();else submitExam(true);},0);
       else{route={page:'exam',id:null};try{history.replaceState(null,'','#exam');}catch(_){}}
     }
     if(typeof nkStorageBootNotice!=='undefined'&&nkStorageBootNotice)setTimeout(()=>nkStorageError(nkStorageBootNotice),0);
     if(first){
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();}});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();}else if(document.visibilityState==='visible'){const active=state?.activeSession,s=typeof route==='undefined'||route?.page===active?.mode?active:null;if(s&&['practice','exam'].includes(s.mode)&&s.lifecycle!=='paused'&&s.lifecycle!=='suspended'){if(s.mode==='exam'&&s.timerMode==='per-question'&&!s.strictQuestionStartedAt)s.strictQuestionStartedAt=s.questionEnteredAt||s.startedAt;s.questionEnteredAt=Date.now();}}});
       window.addEventListener('pagehide',()=>{if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();});
     }
     nkPracticeCheckpoints(true).forEach(saved=>{if(!state.activeSession&&saved.lifecycle==='active'){nkPracticeStoreCheckpoint({...saved,lifecycle:'paused',updatedAt:Date.now()});changed=true;}});

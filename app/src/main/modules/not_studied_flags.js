@@ -214,7 +214,8 @@
   submitPractice=function(){
     const s=state.activeSession,id=String(s?.questionIds?.[s?.index]??'');
     const live=Boolean(s?.mode==='practice'&&id&&!s.submitted?.[id]&&s.answers?.[id]);
-    const prior=live&&nkNsPredates(s,id)?{flag:nkNsClone(nkNsEntry(id)),attempts:Array.isArray(state.attempts?.[id])?nkNsClone(state.attempts[id]):undefined,held:Object.prototype.hasOwnProperty.call(nkNsHeldMap(),id)?nkNsClone(nkNsHeldMap()[id]):undefined,review:nkNsClone(state.reviews?.[id])}:null;
+    const priorAbandon=live&&s.abandonFlags?{has:Object.prototype.hasOwnProperty.call(s.abandonFlags,id),value:nkNsClone(s.abandonFlags[id])}:null;
+    const prior=live&&nkNsPredates(s,id)?{flag:nkNsClone(nkNsEntry(id)),attempts:Array.isArray(state.attempts?.[id])?nkNsClone(state.attempts[id]):undefined,held:Object.prototype.hasOwnProperty.call(nkNsHeldMap(),id)?nkNsClone(nkNsHeldMap()[id]):undefined,review:nkNsClone(state.reviews?.[id]),abandon:priorAbandon}:null;
     const cleared=Boolean(prior&&nkNsClearEarlier(id,true));
     const result=nkNsOriginalSubmitPractice.apply(this,arguments);
     const after=state.activeSession;
@@ -223,9 +224,13 @@
       if(prior.attempts===undefined){if(state.attempts)delete state.attempts[id];}else state.attempts[id]=prior.attempts;
       if(prior.held===undefined)delete nkNsHeldMap()[id];else nkNsHeldMap()[id]=prior.held;
       nkNsSetReview(id,prior.review);
+      if(after&&String(after.id)===String(s.id)){
+        if(prior.abandon?.has){after.abandonFlags=after.abandonFlags||{};after.abandonFlags[id]=prior.abandon.value;}
+        else if(after.abandonFlags)delete after.abandonFlags[id];
+      }
       return result;
     }
-    if(cleared){saveState();nkNsPatchButton(id);}
+    if(cleared){saveState();if(typeof nkAfterQuestionCommit==='function')nkAfterQuestionCommit(()=>nkNsPatchButton(id));else nkNsPatchButton(id);}
     return result;
   };
   // Timed-test answers are provisional until submit, so choosing an option never
@@ -409,9 +414,10 @@
   function nkNsDecorateGrid(root,selector,s,flagged){
     if(!root||!s)return 0;let count=0;const isFlagged=flagged||(id=>nkNsIsFlagged(id));
     root.querySelectorAll(selector).forEach((cell,i)=>{
-      const id=s.questionIds?.[i];if(id==null||!isFlagged(String(id)))return;count++;
+      const raw=cell.getAttribute?.('data-q-index'),parsed=raw!=null&&raw!==''?Number(raw):NaN,idx=Number.isInteger(parsed)&&parsed>=0?parsed:i;
+      const id=s.questionIds?.[idx];if(id==null||!isFlagged(String(id)))return;count++;
       NK_NS_OUTCOME_CLASSES.forEach(name=>cell.classList.remove(name));
-      cell.classList.add('is-ns');cell.setAttribute('aria-label',`Question ${i+1}, not studied${cell.classList.contains('active')?', current':''}`);
+      cell.classList.add('is-ns');cell.setAttribute('aria-label',`Question ${idx+1}, not studied${cell.classList.contains('active')?', current':''}`);
       const small=cell.querySelector('small');if(small)small.textContent='Not studied';
       if(!cell.querySelector('.nk-ns-icon'))cell.insertAdjacentHTML('beforeend',`<span class="nk-ns-corner">${nkNsIcon(10)}</span>`);
     });
