@@ -138,7 +138,7 @@ Any change touching Home, Practice, session persistence, sync, question navigati
 - The user explicitly authorized the audited UWorld/app release; production is live after full verification. Future unrelated promotions still require authorization.
 - (2026-12-23) `app.css:3457` Geist figure-span rule (`font-size:0; width:32px`) overrides `.nk-uw-fig-count` (`app.css:8205`), hiding `1/13` inside a blank grey pill on `feature/uworld-workspace-ui`; 142 UWorld Qs still have 6+ explanation figures (needs LFS PDF page audit). Optional WebKit install hung 3× in CI until `timeout-minutes: 5` (`27e1795e`, not yet on `perf/ci-speedup`).
 ## Current priorities / Next step
-1. Multi-agent debugging sweep across app modules from `feature/mistake-ladder-review` baseline (`0f4a0867`, preview-only, no production promotion).
+1. **Wave A (`fix/debug-wave-a-sync-storage`, ACTIVE HERE):** fixing High/Med-High A1–A6 (`cross_device_sync.js`, `nk-store.js`) per `.project-memory/DEBUG_AUDIT_2026-12-23.md`; Waves B/C/D remain OPEN for parallel agents (zero overlap). Product baseline `0f4a0867` stays frozen on `feature/mistake-ladder-review` (no production promotion).
 2. Optional Mistake ladder polish: align `Recurring` across `#fsrs` & `#fsrs-insights`, decide graduated items in `Repeatedly missed`, `Guess?` in `Retry accuracy`, hidden `dailyCap`, DST bucketing, UWorld label, and nuances 1–4.
 3. Lane B (`feature/uworld-workspace-ui`): `.nk-uw-fig-count` CSS fix + LFS PDF audit for 6+ figure Qs; Lane C (`perf/ci-speedup`): cherry-pick `27e1795e` if kept separate.
 4. Earlier backlogs remain intact (23 Marrow source gates, 2 archival image gaps, 422 PrepLadder visual audit entries, Biostatistics review).
