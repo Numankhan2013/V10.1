@@ -75,7 +75,7 @@ def main():
                 page.screenshot(path=str(output / f'topic-controls-{width}.png'))
 
                 page.evaluate("QB.nav('fsrs')")
-                empty = page.get_by_role('button', name='No reviews due', exact=False)
+                empty = page.get_by_role('button', name='Nothing due today', exact=False)
                 expect(empty).to_be_disabled()
                 page.screenshot(path=str(output / f'fsrs-empty-{width}.png'))
 
