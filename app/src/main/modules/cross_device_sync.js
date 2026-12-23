@@ -140,10 +140,12 @@
     // device's ID, or per-device conflict resolution and tombstones are
     // attributed to the wrong device.
     const localDeviceId=(nkSyncMeta&&nkSyncMeta.deviceId)||nextMeta.deviceId;
+    const prevMetaRev=Math.max(0,Number(nkSyncMeta?.metaRevision||0));
     state=nextState;if(typeof nkStateChanged==='function')nkStateChanged();
     if(nkDurablePersist(state,'account switch')===false)throw new Error('Account progress could not be saved on this device.');
     nkSyncMeta=nextMeta;
     nkSyncMeta.deviceId=localDeviceId;
+    nkSyncMeta.metaRevision=Math.max(prevMetaRev,Math.max(0,Number(nextMeta.metaRevision||0)));
     if(!nkSaveSyncMeta())throw new Error('Account sync history could not be saved on this device.');
     applySubject(SUBJECT_BY_NAME[snapshot.activeSubject]?snapshot.activeSubject:'Biochemistry');
     localStorage.removeItem(NK_PRE_CLOUD_BACKUP);
@@ -243,9 +245,10 @@
       const nextAuth={uid:String(data.localId),email:String(data.email||email),idToken:String(data.idToken),refreshToken:String(data.refreshToken),expiresAt:Date.now()+Number(data.expiresIn||3600)*1000};
       let switched=false;
       try{
+        if(window.NKStore?.ready)await window.NKStore.ready;
         switched=nkSwitchLocalAccount(nextAuth.uid);
         nkAuth=nextAuth;nkSaveAuth();
-        if(switched)localStorage.removeItem(NK_ACCOUNT_SWITCH_PENDING_KEY);
+        if(switched){if(window.NKStore?.flush)await window.NKStore.flush();localStorage.removeItem(NK_ACCOUNT_SWITCH_PENDING_KEY);}
       }catch(error){
         nkAuth=null;try{nkSaveAuth();}catch(_){}
         if(switched||localStorage.getItem(NK_ACCOUNT_SWITCH_PENDING_KEY))try{nkRecoverAccountSwitch();}catch(recovery){nkAccountRecoveryError=String(recovery.message||recovery);}
@@ -310,7 +313,8 @@
     const latest=state.normalPracticeCheckpoint||checkpoints.slice().sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0))[0];
     if(latest)nkQueueEnvelope(nkEnvelope('practiceSessions','normal',latest,Number(latest.updatedAt||Date.now()),false));
     const special=state.activeSession&&!(typeof nkNormalPracticeSession==='function'&&nkNormalPracticeSession(state.activeSession))?state.activeSession:null;
-    if(special||!nkSyncMeta.needsInitialPull)nkQueueEnvelope(nkEnvelope('sessions','active',special,nkEntityTimestamp(special,Date.now()),!special));
+    if(special){nkSyncMeta.known.activeSession=true;nkQueueEnvelope(nkEnvelope('sessions','active',special,nkEntityTimestamp(special,Date.now()),false));}
+    else if(!nkSyncMeta.needsInitialPull&&nkSyncMeta.known.activeSession){nkSyncMeta.known.activeSession=false;nkQueueEnvelope(nkEnvelope('sessions','active',null,Date.now(),true));}
     const fsrsReviewEligible=state.fsrsReviewEligible&&Object.keys(state.fsrsReviewEligible).length?state.fsrsReviewEligible:null;
     const fsrsPreferencesAt=state.fsrsPreferencesAt&&Object.keys(state.fsrsPreferencesAt).length?state.fsrsPreferencesAt:null;
     const preferencesPayload={activeSubject,studyStartedAt:state.studyStartedAt||null,fsrsPreferences:state.fsrsPreferences||null,...(fsrsPreferencesAt?{fsrsPreferencesAt}:{}),...(fsrsReviewEligible?{fsrsReviewEligible}:{})};
@@ -458,11 +462,19 @@
     state.fsrsReviewEligible=merged;
   }
   function nkMergeFsrsPreferences(incoming,at){
-    if(!incoming||typeof incoming!=='object')return;
+    if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return;
     const base={...(state.fsrsPreferences||{})};
-    if(!at||typeof at!=='object'){state.fsrsPreferences={...base,...incoming};return;}
+    const remoteStamps=at&&typeof at==='object'&&!Array.isArray(at)?at:{};
     const stamps={...(state.fsrsPreferencesAt||{})};
-    ['desiredRetention','dailyCap','maximumInterval','learningInSession','advanceAfterRating','reviewMode','ladderStep1Days','ladderStep2Days'].forEach(field=>{if(!(field in incoming))return;const remoteAt=Number(at[field]||0),localAt=Number(stamps[field]||0);if(remoteAt>=localAt){base[field]=incoming[field];if(remoteAt>0)stamps[field]=remoteAt;}});
+    const bounds={desiredRetention:[.80,.97],dailyCap:[20,300],maximumInterval:[30,3650],ladderStep1Days:[3,14],ladderStep2Days:[14,60]};
+    const enums={learningInSession:['end','off','due'],reviewMode:['ladder','fsrs']};
+    const valid=(field,v)=>{
+      if(field in bounds){const n=Number(v);return v!==''&&v!=null&&typeof v!=='boolean'&&Number.isFinite(n)&&n>=bounds[field][0]&&n<=bounds[field][1];}
+      if(field in enums)return enums[field].includes(String(v));
+      if(field==='advanceAfterRating')return typeof v==='boolean'||v==='1'||v==='0'||v===1||v===0;
+      return false;
+    };
+    ['desiredRetention','dailyCap','maximumInterval','learningInSession','advanceAfterRating','reviewMode','ladderStep1Days','ladderStep2Days'].forEach(field=>{if(!(field in incoming)||!valid(field,incoming[field]))return;const remoteAt=Number(remoteStamps[field]||0),localAt=Number(stamps[field]||0);if(remoteAt>=localAt){base[field]=incoming[field];if(remoteAt>0)stamps[field]=remoteAt;}});
     state.fsrsPreferences=base;state.fsrsPreferencesAt=stamps;
   }
   function nkSyncPracticeCheckpoint(value){
@@ -510,8 +522,10 @@
     state.normalPracticeCheckpoints=checkpoints;state.normalPracticeCheckpoint=typeof nkLatestPracticeCheckpoint==='function'?nkLatestPracticeCheckpoint(checkpoints):merged;
     if(state.activeSession&&typeof nkNormalPracticeSession==='function'&&nkNormalPracticeSession(state.activeSession)&&String(state.activeSession.id)===String(merged.sessionId)){
       if(nkSyncTerminalLifecycle(merged.lifecycle))state.activeSession=null;
-      else state.activeSession={...state.activeSession,questionIds:[...ids],sessionQuestionIds:[...ids],answers:{...answers},submitted:{...submitted},questionTimes:{...questionTimes},pendingRating:{...pendingFsrsRatings},index:Math.max(0,Math.min(ids.length-1,Number(merged.position?.index)||0)),lifecycle:merged.lifecycle,learningQueue:JSON.parse(JSON.stringify(learning.learningQueue||{})),roundHistory:JSON.parse(JSON.stringify(learning.roundHistory||{}))};
-      if(learning.roundPass)state.activeSession.roundPass=JSON.parse(JSON.stringify(learning.roundPass));else delete state.activeSession.roundPass;
+      else{
+        state.activeSession={...state.activeSession,questionIds:[...ids],sessionQuestionIds:[...ids],answers:{...answers},submitted:{...submitted},questionTimes:{...questionTimes},pendingRating:{...pendingFsrsRatings},index:Math.max(0,Math.min(ids.length-1,Number(merged.position?.index)||0)),lifecycle:merged.lifecycle,learningQueue:JSON.parse(JSON.stringify(learning.learningQueue||{})),roundHistory:JSON.parse(JSON.stringify(learning.roundHistory||{}))};
+        if(learning.roundPass)state.activeSession.roundPass=JSON.parse(JSON.stringify(learning.roundPass));else delete state.activeSession.roundPass;
+      }
     }
     delete state.normalPracticeConflict;return merged;
   }
@@ -533,13 +547,19 @@
     if(typeof value==='object')return Object.entries(value).every(([k,v])=>nkSyncIdsSafe(v,k,depth+1));
     return true;
   }
+  function nkTrimSyncedList(list,stampOf){
+    if(!Array.isArray(list)||list.length<=100)return Array.isArray(list)?list:[];
+    return [...list].sort((a,b)=>(stampOf(a)-stampOf(b))||String(a?.id||'').localeCompare(String(b?.id||''))).slice(-100);
+  }
   function nkApplyCloudEnvelope(remote){
-    // Highlights merge item by item across every device's copy (question_highlights.js), like attempts.
-    const winner=['attempts','practiceSessions','highlights','notStudied','scheduledMocks'].includes(remote.kind)?remote:nkChooseWinner(remote);
+    // Highlights, preferences, and modules merge across devices so concurrent edits survive.
+    const perDevice=['preferences','modules','attempts','practiceSessions','highlights','notStudied','scheduledMocks'].includes(remote.kind);
+    const winner=perDevice?remote:nkChooseWinner(remote);
     if(!nkWinnerMatches(winner,remote))return false;
     const active=winner.payload!==undefined?winner:remote;
     const payload=active.deleted?null:nkJson(active.payload,null),id=active.entityId;
     if(NK_SYNC_UNSAFE.test(String(id??''))||!nkSyncIdsSafe(payload)){console.warn('Skipped unsafe synced record',active.kind);return false;}
+    const isLatest=['preferences','modules'].includes(active.kind)?nkWinnerMatches(nkChooseWinner(active),active):true;
     if(active.kind==='attempts'&&payload?.attempt?.id){
       const qid=String(payload.qid),attempt=payload.attempt;
       if(attempt.isRatingRevision&&(!attempt.ratingOf||![2,3,4].includes(Number(attempt.rating))))return false;
@@ -560,26 +580,29 @@
       state.questionNotes[id]=prior?{...prior,blocks,blocksAt:Number(active.updatedAt)}:{text,updatedAt:Number(active.updatedAt),deleted:Boolean(payload.deleted),blocks,blocksAt:Number(active.updatedAt)};
     }
     else if(active.kind==='noteVoice'&&payload&&typeof nkNoteApplyVoice==='function'){state.questionNotes=state.questionNotes||{};nkNoteApplyVoice(id,payload,Number(active.updatedAt));}
-    else if(active.kind==='tests'&&payload&&typeof payload==='object'){const test=typeof nkSafeTest==='function'?nkSafeTest(payload):payload;const index=(state.tests||[]).findIndex(x=>String(x.id)===id);if(index<0)state.tests.push(test);else state.tests[index]=test;state.tests=state.tests.slice(-100);}
+    else if(active.kind==='tests'&&payload&&typeof payload==='object'){const test=typeof nkSafeTest==='function'?nkSafeTest(payload):payload;const index=(state.tests||[]).findIndex(x=>String(x.id)===id);if(index<0)state.tests.push(test);else state.tests[index]=test;}
     else if(active.kind==='savedMocks'){
       const list=Array.isArray(state.savedMocks)?state.savedMocks:[],index=list.findIndex(x=>String(x.id)===id);
       if(active.deleted){if(index>=0)list.splice(index,1);}
       else if(payload&&payload.id&&Array.isArray(payload.questionIds)&&payload.questionIds.length){const mock={...payload,name:String(payload.name||'Timed CBT').slice(0,80),questionIds:payload.questionIds.map(String)};if(index<0)list.push(mock);else list[index]=mock;}
-      state.savedMocks=list.slice(-100);
+      state.savedMocks=list;
     }
     else if(active.kind==='modules'){
       const list=Array.isArray(state.studyModules)?state.studyModules:[],index=list.findIndex(x=>String(x.id)===id),local=index>=0?list[index]:null;
-      if(active.deleted){if(index>=0)list.splice(index,1);}
+      if(active.deleted){if(isLatest&&index>=0)list.splice(index,1);}
       else if(payload){
-        let merged=payload;
+        let merged=null;
         if(local&&String(local.syncEpoch||'')===String(payload.syncEpoch||'')){
           const submitted={...(local.submitted||{}),...(payload.submitted||{})},answers={...(local.answers||{}),...(payload.answers||{})},questionTimes={...(local.questionTimes||{})};
           Object.entries(payload.questionTimes||{}).forEach(([qid,time])=>questionTimes[qid]=Math.max(Number(questionTimes[qid]||0),Number(time||0)));
           const completedQuestionIds=[...new Set([...(local.completedQuestionIds||[]),...(payload.completedQuestionIds||[]),...Object.keys(submitted).filter(qid=>submitted[qid])])];
-          merged={...payload,submitted,answers,questionTimes,completedQuestionIds,isCompleted:Boolean(local.isCompleted||payload.isCompleted),completedAt:Math.max(Number(local.completedAt||0),Number(payload.completedAt||0))||null};
+          const base=nkEntityTimestamp(payload)>=nkEntityTimestamp(local)?payload:local;
+          merged={...base,submitted,answers,questionTimes,completedQuestionIds,isCompleted:Boolean(local.isCompleted||payload.isCompleted),completedAt:Math.max(Number(local.completedAt||0),Number(payload.completedAt||0))||null};
+        }else if(isLatest){
+          merged=payload;
         }
-        if(index<0)list.push(merged);else list[index]=merged;
-      }state.studyModules=list.slice(-100);
+        if(merged){if(index<0)list.push(merged);else list[index]=merged;}
+      }state.studyModules=list;
     }
     else if(active.kind==='practiceSessions'&&payload)nkMergePracticeCheckpoint(payload);
     else if(active.kind==='highlights'&&payload&&Array.isArray(payload.items)&&typeof nkHlMergeItems==='function'){
@@ -593,13 +616,13 @@
     else if(active.kind==='sessions'){
       const legacy=nkCheckpointFromLegacyCloudSession(payload,active.updatedAt);
       if(legacy)nkMergePracticeCheckpoint(legacy);
-      else if(active.deleted){if(state.activeSession&&!((typeof nkNormalPracticeSession==='function')&&nkNormalPracticeSession(state.activeSession)))state.activeSession=null;}
-      else if(nkSyncSessionShapeOk(payload))state.activeSession={...payload,id:String(payload.id),questionIds:payload.questionIds.map(String),index:Math.max(0,Math.min(payload.questionIds.length-1,Number(payload.index)||0))};
+      else if(active.deleted){nkSyncMeta.known.activeSession=false;if(state.activeSession&&!((typeof nkNormalPracticeSession==='function')&&nkNormalPracticeSession(state.activeSession)))state.activeSession=null;}
+      else if(nkSyncSessionShapeOk(payload)){nkSyncMeta.known.activeSession=true;state.activeSession={...payload,id:String(payload.id),questionIds:payload.questionIds.map(String),index:Math.max(0,Math.min(payload.questionIds.length-1,Number(payload.index)||0))};}
     }
-    else if(active.kind==='preferences'&&payload){if(payload.activeSubject&&payload.activeSubject!==activeSubject&&typeof SUBJECT_BY_NAME!=='undefined'&&SUBJECT_BY_NAME[payload.activeSubject])applySubject(payload.activeSubject);if(payload.studyStartedAt)state.studyStartedAt=state.studyStartedAt?Math.min(Number(state.studyStartedAt),Number(payload.studyStartedAt)):Number(payload.studyStartedAt);nkMergeFsrsPreferences(payload.fsrsPreferences,payload.fsrsPreferencesAt);nkMergeFsrsReviewEligible(payload.fsrsReviewEligible,active.updatedAt);}
+    else if(active.kind==='preferences'&&payload){if(isLatest&&payload.activeSubject&&payload.activeSubject!==activeSubject&&typeof SUBJECT_BY_NAME!=='undefined'&&SUBJECT_BY_NAME[payload.activeSubject])applySubject(payload.activeSubject);if(payload.studyStartedAt)state.studyStartedAt=state.studyStartedAt?Math.min(Number(state.studyStartedAt),Number(payload.studyStartedAt)):Number(payload.studyStartedAt);nkMergeFsrsPreferences(payload.fsrsPreferences,payload.fsrsPreferencesAt);nkMergeFsrsReviewEligible(payload.fsrsReviewEligible,active.updatedAt);}
     if(typeof nkFsrsPruneCommittedPending==='function')nkFsrsPruneCommittedPending();
     // Received revisions are already synchronized; do not echo them as new edits.
-    nkSyncMeta.localHashes[nkWinnerKey(active)]=nkHash({deleted:active.deleted,payload:active.payload});
+    if(isLatest)nkSyncMeta.localHashes[nkWinnerKey(active)]=nkHash({deleted:active.deleted,payload:active.payload});
     return true;
   }
   async function nkPullCloud(token){
@@ -611,7 +634,12 @@
     };
     for(const kind of NK_SYNC_KINDS){
       const docs=await nkPullKind(kind,token);
-      apply(()=>docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;}));
+      apply(()=>{
+        docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;});
+        if(kind==='tests')state.tests=nkTrimSyncedList(state.tests,x=>Number(x?.createdAt||0));
+        else if(kind==='savedMocks')state.savedMocks=nkTrimSyncedList(state.savedMocks,nkEntityTimestamp);
+        else if(kind==='modules')state.studyModules=nkTrimSyncedList(state.studyModules,nkEntityTimestamp);
+      });
     }
     apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
     nkSyncMeta.known.bookmarks=Object.keys(state.bookmarks||{});

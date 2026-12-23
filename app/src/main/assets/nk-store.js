@@ -272,10 +272,19 @@
         return done(mtx);
       })() : Promise.resolve();
       return migrateDone.then(function () {
-        // Heavy keys written to localStorage before this point are already superseded by IndexedDB.
+        // Heavy keys written to localStorage before this point are already superseded by IndexedDB,
+        // except an in-flight account-switch rollback snapshot written while !ready.
+        var hasPendingSwitch = false;
+        try { hasPendingSwitch = !!local && nativeGet.call(local, 'qbank_account_switch_pending_v1') != null; } catch (_) {}
         if (local) for (var i = local.length - 1; i >= 0; i--) {
           var key = local.key(i);
-          if (HEAVY.test(key) && key !== PRIMARY && key !== SYNC_PRIMARY) try { nativeRemove.call(local, key); } catch (_) {}
+          if (HEAVY.test(key) && key !== PRIMARY && key !== SYNC_PRIMARY) {
+            if (hasPendingSwitch && String(key).indexOf('qbank_account_snapshot_v1_') === 0) {
+              var snapRaw = nativeGet.call(local, key);
+              if (snapRaw != null) { stored[key] = snapRaw; dirty.set(key, snapRaw); }
+            }
+            try { nativeRemove.call(local, key); } catch (_) {}
+          }
         }
         mem.clear();
         Object.keys(stored).forEach(function (key) { mem.set(key, stored[key]); });

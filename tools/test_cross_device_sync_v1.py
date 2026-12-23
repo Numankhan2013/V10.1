@@ -482,6 +482,64 @@ async function testRequests(){
   assert(nkSyncMeta.outbox['bookmarks/same'].updatedAt===960&&nkSyncMeta.localHashes['bookmarks/same']==='h-same','newer pre-hydration entry and hash must beat older IndexedDB entry');
   assert(!nkSyncMeta.outbox['bookmarks/stale'],'stale pre-hydration entry older than a recovered winner must not resurrect');
   assert(JSON.parse(localStorage.getItem(NK_SYNC_META_KEY)).outbox['bookmarks/live'],'merged pre-hydration entry must be persisted immediately');
+  // A1: remote terminal checkpoint must clear activeSession without throwing on roundPass.
+  const prevNormalFn=globalThis.nkNormalPracticeSession;
+  globalThis.nkNormalPracticeSession=s=>Boolean(s&&s.mode==='practice');
+  state.activeSession={id:'term-1',mode:'practice',questionIds:['q1','q2'],sessionQuestionIds:['q1','q2'],answers:{q1:1},submitted:{q1:true},roundPass:{round:2,ids:['q2']},lifecycle:'active'};
+  state.normalPracticeCheckpoints=[{version:1,sessionId:'term-1',sessionQuestionIds:['q1','q2'],answers:{q1:1},submitted:{q1:true},questionTimes:{},pendingFsrsRatings:{},questionUpdates:{},lifecycle:'active',updatedAt:100}];
+  nkMergePracticeCheckpoint({version:1,sessionId:'term-1',sessionQuestionIds:['q1','q2'],answers:{q1:1,q2:1},submitted:{q1:true,q2:true},questionTimes:{},pendingFsrsRatings:{},questionUpdates:{},lifecycle:'submitted',updatedAt:200});
+  assert(state.activeSession===null,'A1: remote terminal checkpoint must clear activeSession cleanly');
+  if(prevNormalFn===undefined)delete globalThis.nkNormalPracticeSession;else globalThis.nkNormalPracticeSession=prevNormalFn;
+  // A2: nkRestoreAccountSnapshot must keep metaRevision strictly monotonic.
+  nkSyncMeta=nkNormalizeSyncMeta({deviceId:'dev-a2',boundUid:'u-a',metaRevision:50,outbox:{},localHashes:{},known:{},winners:{},cursors:{}});
+  nkRestoreAccountSnapshot({uid:'u-b',activeSubject:'Biochemistry',state:defaultState(),syncMeta:{deviceId:'dev-a2',boundUid:'u-b',metaRevision:1,outbox:{},localHashes:{},known:{},winners:{},cursors:{}}});
+  assert(nkSyncMeta.metaRevision>50,'A2: account switch must not reset metaRevision below prior account');
+  // A3: pulling older t1..t100 / m1..m100 ascending must NOT evict newer unsynced local t101 / m101.
+  state.tests=[...Array.from({length:100},(_,i)=>({id:'t'+(i+2),title:'T'+(i+2),createdAt:i+2}))];
+  state.studyModules=[...Array.from({length:100},(_,i)=>({id:'m'+(i+2),syncEpoch:'e1',name:'M'+(i+2),updatedAt:i+2}))];
+  nkSyncMeta=nkNormalizeSyncMeta({deviceId:'dev-a3',boundUid:'u-a',outbox:{},localHashes:{},known:{},winners:{},cursors:{}});
+  const olderTests=Array.from({length:100},(_,i)=>nkEnvelope('tests','t'+(i+1),{id:'t'+(i+1),title:'T'+(i+1),createdAt:i+1},i+1));
+  const olderMods=Array.from({length:100},(_,i)=>nkEnvelope('modules','m'+(i+1),{id:'m'+(i+1),syncEpoch:'e1',name:'M'+(i+1),updatedAt:i+1},i+1));
+  globalThis.fetch=async(url,opts={})=>{
+    if(opts.method==='POST'){const k=JSON.parse(opts.body).structuredQuery.from[0].collectionId;const docs=k==='tests'?olderTests:k==='modules'?olderMods:[];return {ok:true,text:async()=>JSON.stringify(docs.map((e,i)=>({document:nkFirestoreDocument(e,k+i)})))};}
+    return {ok:true,text:async()=>'{}'};
+  };
+  await nkPullCloud('tok');
+  assert(state.tests.length===100&&state.tests.some(t=>t.id==='t101')&&!state.tests.some(t=>t.id==='t1'),'A3: pull trimming must keep newest unsynced test t101');
+  assert(state.studyModules.length===100&&state.studyModules.some(m=>m.id==='m101')&&!state.studyModules.some(m=>m.id==='m1'),'A3: pull trimming must cap modules at 100 and keep newest unsynced m101');
+  // A4: preferences & modules merge commutatively across devices; stale delete does not resurrect/wipe.
+  nkSyncMeta=nkNormalizeSyncMeta({deviceId:'dev-a4',boundUid:'u-a',outbox:{},localHashes:{},known:{},winners:{},cursors:{}});
+  activeSubject='Biochemistry';state.studyStartedAt=null;state.fsrsReviewEligible={};state.fsrsPreferences={};state.fsrsPreferencesAt={};
+  const prefNew=nkEnvelope('preferences','main',{activeSubject:'Anatomy',studyStartedAt:500,fsrsPreferences:{ladderStep1Days:10},fsrsPreferencesAt:{ladderStep1Days:200},fsrsReviewEligible:{q2:{reason:'skipped',at:200}}},200);prefNew.ownerDevice='ipad';
+  const prefOld=nkEnvelope('preferences','main',{activeSubject:'Physiology',studyStartedAt:100,fsrsPreferences:{reviewMode:'fsrs'},fsrsPreferencesAt:{reviewMode:150},fsrsReviewEligible:{q1:{reason:'skipped',at:150}}},100);prefOld.ownerDevice='android';
+  nkApplyCloudEnvelope(prefNew);nkApplyCloudEnvelope(prefOld);
+  assert(activeSubject==='Anatomy','A4: activeSubject must follow winning preferences envelope');
+  assert(state.studyStartedAt===100&&state.fsrsReviewEligible.q1&&state.fsrsReviewEligible.q2&&state.fsrsPreferences.ladderStep1Days===10&&state.fsrsPreferences.reviewMode==='fsrs','A4: older preferences envelope must still merge commutative fields');
+  state.studyModules=[];
+  const modNew=nkEnvelope('modules','m-comm',{id:'m-comm',syncEpoch:'e1',name:'Newer',updatedAt:200,submitted:{q2:true},answers:{q2:1},completedQuestionIds:['q2'],questionTimes:{q2:20}},200);modNew.ownerDevice='ipad';
+  const modOld=nkEnvelope('modules','m-comm',{id:'m-comm',syncEpoch:'e1',name:'Older',updatedAt:100,submitted:{q1:true},answers:{q1:2},completedQuestionIds:['q1'],questionTimes:{q1:10}},100);modOld.ownerDevice='android';
+  nkApplyCloudEnvelope(modNew);nkApplyCloudEnvelope(modOld);
+  const mm=state.studyModules.find(m=>m.id==='m-comm');
+  assert(mm&&mm.name==='Newer'&&mm.submitted.q1&&mm.submitted.q2,'A4: concurrent module progress must merge while keeping newer metadata');
+  const modDel=nkEnvelope('modules','m-del',null,300,true);modDel.ownerDevice='ipad';
+  const modStale=nkEnvelope('modules','m-del',{id:'m-del',syncEpoch:'e1',name:'Ghost'},150,false);modStale.ownerDevice='android';
+  nkApplyCloudEnvelope(modDel);nkApplyCloudEnvelope(modStale);
+  assert(!state.studyModules.some(m=>m.id==='m-del'),'A4: stale module envelope must not resurrect newer delete');
+  // A5: fresh device after initial pull with no known activeSession emits NO sessions/active tombstone.
+  nkAuth={uid:'u-a5'};nkCloudApplying=false;nkCloudResetting=false;state.activeSession=null;
+  nkSyncMeta=nkNormalizeSyncMeta({deviceId:'dev-a5',boundUid:'u-a5',needsInitialPull:false,outbox:{},localHashes:{},known:{},winners:{},cursors:{}});
+  nkCaptureCloudChanges();
+  assert(!nkSyncMeta.outbox['sessions/active'],'A5: fresh device must not emit phantom sessions/active tombstone');
+  state.activeSession={id:'ex-a5',mode:'exam',questionIds:['q1'],startedAt:500};
+  nkCaptureCloudChanges();
+  assert(nkSyncMeta.known.activeSession===true&&!nkSyncMeta.outbox['sessions/active'].deleted,'A5: live exam sets known.activeSession');
+  state.activeSession=null;nkCaptureCloudChanges();
+  assert(nkSyncMeta.outbox['sessions/active']?.deleted===true,'A5: ending a known active exam emits tombstone');
+  // A6: unstamped remote prefs must not clobber positive local stamps; invalid strings rejected.
+  state.fsrsPreferences={desiredRetention:0.95,dailyCap:150,maximumInterval:365,ladderStep1Days:7};
+  state.fsrsPreferencesAt={desiredRetention:500,ladderStep1Days:500};
+  nkApplyCloudEnvelope(nkEnvelope('preferences','main',{activeSubject:null,studyStartedAt:null,fsrsPreferences:{desiredRetention:'bad',dailyCap:200,ladderStep1Days:12}},Date.now()+40000));
+  assert(state.fsrsPreferences.desiredRetention===0.95&&state.fsrsPreferences.ladderStep1Days===7&&state.fsrsPreferences.dailyCap===200,'A6: unstamped remote prefs must keep local stamped fields, reject NaN, and merge unstamped valid fields');
   console.log('CROSS_DEVICE_SYNC_BEHAVIOR_OK');
 }
 // Restoring an account snapshot must not adopt the other device's identity:

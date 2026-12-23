@@ -293,6 +293,28 @@ console.log('PROGRESS_STORE_SYNC_PENDING_IN_DB_OK');
 """
 
 
+# A2: a rollback snapshot written while !ready must survive hydrate() cleanup
+# when qbank_account_switch_pending_v1 is present.
+SWITCH_SNAPSHOT = r"""
+const baseState=JSON.stringify({stateRevision:5,bookmarks:{}});
+const snap=JSON.stringify({uid:'u-from',state:{stateRevision:5},syncMeta:{boundUid:'u-from'},activeSubject:'Anatomy'});
+db.stores.kv.set('qbank_state_v1',baseState);
+localData['qbank_state_v1']=baseState;
+localData['qbank_account_switch_pending_v1']=JSON.stringify({fromUid:'u-from',toUid:'u-to'});
+localData['qbank_account_snapshot_v1_u-from']=snap;
+eval(SOURCE);
+const Store=global.window.NKStore;
+(async()=>{
+await Store.ready;
+await new Promise(r=>setTimeout(r,40));
+assert(localStorage.getItem('qbank_account_snapshot_v1_u-from')===snap,'A2: pending switch snapshot must remain readable after hydrate');
+assert(db.stores.kv.get('qbank_account_snapshot_v1_u-from')===snap,'A2: pending switch snapshot must flush to IndexedDB');
+assert(!Object.hasOwn(localData,'qbank_account_snapshot_v1_u-from'),'A2: localStorage copy is still cleaned once persisted in IndexedDB');
+console.log('PROGRESS_STORE_SWITCH_SNAPSHOT_OK');
+})().catch(error=>{console.error('PROGRESS_STORE_SWITCH_SNAPSHOT_FAIL:',error&&error.message);process.exit(1);});
+"""
+
+
 def main() -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
         handle.write(HARNESS)
@@ -302,7 +324,7 @@ def main() -> None:
     finally:
         script.unlink(missing_ok=True)
     prefix = HARNESS.split("// --- the store's own starting point")[0]
-    for block in (UNMIRRORED, SYNC_META, SYNC_UNMIRRORED, SYNC_PENDING_IN_DB):
+    for block in (UNMIRRORED, SYNC_META, SYNC_UNMIRRORED, SYNC_PENDING_IN_DB, SWITCH_SNAPSHOT):
         with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
             handle.write(prefix + block)
             script = Path(handle.name)
