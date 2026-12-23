@@ -416,6 +416,13 @@ async function testRequests(){
   assert(state.fsrsPreferences.desiredRetention===0.95&&state.fsrsPreferencesAt.desiredRetention===500,'newer local preference edit must survive an older remote snapshot');
   assert(state.fsrsPreferences.dailyCap===200&&state.fsrsPreferencesAt.dailyCap===400,'remote preference edit must merge per field with its stamp');
   assert(state.fsrsPreferences.maximumInterval===365&&state.fsrsPreferencesAt.maximumInterval===undefined,'untouched fields must not gain stamps');
+  // Mistake ladder preferences sync per field with timestamps too.
+  state.fsrsPreferences={...state.fsrsPreferences,reviewMode:'ladder',ladderStep1Days:7,ladderStep2Days:28};
+  state.fsrsPreferencesAt={reviewMode:900,ladderStep1Days:200};
+  nkApplyCloudEnvelope(nkEnvelope('preferences','main',{activeSubject:null,studyStartedAt:null,fsrsPreferences:{reviewMode:'fsrs',ladderStep1Days:5,ladderStep2Days:21},fsrsPreferencesAt:{reviewMode:100,ladderStep1Days:600,ladderStep2Days:700}},Date.now()+25000));
+  assert(state.fsrsPreferences.reviewMode==='ladder'&&state.fsrsPreferencesAt.reviewMode===900,'newer local reviewMode must survive an older remote snapshot');
+  assert(state.fsrsPreferences.ladderStep1Days===5&&state.fsrsPreferencesAt.ladderStep1Days===600,'newer remote ladderStep1Days must merge');
+  assert(state.fsrsPreferences.ladderStep2Days===21&&state.fsrsPreferencesAt.ladderStep2Days===700,'remote ladderStep2Days must merge with its stamp');
   // Legacy payloads without stamps keep the previous whole-block merge.
   state.fsrsPreferences={desiredRetention:0.95,dailyCap:150,maximumInterval:365};state.fsrsPreferencesAt=null;
   nkApplyCloudEnvelope(nkEnvelope('preferences','main',{activeSubject:null,studyStartedAt:null,fsrsPreferences:{desiredRetention:0.9,dailyCap:200,maximumInterval:365}},Date.now()+30000));

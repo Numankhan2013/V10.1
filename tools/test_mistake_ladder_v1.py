@@ -40,7 +40,10 @@ def main() -> None:
     visual_pos = css.index("/* ── nk-visual-refinement-v1 ── */")
     assert ladder_pos < visual_pos, "nk-mistake-ladder-v1 must precede nk-visual-refinement-v1"
     assert ":is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label small {\n  display: block !important;" in css, "Ladder status sublabel must outrank Geist #nkg-root display:none rule"
-    assert "fmtNum(ladder?c.learning:c.learning+c.relearning)" in page, "Avoid double-counting recurring Step 1 cards"
+    assert "background-color: var(--nkg-surface, #ffffff) !important;" in css, "Ladder footer dock must use neutral Geist surface instead of lavender bleed"
+    assert "function nkLadderSchedule(" in core, "30-day ladder schedule helper missing"
+    assert "nkFsrsSelectScheduleDay,nkFsrsScrubSchedule," in page, "Schedule day handlers must be exported on window.QB"
+    assert "<h1>Review schedule</h1>" in page, "Dedicated ladder Review schedule page missing"
     assert "nkReviewDuesLegend()" in revision, "Due reviews legend must be ladder-aware"
     assert "NK_FSRS_V6_START" in page and "nkLadderState" in page
 
@@ -302,6 +305,42 @@ state.activeSession = { id: 's-fsrs', startedAt: T0, mode: 'practice', questionI
 submitPractice();
 bar = practiceActionBar();
 assert.ok(bar.includes('Rate recall') && bar.includes('Hard') && bar.includes('Good') && bar.includes('Easy'));
+
+// 11. 30-day nkLadderSchedule buckets overdue+today, future days, recurring, graduated, subjects, and nextDueAt.
+reset();
+// q00: wrong 10d ago -> overdue, recurring after relapse -> wait: wrong 10d ago + wrong 8d ago -> due today (day 0), recurring=true
+nkFsrsRecordAttempt('q00', 2, 1000, 'practice', 1, T0 - 10 * DAY);
+nkFsrsRecordAttempt('q00', 2, 1000, 'practice', 1, T0 - 8 * DAY);
+// q01: wrong today -> Step 1, due day +7
+nkFsrsRecordAttempt('q01', 2, 1000, 'practice', 1, T0);
+// q10 (Physiology): wrong 5d ago -> Step 1, due day +2
+nkFsrsRecordAttempt('q10', 2, 1000, 'practice', 1, T0 - 5 * DAY);
+// q11 (Physiology): wrong 35d ago, solid 28d ago, solid today -> graduated (cleared)
+nkFsrsRecordAttempt('q11', 2, 1000, 'practice', 1, T0 - 35 * DAY);
+nkFsrsRecordAttempt('q11', 1, 1000, 'fsrs-review', 3, T0 - 28 * DAY);
+nkFsrsRecordAttempt('q11', 1, 1000, 'fsrs-review', 3, T0);
+// q12 (Physiology): wrong 10d ago, solid 2d ago -> Step 2, due day +26
+nkFsrsRecordAttempt('q12', 2, 1000, 'practice', 1, T0 - 10 * DAY);
+nkFsrsRecordAttempt('q12', 1, 1000, 'fsrs-review', 3, T0 - 2 * DAY);
+const sched = nkLadderSchedule({}, 30, T0);
+assert.equal(sched.active, 4);
+assert.equal(sched.graduated, 1);
+assert.equal(sched.due, 1);
+assert.equal(sched.step1, 3);
+assert.equal(sched.step2, 1);
+assert.equal(sched.recurring, 1);
+assert.equal(sched.days[0].total, 1);
+assert.equal(sched.days[0].recurring, 1);
+assert.equal(sched.days[0].subjects.Anatomy, 1);
+assert.equal(sched.days[2].total, 1);
+assert.equal(sched.days[2].subjects.Physiology, 1);
+assert.equal(sched.days[7].total, 1);
+assert.equal(sched.days[7].subjects.Anatomy, 1);
+assert.equal(sched.days[26].step2, 1);
+assert.equal(sched.nextDueAt, T0 + 2 * DAY);
+const anatOnly = nkLadderSchedule({ subject: 'Anatomy' }, 30, T0);
+assert.equal(anatOnly.active, 2);
+assert.equal(anatOnly.graduated, 0);
 
 console.log('MISTAKE_LADDER_V1_OK');
 '''

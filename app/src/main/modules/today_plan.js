@@ -45,16 +45,17 @@
     };
   }
   function nkTodayPlanData(){
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const desk=nkRevisionDeskData({}),{reviewed,mistakes,fresh,answered}=nkTodayCounts(),goal=nkTodayGoal(),carried=nkTodayCarried();
     const dueCards=desk.dueCards.filter(carried.due),open=desk.wrong.filter(carried.wrong);
     const dueLeft=dueCards.length,missed=open.length,unseen=desk.unseen.length;
-    const later={due:desk.dueCards.length-dueLeft,wrong:desk.wrong.length-missed};
+    const later={due:desk.dueCards.length-dueLeft,wrong:ladder?0:desk.wrong.length-missed};
     const mistakesLeft=Math.min(missed,Math.max(0,NK_TODAY_MISTAKES-mistakes)),newLeft=Math.min(unseen,Math.max(0,goal-fresh));
     const steps=[
       {kind:'due',title:'Review',done:reviewed,left:dueLeft,total:reviewed+dueLeft,icon:'clock',
         empty:desk.due.length&&!later.due?'Daily review limit reached':'Nothing due',note:n=>`${fmtNum(n)} due`},
-      {kind:'wrong',title:'Fix mistakes',done:mistakes,left:mistakesLeft,total:mistakes+mistakesLeft,icon:'refresh',
-        empty:missed?'Today’s 20 are done':'No open mistakes',note:n=>`${fmtNum(n)} of ${fmtNum(missed)} open`},
+      ...(ladder?[]:[{kind:'wrong',title:'Fix mistakes',done:mistakes,left:mistakesLeft,total:mistakes+mistakesLeft,icon:'refresh',
+        empty:missed?'Today’s 20 are done':'No open mistakes',note:n=>`${fmtNum(n)} of ${fmtNum(missed)} open`}]),
       {kind:'unseen',title:'New questions',done:fresh,left:newLeft,total:Math.max(fresh,Math.min(goal,fresh+unseen)),icon:'book',goal,
         empty:unseen?'Goal met':'Every question seen',note:()=>`${fmtNum(fresh)} of ${fmtNum(goal)} today`}
     ];

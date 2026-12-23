@@ -178,11 +178,9 @@ def main():
                 page.evaluate("window.QB.nav('dashboard')")
                 expect(page.locator('.nk-today-step.is-new')).to_contain_text('3 of 50 today')
                 expect(page.locator('.nk-today .nk-home-focus-card')).to_contain_text('In progress')
-                # Today's own mistakes wait in Revision; they never reopen today's plan.
-                wrong_today = page.evaluate("(()=>{const st=window.QB.getState(),t0=new Date().setHours(0,0,0,0);return Object.values(st.attempts||{}).filter(l=>l.length&&l.every(a=>a.at>=t0)&&l.at(-1).correct===false).length})()")
-                if wrong_today:
-                    expect(page.locator('.nk-today-later')).to_contain_text('wait in Revision')
-                    assert 'Fix mistakes' not in (page.locator('.nk-today-step.is-next').inner_text() if page.locator('.nk-today-step.is-next').count() else '')
+                # Default Mistake ladder hides Fix mistakes on Home; cooldown misses stay in Revision.
+                assert 'Fix mistakes' not in page.locator('.nk-today').inner_text()
+                expect(page.locator('.nk-today-later')).to_have_count(0)
                 # Crossing the goal says so once.
                 page.evaluate("window.QB.nkLearnSetGoal(4)")
                 page.evaluate("window.QB.nkTodayGo('unseen',true)")

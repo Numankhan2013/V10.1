@@ -26,7 +26,7 @@ def main():
                 page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
                 page.goto(origin,wait_until='domcontentloaded');page.wait_for_function('window.QB?.getState')
                 page.evaluate('''()=>{const s=window.QB.getState();s.attempts['1-1']=[{id:'clarity-miss',selected:1,correct:false,at:Date.now(),source:'practice'}];s.bookmarks['1-2']=true;window.QB.saveState();}''')
-                for route,title in [('quick-revision','Revision'),('analytics','Insights'),('tests','Timed tests'),('more','More'),('fsrs','FSRS Review'),('fsrs-settings','Review settings'),('study-library','My Subjects'),('question-search','Find a question'),('notes','My notes'),('dashboard',None)]:
+                for route,title in [('quick-revision','Revision'),('analytics','Insights'),('tests','Timed tests'),('more','More'),('fsrs','Review schedule'),('fsrs-settings','Review settings'),('study-library','My Subjects'),('question-search','Find a question'),('notes','My notes'),('dashboard',None)]:
                     page.evaluate('(r)=>window.QB.nav(r)',route)
                     if title:expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible()
                     page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")

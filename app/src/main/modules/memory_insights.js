@@ -69,16 +69,37 @@
   function nkMemoryGroups(){const seen=new Set();nkAllStudyQuestions().forEach(q=>{if(nkFsrsEligibility(q))seen.add(nkLearningSubjectGroup(q));});return [...seen].sort((a,b)=>(a==='UWorld')-(b==='UWorld')||a.localeCompare(b));}
   function nkMemoryMedian(list){if(!list.length)return null;const s=[...list].sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
   function nkMemoryData(group=nkMemoryGroup,now=Date.now()){
-    const prefs=nkFsrsPreferences(),engine=nkFsrsEngine(prefs),since=now-NK_FOCUS_WINDOW_DAYS*NK_MEMORY_DAY,today=+nkLearningDay(now);
-    const stages=Object.fromEntries(NK_MEMORY_STAGES.map(s=>[s[0],0])),buckets=NK_MEMORY_BUCKETS.map(()=>0),forecast=Array(30).fill(0),bySubject=new Map();
-    const comeback={recovered:0,again:0,pending:0,days:[]},hardest=[];let cards=0,due=0,recall=0,recallN=0,tests=0,passed=0;
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
+    const prefs=nkFsrsPreferences(),engine=ladder?null:nkFsrsEngine(prefs),since=now-NK_FOCUS_WINDOW_DAYS*NK_MEMORY_DAY,today=+nkLearningDay(now);
+    const stages=ladder?{cleared:0,step2:0,step1:0,recurring:0}:Object.fromEntries(NK_MEMORY_STAGES.map(s=>[s[0],0]));
+    const buckets=NK_MEMORY_BUCKETS.map(()=>0),forecast=Array(30).fill(0),bySubject=new Map();
+    const comeback={recovered:0,again:0,pending:0,days:[]},hardest=[];let cards=0,cleared=0,due=0,recall=0,recallN=0,tests=0,passed=0;
     nkAllStudyQuestions().forEach(q=>{
+      const id=String(q.id),subject=nkLearningSubjectGroup(q);if(group&&subject!==group)return;
+      if(ladder){
+        if(typeof nkFsrsAnswerable==='function'&&!nkFsrsAnswerable(q))return;
+        if(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(id))return;
+        const st=nkLadderState(id,now);
+        if(!st.enrolled)return;
+        if(st.graduated){cleared++;stages.cleared++;}
+        else{
+          cards++;
+          if(st.step===1)stages.step2++;else if(st.recurring)stages.recurring++;else stages.step1++;
+          const isDue=Boolean(st.isDue),at=Number(st.due||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
+          if(isDue)due++;if(day>=0&&day<30)forecast[day]++;
+        }
+        const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'),stamp=a=>Number(a.reviewedAt||a.at||0);
+        for(let i=1;i<history.length;i++){const t=stamp(history[i]);if(t<since||t>now||t-stamp(history[i-1])<NK_MEMORY_DAY/2)continue;tests++;let row=bySubject.get(subject);if(!row)bySubject.set(subject,row={subject,tests:0,passed:0});row.tests++;if(history[i].correct){passed++;row.passed++;}}
+        const miss=history.findIndex(a=>a.correct===false);
+        if(miss>=0){const later=history.slice(miss+1),back=later.find(a=>a.correct);if(history.at(-1).correct)comeback.recovered++;else if(later.length)comeback.again++;else comeback.pending++;if(back)comeback.days.push((stamp(back)-stamp(history[miss]))/NK_MEMORY_DAY);}
+        if(st.misses>=2)hardest.push({q,lapses:st.misses,difficulty:st.recurring?1:0,due:Number(st.due||0)});
+        return;
+      }
       if(!nkFsrsEligibility(q))return;
-      const subject=nkLearningSubjectGroup(q);if(group&&subject!==group)return;
-      const id=String(q.id),r=state.reviews?.[id],v2=r?.schemaVersion===2;cards++;
+      const r=state.reviews?.[id],v2=r?.schemaVersion===2;cards++;
       const st=!v2?'new':Number(r.state)===1?'learning':Number(r.state)===3?'relearning':Number(r.state)===2?(Number(r.stability)>=NK_MEMORY_MATURE_DAYS?'mature':'young'):'new';stages[st]++;
       // Today holds everything due now, overdue included; unscheduled cards stay out.
-      const isDue=typeof nkReviewIsDueFor==='function'?nkReviewIsDueFor(q,now):nkFsrsIsDue(r,now),at=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder'&&typeof nkLadderState==='function'?Number(nkLadderState(id,now).due||0):Number(r?.due||r?.nextReviewAt||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
+      const isDue=typeof nkReviewIsDueFor==='function'?nkReviewIsDueFor(q,now):nkFsrsIsDue(r,now),at=Number(r?.due||r?.nextReviewAt||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
       if(isDue)due++;if(day>=0&&day<30)forecast[day]++;
       if(v2&&(st==='young'||st==='mature'||st==='relearning')&&r.lastReview){const p=Number(nkFsrsRetrievability(r,now,engine));if(Number.isFinite(p)){recall+=p;recallN++;buckets[NK_MEMORY_BUCKETS.findIndex(b=>p>=b[1]&&p<b[2])]++;}}
       const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'),stamp=a=>Number(a.reviewedAt||a.at||0);
@@ -90,7 +111,7 @@
     });
     hardest.sort((a,b)=>b.lapses-a.lapses||b.difficulty-a.difficulty||String(a.q.id).localeCompare(String(b.q.id)));
     const retried=comeback.recovered+comeback.again;
-    return {group,prefs,cards,due,stages,buckets,forecast,today,
+    return {ladder,group,prefs,cards,cleared,due,stages,buckets,forecast,today,
       retention:tests?passed/tests*100:null,tests,target:prefs.desiredRetention*100,
       subjects:[...bySubject.values()].map(r=>({...r,retention:r.passed/r.tests*100})).sort((a,b)=>b.tests-a.tests||a.subject.localeCompare(b.subject)),
       recall:recallN?recall/recallN*100:null,recallN,comeback:{...comeback,retried,rate:retried?comeback.recovered/retried*100:null,median:nkMemoryMedian(comeback.days)},hardest:hardest.slice(0,5),hardestTotal:hardest.length};
@@ -100,6 +121,12 @@
   function nkMemoryStack(parts,label){const total=parts.reduce((s,p)=>s+p.n,0);return `<div class="nk-mi-stack" role="img" aria-label="${esc(label)}">${total?parts.filter(p=>p.n).map(p=>`<i class="${p.cls}" style="flex-grow:${p.n}"></i>`).join(''):'<i class="nk-mi-is-new" style="flex-grow:1"></i>'}</div>`;}
   function nkMemoryLegend(parts){const total=parts.reduce((s,p)=>s+p.n,0);return `<ul class="nk-mi-legend">${parts.map(p=>`<li><i class="${p.cls}"></i><span><strong>${esc(p.label)}</strong>${p.note?`<small>${esc(p.note)}</small>`:''}</span><b>${fmtNum(p.n)}</b><small>${total?Math.round(p.n/total*100):0}%</small></li>`).join('')}</ul>`;}
   function nkMemoryRetention(d){
+    if(d.ladder){
+      if(d.retention===null)return nkMemoryCard('Retry accuracy',`Last ${NK_FOCUS_WINDOW_DAYS} days`,'<p class="nk-mi-empty">Retry a missed or guessed question after cooldown to track how often it sticks.</p>');
+      const meter=(pct,color='')=>`<div class="nk-mi-meter"${color?` style="--subj:${color}"`:''}><i style="width:${Math.max(2,pct)}%"></i></div>`;
+      const rows=!d.group&&d.subjects.length>1?`<ul class="nk-mi-subjects">${d.subjects.map(s=>`<li style="--subj:${nkLearningSubjectColor(s.subject)}"><span><i></i><strong>${esc(s.subject)}</strong></span><b>${nkLearningPct(s.retention)}</b>${meter(s.retention,nkLearningSubjectColor(s.subject))}<small>${fmtNum(s.tests)} retr${s.tests===1?'y':'ies'}</small></li>`).join('')}</ul>`:'';
+      return nkMemoryCard('Retry accuracy',`Last ${NK_FOCUS_WINDOW_DAYS} days`,`<div class="nk-mi-hero"><b>${nkLearningPct(d.retention)}</b><span><strong>passed on retries</strong><small>${fmtNum(d.tests)} retries 12+ hours after prior attempt</small></span></div>${meter(d.retention)}${rows}`);
+    }
     if(d.retention===null)return nkMemoryCard('Retention',`Last ${NK_FOCUS_WINDOW_DAYS} days`,'<p class="nk-mi-empty">Come back to a question a day or more after answering it to measure what you retain.</p>');
     const gap=d.retention-d.target,verdict=Math.abs(gap)<1?'On your target':(r=>`${r} point${r==='1'?'':'s'} ${gap>0?'above':'below'} your target`)(Math.abs(gap).toFixed(0));
     const meter=(pct,color='')=>`<div class="nk-mi-meter"${color?` style="--subj:${color}"`:''}><i style="width:${Math.max(2,pct)}%"></i><span style="left:${d.target}%" title="Target ${Math.round(d.target)}%"></span></div>`;
@@ -114,12 +141,19 @@
     return nkMemoryCard('Comeback rate',`${fmtNum(total)} missed`,`${head}${nkMemoryStack(parts,parts.map(p=>`${p.label}: ${p.n}`).join(', '))}${nkMemoryLegend(parts)}`);
   }
   function nkMemoryStages(d){
+    if(d.ladder){
+      const total=d.cards+d.cleared,s=d.stages;
+      const parts=[{n:s.cleared,label:'Cleared',note:'Passed both checks',cls:'nk-mi-is-cleared'},{n:s.step2,label:'Step 2',note:`Final check (${d.prefs.ladderStep2Days}d)`,cls:'nk-mi-is-step2'},{n:s.step1,label:'Step 1',note:`First retry (${d.prefs.ladderStep1Days}d)`,cls:'nk-mi-is-step1'},{n:s.recurring,label:'Recurring',note:'Missed or guessed 2+',cls:'nk-mi-is-recurring'}];
+      const line=s.recurring?`${fmtNum(s.recurring)} recurring question${s.recurring===1?' sorts':'s sort'} first when ready.`:total&&s.cleared/total>=.5?'Over half your reviewed questions have cleared both checks.':'Solid retries move questions from Step 1 to Step 2 and off the ladder.';
+      return nkMemoryCard('Ladder balance',`${fmtNum(total)} tracked`,`${nkMemoryStack(parts,parts.map(p=>`${p.label}: ${p.n}`).join(', '))}<p class="nk-mi-line">${line}</p>${nkMemoryLegend(parts)}`);
+    }
     const parts=NK_MEMORY_STAGES.map(([key,label,note,cls])=>({n:d.stages[key],label,note,cls})).filter(p=>p.n||p.label!=='Not yet answered');
     const share=k=>d.cards?d.stages[k]/d.cards:0;
     const line=share('relearning')>=.15?`${fmtNum(d.stages.relearning)} cards are relearning after a lapse; they return sooner until they hold.`:share('mature')>=.5?'Over half your cards are mature: stable for three weeks or more.':d.stages.young+d.stages.learning>d.stages.mature?'Most cards are still settling. Steady reviews move them to mature (21+ days).':'Your cards are spread across every stage.';
     return nkMemoryCard('Stage balance',`${fmtNum(d.cards)} cards`,`${nkMemoryStack(parts,parts.map(p=>`${p.label}: ${p.n}`).join(', '))}<p class="nk-mi-line">${line}</p>${nkMemoryLegend(parts)}`);
   }
   function nkMemoryStrength(d){
+    if(d.ladder)return '';
     if(!d.recallN)return nkMemoryCard('Memory strength','Right now','<p class="nk-mi-empty">Strength appears once cards have been reviewed.</p>');
     const max=Math.max(1,...d.buckets),low=d.buckets[0];
     return nkMemoryCard('Memory strength','Right now',`<div class="nk-mi-hero"><b>${nkLearningPct(d.recall)}</b><span><strong>average chance of recall</strong><small>${low?`${fmtNum(low)} card${low===1?'':'s'} below 70%`:'No card below 70%'}</small></span></div><div class="nk-mi-hist" role="img" aria-label="${esc(NK_MEMORY_BUCKETS.map((b,i)=>`${b[0]}: ${d.buckets[i]} cards`).join('; '))}">${NK_MEMORY_BUCKETS.map((b,i)=>`<span><b>${fmtNum(d.buckets[i])}</b><i class="${b[3]}" style="height:${d.buckets[i]?Math.max(4,d.buckets[i]/max*72):0}px"></i><small>${b[0]}</small></span>`).join('')}</div>`);
@@ -137,18 +171,26 @@
   }
   function nkMemoryHardest(d){
     if(!d.hardest.length)return '';
-    const rows=d.hardest.map(({q,lapses})=>`<li><button type="button" onclick="window.QB.nkMemoryOpenQuestion('${encodeURIComponent(String(q.id))}')"><i style="background:${nkLearningSubjectColor(nkLearningSubjectGroup(q))}"></i><span><strong>${esc(String(q.question||'Question').replace(/\s+/g,' ').slice(0,140))}</strong><small>${esc(nkLearningSubjectGroup(q))} · forgotten ${fmtNum(lapses)} times</small></span>${navIcon('chevron',15)}</button></li>`).join('');
-    return nkMemoryCard('Hardest questions',`${fmtNum(d.hardestTotal)} forgotten twice or more`,`<ul class="nk-mi-hardest">${rows}</ul><button type="button" class="nk-mi-secondary" onclick="window.QB.nkMemoryPractiseHardest()">Practise ${fmtNum(Math.min(20,d.hardestTotal))} hardest ${navIcon('chevron',16)}</button>`,'nk-mi-wide');
+    const verb=d.ladder?'missed or guessed':'forgotten',title=d.ladder?'Repeatedly missed':'Hardest questions',note=d.ladder?`${fmtNum(d.hardestTotal)} missed or guessed twice or more`:`${fmtNum(d.hardestTotal)} forgotten twice or more`,cta=d.ladder?`Practise ${fmtNum(Math.min(20,d.hardestTotal))} repeated`:`Practise ${fmtNum(Math.min(20,d.hardestTotal))} hardest`;
+    const rows=d.hardest.map(({q,lapses})=>`<li><button type="button" onclick="window.QB.nkMemoryOpenQuestion('${encodeURIComponent(String(q.id))}')"><i style="background:${nkLearningSubjectColor(nkLearningSubjectGroup(q))}"></i><span><strong>${esc(String(q.question||'Question').replace(/\s+/g,' ').slice(0,140))}</strong><small>${esc(nkLearningSubjectGroup(q))} · ${verb} ${fmtNum(lapses)} times</small></span>${navIcon('chevron',15)}</button></li>`).join('');
+    return nkMemoryCard(title,note,`<ul class="nk-mi-hardest">${rows}</ul><button type="button" class="nk-mi-secondary" onclick="window.QB.nkMemoryPractiseHardest()">${cta} ${navIcon('chevron',16)}</button>`,'nk-mi-wide');
   }
   function nkMemoryInsightsPage(){
     const groups=nkMemoryGroups();if(nkMemoryGroup&&!groups.includes(nkMemoryGroup))nkMemoryGroup='';
-    const d=nkMemoryData(nkMemoryGroup),label=nkMemoryGroup||'All subjects';
-    const chips=groups.length>1?`<div class="nk-mi-chips" role="group" aria-label="FSRS insights subject">${['',...groups].map(g=>`<button type="button" aria-pressed="${g===nkMemoryGroup}" onclick="window.QB.nkMemorySetGroup(${esc(JSON.stringify(g))})">${g?`<i style="background:${nkLearningSubjectColor(g)}"></i>`:''}${esc(g||'All')}</button>`).join('')}</div>`:'';
-    const summary=`<div class="nk-mi-summary"><span><b>${nkLearningPct(d.retention)}</b><small>Retention</small></span><span><b>${fmtNum(d.due)}</b><small>Due today</small></span><span><b>${fmtNum(d.cards)}</b><small>Cards</small></span></div>`;
+    const d=nkMemoryData(nkMemoryGroup),label=nkMemoryGroup||'All subjects',ladder=Boolean(d.ladder);
+    const chips=groups.length>1?`<div class="nk-mi-chips" role="group" aria-label="${ladder?'Review':'FSRS'} insights subject">${['',...groups].map(g=>`<button type="button" aria-pressed="${g===nkMemoryGroup}" onclick="window.QB.nkMemorySetGroup(${esc(JSON.stringify(g))})">${g?`<i style="background:${nkLearningSubjectColor(g)}"></i>`:''}${esc(g||'All')}</button>`).join('')}</div>`:'';
+    const summary=ladder
+      ?`<div class="nk-mi-summary"><span><b>${nkLearningPct(d.retention)}</b><small>Retry rate</small></span><span><b>${fmtNum(d.due)}</b><small>Ready today</small></span><span><b>${fmtNum(d.cards)}</b><small>Active</small></span></div>`
+      :`<div class="nk-mi-summary"><span><b>${nkLearningPct(d.retention)}</b><small>Retention</small></span><span><b>${fmtNum(d.due)}</b><small>Due today</small></span><span><b>${fmtNum(d.cards)}</b><small>Cards</small></span></div>`;
     const queue=nkFocusQueues(nkMemoryGroup,'');
     const review=`<button type="button" class="nk-mi-primary" ${queue.due?'':'disabled'} onclick="window.QB.nkMemoryReview()">${queue.due?`Review ${fmtNum(queue.due)} due`:d.due?'Daily review limit reached':'Nothing due today'} ${queue.due?navIcon('chevron',17):''}</button>`;
-    const body=d.cards?`${summary}${review}<div class="nk-mi-grid">${nkMemoryRetention(d)}${nkMemoryComeback(d)}${nkMemoryStages(d)}${nkMemoryStrength(d)}${nkMemoryForecast(d)}${nkMemoryHardest(d)}</div>`:`<div class="nk-mi-empty-page">${nkAppEmpty('refresh','Nothing in memory yet','Every question you answer is scheduled by FSRS. Answer a few and come back.')}</div>`;
-    return shell(`<main class="nk-app-v114 nk-memory-insights"><button class="nk-back-link" onclick="window.QB.nav('analytics')">${navIcon('back',17)} Insights</button><header class="nk-v3-page-hero"><h1>FSRS insights</h1><p>${esc(label)} · how well reviews are sticking and what comes next.</p></header>${chips}${body}<details class="nk-li-methods nk-mi-methods"><summary>About these metrics</summary><p>Retention counts answers given at least half a day after the previous answer to the same question, over the last ${NK_FOCUS_WINDOW_DAYS} days; the target is your desired retention in FSRS settings. Comeback rate follows every question you have missed: won back means its latest answer is correct.</p><p>Stage balance uses each card’s current FSRS state; mature cards have a stability of ${NK_MEMORY_MATURE_DAYS} days or more. Memory strength is FSRS’s estimated chance you would recall each reviewed card right now. The 30-day view shows when cards fall due; today includes overdue cards, and the daily review limit still applies when you start.</p></details></main>`,'analytics');
+    const hasData=ladder?(d.cards>0||d.cleared>0):d.cards>0;
+    const body=hasData?`${summary}${review}<div class="nk-mi-grid">${nkMemoryRetention(d)}${nkMemoryComeback(d)}${nkMemoryStages(d)}${nkMemoryStrength(d)}${nkMemoryForecast(d)}${nkMemoryHardest(d)}</div>`:`<div class="nk-mi-empty-page">${nkAppEmpty('refresh',ladder?'Nothing on the ladder yet':'Nothing in memory yet',ladder?'Solid correct answers stay out; misses, guesses, and genuine skips appear here.':'Every question you answer is scheduled by FSRS. Answer a few and come back.')}</div>`;
+    const title=ladder?'Review insights':'FSRS insights',sub=ladder?`${esc(label)} · misses, guesses, and skips across your ladder.`:`${esc(label)} · how well reviews are sticking and what comes next.`;
+    const methods=ladder
+      ?`<p>Retry accuracy counts answers given at least half a day after a previous answer to the same question over the last ${NK_FOCUS_WINDOW_DAYS} days. Comeback rate follows every question you have missed: won back means its latest answer is correct.</p><p>Ladder balance tracks Step 1 (${d.prefs.ladderStep1Days}d first retry), Step 2 (${d.prefs.ladderStep2Days}d final check), Recurring (missed or guessed twice or more), and Cleared (passed both checks). The 30-day view shows when active questions come off cooldown; Today includes overdue items.</p>`
+      :`<p>Retention counts answers given at least half a day after the previous answer to the same question, over the last ${NK_FOCUS_WINDOW_DAYS} days; the target is your desired retention in FSRS settings. Comeback rate follows every question you have missed: won back means its latest answer is correct.</p><p>Stage balance uses each card’s current FSRS state; mature cards have a stability of ${NK_MEMORY_MATURE_DAYS} days or more. Memory strength is FSRS’s estimated chance you would recall each reviewed card right now. The 30-day view shows when cards fall due; today includes overdue cards, and the daily review limit still applies when you start.</p>`;
+    return shell(`<main class="nk-app-v114 nk-memory-insights"><button class="nk-back-link" onclick="window.QB.nav('analytics')">${navIcon('back',17)} Insights</button><header class="nk-v3-page-hero"><h1>${title}</h1><p>${sub}</p></header>${chips}${body}<details class="nk-li-methods nk-mi-methods"><summary>About these metrics</summary>${methods}</details></main>`,'analytics');
   }
   function nkMemorySetGroup(group){const g=String(group||'');if(g&&!nkMemoryGroups().includes(g))return;nkMemoryGroup=g;nkMemoryForecastDay=-1;render();}
   function nkMemorySelectDay(i){const n=Number(i);if(!Number.isInteger(n)||n<0||n>29)return;nkMemoryForecastDay=nkMemoryForecastDay===n?-1:n;const d=nkMemoryData(nkMemoryGroup);document.querySelectorAll('.nk-mi-forecast button').forEach((b,j)=>{b.classList.toggle('is-selected',j===nkMemoryForecastDay);b.setAttribute('aria-pressed',String(j===nkMemoryForecastDay));});const out=document.querySelector('.nk-mi-readout');if(out)out.innerHTML=nkMemoryForecastReadout(d);}
@@ -171,13 +213,23 @@
   }
   function nkMemoryOpenQuestion(encoded){let id;try{id=decodeURIComponent(encoded);}catch{return false;}if(!nkMemoryData(nkMemoryGroup).hardest.some(h=>String(h.q.id)===id))return false;return nkMemoryStart([id],'Hardest question');}
   function nkMemoryPractiseHardest(){
-    const pool=[];nkAllStudyQuestions().forEach(q=>{const r=state.reviews?.[String(q.id)];if(r?.schemaVersion===2&&Number(r.lapses)>=2&&nkFsrsEligibility(q)&&(!nkMemoryGroup||nkLearningSubjectGroup(q)===nkMemoryGroup))pool.push({id:String(q.id),lapses:Number(r.lapses),difficulty:Number(r.difficulty||0)});});
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder',pool=[];
+    nkAllStudyQuestions().forEach(q=>{
+      const id=String(q.id);if(nkMemoryGroup&&nkLearningSubjectGroup(q)!==nkMemoryGroup)return;
+      if(ladder){
+        if(typeof nkFsrsAnswerable==='function'&&!nkFsrsAnswerable(q))return;
+        if(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(id))return;
+        const st=nkLadderState(id);if(st.misses>=2)pool.push({id,lapses:st.misses,difficulty:st.recurring?1:0});
+        return;
+      }
+      const r=state.reviews?.[id];if(r?.schemaVersion===2&&Number(r.lapses)>=2&&nkFsrsEligibility(q))pool.push({id,lapses:Number(r.lapses),difficulty:Number(r.difficulty||0)});
+    });
     pool.sort((a,b)=>b.lapses-a.lapses||b.difficulty-a.difficulty||a.id.localeCompare(b.id));
-    return nkMemoryStart(pool.slice(0,20).map(p=>p.id),'Hardest questions');
+    return nkMemoryStart(pool.slice(0,20).map(p=>p.id),ladder?'Repeatedly missed':'Hardest questions');
   }
-  // The FSRS Review page links to the same insights.
+  // The Review schedule / FSRS Review page links to the same insights.
   if(typeof nkFsrsReviewPage==='function'){
     const nkMemoryOriginalFsrs=nkFsrsReviewPage;
-    nkFsrsReviewPage=function(){return nkMemoryOriginalFsrs().replace('</header>',`</header><button type="button" class="nk-li-link nk-mi-entry" onclick="window.QB.nav('fsrs-insights')">FSRS insights ${navIcon('chevron',16)}</button>`);};
+    nkFsrsReviewPage=function(){const label=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder'?'Review insights':'FSRS insights';return nkMemoryOriginalFsrs().replace('</header>',`</header><button type="button" class="nk-li-link nk-mi-entry" onclick="window.QB.nav('fsrs-insights')">${label} ${navIcon('chevron',16)}</button>`);};
   }
   /* NK_MEMORY_INSIGHTS_V1_END */

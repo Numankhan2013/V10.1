@@ -157,18 +157,23 @@ def main():
                 page.locator('.nk-li-topic').first.click()
                 page.wait_for_function("location.hash.startsWith('#chapter/')")
                 page.evaluate("window.QB.nav('analytics')")
-                page.locator('.nk-li-link', has_text='FSRS insights').click()
-                expect(page.get_by_role('heading', name='FSRS insights', exact=True)).to_be_visible()
-                assert page.locator('.nk-mi-grid .nk-mi-card').count() >= 5
-                assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), f'FSRS insights overflow at {width}'
+                page.locator('.nk-li-link', has_text='Review insights').click()
+                expect(page.get_by_role('heading', name='Review insights', exact=True)).to_be_visible()
+                assert page.locator('.nk-mi-grid .nk-mi-card').count() >= 4
+                assert 'Memory strength' not in page.locator('.nk-memory-insights').inner_text()
+                assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), f'Review insights overflow at {width}'
                 assert 'NaN' not in page.locator('.nk-memory-insights').inner_text()
                 page.locator('.nk-mi-forecast button').nth(1).click()
                 assert 'Tomorrow' in page.locator('.nk-mi-readout').inner_text()
-                page.screenshot(path=str(output / f'fsrs-insights-{width}.png'), full_page=True)
+                page.screenshot(path=str(output / f'review-insights-{width}.png'), full_page=True)
                 page.evaluate("window.QB.nav('fsrs')")
-                expect(page.get_by_role('heading', name='FSRS Review', exact=True)).to_be_visible()
+                expect(page.get_by_role('heading', name='Review schedule', exact=True)).to_be_visible()
+                assert page.locator('.nk-rsch-calendar .nk-mi-forecast button').count() == 30
+                page.locator('.nk-rsch-calendar .nk-mi-forecast button').nth(1).click()
+                assert 'Tomorrow' in page.locator('#nk-rsch-day-detail').inner_text()
+                page.screenshot(path=str(output / f'review-schedule-{width}.png'), full_page=True)
                 page.locator('.nk-mi-entry').click()
-                expect(page.get_by_role('heading', name='FSRS insights', exact=True)).to_be_visible()
+                expect(page.get_by_role('heading', name='Review insights', exact=True)).to_be_visible()
                 page.evaluate("window.QB.nav('analytics')")
                 geist_choose(page, 'Insights subject', '')
                 page.reload(wait_until='domcontentloaded')

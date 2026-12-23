@@ -86,7 +86,7 @@
     const max=Math.max(1,...forecast),total=forecast.reduce((n,x)=>n+x,0);
     const copy=ladder?'Misses, guesses, and genuine skips coming off cooldown over the next seven days.':'Scheduled reviews for this focus over the next seven days.';
     const foot=ladder?(pool.length?fmtNum(total)+' in next 7 days':'Only misses, guesses, and genuine skips enter review'):(pool.length?fmtNum(total)+' scheduled · daily review limit applies':'Answer questions to build your review schedule');
-    return '<section class="nk-revision-forecast" aria-label="Spaced repetition forecast"><div class="nk-revision-forecast-head"><h2>Review forecast</h2><button type="button" onclick="window.QB.nav(\'fsrs\')">Open FSRS '+navIcon('chevron',16)+'</button></div><p>'+copy+'</p><div class="nk-review-chart" role="img" aria-label="'+esc(forecast.map((n,i)=>(i===0?'Today':days[i].toLocaleDateString(undefined,{weekday:'short'}))+': '+n+' reviews').join('; '))+'">'+forecast.map((n,i)=>'<span><i style="height:'+(n?Math.max(4,Math.round(n/max*64)):0)+'px"></i><b>'+fmtNum(n)+'</b><small>'+(i===0?'Today':esc(days[i].toLocaleDateString(undefined,{weekday:'short'})))+'</small></span>').join('')+'</div><div class="nk-revision-forecast-foot"><small>'+foot+'</small><button type="button" onclick="window.QB.nav(\'fsrs-settings\')">Review settings</button></div></section>';
+    return '<section class="nk-revision-forecast" aria-label="'+(ladder?'Review schedule forecast':'Spaced repetition forecast')+'"><div class="nk-revision-forecast-head"><h2>Review forecast</h2><button type="button" onclick="window.QB.nav(\'fsrs\')">'+(ladder?'Review schedule':'Open FSRS')+' '+navIcon('chevron',16)+'</button></div><p>'+copy+'</p><div class="nk-review-chart" role="img" aria-label="'+esc(forecast.map((n,i)=>(i===0?'Today':days[i].toLocaleDateString(undefined,{weekday:'short'}))+': '+n+' reviews').join('; '))+'">'+forecast.map((n,i)=>'<span><i style="height:'+(n?Math.max(4,Math.round(n/max*64)):0)+'px"></i><b>'+fmtNum(n)+'</b><small>'+(i===0?'Today':esc(days[i].toLocaleDateString(undefined,{weekday:'short'})))+'</small></span>').join('')+'</div><div class="nk-revision-forecast-foot"><small>'+foot+'</small><button type="button" onclick="window.QB.nav(\'fsrs-settings\')">Review settings</button></div></section>';
   }
   if(typeof dashboard==='function'){
     const nkRevisionOriginalDashboard=dashboard;
@@ -106,12 +106,14 @@
 
   function nkRevisionCards(data){
     const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
-    const dueCopy=data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':ladder?'Missed, guessed, and skipped questions after cooldown.':'Questions scheduled by spaced repetition.';
+    const wrongCopy=ladder?'Wrong answers you can drill right away.':'Questions you have answered incorrectly.';
+    const dueTitle=ladder?'Scheduled review':'Due review';
+    const dueCopy=data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':ladder?'Misses, guesses, and skips ready after cooldown.':'Questions scheduled by spaced repetition.';
     const dueDetail=data.rolledOver?fmtNum(data.dueCards.length)+' available today · '+fmtNum(data.rolledOver)+' roll forward under the daily limit.':ladder?'':'Daily review limit applies.';
-    return nkRevisionCard('wrong','Mistakes','Questions you have answered incorrectly.',data.wrong.length,'Practice mistakes',!data.wrong.length,'A question leaves this list once you get it right.')
+    return nkRevisionCard('wrong','Mistakes',wrongCopy,data.wrong.length,'Practice mistakes',!data.wrong.length,'A question leaves this list once you get it right.')
       +nkRevisionCard('bookmarks','Bookmarks','Questions you saved while studying.',data.bookmarked.length,'Practice bookmarks',!data.bookmarked.length,'Questions you saved while studying.')
       +nkRevisionCard('unseen','Unseen','Questions you have not attempted yet.',data.unseen.length,'Practice '+fmtNum(Math.min(20,data.unseen.length))+' unseen',!data.unseen.length,data.unseen.length>20?'20 questions per session · sampled from this focus':'')
-      +nkRevisionCard('due','Due review',dueCopy,data.due.length,'Review due',!data.dueCards.length,dueDetail);
+      +nkRevisionCard('due',dueTitle,dueCopy,data.due.length,'Review due',!data.dueCards.length,dueDetail);
   }
 
   // "Review done": the quiet end of a due review. One calm note on Revision (no score, nothing
@@ -297,7 +299,7 @@
       const from=nkReviewDuesFrom==='analytics'?['analytics','Insights']:['quick-revision','Revision'];
       const heroSub=all?(ladder?fmtNum(all.due)+' ready · '+fmtNum(all.learning)+' in Step 1 · '+fmtNum(all.mature)+' in Step 2':fmtNum(all.due)+' due · '+fmtNum(all.mature)+' of '+fmtNum(all.pool)+' cards mature'):(ladder?'Missed, guessed, and skipped questions appear here after cooldown.':'Answer questions to build your review schedule.');
       const emptyCopy=ladder?'Missed, guessed, and skipped questions appear here after cooldown.':'Questions you answer are scheduled here by subject and topic.';
-      return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\''+from[0]+'\')">'+navIcon('back',17)+' '+from[1]+'</button><header class="nk-v3-page-hero"><div class="nk-kicker">'+(ladder?'Mistake ladder':'Spaced repetition')+'</div><h1>Due reviews</h1><p>'+heroSub+'</p></header>'
+      return shell('<main class="nk-app-v114 nk-review-dues'+(ladder?' is-ladder':'')+'"><button class="nk-back-link" onclick="window.QB.nav(\''+from[0]+'\')">'+navIcon('back',17)+' '+from[1]+'</button><header class="nk-v3-page-hero"><div class="nk-kicker">'+(ladder?'Mistake ladder':'Spaced repetition')+'</div><h1>Due reviews</h1><p>'+heroSub+'</p></header>'
         +nkReviewDuesAllButton({},all?all.due:0)+nkReviewDuesLimitNote({})
         +(subjects.length?nkReviewDuesLegend()+'<ul class="nk-rd-list">'+rows+'</ul>':nkAppEmpty('clock','No reviews yet',emptyCopy))+'</main>','quick-revision');
     }
@@ -310,7 +312,7 @@
       return '<details class="nk-rd-bank"'+(bx.due||banks.length===1?' open':'')+'><summary><span class="nk-rd-name"><strong>'+esc(bank||'Question bank')+'</strong>'+nkReviewDuesCounts(bx,bank)+'</span>'+navIcon('chevron',16)+'</summary><div class="nk-rd-bank-go">'+(bx.due?nkReviewDuesAllButton({subject,bank},bx.due,' in '+esc(bank),'nk-rd-go is-wide'):'')+'</div><ul class="nk-rd-list">'+rows+'</ul></details>';
     }).join('');
     const subjSub=ladder?fmtNum(x.due)+' ready · '+fmtNum(x.learning)+' in Step 1 · '+fmtNum(x.mature)+' in Step 2':fmtNum(x.due)+' due · '+fmtNum(x.learning)+' learning · '+fmtNum(x.mature)+' of '+fmtNum(x.pool)+' mature';
-    return shell('<main class="nk-app-v114 nk-review-dues"><button class="nk-back-link" onclick="window.QB.nav(\'review-dues\')">'+navIcon('back',17)+' Due reviews</button><header class="nk-v3-page-hero"><div class="nk-kicker">Due reviews</div><h1>'+esc(subject)+'</h1><p>'+subjSub+'</p></header>'
+    return shell('<main class="nk-app-v114 nk-review-dues'+(ladder?' is-ladder':'')+'"><button class="nk-back-link" onclick="window.QB.nav(\'review-dues\')">'+navIcon('back',17)+' Due reviews</button><header class="nk-v3-page-hero"><div class="nk-kicker">Due reviews</div><h1>'+esc(subject)+'</h1><p>'+subjSub+'</p></header>'
       +nkReviewDuesAllButton({subject},x.due)+nkReviewDuesLimitNote({subject})+nkReviewDuesLegend()+sections+'</main>','quick-revision');
   }
   // Starts the due queue for one subject, bank or topic. It is the same pausable review session as Review due.

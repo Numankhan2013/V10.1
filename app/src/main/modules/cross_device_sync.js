@@ -462,7 +462,7 @@
     const base={...(state.fsrsPreferences||{})};
     if(!at||typeof at!=='object'){state.fsrsPreferences={...base,...incoming};return;}
     const stamps={...(state.fsrsPreferencesAt||{})};
-    ['desiredRetention','dailyCap','maximumInterval','learningInSession','advanceAfterRating'].forEach(field=>{if(!(field in incoming))return;const remoteAt=Number(at[field]||0),localAt=Number(stamps[field]||0);if(remoteAt>=localAt){base[field]=incoming[field];if(remoteAt>0)stamps[field]=remoteAt;}});
+    ['desiredRetention','dailyCap','maximumInterval','learningInSession','advanceAfterRating','reviewMode','ladderStep1Days','ladderStep2Days'].forEach(field=>{if(!(field in incoming))return;const remoteAt=Number(at[field]||0),localAt=Number(stamps[field]||0);if(remoteAt>=localAt){base[field]=incoming[field];if(remoteAt>0)stamps[field]=remoteAt;}});
     state.fsrsPreferences=base;state.fsrsPreferencesAt=stamps;
   }
   function nkSyncPracticeCheckpoint(value){

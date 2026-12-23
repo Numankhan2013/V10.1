@@ -7443,14 +7443,20 @@ html.nk-ios[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v114-session > .nk-sessi
 }
 
 /* ── nk-mistake-ladder-v1 ── */
-/* Compact single-toggle footer bar for Mistake Ladder mode (Guess? vs Solid). */
-html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder {
+/* Neutral Geist styling for Mistake Ladder dock, Review schedule, Due reviews, and Review insights. */
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
   gap: 12px !important;
   min-height: 54px !important;
   padding: 8px 12px !important;
   align-items: center !important;
+  background-color: var(--nkg-surface, #ffffff) !important;
+  border-color: var(--nkg-border, #e5e5e5) !important;
+  box-shadow: none !important;
+}
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder::before {
+  display: none !important;
 }
 html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-fsrs-recall-label {
   display: flex;
@@ -7476,7 +7482,7 @@ html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-
 .nk-fsrs-settings #fsrs-reviewMode {
   grid-template-columns: 1fr 1fr;
 }
-html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-ladder-guess {
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder .nk-ladder-guess {
   min-width: 96px !important;
   min-height: 44px !important;
   padding: 0 16px !important;
@@ -7485,29 +7491,87 @@ html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladde
   font-weight: 600 !important;
   border-radius: 10px !important;
 }
-html[data-nk-ui][data-nk-theme="dark"] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess {
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess {
+  border-color: color-mix(in srgb, #b45309 35%, var(--nkg-border, #e5e5e5)) !important;
+  background-color: #fffbeb !important;
+}
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess {
   border-color: #92671a !important;
   background-color: #241b0b !important;
 }
-html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label strong {
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label strong {
   color: #b45309;
 }
-html[data-nk-ui][data-nk-theme="dark"] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label strong {
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label strong {
   color: #fbbf24;
 }
-html[data-nk-ui][data-nk-theme="dark"] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label small {
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-fsrs-recall-label small {
   color: #e5d2a7;
 }
-html[data-nk-ui] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-ladder-guess.is-default {
+html[data-nk-ui] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-ladder-guess.is-default {
   background-color: #b45309 !important;
   border-color: #b45309 !important;
   color: #ffffff !important;
 }
-html[data-nk-ui][data-nk-theme="dark"] body .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-ladder-guess.is-default {
+html[data-nk-ui][data-nk-theme="dark"] :is(body,#nkg-root) .nk-session-footer.nk-fsrs-docked .nk-fsrs-rating.is-ladder.is-guess .nk-ladder-guess.is-default {
   background-color: #d97706 !important;
   border-color: #d97706 !important;
   color: #0b0b0b !important;
 }
+
+/* Review schedule (#fsrs in Mistake ladder mode) */
+.nk-rsch-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.nk-rsch-top { min-width: 0; }
+.nk-rsch-summary span.is-step2 b { color: var(--nkg-green, #0a7d35); }
+.nk-rsch-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 0; font: 500 12.5px/1.3 var(--nkg-font-sans, inherit); color: var(--nkg-fg-3, #666); }
+.nk-rsch-foot .is-recurring { color: #b45309; }
+html[data-nk-ui][data-nk-theme="dark"] .nk-rsch-foot .is-recurring { color: #fbbf24; }
+.nk-rsch-foot .is-cleared { color: var(--nkg-green, #0a7d35); }
+.nk-rsch-start { margin-bottom: 0 !important; }
+.nk-rsch-calendar .nk-mi-forecast button.is-step2-only i { background: var(--nkg-green, #0a7d35); opacity: .72; }
+.nk-rsch-calendar .nk-mi-forecast button.has-recurring { position: relative; }
+.nk-rsch-calendar .nk-mi-forecast button.has-recurring::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #b45309;
+}
+html[data-nk-ui][data-nk-theme="dark"] .nk-rsch-calendar .nk-mi-forecast button.has-recurring::after { background: #fbbf24; }
+.nk-rsch-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--nkg-border, #e5e5e5); }
+.nk-rsch-detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.nk-rsch-detail-head strong { font: 600 14px/1.3 var(--nkg-font-sans, inherit); color: var(--nkg-fg, #171717); }
+.nk-rsch-detail-head span { font: 500 13px/1.3 var(--nkg-font-sans, inherit); font-variant-numeric: tabular-nums; color: var(--nkg-fg-2, #4d4d4d); }
+.nk-rsch-detail-meta { margin: 4px 0 0; font: 400 12.5px/1.35 var(--nkg-font-sans, inherit); color: var(--nkg-fg-3, #666); }
+.nk-rsch-detail-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.nk-rsch-detail-subjects li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--nkg-border, #e5e5e5); border-radius: 999px; background: var(--nkg-surface-2, #f5f5f5); font: 500 12px/1.2 var(--nkg-font-sans, inherit); color: var(--nkg-fg-2, #4d4d4d); }
+.nk-rsch-detail-subjects b { color: var(--nkg-fg, #171717); font-variant-numeric: tabular-nums; }
+.nk-rsch-subjects { margin-top: 22px; }
+.nk-rsch-row-meta { display: block; margin-top: 2px; font: 400 12px/1.3 var(--nkg-font-sans, inherit); color: var(--nkg-fg-3, #666); font-variant-numeric: tabular-nums; }
+@media (min-width: 820px) {
+  .nk-rsch-grid { grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.35fr); align-items: start; }
+  .nk-rsch-chips { flex-wrap: wrap; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+
+/* Ladder stage balance & Due reviews palette */
+.nk-mi-is-cleared { background: var(--nkg-green, #0a7d35); }
+.nk-mi-is-step2 { background: color-mix(in srgb, var(--nkg-green, #0a7d35) 48%, var(--nkg-surface-2, #f5f5f5)); }
+.nk-mi-is-step1 { background: var(--nkg-fg-3, #666666); }
+.nk-mi-is-recurring { background: #b45309; }
+html[data-nk-ui][data-nk-theme="dark"] .nk-mi-is-recurring { background: #d97706; }
+.nk-review-dues.is-ladder .nk-rd-counts b.is-due,
+.nk-review-dues.is-ladder .nk-rd-legend i.is-due { color: var(--nkg-fg, #171717); }
+.nk-review-dues.is-ladder .nk-rd-legend i.is-due { background: var(--nkg-fg, #171717); }
+.nk-review-dues.is-ladder .nk-rd-counts b.is-learn { color: var(--nkg-fg-3, #666666); }
+.nk-review-dues.is-ladder .nk-rd-legend i.is-learn,
+.nk-review-dues.is-ladder .nk-rd-bar i.is-learn { background: var(--nkg-border-strong, #a3a3a3); }
+.nk-review-dues.is-ladder .nk-rd-counts b.is-mature { color: var(--nkg-green, #0a7d35); }
+.nk-review-dues.is-ladder .nk-rd-legend i.is-mature,
+.nk-review-dues.is-ladder .nk-rd-bar i.is-mature { background: var(--nkg-green, #0a7d35); }
 
 /* ── nk-visual-refinement-v1 ── */
 /* NK QBank: the incumbent violet identity, composed for long study sessions. */

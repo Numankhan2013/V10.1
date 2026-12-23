@@ -122,12 +122,18 @@ def main() -> None:
               s.bookmarks[bookmark]={addedAt:now};
               window.QB.saveState();
             }""", [WRONG_ID, BOOKMARK_ID])
-            # Default Mistake ladder keeps a 1-day-old miss on 7-day cooldown.
+            # Default Mistake ladder keeps a 1-day-old miss on 7-day cooldown and hides Fix mistakes on Home.
             page.evaluate("window.QB.nav('dashboard')")
             page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
             assert page.locator('.nk-home-revision .nk-count-due').count() == 0
+            assert page.locator('.nk-home-revision .nk-count-missed').count() == 0
             assert 'Nothing due' in page.locator('.nk-home-revision').inner_text()
-            assert page.locator('.nk-home-revision .nk-count-missed').inner_text() == '1'
+            assert 'Fix mistakes' not in page.locator('.nk-home-revision').inner_text()
+            page.evaluate("window.QB.nav('fsrs')")
+            page.get_by_role('heading',name='Review schedule',exact=True).wait_for()
+            assert page.locator('.nk-rsch-calendar .nk-mi-forecast button').count() == 30
+            page.locator('.nk-rsch-calendar .nk-mi-forecast button').nth(6).click()
+            assert '1 review' in page.locator('#nk-rsch-day-detail').inner_text()
             page.evaluate("()=>{const s=window.QB.getState();s.fsrsPreferences={...(s.fsrsPreferences||{}),reviewMode:'fsrs'};window.QB.saveState();}")
             page.evaluate("window.QB.nav('more')")
             page.get_by_role('heading',name='More',exact=True).wait_for()

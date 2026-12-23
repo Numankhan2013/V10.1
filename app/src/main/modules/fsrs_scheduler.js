@@ -78,6 +78,55 @@
     if(!q)return false;
     return nkReviewMode()==='ladder'?nkLadderState(q.id,now).isDue:nkFsrsIsDue(state.reviews?.[q.id],now);
   }
+  // 30-day schedule derived purely from nkLadderState (zero stored cache drift).
+  function nkLadderSchedule(filters={},horizon=30,now=Date.now()){
+    const start=new Date(now);start.setHours(0,0,0,0);
+    const t0=start.getTime(),len=Math.max(1,Math.min(60,Math.round(Number(horizon)||30)));
+    const days=Array.from({length:len},(_,i)=>{
+      const d=new Date(start);d.setDate(d.getDate()+i);
+      const next=new Date(d);next.setDate(next.getDate()+1);
+      return {index:i,at:d.getTime(),end:next.getTime(),total:0,step1:0,step2:0,recurring:0,subjects:{}};
+    });
+    const endHorizon=days[len-1].end;
+    let active=0,graduated=0,due=0,step1=0,step2=0,recurring=0,overdue=0,nextDueAt=0;
+    const bySubject={};
+    const pool=nkFsrsAllQuestions().filter(q=>(!filters.subject||q.subject===filters.subject)&&(!filters.bank||q.bank===filters.bank)&&(!filters.topic||String(q.chapterId)===String(filters.topic))&&nkFsrsAnswerable(q)&&!(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(String(q.id))));
+    for(const q of pool){
+      const st=nkLadderState(q.id,now);
+      if(!st.enrolled)continue;
+      if(st.graduated){graduated++;continue;}
+      active++;
+      const subj=String(q.subject||'Other');
+      const sr=bySubject[subj]||(bySubject[subj]={subject:subj,due:0,step1:0,step2:0,recurring:0,active:0});
+      sr.active++;
+      if(st.step===0){step1++;sr.step1++;}else{step2++;sr.step2++;}
+      if(st.recurring){recurring++;sr.recurring++;}
+      if(st.isDue){
+        due++;sr.due++;
+        if(st.due&&now-st.due>=NK_FSRS_DAY)overdue++;
+        const bucket=days[0];
+        bucket.total++;
+        if(st.step===0)bucket.step1++;else bucket.step2++;
+        if(st.recurring)bucket.recurring++;
+        bucket.subjects[subj]=(bucket.subjects[subj]||0)+1;
+      }else{
+        const at=Number(st.due||0);
+        if(at>0&&(!nextDueAt||at<nextDueAt))nextDueAt=at;
+        if(at>=days[1].at&&at<endHorizon){
+          const idx=days.findIndex((b,i)=>i>=1&&at>=b.at&&at<b.end);
+          if(idx>=1){
+            const bucket=days[idx];
+            bucket.total++;
+            if(st.step===0)bucket.step1++;else bucket.step2++;
+            if(st.recurring)bucket.recurring++;
+            bucket.subjects[subj]=(bucket.subjects[subj]||0)+1;
+          }
+        }
+      }
+    }
+    const subjects=Object.values(bySubject).sort((a,b)=>(b.due-a.due)||(b.active-a.active)||a.subject.localeCompare(b.subject));
+    return {active,graduated,due,step1,step2,recurring,overdue,nextDueAt,days,subjects,todayAt:t0};
+  }
   // What an attempt records as the preferences it was scheduled with: only the
   // three scheduling values (session behaviour settings never change a card).
   function nkFsrsSchedulingPreferences(){const p=nkFsrsPreferences();return {desiredRetention:p.desiredRetention,dailyCap:p.dailyCap,maximumInterval:p.maximumInterval};}
@@ -353,7 +402,7 @@
       : `<section class="nk-fsrs-settings-section"><header><span>01</span><div><h2>Memory goal</h2><p>Balance confidence and workload</p></div></header>${field(nkFsrsFields[0])}<p id="nk-fsrs-high-retention" class="nk-fsrs-warning" ${Number(nkFsrsDraft.desiredRetention)<=95?'hidden':''}>Above 95% can increase your review workload sharply.</p></section><section class="nk-fsrs-settings-section"><header><span>02</span><div><h2>Daily pace</h2><p>Keep review work bounded</p></div></header>${field(nkFsrsFields[1])}</section><section class="nk-fsrs-settings-section"><header><span>03</span><div><h2>Long-term recall</h2><p>Keep knowledge within reach</p></div></header>${field(nkFsrsFields[2])}</section><section class="nk-fsrs-settings-section nk-fsrs-session-settings" aria-labelledby="nk-fsrs-session-title"><h2 class="nk-fsrs-group-title" id="nk-fsrs-session-title">During a review</h2>${nkFsrsSessionSettingsMarkup()}</section><p class="nk-fsrs-settings-note">FSRS schedules every answered question. When you finish a session, an unanswered question enters review if you moved past it (it comes before your last answered question) or spent real time on it; questions you never opened are never added, and pausing adds nothing.</p>`;
     return shell(`<div class="nk-app-v114 nk-fsrs-customization nk-fsrs-settings"><button class="nk-back-link" onclick="window.QB.nav('more')">${navIcon('back',18)} More</button><header class="nk-fsrs-settings-hero"><span class="nk-fsrs-settings-mark">${navIcon('clock',28)}</span><div class="nk-kicker">Review</div><h1>Your review rhythm</h1><p>${isLadder?'Revisit only misses, guesses, and genuine skips.':'Build lasting recall at a pace that works for you.'}</p></header>${modePicker}${body}<button class="nk-text-link" onclick="window.QB.nkFsrsUndo()">Undo most recent rating</button><footer class="nk-fsrs-settings-save"><small id="nk-fsrs-save-status" role="status">${nkFsrsDirty()?'Unsaved changes':'All changes saved'}</small><div><button class="ghost-btn" onclick="window.QB.nkFsrsCancelSettings()">Cancel</button><button class="primary-btn" onclick="window.QB.nkFsrsSaveSettings()">Save changes</button></div></footer></div>`,'more');
   }
-  const nkFsrsOriginalMore=morePage;morePage=function(){return nkFsrsOriginalMore().replace('</main>',`<button class="nk-fsrs-settings-entry" onclick="window.QB.nav('fsrs-settings')"><span class="nk-fsrs-settings-mark">${navIcon('clock',24)}</span><span><strong>FSRS customization</strong><small>Your memory goal, daily review cap and review intervals</small></span>${navIcon('chevron',20)}</button></main>`);};
+  const nkFsrsOriginalMore=morePage;morePage=function(){return nkFsrsOriginalMore().replace('</main>',`<button class="nk-fsrs-settings-entry" onclick="window.QB.nav('fsrs-settings')"><span class="nk-fsrs-settings-mark">${navIcon('clock',24)}</span><span><strong>Review settings</strong><small>Review mode, cooldown steps, and Classic FSRS options</small></span>${navIcon('chevron',20)}</button></main>`);};
   const nkFsrsOriginalActionBar=practiceActionBar;
   practiceActionBar=function(){
     const out=nkFsrsOriginalActionBar.apply(this,arguments),s=state.activeSession,qid=s?.questionIds?.[s.index],markup=qid?nkFsrsRatingMarkup(qid):'';
