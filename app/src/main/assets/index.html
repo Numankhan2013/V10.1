@@ -318,7 +318,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     const target=id?page+'/'+encodeURIComponent(id):page;
     if((page==='practice'||page==='exam')&&route.page!=='practice'&&route.page!=='exam')nkSessionEntry={from:location.hash.slice(1)||'dashboard'};
     if((page==='practice'||page==='exam')&&state.activeSession&&!state.activeSession.originRoute){
-      state.activeSession.originRoute=['chapter','topics','banks'].includes(route.page)?'topics':['tests','dashboard','bookmarks','wrong','review','modules','fsrs-insights','analytics'].includes(route.page)?route.page:'topics';
+      state.activeSession.originRoute=['chapter','topics','banks'].includes(route.page)?'topics':['tests','dashboard','bookmarks','wrong','review','modules','fsrs-insights','analytics','question-search','notes'].includes(route.page)?route.page:'topics';
       saveState();
     }
     if(page==='result'&&(route.page==='practice'||route.page==='exam')){
@@ -1009,9 +1009,9 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   function nkConfiguredQueueIds(source){const all=nkAllStudyQuestions();if(source==='wrong')return all.filter(q=>qAttempts(q.id).at(-1)?.correct===false).map(q=>q.id);if(source==='bookmarks')return all.filter(q=>state.bookmarks?.[q.id]).map(q=>q.id);return[];}
   function nkStartConfiguredIds(ids,title){
     const list=[...new Set((ids||[]).map(String))];if(!list.length){showToast('No questions available for this selection.','bad');return;}for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
-    const count=Math.min(nkTestSetup.count,list.length),mode=nkTestSetup.mode==='exam'?'exam':'practice';BY_ID={...BY_ID,...Object.fromEntries(nkAllStudyQuestions().map(q=>[String(q.id),q]))};startSession(list.slice(0,count),mode,title);
+    const count=Math.min(nkTestSetup.count,list.length),mode=nkTestSetup.mode==='exam'?'exam':'practice';BY_ID={...BY_ID,...Object.fromEntries(nkAllStudyQuestions().map(q=>[String(q.id),q]))};const before=state.activeSession,started=startSession(list.slice(0,count),mode,title);
     // Quick tests are launched from Tests; their result returns there, not to Revision.
-    if(mode==='exam'&&state.activeSession){state.activeSession.timerEnabled=true;state.activeSession.timerMode='global';state.activeSession.originRoute='tests';saveState();render();}
+    if(started!==false&&mode==='exam'&&state.activeSession?.mode==='exam'&&state.activeSession!==before){state.activeSession.timerEnabled=true;state.activeSession.timerMode='global';state.activeSession.originRoute='tests';saveState();render();}
   }
   function nkStartConfiguredTest(){
     if(nkTestSetup.source==='all'){if(nkTestSetup.mode==='exam')openMultiSubjectTestBuilder();else navigate('study-library');return;}
@@ -1062,7 +1062,7 @@ function dashboard(){
 
   // Test records can arrive from cloud sync or a restored backup; coerce every
   // field that is interpolated into markup so a crafted record cannot inject HTML.
-  const NK_TEST_ORIGINS=['topics','tests','dashboard','bookmarks','wrong','review','modules','fsrs-insights','analytics'];
+  const NK_TEST_ORIGINS=['topics','tests','dashboard','bookmarks','wrong','review','modules','fsrs-insights','analytics','question-search','notes'];
   function nkSafeTest(t) {
     if(!t||typeof t!=='object')return t;
     const n=v=>{const x=Number(v);return Number.isFinite(x)?x:0;};
@@ -1145,11 +1145,12 @@ function dashboard(){
     // Saved mocks: a shelf of the newest five; "See all" turns it into a searchable list.
     const mocks=typeof nkMockList==='function'?nkMockList().slice().reverse():[],many=mocks.length>5;
     const map=mocks.length?new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])):null;
+    const sec=typeof nkExamSettings==='function'?Number(nkExamSettings().seconds)||60:60;
     const cards=mocks.map((m,i)=>{
       const sum=nkMockSummary(m,map),names=sum.subjects.map(([n])=>n),last=sum.attempts[0];
       const subjects=names.length>2?`${names.slice(0,2).join(', ')} +${names.length-2}`:names.join(', ');
       const search=[m.name,...names,...sum.banks.map(([n])=>n),...sum.topics.map(t=>t.title)].join(' ').toLowerCase();
-      return `<div class="nk-na-mock-row${i>=5?' is-extra':''}" data-mock-search="${esc(search)}"><button type="button" data-mock-id="${esc(m.id)}" aria-haspopup="dialog" onclick="window.QB.nkMockOpen(this.getAttribute('data-mock-id'))"><span class="nk-na-mock-icon">${nkMockGraphic(names[0]||'',20)}</span><span class="nk-na-mock-copy"><strong>${esc(m.name)}</strong><small>${[`${sum.total} Qs`,`${sum.total} min`,subjects].filter(Boolean).map(esc).join(' · ')}</small></span><span class="nk-na-mock-state${last?'':' is-new'}">${last?`<b>${nkMockScore(last)}%</b> last`:'New'}</span>${sum.attempts.length?`<span class="nk-na-mock-tries">${sum.attempts.length} ${sum.attempts.length===1?'attempt':'attempts'}</span>`:''}</button></div>`;
+      return `<div class="nk-na-mock-row${i>=5?' is-extra':''}" data-mock-search="${esc(search)}"><button type="button" data-mock-id="${esc(m.id)}" aria-haspopup="dialog" onclick="window.QB.nkMockOpen(this.getAttribute('data-mock-id'))"><span class="nk-na-mock-icon">${nkMockGraphic(names[0]||'',20)}</span><span class="nk-na-mock-copy"><strong>${esc(m.name)}</strong><small>${[`${sum.total} Qs`,`${fmtNum(Math.round(sum.total*sec/60))} min`,subjects].filter(Boolean).map(esc).join(' · ')}</small></span><span class="nk-na-mock-state${last?'':' is-new'}">${last?`<b>${nkMockScore(last)}%</b> last`:'New'}</span>${sum.attempts.length?`<span class="nk-na-mock-tries">${sum.attempts.length} ${sum.attempts.length===1?'attempt':'attempts'}</span>`:''}</button></div>`;
     }).join('');
     const shelf=`<section class="nk-v3-section nk-na-saved-mocks${mocks.length?'':' is-empty'}"><div class="nk-v3-section-head"><h2>Saved mocks</h2>${many?`<button type="button" class="nk-na-mock-more" onclick="window.QB.nkMockShowAll()">See all ${mocks.length}</button>`:mocks.length?`<span>${mocks.length}</span>`:''}</div>${mocks.length?`${many?`<label class="nk-na-mock-search">${navIcon('search',18)}<input type="search" placeholder="Search name, subject or topic" aria-label="Search saved mocks" oninput="window.QB.nkMockFilter(this.value)"></label>`:''}<div class="nk-tests-shelf" role="list">${cards}</div><p class="nk-na-mock-none" hidden>No saved mocks match.</p>`:`<p class="nk-tests-hint">Tests you save in the builder appear here, ready to retake.</p>`}</section>`;
     // Score trend lives on Insights now; the Tests page keeps a one-line summary that opens it.
@@ -2051,7 +2052,7 @@ function dashboard(){
       else if(submitted){cls+=Number(q.correctOption)===Number(val)?'correct ':'incorrect ';}
       else if(val)cls+='answered ';
       if(state.bookmarks&&state.bookmarks[id])cls+='bookmarked ';
-      return `<button type="button" class="qb-nav-q ${cls}" onclick="window.QB.jumpFromNavigator(${i})" aria-label="Question ${i+1}"><span>${i+1}</span></button>`;
+      return `<button type="button" class="qb-nav-q ${cls}" data-q-index="${i}" onclick="window.QB.jumpFromNavigator(${i})" aria-label="Question ${i+1}"><span>${i+1}</span></button>`;
     }).join('');
     const legend=exam
       ? '<span><i class="qb-legend-dot current"></i>Current</span><span><i class="qb-legend-dot answered"></i>Answered</span><span><i class="qb-legend-dot unanswered"></i>Unanswered</span>'
@@ -2087,7 +2088,7 @@ function dashboard(){
     const test={
       id:`p_${Date.now()}_${Math.random().toString(16).slice(2)}`,
       title:s.title,
-      kind:'practice', studyModuleId:s.studyModuleId||null, sessionId:s.id,
+      kind:'practice', studyModuleId:s.studyModuleId||null, sessionId:s.id, originRoute:s.originRoute,
       questionIds:[...s.questionIds],
       answers,
       questionTimes:qt,

@@ -134,7 +134,7 @@
         const key=encodeURIComponent(id),search=esc(nkNoteFold(`${subject} ${bank} ${topic} ${q?.question||''} ${text}`));
         const strip=media.length&&typeof nkNoteMediaFrame==='function'?`<div class="nk-notes-item-media" aria-label="${media.length} image${media.length===1?'':'s'} in this note">${media.slice(0,4).map(block=>nkNoteMediaFrame(block,'thumb')).join('')}${media.length>4?`<span class="nk-notes-item-more">+${media.length-4}</span>`:''}</div>`:'';
         const voice=voices?`<div class="nk-notes-item-voice"><span aria-hidden="true">${NK_NOTE_ICON.mic}</span>${voices} voice clip${voices===1?'':'s'}</div>`:'';
-        return `<article class="nk-notes-item" data-note-search="${search}"><div class="nk-notes-item-meta">${esc(subject)}${bank?` · ${esc(bank)}`:''}${topic?` · ${esc(topic)}`:''}</div><p class="nk-notes-item-question">${q?esc(q.question):'This question is not in the current banks.'}</p>${text?`<div class="nk-notes-item-text">${esc(text)}</div>`:''}${strip}${voice}${q?`<button type="button" onclick="window.QB.nkOpenNotedQuestion('${key}')">Practice question ${navIcon('chevron',16)}</button>`:''}</article>`;
+        return `<article class="nk-notes-item" data-note-search="${search}"><div class="nk-notes-item-meta">${esc(subject)}${bank?` · ${esc(bank)}`:''}${topic?` · ${esc(topic)}`:''}</div><p class="nk-notes-item-question">${q?esc(q.question):'This question is not in the current banks.'}</p>${text?`<div class="nk-notes-item-text">${esc(text)}</div>`:''}${strip}${voice}${q?`<button type="button" onclick="window.QB.nkOpenNotedQuestion(${esc(JSON.stringify(key))})">Practice question ${navIcon('chevron',16)}</button>`:''}</article>`;
       }).join('')}</div><p class="nk-notes-no-match" role="status" hidden>No notes match your search.</p>`:
       nkAppEmpty('book','No notes yet','After answering a question, add a recall cue below the answer. It will appear here.')}
     </div>`,'more');
@@ -162,7 +162,8 @@
       return;
     }
     const q=entry.q;
-    if(typeof openBank==='function'&&q.subject&&q.bank)openBank(q.subject,q.bank);
+    // Set bank context without visiting Topics so Back returns to My notes.
+    if(typeof applySubject==='function'&&q.subject&&q.bank&&(typeof nkBankRecord!=='function'||nkBankRecord(q.subject,q.bank)))applySubject(q.subject,q.bank);
     BY_ID={...BY_ID,[id]:q};
     const previous=state.activeSession?.id;
     practiceOne(id);
@@ -208,7 +209,7 @@
     sheet.className='nk-note-page';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','My notes');
     document.body.appendChild(sheet);root.style.overflow='hidden';
     let blocks=nkNoteBlocks(state.questionNotes?.[qid]).map(block=>({...block}));
-    let editing=null,pending=0,progress='',menu=null,longPress=null,suppressClick=false,voice=null;
+    let editing=null,pending=0,progress='',menu=null,longPress=null,suppressClickUntil=0,voice=null;
     const mediaReady=typeof nkNoteImportImage==='function',voiceReady=typeof nkNoteVoiceStart==='function';
 
     function label(block){return nkNoteAudioBlock(block)?(block.caption||'Voice clip'):block.label||(block.source==='pdf'?'PDF page':'Image');}
@@ -247,7 +248,7 @@
       const body=sheet.querySelector('.nk-np-body');body.scrollTop=top;
       sheet.querySelectorAll('input[type="file"]').forEach(input=>input.addEventListener('change',()=>{const files=[...(input.files||[])];input.value='';importFiles(files);}));
       const area=sheet.querySelector('textarea');
-      if(area){area.addEventListener('input',()=>{editing.text=area.value;nkNoteDrafts.set(qid,area.value);});}
+      if(area){area.addEventListener('input',()=>{editing.text=area.value;});}
       if(typeof nkNoteHydrate==='function')nkNoteHydrate(sheet);
       if(focusSelector)sheet.querySelector(focusSelector)?.focus({preventScroll:false});
     }
@@ -317,8 +318,14 @@
         if(voiceReady&&nkNoteIsAudioFile(file)){
           if(blocks.filter(nkNoteAudioBlock).length>=NK_NOTE_AUDIO_LIMIT){showToast(`A note holds up to ${NK_NOTE_AUDIO_LIMIT} voice clips.`,'bad');continue;}
           pending=1;progress='Adding voice clip…';render();
-          try{const clip=await nkNoteImportAudio(file);if(!commit([...blocks,clip]))showToast('Could not save the note. Please try again.','bad');else voice=null;}
-          catch(error){if(voice)voice.message=String(error?.message||error);else showToast(String(error?.message||error||'Could not add this file.'),'bad');}
+          try{
+            const clip=await nkNoteImportAudio(file);
+            if(!sheet.isConnected){pending=0;progress='';return;}
+            if(!commit([...blocks,clip]))showToast('Could not save the note. Please try again.','bad');else voice=null;
+          }catch(error){
+            if(!sheet.isConnected){pending=0;progress='';return;}
+            if(voice)voice.message=String(error?.message||error);else showToast(String(error?.message||error||'Could not add this file.'),'bad');
+          }
           pending=0;progress='';
           if(!sheet.isConnected)return;
           render();continue;
@@ -329,8 +336,12 @@
         pending=1;progress=pdf?'Opening PDF…':'Adding image…';render();
         try{
           const added=pdf?await nkNoteImportPdf(file,remaining,text=>{progress=text;const status=sheet.querySelector('.nk-np-status');if(status)status.textContent=text;}):[await nkNoteImportImage(file)];
+          if(!sheet.isConnected){pending=0;progress='';return;}
           if(added.length&&!commit([...blocks,...added]))showToast('Could not save the note. Please try again.','bad');
-        }catch(error){showToast(String(error?.message||error||'Could not add this file.'),'bad');}
+        }catch(error){
+          if(!sheet.isConnected){pending=0;progress='';return;}
+          showToast(String(error?.message||error||'Could not add this file.'),'bad');
+        }
         pending=0;progress='';
         if(!sheet.isConnected)return;
         render();
@@ -405,6 +416,7 @@
     }
     function onKey(event){
       if(event.key!=='Escape')return;
+      suppressClickUntil=0;
       if(menu){closeMenu();return;}
       const list=sheet.querySelector('.nk-np-add-menu');if(list&&!list.hidden){toggleAdd(false);return;}
       if(voice){if(voice.phase==='recording'||voice.phase==='paused')stopRecording(false);else if(voice.phase==='idle'){closeRecorder();render();}return;}
@@ -418,7 +430,7 @@
     }
     document.addEventListener('keydown',onKey);document.addEventListener('pointerdown',onOutside,true);
     sheet.addEventListener('click',event=>{
-      if(suppressClick){suppressClick=false;event.preventDefault();return;}
+      if(suppressClickUntil){const skip=Date.now()<suppressClickUntil;suppressClickUntil=0;if(skip){event.preventDefault();return;}}
       const target=event.target.closest('[data-act]');if(!target||target.disabled)return;
       const act=target.dataset.act;
       if(act==='close')close();
@@ -440,10 +452,11 @@
     });
     // Long-press any block (or right-click) for the same menu as its ⋮ button.
     sheet.addEventListener('pointerdown',event=>{
+      suppressClickUntil=0;
       const block=event.target.closest('.nk-nb:not(.is-editing):not(.is-skeleton):not(.is-recorder)');
       if(!block||event.target.closest('.nk-nb-dots,.nk-nv-player')||(event.pointerType==='mouse'&&event.button!==0))return;
       const index=Number(block.dataset.i),x=event.clientX,y=event.clientY;
-      longPress={x,y,timer:setTimeout(()=>{longPress=null;suppressClick=true;navigator.vibrate?.(10);openMenu(index,x+12,y+8);},480)};
+      longPress={x,y,timer:setTimeout(()=>{longPress=null;suppressClickUntil=Date.now()+750;navigator.vibrate?.(10);openMenu(index,x+12,y+8);},480)};
     });
     const cancelPress=event=>{if(!longPress)return;if(event.type==='pointermove'&&Math.hypot(event.clientX-longPress.x,event.clientY-longPress.y)<10)return;clearTimeout(longPress.timer);longPress=null;};
     ['pointermove','pointerup','pointercancel'].forEach(type=>sheet.addEventListener(type,cancelPress));

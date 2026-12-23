@@ -45,7 +45,8 @@
     if(s.mode==='review'){const test=(state.tests||[]).find(item=>String(item.id)===String(s.sourceTestId));flags=Object.fromEntries((test?nkMarkedTestIds(test):[]).map(id=>[String(id),true]));}
     if(s.mode==='review'&&!Object.keys(flags).length)return result;
     root.querySelectorAll('.qb-nav-q').forEach((button,i)=>{
-      if(flags[String(s.questionIds[i])]!==true)return;
+      const raw=button.getAttribute?.('data-q-index'),idx=raw!=null&&raw!==''?Number(raw):i;
+      if(flags[String(s.questionIds[idx])]!==true)return;
       button.classList.add('is-marked');
       button.setAttribute('aria-label',`${button.getAttribute('aria-label')}, marked for review`);
     });

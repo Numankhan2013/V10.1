@@ -61,9 +61,18 @@
     let record=await nkNoteIdbGet(variant,id);
     if(!record&&variant!=='full')record=await nkNoteIdbGet('full',id);
     if(!record?.data)return null;
+    if(nkNoteUrls.has(key)){const existing=nkNoteUrls.get(key);nkNoteUrls.delete(key);nkNoteUrls.set(key,existing);return existing;}
     const url=URL.createObjectURL(new Blob([record.data],{type:record.mime||'image/jpeg'}));
     nkNoteUrls.set(key,url);
-    while(nkNoteUrls.size>48){const [oldKey,oldUrl]=nkNoteUrls.entries().next().value;URL.revokeObjectURL(oldUrl);nkNoteUrls.delete(oldKey);}
+    if(nkNoteUrls.size>48){
+      const live=new Set();
+      try{document.querySelectorAll('img[data-nk-note-asset][src],audio[data-nk-note-audio][src],.nk-note-viewer img[src]').forEach(el=>{const s=el.getAttribute('src');if(s)live.add(s);});}catch(_){}
+      for(const [oldKey,oldUrl] of [...nkNoteUrls.entries()]){
+        if(nkNoteUrls.size<=48)break;
+        if(live.has(oldUrl))continue;
+        URL.revokeObjectURL(oldUrl);nkNoteUrls.delete(oldKey);
+      }
+    }
     return url;
   }
 
@@ -328,11 +337,35 @@
         budget--;
         await new Promise(resolve=>setTimeout(resolve,30));
       }
+      await nkNotePruneOrphans();
     }catch(_){
       // Study sync keeps its own status; images simply retry later.
       more=false;nkNoteAssetsSyncSoon(60000);
     }finally{nkNoteSyncBusy=false;}
     if(more)nkNoteAssetsSyncSoon(800);
+  }
+  // Remove local copies of synced assets that are no longer referenced after a completed pull.
+  // Never writes a cloud tombstone (keepMeta=null), so it cannot delete remote data.
+  async function nkNotePruneOrphans(){
+    if(typeof nkAuth==='undefined'||!nkAuth?.uid||typeof nkNoteBlocks!=='function')return 0;
+    if(typeof nkSyncMeta==='undefined'||!nkSyncMeta||nkSyncMeta.needsInitialPull||nkSyncMeta.status!=='synced')return 0;
+    if(window.NKStore?.recovering)return 0;
+    if((typeof nkCloudBusy!=='undefined'&&nkCloudBusy)||(typeof nkCloudResetting!=='undefined'&&nkCloudResetting))return 0;
+    const uid=String(nkAuth.uid);
+    let pruned=0;
+    try{
+      for(const meta of await nkNoteIdbAll('meta')){
+        if(!meta||meta.draft||meta.deleted||String(meta.uploadedTo||'')!==uid)continue;
+        if(nkNoteReferencedAssets().has(meta.id))continue;
+        const latest=await nkNoteIdbGet('meta',meta.id);
+        if(!latest||latest.draft||latest.deleted||String(latest.uploadedTo||'')!==uid)continue;
+        if(nkNoteSessionUid()!==uid||nkNoteReferencedAssets().has(meta.id))continue;
+        await nkNoteAssetDrop(meta.id,null);
+        nkNoteMissing.delete(meta.id);
+        pruned++;
+      }
+    }catch(_){}
+    return pruned;
   }
 
   /* ---------- voice clips ---------- */
@@ -357,17 +390,20 @@
   async function nkNoteVoiceStart({onTick,onAutoStop}={}){
     if(!nkNoteVoiceCanRecord())throw Object.assign(new Error('This browser cannot record audio. You can import an audio file instead.'),{name:'NotSupportedError'});
     const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-    const type=nkNoteVoiceRecorderType(),options={audioBitsPerSecond:NK_NOTE_VOICE_BITRATE};if(type)options.mimeType=type;
-    let recorder;
-    try{recorder=new MediaRecorder(stream,options);}catch(_){recorder=new MediaRecorder(stream);}
-    const chunks=[];let runStart=null,banked=0,ticker=null,finished=null,cancelled=false,autoStopped=false;
-    const elapsed=()=>Math.min(NK_NOTE_VOICE_MAX_MS,banked+(runStart==null?0:Date.now()-runStart));
+    let ticker=null;
     const release=()=>{clearInterval(ticker);stream.getTracks().forEach(track=>track.stop());};
-    const done=new Promise(resolve=>{finished=resolve;});
-    recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data);});
-    recorder.addEventListener('stop',()=>{banked=elapsed();runStart=null;release();finished();});
-    recorder.addEventListener('error',()=>{release();finished();});
-    recorder.start(1000);runStart=Date.now();
+    const type=nkNoteVoiceRecorderType(),options={audioBitsPerSecond:NK_NOTE_VOICE_BITRATE};if(type)options.mimeType=type;
+    let recorder,chunks,runStart,banked,finished,cancelled,autoStopped,elapsed,done;
+    try{
+      try{recorder=new MediaRecorder(stream,options);}catch(_){recorder=new MediaRecorder(stream);}
+      chunks=[];runStart=null;banked=0;finished=null;cancelled=false;autoStopped=false;
+      elapsed=()=>Math.min(NK_NOTE_VOICE_MAX_MS,banked+(runStart==null?0:Date.now()-runStart));
+      done=new Promise(resolve=>{finished=resolve;});
+      recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data);});
+      recorder.addEventListener('stop',()=>{banked=elapsed();runStart=null;release();finished();});
+      recorder.addEventListener('error',()=>{release();finished();});
+      recorder.start(1000);runStart=Date.now();
+    }catch(error){release();throw error;}
     // One ticker drives the clock and the 3-minute cap, so the cap counts recorded time only.
     ticker=setInterval(()=>{
       const ms=elapsed();onTick?.(ms);

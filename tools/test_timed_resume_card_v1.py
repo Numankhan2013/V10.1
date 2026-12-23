@@ -48,7 +48,16 @@ assert(vm.runInContext('nkTimedFocusCard()',context).includes('Finish timed test
 assert.equal(vm.runInContext('nkResumeTimedTest()',context),true);assert.equal(submitted,1);assert.equal(route,'');
 state.activeSession={...active,id:'topic-1',timerMode:'per-question',expired:true};
 assert.equal(vm.runInContext('nkResumeTimedTest()',context),true);assert.equal(strictExpired,1);assert.equal(route,'exam');
-console.log('TIMED_RESUME_CARD_BEHAVIOR_OK home=true tests=true sameSession=true expiry=true');
+// D20: strict per-question expiry with unlocked questions left asks for Next question, not Finish.
+state.activeSession={id:'topic-2',mode:'exam',title:'Strict Topic',timerMode:'per-question',questionIds:['a','b'],index:0,answers:{},markedForReview:{},strictExpired:{a:true},expired:true};
+const strictFocus=vm.runInContext('nkTimedFocusCard()',context),strictCard=vm.runInContext('nkTimedResumeCard("tests")',context);
+assert(strictFocus.includes('Topic test · question time is up')&&strictFocus.includes('Continue to the next unlocked question.')&&strictFocus.includes('Next question'));
+assert(strictCard.includes('QUESTION TIME UP')&&strictCard.includes('Next question')&&!strictCard.includes('TIME LIMIT REACHED'));
+// Last strict question still shows final Finish copy.
+state.activeSession={id:'topic-3',mode:'exam',title:'Strict Last',timerMode:'per-question',questionIds:['a','b'],index:1,answers:{},markedForReview:{},strictExpired:{a:true,b:true},expired:true};
+assert(vm.runInContext('nkTimedFocusCard()',context).includes('Finish timed test'));
+assert(vm.runInContext('nkTimedResumeCard("tests")',context).includes('TIME LIMIT REACHED'));
+console.log('TIMED_RESUME_CARD_BEHAVIOR_OK home=true tests=true sameSession=true expiry=true strictMore=true');
 '''.replace('SOURCE',json.dumps(CORE.read_text(encoding='utf-8')),1)
     subprocess.run(['node','-e',script],cwd=ROOT,check=True)
     print('TIMED_RESUME_CARD_INSTALL_OK')

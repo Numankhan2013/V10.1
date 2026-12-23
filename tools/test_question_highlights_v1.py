@@ -24,7 +24,7 @@ const localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(storage,k)?s
 const window={NK_QBANK_FIREBASE_CONFIG:{}};
 const navigator={onLine:true};
 const location={hostname:'qbank.local'};
-const document={querySelector:()=>null,getElementById:()=>null};
+const document={querySelector:()=>null,querySelectorAll:()=>[],getElementById:()=>null};
 globalThis.setTimeout=()=>0;globalThis.clearTimeout=()=>{};
 const LS_KEY='qbank_state_v1';
 let state={questionHighlights:{}};let activeSubject='Biochemistry';
@@ -95,6 +95,15 @@ assert(nkHlMergeItems({},[{...base,quote:'q'.repeat(9000)}]).hl_a.quote.length==
 const html=nkStudySupport({id:'a"b'});
 assert(html.startsWith('<div data-nk-hl-qid="a&quot;b" class="nk-study-support'),'support markup is tagged with the question id');
 assert(nkStudySupport(null).startsWith('<div class="nk-study-support'),'no question, no tag');
+// D25: failed saveState restores the previous highlights snapshot and returns false.
+const savedBefore=nkHlAdd('q_rb','explanation',nkHlDescribe(text,0,7),'yellow');
+const snap=nkHlSnap('q_rb');
+nkHlRemove('q_rb',savedBefore.id);
+assert(state.questionHighlights.q_rb.items[savedBefore.id].deleted,'removed before save');
+const origSave=saveState;saveState=()=>false;
+assert(nkHlSave('q_rb',snap)===false,'nkHlSave reports failure');
+assert(!state.questionHighlights.q_rb.items[savedBefore.id].deleted,'snapshot restored on failed save');
+saveState=origSave;
 console.log('QUESTION_HIGHLIGHTS_LOGIC_OK');
 '''
 
@@ -153,6 +162,7 @@ def test_install_contract() -> None:
     assert page.index("NK_QUESTION_HIGHLIGHTS_V1_START") > page.index("nkStudySupport=function(q,timeMs,unattempted=false,renderedSource=''){\n    if(q?.bank!=='UWorld')"), "highlights must wrap the UWorld study support"
     assert "render()" not in module, "a highlight edit must not re-render the question"
     assert "innerHTML" not in module.split("function nkHlEnsureBar")[0], "anchoring must never rewrite explanation markup"
+    assert "pointercancel" in module and "window.addEventListener('blur'" in module and "event.button===0" in module, "D25 pointer cleanup"
     css = app_css()
     assert "/* ── nk-question-highlights-v1" in css
     for color in ("yellow", "green", "blue", "pink", "purple"):

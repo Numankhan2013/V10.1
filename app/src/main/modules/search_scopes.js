@@ -34,7 +34,7 @@
     });
     const key=subject+'|'+(nkQuestionSearchState.bank||'');
     if(!packs.size){nkSearchLoad=null;return;}
-    if(nkSearchLoad?.key===key&&nkSearchLoad.running)return;
+    if(nkSearchLoad?.key===key&&(nkSearchLoad.running||nkSearchLoad.failed>0))return;
     const queue=[...packs],load=nkSearchLoad={key,done:0,total:queue.length,failed:0,running:true};
     const next=()=>{
       if(nkSearchLoad!==load)return;
@@ -55,17 +55,50 @@
     if(scope==='notes')return nkSearchNoteText(id);
     return nkSearchText.get(String(id))?.raw||'';
   }
-  // A short window of the matching text with every search word highlighted.
+  function nkSearchFoldMap(raw){
+    const map=[];let out='',prevSpace=true;
+    for(let i=0;i<raw.length;){
+      const cp=raw.codePointAt(i),ch=String.fromCodePoint(cp),end=i+ch.length;
+      const f=ch.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019\u02bc\u2032]/g,"'").replace(/[\u201c\u201d\u2033]/g,'"').replace(/[\u2010-\u2015\u2212]/g,'-').toLowerCase();
+      for(let j=0;j<f.length;j++){
+        const c=f[j];
+        if(/\s/.test(c)){if(!prevSpace){out+=' ';map.push([i,end]);prevSpace=true;}}
+        else{out+=c;map.push([i,end]);prevSpace=false;}
+      }
+      i=end;
+    }
+    if(out.endsWith(' ')){out=out.slice(0,-1);map.pop();}
+    return {folded:out,map};
+  }
+  // A short window of the matching text with every search word highlighted (folding-aware, raw indices).
   function nkSearchSnippet(raw,words){
     if(!raw)return '';
-    const lower=raw.toLowerCase();let at=-1;
-    for(const word of words){const i=lower.indexOf(word);if(i>=0&&(at<0||i<at))at=i;}
-    const start=Math.max(0,at<0?0:at-70),end=Math.min(raw.length,start+220);
-    let text=(start?'…':'')+raw.slice(start,end).replace(/^\S*\s/,start?'':'$&')+(end<raw.length?'…':'');
-    // Mark matches on the raw text, then escape each piece, so a query like "amp" never splits an entity.
-    const hits=words.filter(w=>w.length>1).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    const full=nkSearchFoldMap(raw);let at=-1;
+    for(const word of words){const i=full.folded.indexOf(word);if(i>=0&&(at<0||i<at))at=i;}
+    const rawAt=at>=0&&full.map[at]?full.map[at][0]:0;
+    const start=Math.max(0,at<0?0:rawAt-70),end=Math.min(raw.length,start+220);
+    const text=(start?'…':'')+raw.slice(start,end).replace(/^\S*\s/,start?'':'$&')+(end<raw.length?'…':'');
+    const hits=words.filter(w=>w.length>1).sort((a,b)=>b.length-a.length);
     if(!hits.length)return esc(text);
-    return text.split(new RegExp('('+hits.join('|')+')','gi')).map((part,i)=>i%2?'<mark>'+esc(part)+'</mark>':esc(part)).join('');
+    const win=nkSearchFoldMap(text),ranges=[];
+    for(const w of hits){
+      let pos=0;
+      while((pos=win.folded.indexOf(w,pos))>=0){
+        const r0=win.map[pos]?.[0],r1=win.map[pos+w.length-1]?.[1];
+        if(r0!=null&&r1!=null)ranges.push([r0,r1]);
+        pos+=w.length;
+      }
+    }
+    if(!ranges.length)return esc(text);
+    ranges.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+    const merged=[];
+    for(const [r0,r1] of ranges){
+      const prev=merged[merged.length-1];
+      if(prev&&r0<=prev[1]){if(r1>prev[1])prev[1]=r1;}else merged.push([r0,r1]);
+    }
+    let html='',cur=0;
+    for(const [r0,r1] of merged){if(r0>cur)html+=esc(text.slice(cur,r0));html+='<mark>'+esc(text.slice(r0,r1))+'</mark>';cur=r1;}
+    return cur<text.length?html+esc(text.slice(cur)):html;
   }
   const nkSearchOriginalMatches=nkQuestionSearchMatches;
   nkQuestionSearchMatches=function(){

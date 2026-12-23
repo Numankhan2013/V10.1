@@ -126,7 +126,32 @@ assert.equal(state.activeSession,null);
 run("startStudyModule('m2')");
 assert.equal(state.activeSession.studyModuleId,'m2');
 
-console.log('CUSTOM_STUDY_MODULE_BEHAVIOR_OK: bank isolation, source-backed PYQ, filters, caps, frozen IDs, 12/30 resume, persistence, and Home priority');
+// D22: explicit collectionFilter==='pyq' is respected in nkQuestionsForModuleDraft.
+run(`studyModuleDraft={scopeIds:[nkModuleScopeKey('Biochemistry','PrepLadder')],subjectIds:['Biochemistry'],topicIds:[nkModuleTopicKey('Biochemistry','gly','PrepLadder'),nkModuleTopicKey('Biochemistry','pyq','PrepLadder')],questionPoolType:'all',collectionFilter:'pyq',questionCount:20}`);
+assert.deepEqual([...run(`nkQuestionsForModuleDraft(studyModuleDraft)`)].map(q=>q.id),['bio-pyq-1']);
+
+// D2: restartStudyModule blocks live exam without wiping progress, and clears matching practice session before wiping.
+const m2=run(`nkFindStudyModule('m2')`);m2.completedQuestionIds=['anat-1'];m2.answers={'anat-1':1};
+let confirmed=0;ctx.confirm=()=>{confirmed++;return true;};
+state.activeSession={id:'exam-block',mode:'exam',questionIds:['anat-1'],expired:false};
+assert.equal(run("restartStudyModule('m2')"),false);
+assert.equal(confirmed,0,'must not prompt when a timed test blocks restart');
+assert.deepEqual(Array.from(m2.completedQuestionIds),['anat-1'],'must not wipe module progress');
+state.activeSession={id:'prac-m2',mode:'practice',studyModuleId:'m2',questionIds:['anat-1']};
+run("restartStudyModule('m2')");
+assert.equal(confirmed,1);
+assert.equal(state.activeSession.studyModuleId,'m2');
+assert.notEqual(state.activeSession.id,'prac-m2','old practice session cleared before wiping and relaunching');
+
+// D23: completed module without a saved result shows omitted/Completed status and Restart module CTA.
+state.tests=[];m2.isCompleted=true;m2.completedQuestionIds=[];m2.resultTestId='gone-result';
+assert.equal(run("startStudyModule('m2')"),false);
+const card=run("nkStudyModuleCard(nkFindStudyModule('m2'))");
+assert.ok(card.includes('1 omitted')&&card.includes('Restart module')&&!card.includes('View results'));
+m2.completedQuestionIds=['anat-1'];
+assert.ok(run("nkStudyModuleCard(nkFindStudyModule('m2'))").includes('Completed'));
+
+console.log('CUSTOM_STUDY_MODULE_BEHAVIOR_OK: bank isolation, source-backed PYQ, filters, caps, frozen IDs, 12/30 resume, persistence, Home priority, D2/D22/D23');
 '''
 
 

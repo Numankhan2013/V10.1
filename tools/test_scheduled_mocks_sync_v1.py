@@ -183,6 +183,38 @@ scenario('booking-sheet time is read as local time without engine-specific Date 
   assert.strictEqual(ipad("nkSchedParseLocal('2026-11-18 10:00')"),want,'the space form WebKit rejects in new Date() also works');
   assert.strictEqual(ipad("nkSchedParseLocal('2026-11-18T10:00:00')"),want);
   assert(ipad("Number.isNaN(nkSchedParseLocal(''))&&Number.isNaN(nkSchedParseLocal('2026-02-31T10:00'))&&Number.isNaN(nkSchedParseLocal('soon'))"));
+  // D11: rolled-over hours/minutes/seconds must also be rejected.
+  assert(ipad("Number.isNaN(nkSchedParseLocal('2026-11-18T12:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T12:59:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T25:00'))"));
+});
+
+scenario('D8/D12/D13/D14/D15/D21: rollback, makeup stamp, custom score, deadline, disabled button and door text',()=>{
+  // D8: nkSchedRecordMisses rolls back both state.tests and m.missedAt when saveState returns false.
+  const dev=device('d8');
+  dev(`state={...defaultState(),scheduledMocks:[{id:'sm_fail',name:'Fail',questionIds:['q1'],at:NOW-3*${H},createdAt:NOW-5*${H},marking:{correct:1,wrong:0,blank:0},seconds:60}]};saveState=()=>false;`);
+  assert.strictEqual(dev('nkSchedRecordMisses()'),0);
+  assert.strictEqual(dev('state.tests.length'),0);
+  assert.strictEqual(dev('state.scheduledMocks[0].missedAt'),undefined);
+  // D8: nkSchedConfirm rolls back scheduledMocks when saveState returns false.
+  dev(`nkExamSettings=()=>({correct:1,wrong:0,blank:0,seconds:60});nkSchedSource={name:'Paper',questionIds:['q1']};document.getElementById=id=>id==='nk-sched-at'?{value:'2026-11-22T10:00',focus(){}}:null;`);
+  dev('nkSchedConfirm()');
+  assert.strictEqual(dev('state.scheduledMocks.length'),1,'failed confirm must roll back booking');
+  // D12: missed booking with makeupTestId stays made up even if makeup test aged out of state.tests.
+  dev(`saveState=()=>true;state.scheduledMocks=[{id:'sm_cap',name:'Capped',questionIds:['q1'],at:NOW-4*${H},createdAt:NOW-5*${H},missedAt:NOW-3*${H},makeupTestId:'old_mk',marking:{correct:1,wrong:0,blank:0},seconds:60}];`);
+  const capHtml=dev('nkSchedTicket(state.scheduledMocks[0],NOW)');
+  assert(capHtml.includes('made up')&&!capHtml.includes('Make up'));
+  // D13: nkSchedTicket uses nkMockScore when defined.
+  dev(`nkMockScore=()=>42;state.scheduledMocks=[{id:'sm_sc',name:'Scored',questionIds:['q1'],at:NOW-4*${H},createdAt:NOW-5*${H},takenTestId:'t_sc',marking:{correct:4,wrong:-1,blank:0},seconds:60}];state.tests=[{id:'t_sc',scheduledMockId:'sm_sc',correct:1,total:1}];`);
+  assert(dev('nkSchedTicket(state.scheduledMocks[0],NOW)').includes('42%%'));
+  // D14: nkSchedStart computes deadlineAt with nkExamTotalSeconds when available.
+  dev(`nkAllStudyQuestions=()=>[{id:'q1'}];nkExamApply=()=>{};nkExamTotalSeconds=()=>999;startSession=()=>{state.activeSession={id:'s',mode:'exam',questionIds:['q1']};return true;};`);
+  dev(`state.scheduledMocks=[{id:'sm_dl',name:'Deadline',questionIds:['q1'],at:NOW-1000,createdAt:NOW-10000,marking:{correct:1,wrong:0,blank:0},seconds:60}];nkSchedStart('sm_dl');`);
+  assert.strictEqual(dev('state.activeSession.deadlineAt'),NOW-1000+999000);
+  // D21: nkSchedOpen renders dynamic door close text instead of hardcoded 15 minutes.
+  let inserted='';
+  dev(`nkSchedSuggestions=()=>[['Soon',NOW+3600000]];nkMockList=()=>[{id:'mk1',name:'Short',questionIds:['q1']}];nkExamSettings=()=>({correct:1,wrong:0,blank:0,seconds:60});document.body={insertAdjacentHTML:(_p,h)=>{__html=h;}};`);
+  dev("nkSchedOpen('mk1')");
+  inserted=dev('__html');
+  assert(!inserted.includes('15 minutes later')&&inserted.includes('Doors close '),'expected dynamic door text: '+inserted);
 });
 
 console.log('SCHEDULED_MOCKS_SYNC_OK '+results.length);results.forEach(r=>console.log('  ok · '+r));
@@ -208,6 +240,7 @@ def test_install_contract() -> None:
     assert "'notStudied','scheduledMocks'].includes(remote.kind)" in sync, "every device's copy merges (no last-writer-wins)"
     sched = SCHED.read_text(encoding="utf-8")
     assert "new Date(input" not in sched, "booking times go through nkSchedParseLocal"
+    assert "blocked=Boolean(start?.disabled)" in sched and "${blocked?' disabled':''}" in sched, "D15 schedule button mirrors disabled state"
     print("SCHEDULED_MOCKS_INSTALL_OK")
 
 

@@ -78,6 +78,7 @@
       const x=nkExamSettings();
       return nkExamOriginalQuestions.apply(this,arguments)
         .replace('One minute per question. Answers and explanations appear after submission.',`<span id="nk-exam-note">${nkExamNote(x)}</span>`)
+        .replace(/(<strong id="nk-cbt-count-result">)([\d,]+)\s+questions?\s*·\s*[\d,]+\s+minutes?\s+total(<\/strong>)/,(_m,open,num,close)=>{const n=Number(String(num).replace(/,/g,''))||0,minutes=Math.round(n*x.seconds/60);return `${open}${fmtNum(n)} question${n===1?'':'s'} · ${fmtNum(minutes)} minute${minutes===1?'':'s'} total${close}`;})
         +nkExamSettingsMarkup();
     };
   }
@@ -90,7 +91,7 @@
     };
   }
   // Every timed test started from Tests takes the current settings; a retake keeps the original test's.
-  if(typeof nkCbtStart==='function'){const original=nkCbtStart;nkCbtStart=function(){const out=original.apply(this,arguments);nkExamApply();return out;};}
+  if(typeof nkCbtStart==='function'){const original=nkCbtStart;nkCbtStart=function(){const before=state.activeSession,out=original.apply(this,arguments);if(out!==false&&state.activeSession?.mode==='exam'&&state.activeSession!==before)nkExamApply();return out;};}
   if(typeof nkMockStart==='function'){const original=nkMockStart;nkMockStart=function(){const out=original.apply(this,arguments);if(out!==false)nkExamApply();return out;};}
   if(typeof nkCbtRetake==='function'){
     const original=nkCbtRetake;

@@ -151,17 +151,18 @@
     const now=Date.now(),mock={id:`mock_${now}_${Math.random().toString(36).slice(2,9)}`,name:String(name||'Timed CBT').trim().slice(0,80),questionIds:ids.map(String),createdAt:now,updatedAt:now};
     const before=state.savedMocks;state.savedMocks=[...nkMockList(),mock];if(saveState()===false){state.savedMocks=before;return null;}return mock;
   }
-  function nkMockPick(){const pool=nkCbtPool().filter(q=>nkQuestionPresentationFor(q).valid),ids=pool.map(q=>String(q.id));for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids.slice(0,Math.min(Math.max(1,Number(nkCbtDraft.count||20)),ids.length));}
-  function nkMockName(value){if(nkCbtDraft)nkCbtDraft.name=String(value).slice(0,80);}
+  function nkMockEligible(q){if(!q)return false;if(typeof nkCbtEligible==='function')return nkCbtEligible(q);try{return nkQuestionPresentationFor(q)?.valid!==false;}catch(_){return false;}}
+  function nkMockPick(){const pool=nkCbtPool().filter(nkMockEligible),ids=pool.map(q=>String(q.id));for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}return ids.slice(0,Math.min(Math.max(1,Number(nkCbtDraft.count||20)),ids.length));}
+  function nkMockName(value){if(!nkCbtDraft)return;const next=String(value).slice(0,80);if(next!==nkCbtDraft.name)nkCbtDraft.savedMockId=null;nkCbtDraft.name=next;}
   function nkMockSaveDraft(){if(!nkCbtDraft)return;const ids=nkMockPick();if(!ids.length){showToast('No questions in this selection can be saved as a mock.','bad');return;}const mock=nkMockStore(nkCbtDraft.name||nkCbtTitle(),ids);if(mock){nkCbtDraft=null;showToast('Mock saved.','good');navigate('tests');}}
   const nkAnalysisOriginalCbtStart=nkCbtStart;
-  nkCbtStart=function(){if(!nkCbtDraft?.name?.trim())return nkAnalysisOriginalCbtStart();let mock=nkMockList().find(m=>m.id===nkCbtDraft.savedMockId);if(!mock){const ids=nkMockPick();if(!ids.length)return nkAnalysisOriginalCbtStart();mock=nkMockStore(nkCbtDraft.name,ids);}if(mock){nkCbtDraft.savedMockId=mock.id;if(nkMockStart(mock.id)!==false)nkCbtDraft=null;}};
+  nkCbtStart=function(){if(!nkCbtDraft?.name?.trim())return nkAnalysisOriginalCbtStart();let mock=nkMockList().find(m=>m.id===nkCbtDraft.savedMockId);if(!mock){const ids=nkMockPick();if(!ids.length)return nkAnalysisOriginalCbtStart();mock=nkMockStore(nkCbtDraft.name,ids);}if(mock){nkCbtDraft.savedMockId=mock.id;if(nkMockStart(mock.id)!==false){nkCbtDraft=null;return true;}return false;}return false;};
   function nkMockStart(id){
     const mock=nkMockList().find(m=>String(m.id)===String(id));if(!mock)return false;
     const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),ids=mock.questionIds||[];
-    if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!map.has(String(id))||!nkQuestionPresentationFor(map.get(String(id))).valid)){showToast('Some saved questions are unavailable. This mock cannot start.','bad');return false;}
+    if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!map.has(String(id))||!nkMockEligible(map.get(String(id))))){showToast('Some saved questions are unavailable. This mock cannot start.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,map.get(String(id))]))};
-    const initial=(state.tests||[]).filter(t=>t.kind!=='practice'&&t.timerMode!=='per-question'&&nkCbtSameQuestions(t,{questionIds:ids})).sort((a,b)=>Number(a.createdAt)-Number(b.createdAt))[0];
+    const initial=(state.tests||[]).filter(t=>!t.missed&&t.kind!=='practice'&&t.timerMode!=='per-question'&&nkCbtSameQuestions(t,{questionIds:ids})).sort((a,b)=>Number(a.createdAt)-Number(b.createdAt))[0];
     const started=startSession(ids,'exam',mock.name,initial?`cbt-retake:${String(initial.id)}`:`saved-mock:${mock.id}`);
     // A mock named like "wrong" or "bookmarks" still belongs to Tests.
     if(started!==false&&state.activeSession){state.activeSession.originRoute='tests';saveState();}
@@ -207,7 +208,7 @@
       const key=[subject,bank,q.chapterId??topic].join('\u0000'),row=topics.get(key)||{title:topic,subject,bank,count:0};row.count++;topics.set(key,row);
     }
     const sort=entries=>[...entries].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])));
-    const attempts=(state.tests||[]).filter(t=>t.kind!=='practice'&&nkCbtSameQuestions(t,m)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+    const attempts=(state.tests||[]).filter(t=>!t.missed&&t.kind!=='practice'&&nkCbtSameQuestions(t,m)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
     return {total:ids.length,missing,subjects:sort(subjects),banks:sort(banks),topics:[...topics.values()].sort((a,b)=>b.count-a.count||a.title.localeCompare(b.title)),attempts};
   }
   // The same score as the result ring: with negative marking, marks earned out of the maximum.
