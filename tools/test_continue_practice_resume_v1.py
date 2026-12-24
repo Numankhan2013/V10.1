@@ -320,6 +320,26 @@ const resumeResult=nkResumePracticeSession(lostSession);
 assert.equal(resumeResult,false,'a session with no recoverable questions cannot be resumed');
 assert.equal(state.activeSession.id,'live-practice','the previous session must remain active when a resume fails');
 
+// B2: real topic "Systematic Review, Meta-Analysis, and Evidence-Based Studies" stays resumable.
+assert.equal(nkPracticeResumeEligible({mode:'practice',context:'normal',originRoute:'topics',title:'Systematic Review, Meta-Analysis, and Evidence-Based Studies'}),true,'B2: Systematic Review topic must stay normal Practice');
+// B4: returning to visible resets questionEnteredAt without saving.
+const b4Saves=saved;
+state.activeSession={id:'b4',mode:'practice',title:'Topic',questionIds:['q1'],index:0,answers:{},submitted:{},questionTimes:{},questionEnteredAt:1000,lifecycle:'active'};
+route={page:'practice',id:null};
+global.document.visibilityState='visible';
+documentEvents.visibilitychange();
+assert(state.activeSession.questionEnteredAt>10000,'B4: returning visible must reset questionEnteredAt');
+assert.equal(saved,b4Saves,'B4: visible reset must not trigger saveState');
+// C15: fsrs-insights origin survives checkpoint restore.
+const restoredInsight=nkPracticeSessionFromCheckpoint({version:1,sessionId:'cp-c15',sessionQuestionIds:['q1'],context:{originRoute:'fsrs-insights',title:'Insight focus'},position:{index:0,currentQuestionId:'q1'},answers:{},submitted:{},questionTimes:{},pendingFsrsRatings:{},lifecycle:'paused',updatedAt:10});
+assert.equal(restoredInsight?.originRoute,'fsrs-insights','C15: fsrs-insights origin must survive restore');
+// B9 / C6: finishPracticeSession records sessionId and originRoute on saved test.
+state.activeSession={id:'b9_s',mode:'practice',title:'Notes Drill',originRoute:'notes',context:'normal',questionIds:['q1'],sessionQuestionIds:['q1'],index:0,answers:{q1:1},submitted:{q1:true},questionTimes:{q1:500},lifecycle:'active'};
+finishPracticeSession();
+const b9Test=state.tests.find(t=>t.id==='practice_b9_s');
+assert.equal(b9Test?.sessionId,'b9_s','C6: finished practice test must carry sessionId');
+assert.equal(b9Test?.originRoute,'notes','B9/D5: finished practice test must preserve originRoute');
+
 console.log('CONTINUE_PRACTICE_BEHAVIOR_OK single_grid=true footer=previous_next durable_pause=true home_continue=true full_session=20 saved_index=4');
 '''
     with tempfile.TemporaryDirectory() as directory:

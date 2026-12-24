@@ -93,6 +93,7 @@
     if(tx.navigation){
       if(!['practice','exam','review-test'].includes(tx.navigation[0])){
         document.getElementById('nk-session-review')?.remove();document.getElementById('qb-question-navigator')?.remove();
+        if(typeof nkAbCloseSheet==='function')nkAbCloseSheet();
       }
       nkMarkAppNavigation(tx.navigation);
       nkFsrsOriginalNavigate.apply(null,tx.navigation);
