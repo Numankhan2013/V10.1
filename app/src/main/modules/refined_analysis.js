@@ -121,7 +121,7 @@
     const practice=t.kind==='practice',attempted=Number(t.correct||0)+Number(t.incorrect||0),accuracy=attempted?fmtPct(t.correct/attempted*100):'—',score=t.total?fmtPct(t.correct/t.total*100):'0%',totalTime=typeof t.totalTimeMs==='number'?t.totalTimeMs:null;
     const chapterId=/^chapter\/(.+)$/.exec(String(t.originHash||''))?.[1];
     const origin=t.originRoute||(practice?'topics':'tests'),browse=/^revision-browse\/(wrong|bookmarks)$/.exec(origin);
-    const backLabel=browse?(browse[1]==='wrong'?'Mistakes':'Bookmarks'):chapterId?'topic':origin;
+    const backLabel=browse?(browse[1]==='wrong'?'Mistakes':'Bookmarks'):chapterId?'topic':origin==='uworld'?'My UWorld':origin;
     const [backPage,backId]=browse?['revision-browse',browse[1]]:chapterId?['chapter',decodeURIComponent(chapterId)]:[String(origin),''];
     const backAction=`window.QB.nkResultBack(${esc(JSON.stringify(backPage))},${esc(JSON.stringify(backId))})`;
     const questionMap=new Map();(t.questionIds||[]).forEach(id=>{const q=nkBankQuestionById(id);if(q){questionMap.set(String(id),q);BY_ID[id]=q;}});

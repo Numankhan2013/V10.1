@@ -343,7 +343,7 @@
       if (min === max) return `Equal split: ${min} each across ${n} subjects`;
       const high = counts.filter(c => c === max).length;
       const low = counts.filter(c => c === min).length;
-      if (high + low === n) return `Balanced: ${high} get ${max}, ${low} get ${min}`;
+      if (high + low === n) return `Balanced: ${high} ${high === 1 ? 'gets' : 'get'} ${max}, ${low} ${low === 1 ? 'gets' : 'get'} ${min}`;
       return `Balanced (${min}–${max} per subject, capped by pool)`;
     }
     return `Weighted by pool size (${min}–${max} per subject)`;

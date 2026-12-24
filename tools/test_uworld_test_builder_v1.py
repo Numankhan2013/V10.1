@@ -222,6 +222,14 @@ const bioCreate = ctx.nkUworldCreatePage();
 assert(bioCreate.includes('1/5'), 'only Biochemistry selected');
 assert(bioCreate.includes('All 1 from Biochemistry'), 'single subject summary shown');
 
+// 13. Singular/plural grammar in Balanced distribution text (9 across 5 -> "4 get 2, 1 gets 1")
+window.QB.nkUwtSelectAll();
+window.QB.nkUwtSetPool('all');
+window.QB.nkUwtSetStrategy('balanced');
+window.QB.nkUwtSetCount(9);
+const mixHtml = ctx.nkUworldCreatePage();
+assert(mixHtml.includes('Balanced: 4 get 2, 1 gets 1'), 'must use singular "1 gets 1": ' + (mixHtml.match(/Balanced:[^<]+/) || ['none'])[0]);
+
 console.log('UWORLD_TEST_BUILDER_V1_OK');
 """
 
@@ -246,9 +254,14 @@ def main() -> None:
     assert "route.page==='uworld-create'" in page, "uworld-create route must be registered"
     assert "nkUworldCreatePage" in page, "nkUworldCreatePage must be referenced"
     assert "uworld:'My UWorld'" in page, "resultPage Back label must map uworld to My UWorld"
+    assert "origin==='uworld'?'My UWorld':origin" in page, "refined_analysis backLabel must map uworld to My UWorld"
+    assert "totalSec%60?" in page, "examPage subtitle must format non-whole minutes accurately"
 
     css = CSS.read_text(encoding="utf-8")
     assert "/* ── nk-uworld-test-builder-v1 ── */" in css, "CSS section missing"
+    assert ".nk-uwt-page [hidden] { display: none !important; }" in css, "hidden override missing"
+    assert "#app .nk-uwt-search input[type=\"search\"]" in css, "search border reset missing"
+    assert ".nk-uwt-rail { display: block; position: sticky;" in css, "sticky rail rule missing"
     assert "data-nkg-route=\"uworld-create\"] .bottom-nav" in css, "narrow bottom-nav hide rule missing"
     assert ".nk-uwt-dock { left: 88px; }" in css, "portrait tablet rail offset missing"
     mod_src = MODULE.read_text(encoding="utf-8")
