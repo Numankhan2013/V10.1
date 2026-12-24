@@ -160,8 +160,8 @@ def externalize_data(page: str, out: Path, packs: DetailPacks | None = None) -> 
     return page, files
 
 
-ASSET_TAG = re.compile(r'(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^"?#:]+\.(?:js|css))(")')
-CONTENT_HASHED = re.compile(r"\.[0-9a-f]{10}\.(?:js|css)$")
+ASSET_TAG = re.compile(r'(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^"?#:]+\.(?:js|mjs|css))(")')
+CONTENT_HASHED = re.compile(r"\.[0-9a-f]{10}\.(?:js|mjs|css)$")
 
 
 def stamp_assets(page: str, out: Path, version: str) -> tuple[str, dict[str, str]]:

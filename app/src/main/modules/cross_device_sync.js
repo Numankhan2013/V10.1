@@ -97,6 +97,7 @@
     }
   }
   if(nkSyncNeedsBootSave&&!window.NKStore?.syncRecovering)nkSaveSyncMeta();
+  let nkAuthEpoch=0;
   try{window.addEventListener?.('nk-store-sync-recovered',()=>{
     const prior=nkSyncMeta;
     const recovered=nkLoadSyncMeta();
@@ -105,10 +106,11 @@
     if(!recovered.boundUid&&prior?.boundUid)recovered.boundUid=prior.boundUid;
     Object.entries(prior?.outbox&&typeof prior.outbox==='object'?prior.outbox:{}).forEach(([key,env])=>{
       if(!env||typeof env!=='object')return;
+      if(env.ownerDevice&&env.ownerDevice!==recovered.deviceId&&env.ownerDevice!==prior?.deviceId)return;
       const existing=recovered.outbox[key],winner=recovered.winners[key];
       const envAt=Number(env.updatedAt||0);
-      if((!existing||envAt>Number(existing.updatedAt||0))&&(!winner||envAt>=Number(winner.updatedAt||0))){
-        recovered.outbox[key]=env;
+      if((!existing||envAt>Number(existing.updatedAt||0))&&(!winner||envAt>Number(winner.updatedAt||0))){
+        recovered.outbox[key]=recovered.deviceId&&env.ownerDevice!==recovered.deviceId?{...env,ownerDevice:recovered.deviceId}:env;
         if(prior.localHashes&&Object.prototype.hasOwnProperty.call(prior.localHashes,key))recovered.localHashes[key]=prior.localHashes[key];
         mergedOutbox=true;
       }
@@ -155,7 +157,7 @@
     const pending=nkJson(localStorage.getItem(NK_ACCOUNT_SWITCH_PENDING_KEY),null);
     if(!pending)return;
     // A crash before the new login commits must restore the previous owner.
-    nkAuth=null;nkSaveAuth();
+    nkAuthEpoch++;nkAuth=null;nkSaveAuth();
     const prior=nkReadAccountSnapshot(String(pending.fromUid||''));
     if(!prior)throw new Error('Previous account snapshot is missing. Sign-in is paused to protect local progress.');
     nkRestoreAccountSnapshot(prior);
@@ -214,9 +216,13 @@
   async function nkRefreshAuth(){
     if(!nkAuth?.refreshToken)throw new Error('Sign in to synchronize.');
     if(nkAuthValid())return nkAuth.idToken;
-    const c=nkFirebaseConfig(),body=new URLSearchParams({grant_type:'refresh_token',refresh_token:nkAuth.refreshToken});
+    const epoch=nkAuthEpoch,priorUid=String(nkAuth.uid||''),priorRefresh=String(nkAuth.refreshToken||'');
+    const c=nkFirebaseConfig(),body=new URLSearchParams({grant_type:'refresh_token',refresh_token:priorRefresh});
     const data=await nkFetchJson(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(c.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:String(body)});
-    nkAuth={...nkAuth,uid:String(data.user_id),idToken:String(data.id_token),refreshToken:String(data.refresh_token||nkAuth.refreshToken),expiresAt:Date.now()+Number(data.expires_in||3600)*1000};nkSaveAuth();return nkAuth.idToken;
+    if(epoch!==nkAuthEpoch||!nkAuth||String(nkAuth.uid||'')!==priorUid)throw new Error('Sign-in changed before token refresh completed.');
+    if(String(nkAuth.refreshToken||'')!==priorRefresh){if(nkAuthValid())return nkAuth.idToken;throw new Error('Sign-in changed before token refresh completed.');}
+    if(data.user_id&&String(data.user_id)!==priorUid)throw new Error('Token refresh returned a different account.');
+    nkAuth={...nkAuth,uid:String(data.user_id||priorUid),idToken:String(data.id_token),refreshToken:String(data.refresh_token||priorRefresh),expiresAt:Date.now()+Number(data.expires_in||3600)*1000};nkSaveAuth();return nkAuth.idToken;
   }
   function nkAuthMessage(code){return ({EMAIL_EXISTS:'That email already has an account.',EMAIL_NOT_FOUND:'No account was found for that email.',INVALID_PASSWORD:'The password is incorrect.',INVALID_LOGIN_CREDENTIALS:'The email or password is incorrect.',WEAK_PASSWORD:'Use a password with at least 6 characters.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many attempts. Please try again later.'})[String(code).split(' : ')[0]]||String(code).replaceAll('_',' ').toLowerCase();}
   function nkFocusAuthInput(id){setTimeout(()=>document.getElementById(id)?.focus?.(),40);}
@@ -247,10 +253,10 @@
       try{
         if(window.NKStore?.ready)await window.NKStore.ready;
         switched=nkSwitchLocalAccount(nextAuth.uid);
-        nkAuth=nextAuth;nkSaveAuth();
+        nkAuthEpoch++;nkAuth=nextAuth;nkSaveAuth();
         if(switched){if(window.NKStore?.flush)await window.NKStore.flush();localStorage.removeItem(NK_ACCOUNT_SWITCH_PENDING_KEY);}
       }catch(error){
-        nkAuth=null;try{nkSaveAuth();}catch(_){}
+        nkAuthEpoch++;nkAuth=null;try{nkSaveAuth();}catch(_){}
         if(switched||localStorage.getItem(NK_ACCOUNT_SWITCH_PENDING_KEY))try{nkRecoverAccountSwitch();}catch(recovery){nkAccountRecoveryError=String(recovery.message||recovery);}
         throw error;
       }
@@ -267,7 +273,7 @@
     try{
       if(nkCloudBusy)showToast('Finishing the current sync before signing out.');
       while(nkCloudBusy)await new Promise(resolve=>setTimeout(resolve,40));
-      nkAuth=null;nkCloudReady=false;nkSaveAuth();
+      nkAuthEpoch++;nkAuth=null;nkCloudReady=false;nkSaveAuth();
       showToast('Signed out. Your progress stays on this device and will be kept separate when you open another account.');render();
     }finally{nkCloudResetting=false;}
   }
@@ -381,15 +387,16 @@
   }
   async function nkEnsureAccountGeneration(token){
     const pending=String(localStorage.getItem(NK_RESET_PENDING_KEY)||'');let marker=await nkReadResetMarker(token);
-    if(pending){await nkCompleteRemoteReset(token,pending);return;}
-    if(marker?.phase==='resetting'&&marker.generation){await nkCompleteRemoteReset(token,marker.generation);return;}
+    if(pending){await nkCompleteRemoteReset(token,pending);return true;}
+    if(marker?.phase==='resetting'&&marker.generation){await nkCompleteRemoteReset(token,marker.generation);return true;}
     if(marker?.phase==='complete'&&marker.generation){
       const local=String(nkSyncMeta.accountGeneration||'');
-      if(local&&local!==marker.generation)nkClearLocalProgress(marker.generation);
-      else if(!local){nkSyncMeta.accountGeneration=marker.generation;nkSaveSyncMeta();}
-      return;
+      if(local&&local!==marker.generation){nkClearLocalProgress(marker.generation);return true;}
+      if(!local){nkSyncMeta.accountGeneration=marker.generation;nkSaveSyncMeta();}
+      return false;
     }
     if(!nkSyncMeta.accountGeneration){nkSyncMeta.accountGeneration='legacy';nkSaveSyncMeta();}
+    return false;
   }
   async function nkResetProgress(){
     if(nkCloudResetting){showToast('Wait for the current account operation to finish.','bad');return;}
@@ -455,10 +462,11 @@
       if(count)reviews[qid]={attempts:count,streak,intervalDays:interval,lastReviewedAt:last,nextReviewAt:last+interval*86400000};
     });state.reviews=reviews;
   }
+  const NK_UNSAFE_KEY=/^(?:__proto__|constructor|prototype)$/;
   function nkMergeFsrsReviewEligible(incoming,fallbackAt=Date.now()){
     if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return;
     const merged={...(state.fsrsReviewEligible||{})};
-    Object.entries(incoming).forEach(([qid,entry])=>{if(entry?.reason!=='skipped')return;const key=String(qid),nextAt=Math.max(1,Number(entry.at||fallbackAt)),current=merged[key];if(!current||Number(current.at||0)<=nextAt)merged[key]={reason:'skipped',at:nextAt};});
+    Object.entries(incoming).forEach(([qid,entry])=>{if(entry?.reason!=='skipped')return;const key=String(qid);if(NK_UNSAFE_KEY.test(key))return;const nextAt=Math.max(1,Number(entry.at||fallbackAt)),current=merged[key];if(!current||Number(current.at||0)<=nextAt)merged[key]={reason:'skipped',at:nextAt};});
     state.fsrsReviewEligible=merged;
   }
   function nkMergeFsrsPreferences(incoming,at){
@@ -540,11 +548,12 @@
   // id-like fields could break out of a quoted handler argument.
   const NK_SYNC_UNSAFE=/['"`<>\\]/;
   function nkSyncIdsSafe(value,key='',depth=0){
-    if(depth>6||value==null)return true;
-    const idKey=/^(id|.*Id|originRoute)$/.test(key),idsKey=/Ids$/.test(key);
+    if(depth>6)return false;
+    if(value==null)return true;
+    const idKey=/^(id|.*Id|qid|makeupFor|ratingOf|originRoute)$/.test(key),idsKey=/(?:Ids|^ids)$/.test(key);
     if(typeof value==='string')return !(idKey||idsKey)||!NK_SYNC_UNSAFE.test(value);
     if(Array.isArray(value))return value.every(item=>nkSyncIdsSafe(item,idsKey?key:'',depth+1));
-    if(typeof value==='object')return Object.entries(value).every(([k,v])=>nkSyncIdsSafe(v,k,depth+1));
+    if(typeof value==='object')return Object.entries(value).every(([k,v])=>!NK_UNSAFE_KEY.test(k)&&!NK_SYNC_UNSAFE.test(k)&&nkSyncIdsSafe(v,k,depth+1));
     return true;
   }
   function nkTrimSyncedList(list,stampOf){
@@ -558,10 +567,11 @@
     if(!nkWinnerMatches(winner,remote))return false;
     const active=winner.payload!==undefined?winner:remote;
     const payload=active.deleted?null:nkJson(active.payload,null),id=active.entityId;
-    if(NK_SYNC_UNSAFE.test(String(id??''))||!nkSyncIdsSafe(payload)){console.warn('Skipped unsafe synced record',active.kind);return false;}
+    if(NK_UNSAFE_KEY.test(String(id??''))||NK_SYNC_UNSAFE.test(String(id??''))||!nkSyncIdsSafe(payload)){console.warn('Skipped unsafe synced record',active.kind);return false;}
     const isLatest=['preferences','modules'].includes(active.kind)?nkWinnerMatches(nkChooseWinner(active),active):true;
     if(active.kind==='attempts'&&payload?.attempt?.id){
       const qid=String(payload.qid),attempt=payload.attempt;
+      if(NK_UNSAFE_KEY.test(qid))return false;
       if(attempt.isRatingRevision&&(!attempt.ratingOf||![2,3,4].includes(Number(attempt.rating))))return false;
       const bucket=attempt.isRatingRevision?(state.fsrsRatingRevisions=state.fsrsRatingRevisions||{}):state.attempts;
       const list=Array.isArray(bucket[qid])?bucket[qid]:[];
@@ -594,7 +604,7 @@
         let merged=null;
         if(local&&String(local.syncEpoch||'')===String(payload.syncEpoch||'')){
           const submitted={...(local.submitted||{}),...(payload.submitted||{})},answers={...(local.answers||{}),...(payload.answers||{})},questionTimes={...(local.questionTimes||{})};
-          Object.entries(payload.questionTimes||{}).forEach(([qid,time])=>questionTimes[qid]=Math.max(Number(questionTimes[qid]||0),Number(time||0)));
+          Object.entries(payload.questionTimes||{}).forEach(([qid,time])=>{if(NK_UNSAFE_KEY.test(qid))return;questionTimes[qid]=Math.max(Number(questionTimes[qid]||0),Number(time||0));});
           const completedQuestionIds=[...new Set([...(local.completedQuestionIds||[]),...(payload.completedQuestionIds||[]),...Object.keys(submitted).filter(qid=>submitted[qid])])];
           const base=nkEntityTimestamp(payload)>=nkEntityTimestamp(local)?payload:local;
           merged={...base,submitted,answers,questionTimes,completedQuestionIds,isCompleted:Boolean(local.isCompleted||payload.isCompleted),completedAt:Math.max(Number(local.completedAt||0),Number(payload.completedAt||0))||null};
@@ -673,11 +683,11 @@
       const projectId=await nkResolveFirebaseProjectId();
       if(!projectId)throw new Error('Firebase project ID is unavailable.');
       stage='account reset check';
-      await nkEnsureAccountGeneration(token);
+      const resetCleared=await nkEnsureAccountGeneration(token);
       nkCaptureCloudChanges();
       stage='download';
       const pulled=pushOnly?0:await nkPullCloud(token);
-      const changed=!pushOnly&&nkCloudMergeChanged;
+      const changed=resetCleared||(!pushOnly&&nkCloudMergeChanged);
       if(saveState()===false)throw new Error('merged state could not be saved locally');
       if(initial)nkCloudReady=true;
       const firstPull=Boolean(nkSyncMeta.needsInitialPull);
@@ -744,7 +754,7 @@
     if(nkAccountRecoveryError){showToast(nkAccountRecoveryError,'bad');return;}
     if(!nkAuth||!nkCloudConfigured())return;
     // Merge into the stored progress, not a boot state that is about to be replaced.
-    if(window.NKStore?.recovering)try{await window.NKStore.ready;}catch(_){}
+    if(window.NKStore?.ready)try{await window.NKStore.ready;}catch(_){}
     try{await nkInitialCloudSync();}catch(_){nkCloudReady=true;}
   }
 /* NK_CROSS_DEVICE_SYNC_V1_END */

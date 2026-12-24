@@ -16,12 +16,33 @@ function storable(response,url){
   const page=url.pathname.endsWith('/')||url.pathname.endsWith('.html');
   return html===page;
 }
+async function plainResponse(response,textOverride){
+  const headers=new Headers(response.headers);
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  const body=textOverride!==undefined?textOverride:await response.blob();
+  return new Response(body,{status:response.status,statusText:response.statusText,headers});
+}
+function pageBuildVersion(html){
+  const metas=html.match(/<meta\b[^>]*>/gi)||[];
+  for(const tag of metas){
+    if(!/\bname\s*=\s*["']nk-qbank-build["']/i.test(tag))continue;
+    const m=/\bcontent\s*=\s*["']([^"']*)["']/i.exec(tag);
+    if(m)return m[1];
+  }
+  return null;
+}
+async function matchCurrent(request,includeMedia=false){
+  const names=includeMedia?[SHELL_CACHE,RUNTIME_CACHE,MEDIA_CACHE]:[SHELL_CACHE,RUNTIME_CACHE];
+  for(const name of names){const cache=await caches.open(name);const hit=await cache.match(request);if(hit)return hit;}
+  return undefined;
+}
 async function precache(cache,path){
   const url=new URL(path,self.registration.scope),response=await fetch(url,{cache:'no-cache'});
   if(!storable(response,url))throw new Error(`Unusable shell file ${path}`);
   // Pages answers /index.html with a same-origin redirect to /; a redirected
   // response cannot answer a navigation, so store a plain copy.
-  await cache.put(url,response.redirected?new Response(await response.blob(),{status:response.status,statusText:response.statusText,headers:response.headers}):response);
+  await cache.put(url,response.redirected?await plainResponse(response):response);
 }
 // The page itself must install; a missing optional file is fetched on first use
 // instead of leaving every client on the previous build forever.
@@ -35,7 +56,7 @@ function trimRuntime(){
   if(trimming)return;
   trimming=caches.open(RUNTIME_CACHE).then(async cache=>{const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-RUNTIME_LIMIT)))await cache.delete(key);}).finally(()=>{trimming=null;});
 }
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('nk-qbank-')&&key!==MEDIA_CACHE&&!key.endsWith(BUILD_VERSION)).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('nk-qbank-')&&key!==MEDIA_CACHE&&key!==SHELL_CACHE&&key!==RUNTIME_CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 function isCloud(url){return /(?:^|\.)(?:googleapis\.com|firebaseio\.com)$/.test(url.hostname);}
 let mediaPaths=null;
 function mediaUrl(path){return new URL(path,self.registration.scope).href;}
@@ -88,15 +109,17 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   const url=new URL(event.request.url);if(isCloud(url))return;
   if(event.request.mode==='navigate'){
-    const network=fetch(event.request).then(response=>{const scope=new URL(self.registration.scope).pathname,path=url.pathname;const appShell=path===scope||path===scope+'index.html';if(appShell&&storable(response,url)){const copy=response.clone();caches.open(SHELL_CACHE).then(cache=>cache.put('./index.html',copy));}return response;});
+    const indexUrl=new URL('./index.html',self.registration.scope);
+    const cachedIndex=()=>caches.open(SHELL_CACHE).then(cache=>cache.match(indexUrl));
+    const network=fetch(event.request).then(response=>{const scope=new URL(self.registration.scope).pathname,path=url.pathname;const appShell=path===scope||path===scope+'index.html';if(appShell&&storable(response,url)){const copy=response.clone();copy.text().then(async html=>{if(pageBuildVersion(html)!==BUILD_VERSION)return;const cache=await caches.open(SHELL_CACHE);await cache.put(indexUrl,await plainResponse(copy,html));}).catch(()=>{});}return response;});
     // On a slow connection the saved copy opens after 3 s instead of a blank wait;
     // the network copy still refreshes the cache for next time.
-    const slow=new Promise(resolve=>setTimeout(resolve,3000)).then(()=>caches.match('./index.html')).then(cached=>cached||network);
-    event.respondWith(Promise.race([network,slow]).catch(()=>caches.match('./index.html')));return;
+    const slow=new Promise(resolve=>setTimeout(resolve,3000)).then(cachedIndex).then(cached=>cached||network);
+    event.respondWith(Promise.race([network,slow]).catch(cachedIndex));return;
   }
   if(url.origin!==self.location.origin)return;
   if(event.request.headers.has('range')){event.respondWith(rangeResponse(event.request));return;}
-  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url);caches.open(media?MEDIA_CACHE:RUNTIME_CACHE).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media)trimRuntime();});}return response;})));
+  event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url);caches.open(media?MEDIA_CACHE:RUNTIME_CACHE).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media)trimRuntime();});}return response;})));
 });
 self.addEventListener('message',event=>{
   if(event.data==='SKIP_WAITING')self.skipWaiting();
