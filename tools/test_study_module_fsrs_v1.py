@@ -23,7 +23,7 @@ if "s.studyModuleId&&s.questionIds.some(id=>!s.submitted?.[id])" not in interact
 
 harness = f"""
 const assert=require('assert');
-let state={{fsrsReviewEligible:{{}},attempts:{{}}}};const nkFindStudyQuestion=()=>null,qAttempts=id=>state.attempts[id]||[];
+let state={{fsrsReviewEligible:{{}},attempts:{{}}}},nkNsIsFlagged=()=>false;const nkFindStudyQuestion=()=>null,qAttempts=id=>state.attempts[id]||[];
 {function}
 const ids=n=>Array.from({{length:n}},(_,i)=>'q'+(i+1)),run=(session)=>{{state.fsrsReviewEligible={{}};nkMarkSkippedFromSession(session);return Object.keys(state.fsrsReviewEligible).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)));}};
 // Your example: 20 questions, answered 1, 3, 4 and 5. Question 2 was passed over; 6-20 were never reached.
@@ -45,6 +45,9 @@ assert.deepEqual(run({{questionIds:ids(6),answers:{{q1:1,q2:1,q3:1}},questionTim
 assert.deepEqual(run({{studyModuleId:'m1',questionIds:ids(10),answers:{{q1:1,q2:1,q3:1,q4:1,q5:1,q6:1,q7:1}},questionTimes:{{q8:25000,q9:20000,q10:2000}}}}),['q8','q9'],'module finished with 2 hard questions at the end');
 assert.deepEqual(run({{questionIds:ids(5),answers:{{}},questionTimes:{{q2:30000}}}}),['q2'],'no answers: only a question you worked on');
 assert.deepEqual(run({{questionIds:ids(5),answers:{{}},questionTimes:{{q2:4000,q3:9000}}}}),[],'no answers and only glances: nothing');
+// B6: a question answered then flagged "Not studied" must not push last answered forward.
+nkNsIsFlagged=id=>id==='q4';
+assert.deepEqual(run({{questionIds:ids(5),answers:{{q4:1}}}}),[],'flagged answer does not skip earlier unanswered questions');
 console.log('SKIP_RULE_OK');
 """
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:

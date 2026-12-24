@@ -11,7 +11,7 @@
   //     unchanged.
   // Only normal Practice (nkPracticeResumeEligible): due reviews, Today's Review,
   // mistakes, bookmarks, modules and timed tests are unchanged.
-  function nkSaAnswered(s,id){id=String(id);return Boolean(s?.answers?.[id])&&Boolean(s?.submitted?.[id]);}
+  function nkSaAnswered(s,id){id=String(id);return Boolean(s?.answers?.[id])&&Boolean(s?.submitted?.[id])&&!nkSaFlagged(id);}
   function nkSaFlagged(id){return typeof nkNsIsFlagged==='function'&&Boolean(nkNsIsFlagged(String(id)));}
   function nkSaPlan(s){
     if(!s||s.mode!=='practice'||typeof nkPracticeResumeEligible!=='function'||!nkPracticeResumeEligible(s)||(typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s)))return null;
@@ -64,7 +64,7 @@
 
   // ── Topic page: continue where you left off ──
   function nkSaLeftOff(topicId){
-    const tests=(state.tests||[]).filter(t=>t?.kind==='practice'&&String(t.practiceContext?.topicId||'')===String(topicId)&&(t.partial||(t.questionIds||[]).length>1))
+    const tests=(state.tests||[]).filter(t=>t?.kind==='practice'&&String(t.practiceContext?.topicId||'')===String(topicId)&&(t.partial||t.practiceContext?.completed===true||(t.questionIds||[]).length>1))
       .sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
     const t=tests[0];if(!t?.partial)return null;
     const rest=(t.practiceContext?.remainingIds||t.remainingIds||[]).map(String).filter(id=>typeof nkPracticeResumeQuestion==='function'?nkPracticeResumeQuestion(id):BY_ID?.[id]);
@@ -95,8 +95,8 @@
   resultPage=function(testId){
     const out=nkSaOriginalResult.apply(this,arguments),t=(state.tests||[]).find(x=>String(x.id)===String(testId));
     if(!t?.partial||typeof out!=='string')return out;
-    const rest=(t.practiceContext?.remainingIds||[]).length,total=Number(t.sessionTotal||0)||((t.questionIds||[]).length+rest);
-    const note=`<p class="nk-sa-result-note"><strong>Questions 1–${fmtNum((t.questionIds||[]).length)} of ${fmtNum(total)}</strong><span>${fmtNum(rest)} left for later · not counted</span></p>`;
+    const rest=(t.practiceContext?.remainingIds||[]).length,shown=(t.allQuestionIds||t.questionIds||[]).length,total=Number(t.sessionTotal||0)||(shown+rest);
+    const note=`<p class="nk-sa-result-note"><strong>Questions 1–${fmtNum(shown)} of ${fmtNum(total)}</strong><span>${fmtNum(rest)} left for later · not counted</span></p>`;
     let html=out.replace(/\bOmitted\b/g,'Skipped').replace(/(\d+) omitted"/g,'$1 skipped"').replace(/\bNot answered\b/g,'Skipped').replace(/(\d+) not answered\b/g,'$1 skipped');
     const anchor=html.indexOf('<section class="nk-na-card nk-na-summary');
     return anchor>=0?html.slice(0,anchor)+note+html.slice(anchor):html;

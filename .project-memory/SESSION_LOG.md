@@ -3047,3 +3047,19 @@ Moved from STATE.md at the pause:
     - **C15 (Low)**: `revision_desk.js` and `insights_focus.js` percent-encode single quotes (`.replace(/'/g,'%27')`), move `applySubject` (`openBank` fallback for tests) after `startSession !== false` with `BY_ID` preservation, scope `nkReviewDoneNote` by account/clock/non-terminal session, and clear `nkReviewDoneNote` via `startSession` wrapper.
   - Added regression tests in 8 existing test files (`test_memory_insights_v1.py`, `test_learning_insights_v1.py`, `test_mistake_ladder_v1.py`, `test_fsrs_audit_v1.py`, `test_qbank_coverage_v1.py`, `test_revision_session_v1.py`, `test_revision_desk_v1.py`, `test_insights_focus_v1.py`).
   - Next step for Wave C: open PR targeting `feature/mistake-ladder-review`, dispatch `build-apk.yml` (`build_apk=false`, `promote_production=false`), watch CI, browser-verify preview. Then Wave B (`fix/debug-wave-b-session`) is next (and can take B3/B6 in `practice_submit_attempted.js` once Wave C merges).
+
+## 2026-12-23 — Wave C preview verified + Wave E (`fix/debug-wave-e-final-handoffs`) closing last 3 audit items
+
+- **All 5 wave PRs are OPEN, mergeable, Engineering Gate green, and Build & verify PWA green (preview-only; NO `main` merge/promotion):**
+  - **PR #178** (Wave D · `fix/debug-wave-d-cbt-notes` @ `db1e2c37`, D1–D25): Eng `51347782535`, Build `51347772442`, preview `https://9be9b798.nk-qbank.pages.dev` (browser + user verified).
+  - **PR #179** (Wave C · `fix/debug-wave-c-insights` @ `af1ef5ed`, C1–C15): Eng `51372161224` (2m 15s), Build `51372152499` (~39m 18s), preview `https://e5813913.nk-qbank.pages.dev` (browser-verified C1/C4/C14/`#fsrs-insights`/`#fsrs` with 0 console errors + quick 1–2 min user look).
+  - **PR #180** (Wave A pt 1 · `fix/debug-wave-a-sync-storage` @ `04c33a67`, A1–A6): Eng `51373401449`, Build `51344951609`.
+  - **PR #181** (Wave A pt 2 · `fix/debug-wave-a-part2-sync-pwa` @ `af1b9690` → #180, A7–A14): Eng `51374633681`, Build `51374635348`.
+  - **PR #182** (Wave B · `fix/debug-wave-b-session` @ `f6a87eea`, B1–B2, B4–B5, B7–B9 + handoffs C6/C15/D2/D5/D16): Eng `51375496428`, Build `51375500165`.
+- **Wave E (`fix/debug-wave-e-final-handoffs`, branched off `fix/debug-wave-c-insights` @ `af1ef5ed`, targeting PR #179):**
+  - Closes the final 3 deferred items across the 58-bug audit (zero overlap with #178's `index.html` hunks, #180/#181, or #182):
+    - **B1 post-sync (`fsrs_scheduler.js:146-149`)**: `nkFsrsActiveAttempts` ignores `isUndo && reason==='not-studied'` records whose `sessionId` appears in `nkAbIds()` / `state.abandonedSessions`.
+    - **B3 (`practice_submit_attempted.js:66`)**: `nkSaLeftOff` accepts `t.practiceContext?.completed===true` so a completed 1-question continuation supersedes an earlier partial test.
+    - **B6 (`practice_submit_attempted.js:14,96` + `index.html:935`)**: excludes `nkSaFlagged(id)` from `nkSaAnswered` and `nkNsIsFlagged(id)` from `nkMarkSkippedFromSession` `last` calculation; uses `(t.allQuestionIds||t.questionIds||[]).length` in the partial result banner.
+  - Added regression checks in `test_fsrs_audit_v1.py`, `test_revision_session_v1.py`, and `test_study_module_fsrs_v1.py`.
+  - Next: verify local checks, push & open Wave E PR targeting `fix/debug-wave-c-insights`, run CI, then integrate #178, #179 (+ Wave E), #180 (+ #181), and #182 into `feature/mistake-ladder-review` when approved (still preview-only, NO `main` merge/promotion).
