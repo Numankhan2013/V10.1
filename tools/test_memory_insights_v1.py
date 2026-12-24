@@ -83,6 +83,23 @@ const phys=run('nkMemoryData("Physiology",now)');
 assert.equal(phys.cards,2);assert.equal(phys.due,1);eq(phys.hardest.map(h=>h.q.id),['p1']);
 assert.equal(run('nkFocusScope("UWorld","Marrow")').bank,'UWorld');
 eq({...run('nkFocusScope("Anatomy","UWorld")')},{subject:'Anatomy',bank:'',topic:''});
+// C3 (Classic FSRS): same-session learningRound > 1 repeat does not flip pending miss into recovered or count as retention test.
+attempts.c1=[{correct:false,at:ago(3)},{correct:true,at:ago(1),learningRound:2}];
+qs.push(q('c1','Chemistry'));reviews.c1={schemaVersion:2,state:2,stability:5,lapses:1,due:now+2*DAY,lastReview:ago(1)};
+const afterRepeat=run('nkMemoryData("",now)');
+assert.equal(afterRepeat.tests,4,'learningRound>1 repeat must not count as a recall test');
+assert.equal(afterRepeat.comeback.recovered,1,'learningRound>1 repeat must not count as won back');
+assert.equal(afterRepeat.comeback.pending,3,'miss with only learningRound>1 repeat stays pending');
+// C3 & C5 (Ladder mode): all-cleared subject stays in nkMemoryGroups(), and learningRound>1 repeat stays excluded.
+ctx.nkReviewMode=()=>'ladder';
+ctx.nkFsrsAnswerable=()=>true;
+ctx.nkNsIsFlagged=()=>false;
+ctx.nkLadderState=id=>id==='grad1'?{enrolled:true,graduated:true,active:false,misses:2}:{enrolled:false};
+qs.push(q('grad1','Microbiology'));
+attempts.grad1=[{correct:false,at:ago(10)},{correct:true,at:ago(8),learningRound:2}];
+assert(run('nkMemoryGroups()').includes('Microbiology'),'all-cleared ladder subject must stay in nkMemoryGroups');
+const lad=run('nkMemoryData("Microbiology",now)');
+assert.equal(lad.cleared,1);assert.equal(lad.tests,0);assert.equal(lad.comeback.recovered,0);assert.equal(lad.comeback.pending,1);
 console.log('MEMORY_INSIGHTS_OK');
 '''
     program = program.replace('vm.runInContext(CORE,ctx)', 'vm.runInContext(require("fs").readFileSync(process.argv[1],"utf8"),ctx)')

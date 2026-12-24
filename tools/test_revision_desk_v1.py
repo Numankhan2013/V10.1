@@ -131,8 +131,44 @@ context.nkAuth.uid='account-two';assert(call("nkRevisionBrowsePage('bookmarks')"
 context.nkFindStudyQuestion=id=>questions.find(q=>q.id===id);context.saveState=()=>true;
 state.activeSession={id:'protected-exam',mode:'exam'};const oldStart=started;
 call("nkOpenRevisionQuestion('bio-bookmark')");assert.equal(started,oldStart);assert.equal(state.activeSession.id,'protected-exam');
-console.log('REVISION_DESK_BEHAVIOR_OK globalPools=true skippedExcluded=true dueUsesFSRS=true');
+// C4 & C15: legacy #wrong route (route.id=null) preserves query, sets originRoute='revision-browse/wrong', escapes apostrophe, and switches bank via applySubject after startSession.
+state.activeSession=null;context.route={page:'wrong',id:null};
+call("nkFilterRevisionBrowse('renal')");
+assert(call("nkRevisionBrowsePage('wrong')").includes('value="renal"'),'legacy #wrong keeps search query');
+const qQuote={id:"q'quote",subject:'Anatomy',bank:'Marrow',question:'Quoted?'};
+questions.push(qQuote);state.attempts["q'quote"]=[{id:'qq',correct:false,at:99}];
+const browseHtml=call("nkRevisionBrowsePage('wrong')");
+assert(browseHtml.includes("q%27quote")&&!browseHtml.includes("nkOpenRevisionQuestion('q'quote')"),'C15 single quote must be percent-encoded');
+let appliedBank=null;context.applySubject=(s,b)=>{appliedBank=[s,b];};context.nkBankRecord=()=>true;
+const prevStart=context.startSession;
+context.startSession=(ids,mode,title,kind)=>{started={ids,mode,title,kind};state.activeSession={id:'new-rev',mode,questionIds:ids};return true;};
+call("nkOpenRevisionQuestion('q%27quote')");
+assert.equal(state.activeSession.originRoute,'revision-browse/wrong');
+assert.deepEqual(appliedBank,['Anatomy','Marrow']);
+context.startSession=prevStart;
+// C7: nkRevisionAskPaused counts Round 2+ archived roundHistory submissions.
+let insertedDialog='';
+context.document.body={insertAdjacentHTML:(_p,h)=>{insertedDialog=h;}};
+context.document.getElementById=()=>null;
+call("nkRevisionAskPaused({sessionId:'cp1',sessionQuestionIds:['a','b'],submitted:{},roundHistory:{a:[{submitted:true}]},context:{revisionScope:{subject:'Anatomy'}}},{kind:'due'})");
+assert(insertedDialog.includes('1 of 2 answered'),'C7 must include archived roundHistory answers: '+insertedDialog);
+// C11 & C15: review-done banner refreshes/clears on scope change and clears on account switch or session start.
+state.activeSession=null;context.nkAuth={uid:'account-two'};
+call("nkReviewDoneSet(2)");
+assert(call("nkReviewDoneMarkup({dueCards:[],due:[]})").includes('2 cards reviewed'));
+let removedDone=0;
+context.document.querySelector=sel=>sel==='.nk-revision-focus-wrap'?{innerHTML:''}:sel==='.nk-revision-list'?{innerHTML:''}:sel==='.nk-review-done'?{outerHTML:'',remove(){removedDone++;}}:null;
+context.nkAuth={uid:'account-one'};
+call("nkSetRevisionScope('subject','')");
+assert.equal(removedDone,1,'C11/C15 stale banner removed when account changed during scope refresh');
+call("nkReviewDoneSet(3)");
+state.activeSession={id:'next',mode:'practice'};
+assert.equal(call("nkReviewDoneMarkup({dueCards:[],due:[]})"),'','C15 live session clears review-done note');
+state.activeSession=null;
+assert.equal(call("nkReviewDoneMarkup({dueCards:[],due:[]})"),'','C15 cleared note stays cleared after session ends');
+console.log('REVISION_DESK_BEHAVIOR_OK globalPools=true skippedExcluded=true dueUsesFSRS=true c4_c7_c11_c15=true');
 '''.replace("SOURCE", repr(CORE.read_text(encoding="utf-8") + '\n' + bottom_nav), 1)
+    assert "nkReviewDoneNote=null;return out;" in CORE.read_text(encoding="utf-8"), "C15 startSession wrapper clears review-done note"
     subprocess.run(["node", "-e", script], cwd=ROOT, check=True)
     print("REVISION_DESK_INSTALL_OK")
     from test_revision_session_v1 import main as verify_revision_sessions

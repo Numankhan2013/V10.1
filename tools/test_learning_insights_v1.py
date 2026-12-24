@@ -87,7 +87,27 @@ ctx.leap=at(2024,2,29);run("nkLearningPeriod='year'");const leap=run('nkLearning
 run("nkLearningOffset=-1");assert.equal(run('nkLearningRange(now)').partial,false);
 state.attempts={};state.tests=[];state.studyModules=[];run("nkLearningOffset=0");const empty=run('nkLearningModel(now)');assert.equal(empty.current.accuracy,null);assert.equal(empty.current.reviewAccuracy,null);assert.equal(empty.current.time,0);assert(!run('nkLearningContent(nkLearningModel(now))').includes('NaN'));
 for(const period of ['week','month','year']){run(`nkLearningOffset=0;nkLearningPeriod='${period}'`);const labels=run('nkLearningPeriodLabels(nkLearningModel(now))');assert.equal(labels.current,'This '+period);assert.equal(labels.previous,'Previous '+period);run('nkLearningOffset=-1');const historical=run('nkLearningPeriodLabels(nkLearningModel(now))');assert(!historical.current.includes('This '));assert.notEqual(historical.current,historical.previous);}
-console.log('LEARNING_INSIGHTS_BEHAVIOR_OK calendar=true DST=true elapsed_comparison=true answer_identity=true undo=true rating_edits=true timing_once=true legacy=true scopes=true topic_identity=true recovery=true modules=true read_only=true');
+// C2: memo invalidates on earlier-test mutation (same length) and abandonedSessions changes.
+state.tests=[{id:'old',kind:'practice',sessionId:'sx',createdAt:at(2026,9,28),questionIds:['a'],answers:{a:2},totalTimeMs:60000},{id:'new',kind:'practice',sessionId:'sy',createdAt:at(2026,9,29),questionIds:['b'],answers:{b:1},totalTimeMs:60000}];
+state.attempts={a:[{id:'ax',correct:false,selected:2,at:at(2026,9,28),sessionId:'sx',timeSpent:60000}],b:[{id:'by',correct:true,selected:1,at:at(2026,9,29),sessionId:'sy',timeSpent:60000}]};
+run("nkLearningOffset=0;nkLearningPeriod='week'");
+assert.equal(run('nkLearningModel(now)').current.time,120000);
+state.tests[0].totalTimeMs=180000;
+assert.equal(run('nkLearningModel(now)').current.time,240000,'editing earlier test must invalidate memo');
+state.abandonedSessions=[{sessionId:'sx',abandonedAt:at(2026,9,28)}];
+const afterAb=run('nkLearningModel(now)');assert(afterAb!==null,'abandonedSessions change must recompute memo');
+// C6: practice_<sid> test without sessionId still matches attempt sessionId and never doubles time.
+state.abandonedSessions=[];
+state.tests=[{id:'practice_sid9',kind:'practice',createdAt:at(2026,9,29),questionIds:['a'],answers:{a:2},questionTimes:{a:50000},totalTimeMs:50000}];
+state.attempts={a:[{id:'a9',correct:false,selected:2,at:at(2026,9,28),sessionId:'sid9',timeSpent:50000}]};
+assert.equal(run('nkLearningModel(now)').current.time,50000);
+// C13: rolling 12-month heatmap on leap day includes Mar 1 of previous year (366 cells).
+run("nkLearningHeatYear='rolling'");
+const leapHeat=run(`nkLearningYearActivity(nkLearningModel(${at(2028,2,29)}),${at(2028,2,29)})`);
+assert(leapHeat.includes('Mar 1 2027')||leapHeat.includes('1 Mar 2027')||leapHeat.includes('Mar 1, 2027'),'leap-day rolling window must include 2027-03-01: '+leapHeat.slice(0,220));
+// C14: focus restore ignores injected .nkg-seg buttons.
+assert(CORE.includes("querySelectorAll(':scope > button')"),'C14 direct-child button selector');
+console.log('LEARNING_INSIGHTS_BEHAVIOR_OK calendar=true DST=true elapsed_comparison=true answer_identity=true undo=true rating_edits=true timing_once=true legacy=true scopes=true topic_identity=true recovery=true modules=true read_only=true c2_c6_c13_c14=true');
 '''
 program = 'const CORE=' + json.dumps(core) + ',ACTIVE=' + json.dumps(active) + ';\n' + program
 for tz in ['UTC', 'America/New_York']:

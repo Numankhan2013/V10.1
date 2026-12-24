@@ -66,7 +66,19 @@
   /* ---------------------------------------------------------------- FSRS insights */
   const NK_MEMORY_STAGES=[['mature','Mature','Stable for 21+ days','nk-mi-is-mature'],['young','Young','Reviewed, still settling','nk-mi-is-young'],['learning','Learning','In today’s short steps','nk-mi-is-learning'],['relearning','Relearning','Forgotten, coming back','nk-mi-is-relearning'],['new','Not yet answered','Skipped in a session','nk-mi-is-new']];
   const NK_MEMORY_BUCKETS=[['<70%',0,.7,'nk-mi-is-low'],['70–80',.7,.8,'nk-mi-is-fair'],['80–90',.8,.9,'nk-mi-is-mid'],['90–95',.9,.95,'nk-mi-is-good'],['95%+',.95,2,'nk-mi-is-best']];
-  function nkMemoryGroups(){const seen=new Set();nkAllStudyQuestions().forEach(q=>{if(nkFsrsEligibility(q))seen.add(nkLearningSubjectGroup(q));});return [...seen].sort((a,b)=>(a==='UWorld')-(b==='UWorld')||a.localeCompare(b));}
+  function nkMemoryGroups(){
+    const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder',seen=new Set();
+    nkAllStudyQuestions().forEach(q=>{
+      if(ladder){
+        const id=String(q.id);
+        if(typeof nkFsrsAnswerable==='function'&&!nkFsrsAnswerable(q))return;
+        if(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(id))return;
+        if(!nkLadderState(id).enrolled)return;
+      }else if(!nkFsrsEligibility(q))return;
+      seen.add(nkLearningSubjectGroup(q));
+    });
+    return [...seen].sort((a,b)=>(a==='UWorld')-(b==='UWorld')||a.localeCompare(b));
+  }
   function nkMemoryMedian(list){if(!list.length)return null;const s=[...list].sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
   function nkMemoryData(group=nkMemoryGroup,now=Date.now()){
     const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
@@ -88,7 +100,7 @@
           const isDue=Boolean(st.isDue),at=Number(st.due||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
           if(isDue)due++;if(day>=0&&day<30)forecast[day]++;
         }
-        const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'),stamp=a=>Number(a.reviewedAt||a.at||0);
+        const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'&&!(Number(a.learningRound)>1)),stamp=a=>Number(a.reviewedAt||a.at||0);
         for(let i=1;i<history.length;i++){const t=stamp(history[i]);if(t<since||t>now||t-stamp(history[i-1])<NK_MEMORY_DAY/2)continue;tests++;let row=bySubject.get(subject);if(!row)bySubject.set(subject,row={subject,tests:0,passed:0});row.tests++;if(history[i].correct){passed++;row.passed++;}}
         const miss=history.findIndex(a=>a.correct===false);
         if(miss>=0){const later=history.slice(miss+1),back=later.find(a=>a.correct);if(history.at(-1).correct)comeback.recovered++;else if(later.length)comeback.again++;else comeback.pending++;if(back)comeback.days.push((stamp(back)-stamp(history[miss]))/NK_MEMORY_DAY);}
@@ -102,7 +114,7 @@
       const isDue=typeof nkReviewIsDueFor==='function'?nkReviewIsDueFor(q,now):nkFsrsIsDue(r,now),at=Number(r?.due||r?.nextReviewAt||0),day=isDue?0:at?Math.max(0,Math.floor((at-today)/NK_MEMORY_DAY)):-1;
       if(isDue)due++;if(day>=0&&day<30)forecast[day]++;
       if(v2&&(st==='young'||st==='mature'||st==='relearning')&&r.lastReview){const p=Number(nkFsrsRetrievability(r,now,engine));if(Number.isFinite(p)){recall+=p;recallN++;buckets[NK_MEMORY_BUCKETS.findIndex(b=>p>=b[1]&&p<b[2])]++;}}
-      const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'),stamp=a=>Number(a.reviewedAt||a.at||0);
+      const history=nkFsrsActiveAttempts(id).filter(a=>typeof a.correct==='boolean'&&!(Number(a.learningRound)>1)),stamp=a=>Number(a.reviewedAt||a.at||0);
       // A recall test is an answer given at least half a day after the previous one.
       for(let i=1;i<history.length;i++){const t=stamp(history[i]);if(t<since||t>now||t-stamp(history[i-1])<NK_MEMORY_DAY/2)continue;tests++;let row=bySubject.get(subject);if(!row)bySubject.set(subject,row={subject,tests:0,passed:0});row.tests++;if(history[i].correct){passed++;row.passed++;}}
       const miss=history.findIndex(a=>a.correct===false);

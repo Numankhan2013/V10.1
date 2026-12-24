@@ -43,14 +43,15 @@
     const tests=[...new Map((state.tests||[]).filter(t=>t&&!t.isDeleted&&!t.noResult&&Number(t.createdAt)>0).map(t=>[String(t.id),t])).values()].sort((a,b)=>Number(a.createdAt)-Number(b.createdAt));
     const timeEvents=[],skips=[],matched=new Set();
     // A saved session replaces its own answer timing, never adds a second copy.
-    // Old results predate session IDs: match one latest retrieval per answered ID.
+    // Old results predate session IDs: infer from practice_/exam_ IDs or match one latest retrieval per answered ID.
+    const testSessionId=t=>String(t.sessionId||((t.kind==='practice'?/^practice_(.+)$/:/^exam_(.+)$/).exec(String(t.id||''))?.[1])||'');
     tests.forEach(t=>{
       const at=Number(t.createdAt),ids=[...new Set((t.questionIds||[]).map(String))],known=ids.filter(id=>questions.has(id));
       if(!known.length)return;
-      const candidates=[];
+      const sid=testSessionId(t),candidates=[];
       known.forEach(id=>{
         if(!Number(t.answers?.[id])){skips.push({qid:id,q:questions.get(id),at});return;}
-        const candidate=(histories.get(id)||[]).filter(a=>!matched.has(a.key)&&a.at<=at&&Number(a.selected)===Number(t.answers[id])&&(t.sessionId?String(a.sessionId)===String(t.sessionId):t.kind==='practice'?a.source!=='exam':a.source==='exam')).at(-1);
+        const candidate=(histories.get(id)||[]).filter(a=>!matched.has(a.key)&&a.at<=at&&Number(a.selected)===Number(t.answers[id])&&(sid?String(a.sessionId)===sid:t.kind==='practice'?a.source!=='exam':a.source==='exam')).at(-1);
         if(candidate)candidates.push(candidate);
       });
       candidates.forEach(a=>matched.add(a.key));
@@ -60,7 +61,7 @@
     events.filter(a=>!matched.has(a.key)).forEach(a=>timeEvents.push({qid:a.qid,q:a.q,at:a.at,ms:a.timeSpent,source:a.source,session:a.sessionId||''}));
     // Due reviews save no result now: their relearning rounds add study time from the attempts.
     // An older due review with a saved result already holds every round's time in it.
-    const saved=new Set(tests.map(t=>String(t.sessionId||'')).filter(Boolean));
+    const saved=new Set(tests.map(testSessionId).filter(Boolean));
     repeats.filter(a=>!saved.has(String(a.sessionId||''))).forEach(a=>timeEvents.push({qid:a.qid,q:a.q,at:a.at,ms:a.timeSpent,source:a.source,session:a.sessionId||''}));
     return {questions,events,histories,tests,timeEvents,skips};
   }
@@ -211,8 +212,8 @@
     return `--heat-fill:hsl(146 ${saturation.toFixed(2)}% ${light.toFixed(2)}%);--heat-border:hsl(146 ${saturation.toFixed(2)}% ${Math.max(30,light-6).toFixed(2)}%);--heat-glow:none`;
   }
   function nkLearningYearActivity(model,now=Date.now()){
-    const today=nkLearningDay(now),end=nkLearningHeatYear==='rolling'?nkLearningShift(today,1):new Date(Number(nkLearningHeatYear)+1,0,1),start=nkLearningHeatYear==='rolling'?new Date(today):new Date(Number(nkLearningHeatYear),0,1);
-    if(nkLearningHeatYear==='rolling'){start.setFullYear(start.getFullYear()-1);start.setDate(start.getDate()+1);}
+    const today=nkLearningDay(now),end=nkLearningHeatYear==='rolling'?nkLearningShift(today,1):new Date(Number(nkLearningHeatYear)+1,0,1),start=nkLearningHeatYear==='rolling'?new Date(end):new Date(Number(nkLearningHeatYear),0,1);
+    if(nkLearningHeatYear==='rolling')start.setFullYear(start.getFullYear()-1);
     const counts=new Map();model.data.events.filter(a=>nkLearningMatches(a.q)&&a.at>=+start&&a.at<+end&&a.at<=now).forEach(a=>counts.set(dayKey(a.at),(counts.get(dayKey(a.at))||0)+1));
     const first=nkLearningStart(start,'week'),cells=[];let active=0,total=0,longest=0,run=0;
     for(let date=new Date(first);date<end;date=nkLearningShift(date,1)){
@@ -265,7 +266,7 @@
   function nkLearningRefresh(){
     const current=document.querySelector('.nk-learning-insights');if(!current){render();return;}
     const x=window.scrollX,y=window.scrollY,heat=current.querySelector('.nk-li-year-scroll')?.scrollLeft||0;
-    const nav=current.querySelector('.nk-li-period-nav'),focusIndex=[...nav.querySelectorAll('button')].indexOf(document.activeElement);
+    const nav=current.querySelector('.nk-li-period-nav'),focusIndex=[...nav.querySelectorAll(':scope > button')].indexOf(document.activeElement);
     const template=document.createElement('template');nkLearningNoShell=true;try{template.innerHTML=analytics();}finally{nkLearningNoShell=false;}
     const next=template.content.querySelector('.nk-learning-insights');if(!next){render();return;}
     for(const selector of ['#nk-li-period','select[aria-label="Insights subject"]','select[aria-label="Insights bank"]']){
@@ -279,18 +280,49 @@
     current.querySelector('#nk-li-content').replaceChildren(...next.querySelector('#nk-li-content').childNodes);
     const year=current.querySelector('.nk-li-year-activity');if(year)year.dataset.nkYearKey=nkLearningYearMemo.key;
     current.querySelector('.nk-section').replaceWith(next.querySelector('.nk-section'));
-    if(focusIndex>=0){const buttons=nav.querySelectorAll('button');(buttons[focusIndex]?.disabled?buttons[0]:buttons[focusIndex])?.focus({preventScroll:true});}
+    if(focusIndex>=0){const buttons=nav.querySelectorAll(':scope > button');(buttons[focusIndex]&&!buttons[focusIndex].disabled?buttons[focusIndex]:buttons[0])?.focus({preventScroll:true});}
     window.scrollTo(x,y);
     requestAnimationFrame(()=>{const scroll=current.querySelector('.nk-li-year-scroll');if(scroll)scroll.scrollLeft=heat;});
   }
   // Collecting every saved answer is the expensive step; reuse it until study data changes.
   const nkLearningCollectRaw=nkLearningCollect;let nkLearningCollectMemo={key:'',data:null};
+  function nkLearningDigest(parts){
+    let h1=0x811c9dc5,h2=0x01000193;
+    const mix=v=>{const s=String(v??'');for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,0x01000193);h2=Math.imul(h2^(c+i),0x85ebca6b);}h1=Math.imul(h1^0x1f,0x01000193);h2=Math.imul(h2^0x1f,0xc2b2ae35);};
+    parts(mix);return (h1>>>0).toString(36)+'.'+(h2>>>0).toString(36);
+  }
   nkLearningCollect=function(){
-    let n=0,last=0;for(const list of Object.values(state.attempts||{})){if(!Array.isArray(list))continue;n+=list.length;const e=list[list.length-1],at=Number(e?.reviewedAt||e?.at||0);if(at>last)last=at;}
-    const tests=state.tests||[],t=tests[tests.length-1],s=state.activeSession;
-    const names=tests.reduce((h,x)=>h+String(x?.title||'').length*31+String(x?.id||'').length,0);
-    const flags=Object.values(state.notStudied||{}).reduce((h,x)=>h+Number(x?.updatedAt||0)%1000003,0);
-    const key=[n,last,tests.length,t?.id,t?.createdAt,t?.updatedAt,names,Object.keys(state.fsrsReviewEligible||{}).length,s?.id,Object.keys(s?.answers||{}).length,nkAllStudyQuestions().length,flags].join('|');
+    const qTotal=typeof nkAllBankQuestionsBuild==='function'?nkAllBankQuestionsBuild().all.length:nkAllStudyQuestions().length;
+    const s=state.activeSession,tests=state.tests||[],abandoned=state.abandonedSessions||[];
+    const key=nkLearningDigest(mix=>{
+      mix(typeof nkStateVersion==='number'?nkStateVersion:'');
+      mix(qTotal);mix(s?.id);mix(Object.keys(s?.answers||{}).length);
+      mix(Object.keys(state.fsrsReviewEligible||{}).length);
+      const attKeys=Object.keys(state.attempts||{}).sort();mix(attKeys.length);
+      for(const qid of attKeys){
+        const list=state.attempts[qid];mix(qid);if(!Array.isArray(list)){mix('!');continue;}mix(list.length);
+        for(const a of list){if(!a){mix('0');continue;}mix(a.id);mix(a.reviewedAt||a.at||0);mix(a.correct);mix(a.selected);mix(a.timeSpent);mix(a.sessionId);mix(a.source);mix(a.isUndo);mix(a.undoOf);mix(a.isRatingRevision);mix(a.learningRound);}
+      }
+      const revKeys=Object.keys(state.fsrsRatingRevisions||{}).sort();mix(revKeys.length);
+      for(const qid of revKeys){
+        const list=state.fsrsRatingRevisions[qid];mix(qid);if(!Array.isArray(list)){mix('!');continue;}mix(list.length);
+        for(const r of list){if(!r){mix('0');continue;}mix(r.id);mix(r.isUndo);mix(r.undoOf);}
+      }
+      mix(tests.length);
+      for(const t of tests){
+        if(!t){mix('0');continue;}
+        mix(t.id);mix(t.title);mix(t.isDeleted);mix(t.noResult);mix(t.createdAt);mix(t.updatedAt);mix(t.sessionId);mix(t.kind);mix(t.totalTimeMs);
+        mix((t.questionIds||[]).join(','));
+        const ans=t.answers&&typeof t.answers==='object'?Object.keys(t.answers).sort():[];mix(ans.length);
+        for(const k of ans)mix(k+':'+t.answers[k]);
+        const qt=t.questionTimes&&typeof t.questionTimes==='object'?Object.keys(t.questionTimes).sort():[];mix(qt.length);
+        for(const k of qt)mix(k+':'+t.questionTimes[k]);
+      }
+      mix(abandoned.length);
+      for(const e of abandoned){if(!e){mix('0');continue;}mix(e.sessionId);mix(e.abandonedAt);mix(e.updatedAt);}
+      const nsKeys=Object.keys(state.notStudied||{}).sort();mix(nsKeys.length);
+      for(const k of nsKeys)mix(k+':'+(state.notStudied[k]?.updatedAt||0));
+    });
     if(nkLearningCollectMemo.key!==key)nkLearningCollectMemo={key,data:nkLearningCollectRaw()};
     return nkLearningCollectMemo.data;
   };

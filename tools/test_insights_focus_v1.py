@@ -71,7 +71,14 @@ assert(call('nkInsightsFocusSection()').includes('No topic needs a targeted retr
 state.attempts={};Object.keys(attempts).forEach(id=>delete attempts[id]);
 assert(call('nkInsightsFocusSection()').includes('Keep studying to reveal your focus areas'),
   'no evidence has a distinct state');
-console.log('INSIGHTS_FOCUS_BEHAVIOR_OK banks=true latest=true practice=true emptyStates=true');
+// C15: single quotes in encoded topic key become %27, and openBank does not run if startSession returns false.
+questions.push({id:'q1',subject:"St. John's",bank:'Marrow',chapterId:"c'1"},{id:'q2',subject:"St. John's",bank:'Marrow',chapterId:"c'1"},{id:'q3',subject:"St. John's",bank:'Marrow',chapterId:"c'1"});
+attempts.q1=[{id:'z1',correct:false}];attempts.q2=[{id:'z2',correct:false}];attempts.q3=[{id:'z3',correct:true}];
+assert(call('nkInsightsFocusSection()').includes('%27'),'C15 single quotes must be escaped as %27');
+opened=null;context.startSession=()=>false;
+call("nkPracticeInsightFocus("+JSON.stringify(encodeURIComponent(call('nkInsightsFocusRows().recommended[0].key')))+")");
+assert.equal(opened,null,'C15 failed startSession must not switch bank');
+console.log('INSIGHTS_FOCUS_BEHAVIOR_OK banks=true latest=true practice=true emptyStates=true c15=true');
 '''.replace("SOURCE", repr(CORE.read_text(encoding="utf-8")), 1)
     subprocess.run(["node", "-e", script], cwd=ROOT, check=True)
     print("INSIGHTS_FOCUS_INSTALL_OK")
