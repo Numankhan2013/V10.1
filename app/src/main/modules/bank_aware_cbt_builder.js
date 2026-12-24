@@ -44,8 +44,8 @@
   }
   // Questions a test can draw from the bank: the card agrees with the topic step.
   function nkCbtRecordSize(record){return nkCbtRecordInfo(record).counts.reduce((sum,n)=>sum+n,0);}
-  // Every change to the selection drops the cached pool.
-  function nkCbtTouch(){if(nkCbtDraft)nkCbtDraft.poolCache=null;}
+  // Every change to the selection drops the cached pool and any stale saved-mock binding.
+  function nkCbtTouch(){if(nkCbtDraft){nkCbtDraft.poolCache=null;nkCbtDraft.savedMockId=null;}}
 
   function nkCbtRecords(){
     return Object.values(BANKS_BY_SUBJECT).flat().filter(record=>record?.subject&&record?.bank&&Array.isArray(record.questions));
@@ -185,7 +185,7 @@
     }
     nkCbtDraft.step=Math.max(1,Math.min(3,Number(step)));nkCbtDraft.query='';nkCbtDraft.queryText='';
     // The pool caps what is shown; widening the topics later restores the count the user asked for.
-    if(nkCbtDraft.step===3){if(nkCbtDraft.requestedCount==null)nkCbtDraft.requestedCount=nkCbtDraft.count;nkCbtDraft.count=Math.min(nkCbtDraft.requestedCount,nkCbtPoolSize());}
+    if(nkCbtDraft.step===3){if(nkCbtDraft.requestedCount==null)nkCbtDraft.requestedCount=nkCbtDraft.count;const next=Math.min(nkCbtDraft.requestedCount,nkCbtPoolSize());if(next!==nkCbtDraft.count)nkCbtDraft.savedMockId=null;nkCbtDraft.count=next;}
     render();resetScrollPosition();
   }
   function nkCbtSetTopics(select,recordIndex=null){
@@ -279,7 +279,9 @@
     if(value==='')return;
     const number=Number(value);if(!Number.isFinite(number))return;
     const pool=nkCbtPoolSize();
-    nkCbtDraft.count=Math.max(1,Math.min(pool,Math.floor(number)));
+    const nextCount=Math.max(1,Math.min(pool,Math.floor(number)));
+    if(nextCount!==nkCbtDraft.count)nkCbtDraft.savedMockId=null;
+    nkCbtDraft.count=nextCount;
     const actual=nkCbtDraft.count;nkCbtDraft.requestedCount=actual;
     const input=document.getElementById('nk-cbt-custom-count');if(input&&!typing)input.value=String(nkCbtDraft.count);
     document.querySelectorAll('.nk-cbt-count-preset').forEach(button=>button.classList.toggle('is-selected',Number(button.dataset.count)===nkCbtDraft.count));
@@ -294,14 +296,14 @@
     return subjects.length===1?`${subjects[0]} · Mixed Banks CBT`:'Mixed Subjects CBT';
   }
   function nkCbtStart(){
-    const pool=nkCbtPool();if(!pool.length){showToast('Choose a topic with questions.','bad');return;}
+    const pool=nkCbtPool();if(!pool.length){showToast('Choose a topic with questions.','bad');return false;}
     const ids=pool.map(q=>String(q.id));
     for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
     const count=Math.min(Math.max(1,Number(nkCbtDraft.count||20)),ids.length);
     BY_ID={...BY_ID,...Object.fromEntries(pool.map(q=>[String(q.id),q]))};
     const chosen=ids.slice(0,count),byId=new Map(pool.map(q=>[String(q.id),q]));
     const started=startSession(chosen,'exam',nkCbtTitle(chosen.map(id=>byId.get(id))));
-    if(started===false||state.activeSession?.mode!=='exam')return;
+    if(started===false||state.activeSession?.mode!=='exam')return false;
     state.activeSession.originRoute='tests';saveState();
     nkCbtDraft=null;
   }

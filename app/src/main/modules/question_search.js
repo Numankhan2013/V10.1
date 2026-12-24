@@ -76,7 +76,7 @@
     const badges=[reference?'Reference only':progress.unattempted?'Unattempted':progress.missed?'Missed before':'Attempted'];
     if(progress.bookmarked)badges.push('Bookmarked');
     if(Array.isArray(q.studyCollections)&&q.studyCollections.includes('pyq'))badges.push('PYQ');
-    return `<article class="nk-question-search-item"><div class="nk-question-search-meta">${esc(q.subject||'Subject')} · ${esc(q.bank||'Question bank')} · ${esc(topic)}</div><p>${esc(nkQuestionSearchPlain(q.question)||'Question text unavailable')}</p><div class="nk-question-search-bottom"><span class="nk-question-search-id">${esc(id)} · ${badges.map(esc).join(' · ')}</span><button type="button" onclick="window.QB.nkQuestionSearchOpen('${encodeURIComponent(id)}')">${reference?'Read reference':'Practice'} ${navIcon('chevron',16)}</button></div></article>`;
+    return `<article class="nk-question-search-item"><div class="nk-question-search-meta">${esc(q.subject||'Subject')} · ${esc(q.bank||'Question bank')} · ${esc(topic)}</div><p>${esc(nkQuestionSearchPlain(q.question)||'Question text unavailable')}</p><div class="nk-question-search-bottom"><span class="nk-question-search-id">${esc(id)} · ${badges.map(esc).join(' · ')}</span><button type="button" onclick="window.QB.nkQuestionSearchOpen(${esc(JSON.stringify(encodeURIComponent(id)))})">${reference?'Read reference':'Practice'} ${navIcon('chevron',16)}</button></div></article>`;
   }
   function nkQuestionSearchResultsMarkup(){
     const {rows,idle,short}=nkQuestionSearchMatches();

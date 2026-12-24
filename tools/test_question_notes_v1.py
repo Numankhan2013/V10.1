@@ -79,9 +79,22 @@ state.activeSession={id:'different-session'};call("nkMountQuestionNote()");asser
 call("nkNotesQuery='private search';nkNoteDrafts.set('marrow-anat-1','private');var nkAuth={uid:'other-account'};nkMountQuestionNote()");
 assert.equal(call("nkNoteDrafts.size"),0,'account change must clear drafts');
 assert.equal(call("nkNotesQuery"),'','account change must clear notes search');
+// D5 & D24: opening a noted question sets bank via applySubject (not openBank), and apostrophe IDs are JSON-escaped.
+let applied=null;context.openBank=()=>{throw new Error('notes must not navigate to Topics');};
+context.applySubject=(s,b)=>{applied=[s,b];};context.nkBankRecord=()=>true;context.practiceOne=()=>{};
+context.nkAllStudyQuestions=()=>[{id:"q'1",subject:'Anatomy',bank:'Marrow',question:'Stem'}];
+context.BY_ID["q'1"]=context.nkAllStudyQuestions()[0];
+state.questionNotes["q'1"]={text:'Cue',updatedAt:10,deleted:false};
+context.shell=x=>x;context.navIcon=()=>'';context.fmtNum=String;context.nkAppEmpty=()=>'';context.nkAppPageHead=()=>'';
+assert(call("nkNotesPage()").includes('nkOpenNotedQuestion("q\'1")'));
+call("nkOpenNotedQuestion(\"q'1\")");
+assert.equal(JSON.stringify(applied),JSON.stringify(['Anatomy','Marrow']));
 console.log('QUESTION_NOTES_BEHAVIOR_OK');
 '''
-    script = script.replace("SOURCE", repr(CORE.read_text(encoding="utf-8")), 1)
+    core_text = CORE.read_text(encoding="utf-8")
+    assert core_text.count("if(!sheet.isConnected){pending=0;progress='';return;}") >= 4, "D6 importFiles connected guards"
+    assert "suppressClickUntil" in core_text and "Date.now()<suppressClickUntil" in core_text, "D19 timed click suppression"
+    script = script.replace("SOURCE", repr(core_text), 1)
     subprocess.run(["node", "-e", script], cwd=ROOT, check=True)
     print("QUESTION_NOTES_INSTALL_OK")
 

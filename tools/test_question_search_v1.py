@@ -113,9 +113,49 @@ assert.equal(run('nkQuestionSearchState.bank'),'');
 assert.deepEqual(Array.from(run('nkQuestionSearchBanks()')),['Marrow','PrepLadder']);
 run("nkQuestionSearchSetFilter('bank','Marrow');nkQuestionSearchSetFilter('subject','Anatomy')");
 assert.equal(run('nkQuestionSearchState.bank'),'Marrow','valid bank selection survives a subject change');
-console.log('QUESTION_SEARCH_BEHAVIOR_OK banks=true text=true id=true filters=true paging=true practice=true testGuard=true');
+// D24: apostrophes in question IDs are escaped inside onclick JSON argument.
+questions.push({id:"weird'id\"x",subject:'Anatomy',bank:'Marrow',chapter:'Bones',question:'Apostrophe ID case',options:[]});
+run("nkQuestionSearchCache=null;nkQuestionSearchSetFilter('bank','');nkQuestionSearchSetFilter('subject','');nkQuestionSearchQuery('Apostrophe ID case')");
+const weirdMarkup=run('nkQuestionSearchResultsMarkup()');
+assert(weirdMarkup.includes('nkQuestionSearchOpen(&quot;weird&#39;id%22x&quot;)')||weirdMarkup.includes('nkQuestionSearchOpen(&quot;weird%27id%22x&quot;)'),'apostrophe ID must use escaped JSON string arg: '+weirdMarkup);
+console.log('QUESTION_SEARCH_BEHAVIOR_OK banks=true text=true id=true filters=true paging=true practice=true testGuard=true d24=true');
 '''.replace("SOURCE", source, 1)
     subprocess.run(["node", "-e", script], cwd=ROOT, check=True)
+    scopes_src = json.dumps((ROOT / "app/src/main/modules/search_scopes.js").read_text(encoding="utf-8"))
+    scopes_script = r'''
+const assert=require('node:assert/strict'),vm=require('node:vm');
+let packCalls=0;
+const state={questionNotes:{},activeSession:null};
+const entries=[{id:'q1',q:{id:'q1',subject:'Anatomy',bank:'Marrow',detailPack:0}}];
+const ctx={state,Map,Set,Array,Object,String,Number,Math,JSON,Promise,
+  nkQuestionSearchState:{query:'',subject:'Anatomy',bank:'Marrow',scope:'explanations',status:'',limit:30},
+  nkQuestionSearchFold:s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019\u02bc\u2032]/g,"'").replace(/[\u201c\u201d\u2033]/g,'"').replace(/[\u2010-\u2015\u2212]/g,'-').toLowerCase().replace(/\s+/g,' ').trim(),
+  nkQuestionSearchIndex:()=>entries,nkQuestionSearchMatches:()=>({rows:[],idle:true}),nkQuestionSearchRow:()=>'',
+  nkQuestionSearchResultsMarkup:()=>'',nkQuestionSearchUpdate:()=>{},nkQuestionSearchQuery:()=>{},nkQuestionSearchSetFilter:()=>{},nkQuestionSearchPage:()=>'',
+  nkDetailPack:()=>{packCalls++;return Promise.reject(new Error('offline'));},
+  esc:v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])),
+  navIcon:()=>'',fmtNum:String,window:{QB:{}}};
+vm.createContext(ctx);vm.runInContext(SCOPES,ctx);
+(async()=>{
+  // D1: failed pack load must not re-fire in a tight loop on subsequent calls until retried.
+  vm.runInContext('nkSearchEnsureExplanations()',ctx);
+  await new Promise(r=>setTimeout(r,20));
+  assert.equal(packCalls,1);
+  assert.equal(vm.runInContext('nkSearchLoad.failed',ctx),1);
+  vm.runInContext('nkSearchEnsureExplanations()',ctx);
+  await new Promise(r=>setTimeout(r,20));
+  assert.equal(packCalls,1,'failed load must stay latched until explicit retry');
+  // D25: snippet highlighting maps folded words (diacritics, curly/modifier apostrophes, dashes) back to raw indices.
+  const snip=vm.runInContext("nkSearchSnippet('Sjogren\u02bcs na\u00efve \u2013 amp & <tag>',['sjogren','naive','amp'])",ctx);
+  assert(snip.includes('<mark>Sjogren</mark>')||snip.includes('<mark>Sjogren\u02bc</mark>'),'should highlight folded word: '+snip);
+  assert(snip.includes('<mark>na\u00efve</mark>'),'should preserve diacritics inside mark: '+snip);
+  assert(snip.includes('<mark>amp</mark> &amp; &lt;tag&gt;'),'HTML entities must remain escaped: '+snip);
+  const apostrophe=vm.runInContext("nkSearchSnippet('Parkinson\u02bcs disease',['parkinson\\'s'])",ctx);
+  assert(apostrophe.includes('<mark>Parkinson\u02bcs</mark>'),'U+02BC apostrophe folds to ASCII apostrophe: '+apostrophe);
+  console.log('SEARCH_SCOPES_BEHAVIOR_OK d1=true d25=true');
+})().catch(e=>{console.error(e);process.exit(1);});
+'''.replace("SCOPES", scopes_src, 1)
+    subprocess.run(["node", "-e", scopes_script], cwd=ROOT, check=True)
     print("QUESTION_SEARCH_INSTALL_OK")
 
 

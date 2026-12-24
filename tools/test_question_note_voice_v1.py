@@ -176,10 +176,53 @@ async function nkNoteStoreVoice(blob,mime,durationMs){return {type:'audio',mime,
   tick(100000);c2.pause();tick(50000);c2.resume();tick(80000);
   assert.equal(autos,1,'recorded time reaching 3:00 stops the clip');assert.equal(made[0].state,'inactive');
   assert.equal((await c2.stop()).durationMs,180000);
+  // D7: throwing during MediaRecorder start() releases all microphone tracks.
+  const t3=[{stopped:false,stop(){this.stopped=true;}}];
+  navigator.mediaDevices.getUserMedia=async()=>({getTracks:()=>t3});
+  global.MediaRecorder=class{constructor(){this.state='inactive';}static isTypeSupported(){return false;}addEventListener(){}start(){throw new Error('start boom');}};
+  let threw=false;try{await nkNoteVoiceStart({});}catch(e){threw=e.message==='start boom';}
+  assert.ok(threw&&t3[0].stopped,'tracks must be stopped when recorder.start throws');
   console.log('QUESTION_NOTE_VOICE_PAUSE_OK');
 })().catch(e=>{console.error(e);process.exit(1);});
 '''
     run_node(script.replace("VOICE", media[start:end], 1))
+
+
+def test_orphan_prune() -> None:
+    """D17: nkNotePruneOrphans drops only synced unreferenced local assets without cloud tombstones."""
+    media = MEDIA.read_text(encoding="utf-8")
+    p_start = media.index("async function nkNotePruneOrphans()")
+    p_end = media.index("/* ---------- voice clips ---------- */")
+    script = r'''
+const assert=require('node:assert/strict');
+let metas=[],dropped=[],referenced=new Set(['na_keep']),uid='u1';
+var nkAuth={uid:'u1'},nkSyncMeta={status:'synced',needsInitialPull:false},nkCloudBusy=false,nkCloudResetting=false;
+global.window={NKStore:{recovering:false}};
+const nkNoteBlocks=()=>[],nkNoteReferencedAssets=()=>referenced,nkNoteSessionUid=()=>uid,nkNoteMissing=new Set(['na_drop']);
+const nkNoteIdbAll=async()=>metas,nkNoteIdbGet=async(_s,id)=>metas.find(m=>m.id===id)||null;
+const nkNoteAssetDrop=async(id,keepMeta)=>{dropped.push([id,keepMeta]);};
+PRUNE
+(async()=>{
+  metas=[
+    {id:'na_drop',uploadedTo:'u1',draft:false,deleted:false},
+    {id:'na_keep',uploadedTo:'u1',draft:false,deleted:false},
+    {id:'na_other',uploadedTo:'u2',draft:false,deleted:false},
+    {id:'na_draft',uploadedTo:'u1',draft:true,deleted:false}
+  ];
+  nkSyncMeta.status='syncing';
+  assert.equal(await nkNotePruneOrphans(),0,'must skip while unsynced');
+  nkSyncMeta.status='synced';window.NKStore.recovering=true;
+  assert.equal(await nkNotePruneOrphans(),0,'must skip during store recovery');
+  window.NKStore.recovering=false;nkCloudBusy=true;
+  assert.equal(await nkNotePruneOrphans(),0,'must skip while cloud busy');
+  nkCloudBusy=false;
+  assert.equal(await nkNotePruneOrphans(),1);
+  assert.deepEqual(dropped,[['na_drop',null]],'keepMeta must be null so no cloud tombstone is sent');
+  assert.equal(nkNoteMissing.has('na_drop'),false);
+  console.log('QUESTION_NOTE_ORPHAN_PRUNE_OK');
+})().catch(e=>{console.error(e);process.exit(1);});
+'''.replace("PRUNE", media[p_start:p_end], 1)
+    run_node(script)
 
 
 def test_sync_round_trip() -> None:
@@ -231,6 +274,7 @@ def main() -> None:
     test_install()
     test_behavior()
     test_pause_resume()
+    test_orphan_prune()
     test_sync_round_trip()
     print("QUESTION_NOTE_VOICE_OK")
 

@@ -185,6 +185,7 @@
     });
     const unique=[...new Map(scoped.map(q=>[String(q.id),q])).values()];
     return unique.filter(q=>{
+      if(draft.collectionFilter==='pyq'&&!(Array.isArray(q.studyCollections)&&q.studyCollections.includes('pyq')))return false;
       const attempts=qAttempts(q.id),wrong=attempts.some(attempt=>attempt&&!attempt.correct),bookmarked=Boolean(state.bookmarks?.[q.id]),unattempted=!attempts.length;
       if(draft.questionPoolType==='all')return true;
       if(draft.questionPoolType==='wrong')return wrong;
@@ -437,7 +438,11 @@
 
   function startStudyModule(id){
     const module=nkFindStudyModule(id);if(!module)return;
-    if(module.isCompleted&&module.resultTestId){navigate('result',module.resultTestId);return;}
+    if(module.isCompleted){
+      if(module.resultTestId&&(state.tests||[]).some(t=>String(t.id)===String(module.resultTestId))){navigate('result',module.resultTestId);return;}
+      showToast('This module’s saved result is no longer available. Use Restart to take it again.');
+      return false;
+    }
     const ids=nkModuleValidQuestionIds(module);
     if(!ids.length){showToast('The questions in this module are no longer available.','bad');return;}
     const live=state.activeSession;
@@ -478,9 +483,21 @@
   }
 
   function restartStudyModule(id){
-    const module=nkFindStudyModule(id);if(!module)return;
-    if(!confirm(`Restart ${module.name}? Its saved question set will stay the same, but module progress will reset.`))return;
-    module.syncEpoch=`epoch_${Date.now()}_${Math.random().toString(36).slice(2)}`;module.updatedAt=Date.now();module.completedQuestionIds=[];module.currentPosition=0;module.answers={};module.submitted={};module.questionTimes={};module.completedAt=null;module.isCompleted=false;module.resultTestId=null;module.lastOpenedAt=Date.now();saveState();startStudyModule(module.id);
+    const module=nkFindStudyModule(id);if(!module)return false;
+    const ids=nkModuleValidQuestionIds(module);
+    if(!ids.length){showToast('The questions in this module are no longer available.','bad');return false;}
+    const live=state.activeSession;
+    if(live?.mode==='exam'){
+      if(nkTimedSessionExpired(live)){
+        if(live.timerMode==='per-question')nkExpireTopicQuestion();else submitExam(true);
+        return false;
+      }
+      showToast('Finish or leave your current timed test before restarting a module.','bad');
+      return false;
+    }
+    if(!confirm(`Restart ${module.name}? Its saved question set will stay the same, but module progress will reset.`))return false;
+    if(state.activeSession&&String(state.activeSession.studyModuleId)===String(module.id))state.activeSession=null;
+    module.syncEpoch=`epoch_${Date.now()}_${Math.random().toString(36).slice(2)}`;module.updatedAt=Date.now();module.completedQuestionIds=[];module.currentPosition=0;module.answers={};module.submitted={};module.questionTimes={};module.completedAt=null;module.isCompleted=false;module.resultTestId=null;module.lastOpenedAt=Date.now();saveState();return startStudyModule(module.id);
   }
 
   function renameStudyModule(id){
@@ -498,7 +515,11 @@
 
   function nkStudyModuleCard(module,focused=false){
     const progress=nkModuleProgress(module),pct=progress.total?Math.round(progress.completed/progress.total*100):0;
-    return `<article class="nk-study-set-card"><div class="nk-study-set-main"><span class="nk-study-set-icon">${navIcon('book',19)}</span><div><strong>${esc(module.name)}</strong><small>${esc(nkStudyModuleTopicSummary(module))}</small><em>${esc(nkStudyModulePoolLabel(module.questionPoolType))}${module.collectionFilter==='pyq'?' · PYQs':''}</em></div><details><summary aria-label="Manage ${esc(module.name)}">${navIcon('more',18)}</summary><div><button onclick="window.QB.renameStudyModule(${esc(JSON.stringify(String(module.id)))})">Rename</button><button onclick="window.QB.restartStudyModule(${esc(JSON.stringify(String(module.id)))})">Restart</button><button class="is-danger" onclick="window.QB.deleteStudyModule(${esc(JSON.stringify(String(module.id)))})">Delete</button></div></details></div><div class="nk-study-set-progress"><span><b>${progress.completed} / ${progress.total}</b> completed</span><span>${progress.remaining} question${progress.remaining===1?'':'s'} left</span></div><span class="nk-line-progress"><i style="width:${pct}%"></i></span>${progress.missing?`<p>${progress.missing} unavailable question${progress.missing===1?' was':'s were'} skipped.</p>`:''}${focused?'':`<button class="nk-study-set-action" onclick="window.QB.startStudyModule(${esc(JSON.stringify(String(module.id)))})">${module.isCompleted?'View results':'Continue'} ${navIcon('chevron',16)}</button>`}</article>`;
+    const hasResult=Boolean(module.resultTestId&&(state.tests||[]).some(t=>String(t.id)===String(module.resultTestId)));
+    const statusText=module.isCompleted?(progress.remaining?`${progress.remaining} omitted`:'Completed'):`${progress.remaining} question${progress.remaining===1?'':'s'} left`;
+    const idArg=esc(JSON.stringify(String(module.id)));
+    const action=focused?'':module.isCompleted&&!hasResult?`<button class="nk-study-set-action" onclick="window.QB.restartStudyModule(${idArg})">Restart module ${navIcon('chevron',16)}</button>`:`<button class="nk-study-set-action" onclick="window.QB.startStudyModule(${idArg})">${module.isCompleted?'View results':'Continue'} ${navIcon('chevron',16)}</button>`;
+    return `<article class="nk-study-set-card"><div class="nk-study-set-main"><span class="nk-study-set-icon">${navIcon('book',19)}</span><div><strong>${esc(module.name)}</strong><small>${esc(nkStudyModuleTopicSummary(module))}</small><em>${esc(nkStudyModulePoolLabel(module.questionPoolType))}${module.collectionFilter==='pyq'?' · PYQs':''}</em></div><details><summary aria-label="Manage ${esc(module.name)}">${navIcon('more',18)}</summary><div><button onclick="window.QB.renameStudyModule(${idArg})">Rename</button><button onclick="window.QB.restartStudyModule(${idArg})">Restart</button><button class="is-danger" onclick="window.QB.deleteStudyModule(${idArg})">Delete</button></div></details></div><div class="nk-study-set-progress"><span><b>${progress.completed} / ${progress.total}</b> completed</span><span>${statusText}</span></div><span class="nk-line-progress"><i style="width:${pct}%"></i></span>${progress.missing?`<p>${progress.missing} unavailable question${progress.missing===1?' was':'s were'} skipped.</p>`:''}${action}</article>`;
   }
 
   function nkStudySetsSection(focusModuleId=''){

@@ -47,8 +47,9 @@
   function nkSchedParseLocal(value){
     const m=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(value||'').trim());
     if(!m)return NaN;
-    const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),Number(m[4]),Number(m[5]),Number(m[6]||0),0);
-    return d.getFullYear()===Number(m[1])&&d.getMonth()===Number(m[2])-1&&d.getDate()===Number(m[3])?d.getTime():NaN;
+    const y=Number(m[1]),mo=Number(m[2]),day=Number(m[3]),h=Number(m[4]),min=Number(m[5]),sec=Number(m[6]||0);
+    const d=new Date(y,mo-1,day,h,min,sec,0);
+    return d.getFullYear()===y&&d.getMonth()===mo-1&&d.getDate()===day&&d.getHours()===h&&d.getMinutes()===min&&d.getSeconds()===sec?d.getTime():NaN;
   }
   function nkSchedStatus(m,now=Date.now()){
     if(m.takenTestId)return 'taken';
@@ -62,18 +63,19 @@
   }
   // A missed mock is written into your test history as a zero: it counts, like a skipped exam would.
   function nkSchedRecordMisses(){
-    const now=Date.now();let tests=Array.isArray(state.tests)?state.tests:[],added=0;
+    const now=Date.now(),priorTests=state.tests;let tests=Array.isArray(state.tests)?[...state.tests]:[],added=0;const marked=[];
     // A zero recorded on a device that had not yet heard of the sitting is withdrawn once the sitting syncs in.
     const sat=new Set(nkSchedList().filter(m=>nkSchedStatus(m,now)==='taken').map(m=>`missed_${m.id}`)),kept=tests.filter(t=>!(t&&t.missed&&sat.has(String(t.id))));
     if(kept.length!==tests.length){tests=kept;added++;}
     for(const m of nkSchedList()){
       if(m.takenTestId||m.missedAt||nkSchedTest(m)||nkSchedStatus(m,now)!=='missed')continue;
+      marked.push([m,Object.prototype.hasOwnProperty.call(m,'missedAt'),m.missedAt]);
       m.missedAt=Number(m.at)+nkSchedDoorMs(m);
       const n=m.questionIds.length,marking=m.marking||{correct:1,wrong:0,blank:0};
       tests.push({id:`missed_${m.id}`,title:m.name,questionIds:[...m.questionIds],answers:{},questionTimes:{},markedForReview:{},correct:0,incorrect:0,unattempted:n,total:n,attempted:0,totalTimeMs:0,createdAt:Number(m.at)+nkSchedDoorMs(m),autoSubmitted:true,timerEnabled:true,timerMode:'global',originRoute:'tests',marking:{...marking},secondsPerQuestion:Number(m.seconds)||60,scheduledMockId:m.id,missed:true});
       added++;
     }
-    if(added){state.tests=tests;saveState();}
+    if(added){state.tests=tests;if(saveState()===false){state.tests=priorTests;for(const [m,had,prev] of marked){if(had)m.missedAt=prev;else delete m.missedAt;}return 0;}}
     return added;
   }
   // Attendance: booked mocks whose time has passed, newest first; the streak counts the kept ones in a row.
@@ -105,16 +107,18 @@
     const test=status==='taken'?nkSchedTest(m):null;
     const closes=Number(m.at)+nkSchedDurationMs(m);
     const doors=Number(m.at)+nkSchedDoorMs(m),makeup=status==='missed'?nkSchedMakeup(m):null;
+    const madeUp=status==='missed'&&Boolean(m.makeupTestId||makeup);
+    const score=t=>typeof nkMockScore==='function'?nkMockScore(t):t?.total?Math.round(Number(t.correct||0)/Number(t.total)*100):0;
     const line=status==='upcoming'?`Opens ${nkSchedWhen(m.at)} · in ${nkSchedIn(Number(m.at)-now)}`
       :status==='open'?`Doors close ${nkSchedWhen(doors,false)} · ${nkSchedIn(doors-now)} to start`
       :status==='live'?`In progress · ends ${nkSchedWhen(closes,false)}`
-      :status==='taken'?`Taken ${nkSchedWhen(m.at)}${test?.total?` · ${Math.round(Number(test.correct||0)/Number(test.total)*100)}%`:''}`
-      :makeup?`Missed · scored 0 · made up${makeup.noResult?' · not studied':` ${makeup.total?Math.round(Number(makeup.correct||0)/Number(makeup.total)*100):0}%`}`:`Missed ${nkSchedWhen(m.at)} · scored 0`;
+      :status==='taken'?`Taken ${nkSchedWhen(m.at)}${test?.total?` · ${score(test)}%`:''}`
+      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:`Missed ${nkSchedWhen(m.at)} · scored 0`;
     const arg=esc(JSON.stringify(String(m.id)));
     const action=status==='open'?`<button type="button" class="nk-sched-go" data-sched-id="${esc(m.id)}" onclick="window.QB.nkSchedStart(this.getAttribute('data-sched-id'))">Start ${navIcon('chevron',16)}</button>`
       :status==='live'?`<button type="button" class="nk-sched-go" onclick="window.QB.nav('exam')">Resume ${navIcon('chevron',16)}</button>`
       :status==='taken'&&test&&!test.noResult?`<button type="button" class="nk-sched-link" data-test-id="${esc(test.id)}" onclick="window.QB.nav('result',this.getAttribute('data-test-id'))">Result ${navIcon('chevron',15)}</button>`
-      :status==='missed'&&!makeup?`<button type="button" class="nk-sched-go is-makeup" onclick="window.QB.nkSchedMakeupStart(${arg})">Make up ${navIcon('chevron',16)}</button>`
+      :status==='missed'&&!madeUp?`<button type="button" class="nk-sched-go is-makeup" onclick="window.QB.nkSchedMakeupStart(${arg})">Make up ${navIcon('chevron',16)}</button>`
       :status==='missed'&&makeup&&!makeup.noResult?`<button type="button" class="nk-sched-link" data-test-id="${esc(makeup.id)}" onclick="window.QB.nav('result',this.getAttribute('data-test-id'))">Result ${navIcon('chevron',15)}</button>`
       :status==='upcoming'?`<span class="nk-sched-lock">${navIcon('clock',15)} Locked</span>`:'';
     const saved=typeof nkMockList==='function'&&nkMockList().some(x=>x.questionIds.length===m.questionIds.length&&x.questionIds.every((id,i)=>String(id)===String(m.questionIds[i])));
@@ -162,6 +166,8 @@
     const count=saved?saved.questionIds.length:Math.min(Number(nkCbtDraft.count)||20,nkCbtPoolSize());if(!count){showToast('Choose topics with questions first.','bad');return;}
     document.getElementById('nk-sched-sheet')?.remove();
     const x=nkExamSettings(),minutes=Math.round(count*x.seconds/60),first=nkSchedSuggestions()[0]?.[1]||Date.now()+3600000;
+    const doorMs=nkSchedDoorMs({questionIds:new Array(count),seconds:x.seconds});
+    const doorText=doorMs<60000?`${Math.round(doorMs/1000)} seconds`:`${Math.round(doorMs/60000)} minute${Math.round(doorMs/60000)===1?'':'s'}`;
     const name=saved?saved.name:((nkCbtDraft.name||'').trim()||nkCbtTitle());
     document.body.insertAdjacentHTML('beforeend',`<div class="nk-qs-backdrop nk-sched-backdrop" id="nk-sched-sheet" onclick="if(event.target===this)window.QB.nkSchedClose()" onkeydown="if(event.key==='Escape'){event.stopPropagation();window.QB.nkSchedClose()}">
       <section class="nk-qs nk-sched-sheet" role="dialog" aria-modal="true" aria-labelledby="nk-sched-title">
@@ -171,7 +177,7 @@
         <div class="nk-exam-chips nk-sched-chips" role="radiogroup" aria-label="Suggested times">${nkSchedSuggestions().map(([label,t],i)=>`<button type="button" role="radio" aria-checked="${i===0}" class="${i===0?'is-selected':''}" data-at="${t}" onclick="window.QB.nkSchedPick(${t})">${esc(label)}</button>`).join('')}</div>
         <label class="nk-sched-field" for="nk-sched-at"><span>Date and time</span><input id="nk-sched-at" type="datetime-local" min="${nkSchedLocalValue(Date.now()+5*60000)}" value="${nkSchedLocalValue(first)}" oninput="window.QB.nkSchedPick(null)"></label>
         <ul class="nk-sched-rules">
-          <li>${navIcon('clock',16)}<span>The clock starts at this time, whether you have started or not. Doors close 15 minutes later.</span></li>
+          <li>${navIcon('clock',16)}<span>The clock starts at this time, whether you have started or not. Doors close ${doorText} later.</span></li>
           <li>${navIcon('close',16)}<span>It can’t be moved or cancelled. Miss it and it scores 0, breaks your attendance streak, and waits on Home as a make-up.</span></li>
           ${saved?'':`<li>${navIcon('test',16)}<span>The questions are drawn now and stay hidden until it opens.</span></li>`}
         </ul>
@@ -196,8 +202,9 @@
     const ids=nkSchedSource?nkSchedSource.questionIds.map(String):typeof nkMockPick==='function'?nkMockPick():[];if(!ids.length){showToast('No questions in this selection can be scheduled.','bad');return;}
     const x=nkExamSettings(),name=(nkSchedSource?nkSchedSource.name:((nkCbtDraft?.name||'').trim()||nkCbtTitle())).slice(0,80);
     const mock={id:`sm_${Date.now()}_${Math.random().toString(16).slice(2,8)}`,name,questionIds:ids,at,createdAt:Date.now(),marking:{correct:x.correct,wrong:x.wrong,blank:x.blank},seconds:x.seconds};
+    const had=Object.prototype.hasOwnProperty.call(state,'scheduledMocks'),prior=state.scheduledMocks;
     state.scheduledMocks=[...nkSchedList(),mock];
-    if(saveState()===false){showToast('The schedule could not be saved. Try again.','bad');return;}
+    if(saveState()===false){if(had)state.scheduledMocks=prior;else delete state.scheduledMocks;showToast('The schedule could not be saved. Try again.','bad');return;}
     document.getElementById('nk-sched-sheet')?.remove();if(!nkSchedSource)nkCbtDraft=null;nkSchedSource=null;
     showToast(`Scheduled for ${nkSchedWhen(at)}.`,'good');navigate('tests');
   }
@@ -216,7 +223,7 @@
     // The clock belongs to the booking, not to the moment you sat down.
     s.scheduledMockId=m.id;s.originRoute='tests';s.startedAt=Number(m.at);s.lastTick=Date.now();
     nkExamApply({...m.marking,seconds:m.seconds},true);
-    s.deadlineAt=Number(m.at)+nkSchedDurationMs(m);saveState();
+    s.deadlineAt=Number(m.at)+(typeof nkExamTotalSeconds==='function'?nkExamTotalSeconds(s)*1000:nkSchedDurationMs(m));saveState();
     if(typeof startExamTicker==='function')startExamTicker();
     render();return true;
   }
@@ -272,8 +279,8 @@
   if(typeof nkMockOpen==='function'){
     const original=nkMockOpen;
     nkMockOpen=function(id){
-      const out=original.apply(this,arguments),foot=document.querySelector('#nk-mock-sheet .nk-mock-sheet-foot');
-      if(foot&&!foot.querySelector('.nk-sched-open'))foot.querySelector('.nk-mock-start')?.insertAdjacentHTML('beforebegin',`<button type="button" class="nk-mock-icon-btn nk-sched-open" aria-label="Schedule this mock" data-mock-id="${esc(id)}" onclick="window.QB.nkSchedOpen(this.getAttribute('data-mock-id'))">${navIcon('clock',18)}</button>`);
+      const out=original.apply(this,arguments),foot=document.querySelector('#nk-mock-sheet .nk-mock-sheet-foot'),start=foot?.querySelector('.nk-mock-start'),blocked=Boolean(start?.disabled);
+      if(start&&!foot.querySelector('.nk-sched-open'))start.insertAdjacentHTML('beforebegin',`<button type="button" class="nk-mock-icon-btn nk-sched-open" aria-label="Schedule this mock" data-mock-id="${esc(id)}"${blocked?' disabled':''} onclick="window.QB.nkSchedOpen(this.getAttribute('data-mock-id'))">${navIcon('clock',18)}</button>`);
       return out;
     };
   }

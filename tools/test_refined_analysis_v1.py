@@ -55,7 +55,25 @@ delete ctx.state.tests[0].updatedAt;run("nkAnalysisRename('rollback')");assert.e
 fail=false;run("nkAnalysisRename('rollback')");assert.equal(ctx.state.tests[0].title,'Updated');assert.equal(ctx.state.tests[0].correct,2);
 ctx.state.savedMocks=[{id:'keep',questionIds:['a']}];fail=true;run("nkMockRemove('keep')");assert.equal(ctx.state.savedMocks.length,1);
 fail=false;run("nkMockRemove('keep')");assert.equal(ctx.state.savedMocks.length,0);
-console.log('REFINED_ANALYSIS_BEHAVIOR_OK exact_sets=true missing_questions=true save_failure=true timing_boundaries=true subject_totals=true truthful_zero=true');
+// D4 & D3: renaming clears savedMockId; nkCbtStart returns explicit boolean.
+ctx.state.savedMocks=[];ctx.nkCbtDraft={count:2,name:'First',savedMockId:'mock_old'};
+run("nkMockName('First')");assert.equal(ctx.nkCbtDraft.savedMockId,'mock_old');
+run("nkMockName('Second')");assert.equal(ctx.nkCbtDraft.savedMockId,null);
+assert.equal(run("nkCbtStart()"),true);assert.equal(ctx.nkCbtDraft,null);
+// D9: missed scheduled-mock zeros are excluded from saved-mock attempts and retakeOf.
+ctx.state.savedMocks=[{id:'sched_m',name:'Sched',questionIds:['a','b']}];
+ctx.state.tests=[{id:'missed_sm',missed:true,kind:'exam',questionIds:['a','b'],createdAt:1},{id:'real_sm',kind:'exam',questionIds:['a','b'],createdAt:2}];
+assert.equal(run("nkMockSummary(state.savedMocks[0],new Map(nkAllStudyQuestions().map(q=>[q.id,q]))).attempts.length"),1);
+assert.equal(run("nkMockSummary(state.savedMocks[0],new Map(nkAllStudyQuestions().map(q=>[q.id,q]))).attempts[0].id"),'real_sm');
+launched=null;run("nkMockStart('sched_m')");assert.equal(launched.context,'cbt-retake:real_sm');
+// D18: nkMockEligible defers to nkCbtEligible when present and catches throwing presentation lookup.
+ctx.nkCbtEligible=q=>q.id!=='b';
+assert.equal(run("nkMockEligible({id:'b'})"),false);
+assert.equal(run("nkMockStart('sched_m')"),false);
+delete ctx.nkCbtEligible;
+ctx.nkQuestionPresentationFor=()=>{throw new Error('boom');};
+assert.equal(run("nkMockEligible({id:'a'})"),false);
+console.log('REFINED_ANALYSIS_BEHAVIOR_OK exact_sets=true missing_questions=true save_failure=true timing_boundaries=true subject_totals=true truthful_zero=true d3_d4_d9_d18=true');
 '''.replace('CORE', json.dumps(core))
 subprocess.run(['node'], input=program, text=True, check=True)
 print('REFINED_ANALYSIS_INSTALL_OK shipped=true')

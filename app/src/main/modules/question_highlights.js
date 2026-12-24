@@ -211,33 +211,61 @@
     document.body.appendChild(bar);nkHlBar=bar;return bar;
   }
   function nkHlFeedback(){try{if(typeof nkPlayFeedback==='function')nkPlayFeedback('choice');}catch(_){}}
-  function nkHlSave(){
+  function nkHlSnap(qid){
+    const k=String(qid),map=state?.questionHighlights;
+    const has=Boolean(map&&typeof map==='object'&&Object.prototype.hasOwnProperty.call(map,k));
+    let copy=undefined;
+    if(has){try{copy=JSON.parse(JSON.stringify(map[k]));}catch(_){copy=map[k];}}
+    return {has,copy};
+  }
+  function nkHlRestore(qid,snap){
+    if(!state||!snap)return;
+    if(!snap.has){if(state.questionHighlights)delete state.questionHighlights[String(qid)];}
+    else{state.questionHighlights=state.questionHighlights&&typeof state.questionHighlights==='object'?state.questionHighlights:{};state.questionHighlights[String(qid)]=snap.copy;}
+  }
+  function nkHlSave(qid,snap){
     // saveState persists locally and queues the cloud upload; no render, so the reading position stays put.
-    try{if(typeof saveState==='function')saveState();}catch(_){}
+    let ok=true;
+    try{if(typeof saveState==='function'&&saveState()===false)ok=false;}catch(_){ok=false;}
+    if(!ok){
+      nkHlRestore(qid,snap);
+      if(typeof showToast==='function')showToast('Could not save highlight. Please try again.','bad');
+    }
     nkHlDecorate();
+    return ok;
   }
   function nkHlBarClick(event){
     const pick=event.target.closest('[data-nk-hl-pick]'),act=event.target.closest('[data-nk-hl-act]');
     if(pick){
       const color=pick.dataset.nkHlPick;
-      if(nkHlEditing){nkHlRecolor(nkHlEditing.qid,nkHlEditing.hid,color);nkHlFeedback();nkHlSave();nkHlHide();return;}
+      if(nkHlEditing){
+        const {qid,hid}=nkHlEditing,snap=nkHlSnap(qid);
+        if(nkHlRecolor(qid,hid,color)&&nkHlSave(qid,snap))nkHlFeedback();
+        nkHlHide();return;
+      }
       if(nkHlPending){
-        const added=nkHlAdd(nkHlPending.qid,nkHlPending.zone,nkHlPending.range,color);
+        const {qid,zone,range}=nkHlPending,snap=nkHlSnap(qid);
+        const added=nkHlAdd(qid,zone,range,color);
         try{window.getSelection()?.removeAllRanges();}catch(_){}
         nkHlPending=null;
-        if(added){nkHlFeedback();nkHlSave();}
+        if(added){if(nkHlSave(qid,snap))nkHlFeedback();}
         else if(typeof showToast==='function')showToast('This question has reached its highlight limit.','bad');
         nkHlHide();
       }
       return;
     }
     if(act&&nkHlEditing){
-      if(act.dataset.nkHlAct==='remove'){nkHlRemove(nkHlEditing.qid,nkHlEditing.hid);nkHlFeedback();nkHlSave();nkHlHide();return;}
+      if(act.dataset.nkHlAct==='remove'){
+        const {qid,hid}=nkHlEditing,snap=nkHlSnap(qid);
+        if(nkHlRemove(qid,hid)&&nkHlSave(qid,snap))nkHlFeedback();
+        nkHlHide();return;
+      }
       if(act.dataset.nkHlAct==='clear'){
         // Two taps: the first arms it, so one stray tap never wipes a question's highlights.
         if(Date.now()-nkHlClearArmed>3000){nkHlClearArmed=Date.now();act.textContent='Tap to confirm';act.classList.add('is-armed');return;}
-        const n=nkHlClear(nkHlEditing.qid);nkHlFeedback();nkHlSave();nkHlHide();
-        if(n&&typeof showToast==='function')showToast(n===1?'Highlight removed.':`${n} highlights removed.`);
+        const {qid}=nkHlEditing,snap=nkHlSnap(qid),n=nkHlClear(qid),saved=nkHlSave(qid,snap);
+        nkHlHide();
+        if(saved){nkHlFeedback();if(n&&typeof showToast==='function')showToast(n===1?'Highlight removed.':`${n} highlights removed.`);}
       }
     }
   }
@@ -338,8 +366,11 @@
       nkHlScheduleDecorate();
     }).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('selectionchange',nkHlOnSelection);
-    document.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&!(nkHlBar&&nkHlBar.contains(event.target))){nkHlPointerDown=true;if(nkHlBar&&!nkHlBar.hidden&&nkHlBar.dataset.mode==='create')nkHlHide();}},true);
-    document.addEventListener('pointerup',event=>{if(event.pointerType==='mouse'&&nkHlPointerDown){nkHlPointerDown=false;nkHlOnSelection();}},true);
+    const clearHlPointer=event=>{if(!nkHlPointerDown)return;if(event?.type==='pointerup'&&event.pointerType!=='mouse')return;nkHlPointerDown=false;if(event?.type==='pointerup')nkHlOnSelection();};
+    document.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button===0&&!(nkHlBar&&nkHlBar.contains(event.target))){nkHlPointerDown=true;if(nkHlBar&&!nkHlBar.hidden&&nkHlBar.dataset.mode==='create')nkHlHide();}},true);
+    document.addEventListener('pointerup',clearHlPointer,true);
+    document.addEventListener('pointercancel',clearHlPointer,true);
+    window.addEventListener('blur',clearHlPointer);
     document.addEventListener('click',nkHlOnClick);
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nkHlBar&&!nkHlBar.hidden)nkHlHide();});
     let follow=0;
