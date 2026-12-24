@@ -1,27 +1,28 @@
 # Multi-Agent Debug Audit & Parallel Fix Ledger — 2026-12-23
 
-> Base branch: `feature/mistake-ladder-review` (product baseline **`0f4a0867`**, preview-only, **NO production promotion**).
+> Base branch: `feature/mistake-ladder-review` (product baseline **`0f4a0867`**, **all 6 PRs `#178`–`#183` MERGED as `6d88fc33`**, preview-only, **NO `main` merge / NO production promotion**).
+> **Mission:** Stabilize the entire NK QBank app on top of the Mistake ladder baseline (`0f4a0867`) + PR #177 sync/storage fix (`b8ffc03c`), verify the combined preview in CI + browser + physical Android/iPad, and **only after explicit user sign-off** decide on UWorld (`336c3421`) / CI speedup (`d139c42a`) / `main` integration.
 > Already-known Medium/Low Mistake Ladder items in `.project-memory/SESSION_LOG.md` and PR #177 items already fixed in `main` (`b8ffc03c`) are excluded.
 >
-> **Totals:** **15 High · 2 Medium-High · 21 Medium · 20 Low = 58 verified bugs** (many directly reproduced in Node `vm` against real modules).
+> **Totals:** **15 High · 2 Medium-High · 21 Medium · 20 Low = 58 / 58 audited bugs FIXED & MERGED** on `feature/mistake-ladder-review` (zero merge conflicts).
 
-## Parallel Wave Ownership Matrix (read before editing!)
+## Parallel Wave Ownership Matrix (ALL 5 WAVES MERGED — 2026-12-24)
 
-To prevent merge conflicts across parallel agents, **each agent owns ONLY its assigned files**. Do not edit another wave's files. Always create a separate branch off `feature/mistake-ladder-review`.
+Every wave branched cleanly off `feature/mistake-ladder-review` (or its parent wave PR) with exclusive file ownership and merged cleanly with zero conflicts:
 
-| Wave | Status | Owner / Branch | Exclusive File Ownership | Cross-Wave Coordination |
+| Wave | Status | Owner / Branch / Merge SHA | Exclusive File Ownership | Cross-Wave Coordination |
 |---|---|---|---|---|
-| **Wave A** — Sync crashes, data loss & account-switch hardening (A1–A14) | **PR #180 + #181 OPEN (both Build green)** | `fix/debug-wave-a-sync-storage` @ `04c33a67` (**#180**, Build `51344951609`) + `fix/debug-wave-a-part2-sync-pwa` @ `af1b9690` → #180 (**#181**, Build `51374635348`) | `app/src/main/modules/cross_device_sync.js`, `app/src/main/assets/nk-store.js`, `app/src/main/assets/sw.js`, `tools/build_web_dist.py`, `tools/test_cross_device_sync_v1.py`, `tools/test_progress_store_v1.py`, `tools/test_build_app_data_out_v1.py` | Clean / mergeable. Optional follow-up hook for `nkNotePruneOrphans()` (currently called at end of `nkNoteAssetsSync()`). |
-| **Wave B** — Session integrity, abandon & timer drift (B1–B2, B4–B5, B7–B9 + handoffs) | **PR #182 OPEN (Build green)** | `fix/debug-wave-b-session` @ `f6a87eea` (Build `51375500165`) | `app/src/main/modules/session_abandon.js`, `app/src/main/modules/not_studied_flags.js`, `app/src/main/modules/continue_practice_resume.js`, `app/src/main/modules/practice_single_review_grid.js`, `app/src/main/modules/durable_persistence.js`, `app/src/main/modules/question_interaction.js` | Clean / mergeable. Includes handoffs C6, C15, D2, D5, D16. Remaining B1 post-sync + B3 + B6 handled in Wave E (`fix/debug-wave-e-final-handoffs` off #179). |
-| **Wave C** — Revision, Insights & ladder edge cases (C1–C15) | **PR #179 OPEN (Build + browser + quick-user verified)** | `fix/debug-wave-c-insights` @ `af1ef5ed` (Eng `51372161224`, Build `51372152499`, preview `https://e5813913.nk-qbank.pages.dev`) | `app/src/main/modules/revision_session.js`, `app/src/main/modules/revision_desk.js`, `app/src/main/modules/learning_insights.js`, `app/src/main/modules/memory_insights.js`, `app/src/main/modules/qbank_coverage.js`, `app/src/main/modules/fsrs_scheduler.js`, `app/src/main/modules/today_plan.js`, `app/src/main/modules/insights_focus.js`, `app/src/main/modules/practice_submit_attempted.js` | Clean / mergeable; preview-only (no `main` merge/promotion). |
-| **Wave D** — CBT, modules, search, notes & media (D1–D25) | **PR #178 OPEN (Build + browser + user verified)** | `fix/debug-wave-d-cbt-notes` @ `db1e2c37` (Eng `51347782535`, Build `51347772442`, preview `https://9be9b798.nk-qbank.pages.dev`) | `app/src/main/modules/search_scopes.js`, `app/src/main/modules/study_modules.js`, `app/src/main/modules/exam_settings.js`, `app/src/main/modules/refined_analysis.js`, `app/src/main/modules/scheduled_mocks.js`, `app/src/main/modules/exam_review_flags.js`, `app/src/main/modules/timed_resume_card.js`, `app/src/main/modules/question_notes.js`, `app/src/main/modules/question_note_media.js`, `app/src/main/modules/question_search.js`, `app/src/main/modules/question_highlights.js`, `app/src/main/assets/index.html` *(lines `321, 1012-1014, 1065, 1148-1153, 2054, 2091`)* | Clean / mergeable; preview-only. D22 kept Option A. |
-| **Wave E** — Final deferred handoffs (B1 post-sync, B3, B6) | **IN PROGRESS (local → PR off #179)** | `fix/debug-wave-e-final-handoffs` (off `fix/debug-wave-c-insights` @ `af1ef5ed`) | `app/src/main/modules/fsrs_scheduler.js:147`, `app/src/main/modules/practice_submit_attempted.js:14,67,96`, `app/src/main/assets/index.html:935` | Completes the final 3 items out of 58 audit bugs (zero overlap with #178's `index.html` hunks, #180/#181, or #182). |
+| **Wave A** — Sync crashes, data loss & account-switch hardening (A1–A14) | **MERGED (`#180` `424e0ef2`, `#181` `5d14f5bd` → `#180`)** | `fix/debug-wave-a-sync-storage` @ `04c33a67` (Build `51344951609`) + `fix/debug-wave-a-part2-sync-pwa` @ `af1b9690` (Build `51374635348`) | `app/src/main/modules/cross_device_sync.js`, `app/src/main/assets/nk-store.js`, `app/src/main/assets/sw.js`, `tools/build_web_dist.py`, `tools/test_cross_device_sync_v1.py`, `tools/test_progress_store_v1.py`, `tools/test_build_app_data_out_v1.py` | Clean merge. Optional follow-up hook for `nkNotePruneOrphans()` (currently called at end of `nkNoteAssetsSync()`). |
+| **Wave B** — Session integrity, abandon & timer drift (B1–B2, B4–B5, B7–B9 + handoffs) | **MERGED (`#182` `75a16415`)** | `fix/debug-wave-b-session` @ `f6a87eea` (Build `51375500165`) | `app/src/main/modules/session_abandon.js`, `app/src/main/modules/not_studied_flags.js`, `app/src/main/modules/continue_practice_resume.js`, `app/src/main/modules/practice_single_review_grid.js`, `app/src/main/modules/durable_persistence.js`, `app/src/main/modules/question_interaction.js` | Clean merge. Includes handoffs C6, C15, D2, D5, D16. Remaining B1 post-sync + B3 + B6 closed in Wave E (`#183`). |
+| **Wave C** — Revision, Insights & ladder edge cases (C1–C15) | **MERGED (`#179` `ad959979`, browser + quick-user verified)** | `fix/debug-wave-c-insights` @ `af1ef5ed` (Eng `51372161224`, Build `51372152499`, preview `https://e5813913.nk-qbank.pages.dev`) | `app/src/main/modules/revision_session.js`, `app/src/main/modules/revision_desk.js`, `app/src/main/modules/learning_insights.js`, `app/src/main/modules/memory_insights.js`, `app/src/main/modules/qbank_coverage.js`, `app/src/main/modules/fsrs_scheduler.js`, `app/src/main/modules/today_plan.js`, `app/src/main/modules/insights_focus.js`, `app/src/main/modules/practice_submit_attempted.js` | Clean merge; preview-only (no `main` merge/promotion). |
+| **Wave D** — CBT, modules, search, notes & media (D1–D25) | **MERGED (`#178` `6d88fc33`, browser + user verified)** | `fix/debug-wave-d-cbt-notes` @ `db1e2c37` (Eng `51347782535`, Build `51347772442`, preview `https://9be9b798.nk-qbank.pages.dev`) | `app/src/main/modules/search_scopes.js`, `app/src/main/modules/study_modules.js`, `app/src/main/modules/exam_settings.js`, `app/src/main/modules/refined_analysis.js`, `app/src/main/modules/scheduled_mocks.js`, `app/src/main/modules/exam_review_flags.js`, `app/src/main/modules/timed_resume_card.js`, `app/src/main/modules/question_notes.js`, `app/src/main/modules/question_note_media.js`, `app/src/main/modules/question_search.js`, `app/src/main/modules/question_highlights.js`, `app/src/main/assets/index.html` *(lines `321, 1012-1014, 1065, 1148-1153, 2054, 2091`)* | Clean merge; preview-only. D22 kept Option A. |
+| **Wave E** — Final deferred handoffs (B1 post-sync, B3, B6) | **MERGED (`#183` `f8ae9ef7` → `#179`, browser-verified)** | `fix/debug-wave-e-final-handoffs` @ `867d97be` (Eng `51507640859`, Build `51507638339`, preview `https://86663511.nk-qbank.pages.dev`) | `app/src/main/modules/fsrs_scheduler.js:146-149`, `app/src/main/modules/practice_submit_attempted.js:14,66,96`, `app/src/main/assets/index.html:935` | Completes the final 3 items out of 58 audit bugs (zero overlap). |
 
 ---
 
-## Wave A (Lane 3) — Sync, Storage & PWA (4 High · 2 Medium-High · 5 Medium · 3 Low)
+## Wave A (Lane 3) — Sync, Storage & PWA (4 High · 2 Medium-High · 5 Medium · 3 Low) — MERGED (`#180` `424e0ef2` + `#181` `5d14f5bd`)
 
-*Active branch `fix/debug-wave-a-sync-storage` is fixing **A1–A6** (High & Medium-High only). Items A7–A14 remain open for a follow-up pass.*
+*A1–A6 merged via PR `#180` (`04c33a67`); A7–A14 merged into `#180` via PR `#181` (`af1b9690`).*
 
 1. **[A1 · High] `nkMergePracticeCheckpoint` throws `TypeError` on remote terminal checkpoint, aborting pull**
    - `app/src/main/modules/cross_device_sync.js:511-515`
@@ -51,18 +52,18 @@ To prevent merge conflicts across parallel agents, **each agent owns ONLY its as
    - `app/src/main/modules/cross_device_sync.js:315, 460-467` (downstream `fsrs_scheduler.js:34-36, 42-43`)
    - **Fix:** Treat missing `at` as `{}` so positive local stamps survive; validate types/ranges before assigning.
 
-7. **[A7 · Medium · OPEN]** `nkRefreshAuth` (via `nkNoteAssetsSync`) races with `nkCloudSignOut`, resurrecting or clobbering `nkAuth` — `cross_device_sync.js:212-218, 261-270`, `question_note_media.js:307-313`. Snapshot `uid` + `refreshToken` before `await nkFetchJson` and abort without writing if changed.
-8. **[A8 · Medium · OPEN]** Mirror-overflow flag loss bypasses `NKStore.recovering`, enabling phantom-`deviceId` sync & `PRIMARY` reload loops — `nk-store.js:32-33, 154-163, 295, 303-309, 340`, `cross_device_sync.js:100-119, 276, 719`. Always `await window.NKStore?.ready` in `nkCloudInit`; require `envAt > Number(winner.updatedAt||0)` and matching `ownerDevice` in recovery; add `early == null && stored[PRIMARY] != null` recovery branch in `nk-store.js:303`.
-9. **[A9 · Medium · OPEN]** `sw.js` caches V2's `index.html` into V1's `SHELL_CACHE`, causing offline boot failure & mixed-version `.mjs`/`.json` — `app/src/main/assets/sw.js:30, 34-38, 90-95, 99`, `pwa_update.js:35`, `tools/build_web_dist.py:163`. Only overwrite `SHELL_CACHE`'s `'./index.html'` when `nk-qbank-build` matches `BUILD_VERSION`; stamp `.mjs` in `ASSET_TAG`; compare exact cache names in `activate`.
-10. **[A10 · Medium · OPEN]** `sw.js` `navigate` handler caches redirected `/index.html` without stripping `redirected` — `app/src/main/assets/sw.js:91` (vs `precache:22-24`). Reuse the plain-`Response` strip helper.
-11. **[A11 · Medium · OPEN]** `NKStore.restore()` swallows `flush()` failure and reports success while freezing the tab — `app/src/main/assets/nk-store.js:127-152, 224-236`. Only freeze/resolve `true` after `tx.oncomplete`.
-12. **[A12 · Low · OPEN]** `nkSyncIdsSafe` bypass (`qid`, `makeupFor`, object keys, `depth > 6`) and per-map `__proto__` override — `cross_device_sync.js:457, 527-534, 541-588`.
-13. **[A13 · Low · OPEN]** `NKStore.removeItem` leaves stale `PRIMARY`/`SYNC_PRIMARY` when `ready`, and stale `qbank_sync_*` before `ready` — `nk-store.js:108-119, 256-324`.
-14. **[A14 · Low · OPEN]** Remote account reset on Device B does not re-render UI after clearing state — `cross_device_sync.js:384, 648-660`.
+7. **[A7 · Medium · MERGED `#181`]** `nkRefreshAuth` (via `nkNoteAssetsSync`) races with `nkCloudSignOut`, resurrecting or clobbering `nkAuth` — `cross_device_sync.js:212-218, 261-270`, `question_note_media.js:307-313`. Snapshot `uid` + `refreshToken` before `await nkFetchJson` and abort without writing if changed.
+8. **[A8 · Medium · MERGED `#181`]** Mirror-overflow flag loss bypasses `NKStore.recovering`, enabling phantom-`deviceId` sync & `PRIMARY` reload loops — `nk-store.js:32-33, 154-163, 295, 303-309, 340`, `cross_device_sync.js:100-119, 276, 719`. Always `await window.NKStore?.ready` in `nkCloudInit`; require `envAt > Number(winner.updatedAt||0)` and matching `ownerDevice` in recovery; add `early == null && stored[PRIMARY] != null` recovery branch in `nk-store.js:303`.
+9. **[A9 · Medium · MERGED `#181`]** `sw.js` caches V2's `index.html` into V1's `SHELL_CACHE`, causing offline boot failure & mixed-version `.mjs`/`.json` — `app/src/main/assets/sw.js:30, 34-38, 90-95, 99`, `pwa_update.js:35`, `tools/build_web_dist.py:163`. Only overwrite `SHELL_CACHE`'s `'./index.html'` when `nk-qbank-build` matches `BUILD_VERSION`; stamp `.mjs` in `ASSET_TAG`; compare exact cache names in `activate`.
+10. **[A10 · Medium · MERGED `#181`]** `sw.js` `navigate` handler caches redirected `/index.html` without stripping `redirected` — `app/src/main/assets/sw.js:91` (vs `precache:22-24`). Reuse the plain-`Response` strip helper.
+11. **[A11 · Medium · MERGED `#181`]** `NKStore.restore()` swallows `flush()` failure and reports success while freezing the tab — `app/src/main/assets/nk-store.js:127-152, 224-236`. Only freeze/resolve `true` after `tx.oncomplete`.
+12. **[A12 · Low · MERGED `#181`]** `nkSyncIdsSafe` bypass (`qid`, `makeupFor`, object keys, `depth > 6`) and per-map `__proto__` override — `cross_device_sync.js:457, 527-534, 541-588`.
+13. **[A13 · Low · MERGED `#181`]** `NKStore.removeItem` leaves stale `PRIMARY`/`SYNC_PRIMARY` when `ready`, and stale `qbank_sync_*` before `ready` — `nk-store.js:108-119, 256-324`.
+14. **[A14 · Low · MERGED `#181`]** Remote account reset on Device B does not re-render UI after clearing state — `cross_device_sync.js:384, 648-660`.
 
 ---
 
-## Wave B (Lane 1) — Session & Persistence (1 High · 6 Medium · 2 Low) — OPEN
+## Wave B (Lane 1) — Session & Persistence (1 High · 6 Medium · 2 Low) — MERGED (`#182` `75a16415` + Wave E `#183` `f8ae9ef7`)
 
 1. **[B1 · High] Abandoning a Practice session after answering a pre-flagged question permanently destroys prior attempts & review history**
    - `session_abandon.js:94-115, 160-176` (`nkNsClearEarlier` wrapper, `nkAbRestoreFlags`, `nkAbandonCommit`); `not_studied_flags.js:107-118, 214-230`
@@ -102,7 +103,7 @@ To prevent merge conflicts across parallel agents, **each agent owns ONLY its as
 
 ---
 
-## Wave C (Lane 2) — Review & Insights (3 High · 5 Medium · 7 Low) — OPEN
+## Wave C (Lane 2) — Review & Insights (3 High · 5 Medium · 7 Low) — MERGED (`#179` `ad959979` + Wave E `#183` `f8ae9ef7`)
 
 1. **[C1 · High] `Submit attempted` leaks into Revision (`due`, `wrong`, `bookmarks`) sessions and truncates/corrupts them**
    - `revision_session.js:8-9`, `practice_submit_attempted.js:16-23, 24-48, 51-63`
@@ -131,7 +132,7 @@ To prevent merge conflicts across parallel agents, **each agent owns ONLY its as
 
 ---
 
-## Wave D (Lane 4) — CBT, Modules, Search, Notes & Media (7 High · 10 Medium · 8 Low) — OPEN
+## Wave D (Lane 4) — CBT, Modules, Search, Notes & Media (7 High · 10 Medium · 8 Low) — MERGED (`#178` `6d88fc33`)
 
 1. **[D1 · High] Infinite HTTP retry loop when an explanation detail pack fails to load**
    - `search_scopes.js:35-48, 75, 94-101`, `question_search.js:94`, `question_details.js:31`

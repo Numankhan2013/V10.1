@@ -3063,3 +3063,20 @@ Moved from STATE.md at the pause:
     - **B6 (`practice_submit_attempted.js:14,96` + `index.html:935`)**: excludes `nkSaFlagged(id)` from `nkSaAnswered` and `nkNsIsFlagged(id)` from `nkMarkSkippedFromSession` `last` calculation; uses `(t.allQuestionIds||t.questionIds||[]).length` in the partial result banner.
   - Added regression checks in `test_fsrs_audit_v1.py`, `test_revision_session_v1.py`, and `test_study_module_fsrs_v1.py`.
   - Next: verify local checks, push & open Wave E PR targeting `fix/debug-wave-c-insights`, run CI, then integrate #178, #179 (+ Wave E), #180 (+ #181), and #182 into `feature/mistake-ladder-review` when approved (still preview-only, NO `main` merge/promotion).
+
+## 2026-12-24 — Integrated 58-bug stabilization merge on `feature/mistake-ladder-review` (PRs #178–#183)
+
+- **Big-picture mission & release gate (elevated to top priority in `STATE.md`, `ROADMAP.md`, and `DEBUG_AUDIT_2026-12-23.md`):**
+  - Stabilize the full NK QBank app on top of the Mistake ladder baseline (`0f4a0867`) + PR `#177` sync/storage fix (`b8ffc03c`) by fixing and integrating all **58 / 58 audited bugs** (`.project-memory/DEBUG_AUDIT_2026-12-23.md`) across 6 zero-conflict PRs (`#178`–`#183`), verify the combined preview in CI + browser + real Android/iPad devices, and **only after explicit user sign-off** decide on integrating Lane B (`feature/uworld-workspace-ui` @ `336c3421`) / Lane C (`perf/ci-speedup` @ `d139c42a`) and promoting to `main`.
+  - **Strict non-promotion boundary:** **`main` remains untouched at `b8ffc03c` (PR `#177`, promoted live via `51270668235`). NO merge to `main` and NO production promotion were performed.**
+- **All 6 PRs merged cleanly (`gh pr merge --merge`, 0 conflicts; `59 files changed, +1467/-256` from `0f4a0867` to `6d88fc33`, 30 files under `app/`):**
+  1. **PR `#181` → `#180`**: `5d14f5bd` (`fix/debug-wave-a-part2-sync-pwa` @ `af1b9690`, A7–A14) — Eng `51374633681`, Build `51374635348`.
+  2. **PR `#183` → `#179`**: `f8ae9ef7` (`fix/debug-wave-e-final-handoffs` @ `867d97be`, B1 post-sync, B3, B6) — Eng `51507640859`, Build `51507638339`, preview `https://86663511.nk-qbank.pages.dev` (browser-verified, 0 console/page errors).
+  3. **PR `#180` → `feature/mistake-ladder-review`**: `424e0ef2` (`fix/debug-wave-a-sync-storage` @ `04c33a67`, A1–A6) — Eng `51373401449`, Build `51344951609`.
+  4. **PR `#182` → `feature/mistake-ladder-review`**: `75a16415` (`fix/debug-wave-b-session` @ `f6a87eea`, B1–B2, B4–B5, B7–B9 + handoffs C6, C15, D2, D5, D16) — Eng `51375496428`, Build `51375500165`.
+  5. **PR `#179` → `feature/mistake-ladder-review`**: `ad959979` (`fix/debug-wave-c-insights` @ `af1ef5ed`, C1–C15) — Eng `51372161224`, Build `51372152499`, preview `https://e5813913.nk-qbank.pages.dev` (browser-verified + quick 1–2 min user look).
+  6. **PR `#178` → `feature/mistake-ladder-review`**: `6d88fc33` (`fix/debug-wave-d-cbt-notes` @ `db1e2c37`, D1–D25) — Eng `51347782535`, Build `51347772442`, preview `https://9be9b798.nk-qbank.pages.dev` (browser-verified + user confirmed working).
+- **Combined verification on `6d88fc33`:**
+  - Local full suite (`tools/test_*.py` excl. `test_uworld_auto.py` requiring local `numpy`, plus `verify_product_contract.py --stage source`, `verify_build_pipeline.py`, `verify_project_memory.py`): **102 passed, 0 failed, 1 skipped**.
+  - Combined `NK QBank Engineering Gate` on `6d88fc33`: **`51517031335` success** (intermediate merge runs auto-cancelled by concurrency; `Build and verify PWA` `51517031390` superseded by the memory-update push below so one final combined CI + preview build covers code + memory).
+- **Next step:** Push this memory commit to `feature/mistake-ladder-review`, watch the final combined `Engineering Gate` + `Build and verify PWA` CI pair, run a brief browser smoke check on the combined preview URL, then await physical-device QA (Android/iPad) and explicit user approval before any `main` merge/promotion decision. Optional follow-ups remain `nkNotePruneOrphans()` hook in `cross_device_sync.js`, Mistake ladder polish items, Lane B `.nk-uw-fig-count` CSS fix + 142-Q LFS PDF audit, and Lane C `27e1795e` timeout cherry-pick.
