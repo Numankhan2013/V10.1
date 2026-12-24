@@ -932,7 +932,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     if(!s?.questionIds?.length)return;
     const ENGAGED_MS=15000;
     const ids=(typeof nkPracticeSessionIds==='function'&&nkPracticeSessionIds(s).length>=s.questionIds.length?nkPracticeSessionIds(s):s.questionIds).map(String);
-    let last=-1;ids.forEach((id,i)=>{if(s.answers?.[id])last=i;});
+    let last=-1;ids.forEach((id,i)=>{if(s.answers?.[id]&&!(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(id)))last=i;});
     state.fsrsReviewEligible=state.fsrsReviewEligible||{};const at=Date.now();
     ids.forEach((id,i)=>{
       const key=String(id),answered=Boolean(s.answers?.[key]),engaged=Number(s.questionTimes?.[key]||0)>=ENGAGED_MS,q=typeof nkFindStudyQuestion==='function'?nkFindStudyQuestion(key):null;

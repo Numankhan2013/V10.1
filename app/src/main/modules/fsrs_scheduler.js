@@ -144,7 +144,9 @@
   }
   function nkFsrsRating(attempt){return [1,2,3,4].includes(Number(attempt?.rating))?Number(attempt.rating):(attempt?.correct?3:1);}
   function nkFsrsActiveAttempts(qid){
-    const list=Array.isArray(state.attempts?.[qid])?state.attempts[qid]:[],events=[...list,...(state.fsrsRatingRevisions?.[qid]||[])],undone=new Set(events.filter(a=>a?.isUndo&&a.undoOf).map(a=>String(a.undoOf)));
+    const list=Array.isArray(state.attempts?.[qid])?state.attempts[qid]:[],events=[...list,...(state.fsrsRatingRevisions?.[qid]||[])];
+    const abandoned=typeof nkAbIds==='function'?nkAbIds():new Set((Array.isArray(state?.abandonedSessions)?state.abandonedSessions:[]).map(e=>String(e?.sessionId||'')).filter(Boolean));
+    const undone=new Set(events.filter(a=>a?.isUndo&&a.undoOf&&!(a.reason==='not-studied'&&a.sessionId&&abandoned.has(String(a.sessionId)))).map(a=>String(a.undoOf)));
     const revisions=new Map();
     events.filter(a=>a?.isRatingRevision&&!a.isUndo&&!undone.has(String(a.id))&&a.ratingOf&&[2,3,4].includes(Number(a.rating))).forEach(a=>{
       const old=revisions.get(String(a.ratingOf)),time=Number(a.revisedAt||a.at||0),oldTime=Number(old?.revisedAt||old?.at||0);
