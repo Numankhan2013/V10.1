@@ -3146,11 +3146,19 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 structural repair
 
-- Branch `cursor/uworld-g2-structural-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#191` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-structural-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#191` merged. Merged to `fix/uworld-qbank-concrete` as PR `#192`. Not merged to `main`.
 - Source-confirmed structural repairs: `UWORLD_106039` options D/E and page-visible subscripts; `UWORLD_15560` reviewed Choice E/A reconstruction; `UWORLD_15521` duplicated sentence and `REM` objective; `UWORLD_2045` `≥` glyphs and completed objective; `UWORLD_1871` dropped viewer label; `UWORLD_22331` dropped chart legend from the stem; `UWORLD_1877` dropped a leading glyph; `uw2024_biochem_12066` Choice D ending; `uw2024_biochem_21503` leaked item header and duplicated GAGs sentence.
 - Rebase kept the merged G2 rows, including the `#188` opening on `UWORLD_939` and the `#191` objective on `uw2024_biochem_107111`. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes. Imported jsonl files stayed pinned.
 - Left unchanged: `uw2024_biochem_108893` (source repeats the genotype list), blocked `UWORLD_2107` and `UWORLD_2108` (audio absent from the PDF). Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-structural-repair.md`.
 - Next: percent-mismatch repairs after this structural PR. G3/G4 stay later.
+
+## 2026-12-25 — UWorld G2 percent repair
+
+- Branch `cursor/uworld-g2-percent-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#192` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Source answered pages restored percents for `UWORLD_1572` (choice D 90), `UWORLD_379` (83), `UWORLD_285` (93), `UWORLD_318` (63), `UWORLD_93` (48), `UWORLD_1505` (76), and `UWORLD_171` (65).
+- The rebase kept the merged G2 rows. No same-record overlap. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-percent-repair.md`.
+- Next: breadcrumb footers only if source-confirmed. Null percents stay until each source page is checked. G3/G4 stay later.
 
 
 
