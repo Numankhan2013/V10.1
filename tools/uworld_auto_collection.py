@@ -64,4 +64,37 @@ class AutoCollection(ImportedCollection):
         docs = load_reviewed(rows, self.PDF_SHA, self.SOURCE / 'reviewed', self.PAGE_SIZE, ext='webp')
         if set(docs) != {r['question_id'] for r in rows}:
             raise ValueError('Finish source review before shipping: ' + self.slug)
+        excluded = _excluded_ui_figures()
+        if excluded:
+            for doc in docs.values():
+                for role in ('question_blocks', 'explanation'):
+                    nodes = doc.get(role) or []
+                    if not nodes:
+                        continue
+                    kept = []
+                    for node in nodes:
+                        asset = node.get('asset') if node.get('type') == 'figure' else None
+                        if asset and asset in excluded:
+                            expected_sha = excluded[asset]
+                            crop = self.FIGURES / asset.rsplit('/', 1)[-1]
+                            if not crop.exists() or hashlib.sha256(crop.read_bytes()).hexdigest() != expected_sha:
+                                raise ValueError('Excluded UI figure hash mismatch: ' + asset)
+                            continue
+                        kept.append(node)
+                    doc[role] = kept
         return docs
+
+
+_EXCLUDED_UI_CACHE = None
+
+
+def _excluded_ui_figures():
+    global _EXCLUDED_UI_CACHE
+    if _EXCLUDED_UI_CACHE is None:
+        ledger = ROOT / 'data/uworld/excluded_ui_figures.json'
+        if ledger.exists():
+            data = json.loads(ledger.read_text(encoding='utf-8'))
+            _EXCLUDED_UI_CACHE = {entry['asset']: entry['sha256'] for entry in data.get('excluded', [])}
+        else:
+            _EXCLUDED_UI_CACHE = {}
+    return _EXCLUDED_UI_CACHE

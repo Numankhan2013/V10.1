@@ -344,6 +344,7 @@ jobs:
           python3 tools/test_uworld_biostatistics.py
           python3 -m pip install --disable-pip-version-check numpy
           python3 tools/test_uworld_auto.py
+          python3 tools/test_uworld_auto_repairs_v1.py
       # The crops are a pure function of the reviewed coordinates, manifests,
       # source PDFs (LFS pointers) and this builder; reuse them when none changed.
       # The offline-cache step later re-hashes every restored byte.
