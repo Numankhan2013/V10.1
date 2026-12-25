@@ -129,7 +129,8 @@ def test_upscale_gate_and_rerender_dry_run():
 
     rr = subprocess.run([sys.executable, 'tools/uworld_auto/rerender.py', 'immunology', '--only-upscaled', '--dry-run'],
                         cwd=ROOT, capture_output=True, text=True, check=True)
-    assert 'would render 126 crops' in rr.stdout, rr.stdout
+    # UWORLD_20767 page 49 is now a native-pdf-2x recrop, so --only-upscaled skips it.
+    assert 'would render 125 crops' in rr.stdout, rr.stdout
 
 
 def test_excluded_ui_figures_pins():
