@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent))
 from package import render_crop, lfs_path, ROOT, save_crop
 from pdfpages import Doc
 from uworld_reviewed_document import figure_asset
+from uworld_auto_collection import _excluded_ui_figures
 
 
 def main():
@@ -37,6 +38,8 @@ def main():
     up = json.loads(up_path.read_text(encoding='utf-8')) if up_path.exists() else {}
     pdf = lfs_path(ROOT / m['source_pdf'])[0]
     yoff = None if args.dry_run else Doc(pdf).yoff
+    # Excluded UI crops are hash-pinned and dropped before shipping.
+    excluded = {asset.rsplit('/', 1)[-1] for asset in _excluded_ui_figures()}
 
     want = set()
     rendered = 0
@@ -50,6 +53,8 @@ def main():
                 if id_filter and d['id'] not in id_filter:
                     continue
                 if args.only_upscaled and '->' not in str(up.get(name, '')):
+                    continue
+                if args.only_upscaled and name in excluded:
                     continue
                 if args.dry_run:
                     rendered += 1
