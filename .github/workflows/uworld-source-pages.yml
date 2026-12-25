@@ -24,9 +24,10 @@ jobs:
           import json, re
           from pathlib import Path
           rows = []
+          ONLY = r','  # empty string renders every PDF; this pass covers the names the comma bug skipped
           for p in sorted(Path('data/uworld/Source_pdfs').rglob('*.pdf')):
               oid = re.search(r'oid sha256:([0-9a-f]{64})', p.read_text(errors='replace')[:400])
-              if oid:
+              if oid and re.search(ONLY, str(p)):
                   rows.append({'path': str(p), 'sha': oid.group(1), 'name': re.sub(r'\W+', '-', p.parent.name).strip('-').lower()})
           assert len({r['name'] for r in rows}) == len(rows)
           print('pdfs=' + json.dumps(rows))
@@ -50,7 +51,8 @@ jobs:
           PDF: ${{ matrix.pdf.path }}
           SHA: ${{ matrix.pdf.sha }}
         run: |
-          git lfs pull --include="$PDF" --exclude=""
+          # LFS reads a comma as a separator, so match it with a wildcard instead
+          git lfs pull --include="${PDF//,/?}" --exclude=""
           cat > render.py <<'PY'
           import hashlib, io, json, os
           from multiprocessing import Pool
