@@ -109,7 +109,7 @@ def main():
                 assert len(qs) == len({q['id'] for q in qs}) == 132
                 assert all(q['subject'] == 'UWorld · Biochemistry' for q in qs)
                 eligible=page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&q.collection==="Biochemistry"&&__uworldTest.presentation(q.id).valid).length')
-                assert eligible==131, 'Only the known absent-exhibit question should remain unscored'
+                assert eligible==130, 'Only the absent-exhibit question and the held 1790 (missing pedigree) should be unscored'
 
                 def reset_practice():
                     page.evaluate('''() => {const s=QB.getState();s.activeSession=null;s.normalPracticeCheckpoints=[];s.normalPracticeCheckpoint=null;QB.saveState();}''')
@@ -135,7 +135,8 @@ def main():
                 uw = {k: v for k, v in expected.items() if k[1] == 'UWorld'}
                 # The entry counts what can be answered: questions with a missing exhibit stay out.
                 shown = page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&__uworldTest.presentation(q.id).valid).length')
-                assert 0 < sum(uw.values()) - shown < 30, (sum(uw.values()), shown)
+                # 12 source-blocked plus 28 held on 2026-12-25 until repaired from the PDFs. Lower this as they return.
+                assert 0 < sum(uw.values()) - shown <= 40, (sum(uw.values()), shown)
                 assert f"{len(uw)} collections · {shown:,} questions" in entry.inner_text(), entry.inner_text()
                 assert entry.bounding_box()['height'] >= 44
                 # The entry chevron belongs on the row's right edge. Hiding the

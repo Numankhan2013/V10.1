@@ -3223,3 +3223,4 @@ Moved from STATE.md at the pause:
 - UWorld browser cases now press "Submit answer"; new `test_uworld_workspace_v1.py` and `verify_uworld_workspace_browser.py`, both wired into CI.
 - Local checks: `verify_local.py` 132 OK; UWorld biochemistry and workspace verifiers at 4 widths; 9 shared-session browser suites OK. Hand-reviewed UWorld figures were stand-ins (built only in CI).
 - Audit of 2,968 records (text only, source PDFs not opened): no wrong key letter found; 22 questions unsafe to practise. Sent to Antigravity on PR #186.
+- Reviewed and merged PR #197 by diffing every shipped record before/after and viewing all 157 figure removals; raised the verifier's unscored allowance from <30 to <=40 and Biochemistry eligible 131 -> 130 for the held questions. Merged the workspace UI on top.
