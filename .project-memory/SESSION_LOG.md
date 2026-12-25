@@ -3123,10 +3123,16 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 leaked educational objectives
 
-- Branch `cursor/uworld-g2-objective-leaks-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#188` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-objective-leaks-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#188` merged. Merged to `fix/uworld-qbank-concrete` as PR `#189`. Not merged to `main`.
 - Restored the source Educational objective for `UWORLD_8569`, `2011`, `11592`, `11605`, `483`, `472`, `15027`, and `1648`. Each stored objective had absorbed the next question vignette. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-objective-leak-repair.md`.
 - Rebase kept the PR `#188` clipped-opening rows and refreshed overlapping `source_record_sha256` / `jsonl_sha256` values.
 - Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+
+## 2026-12-25 — UWorld G2 truncated explanation text
+
+- Branch `cursor/uworld-g2-truncated-text-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#189` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Restored source-visible truncated explanation and objective text for 13 records, including mid-tag `(Choice` endings, cut Choice E/D tails, and the leaked `UWORLD_1390` table footer. `UWORLD_18747` display text was completed; imported jsonl stayed pinned and the display-repair ledger hash was refreshed. `UWORLD_18803` keeps the PR `#188` opening and the `(Choice F)` tail. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-truncated-text-repair.md`.
+- Local verification: UWorld auto/hygiene/source/imported tests and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
 - Next: remaining narrow G2 text repairs.
 
 
