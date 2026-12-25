@@ -17416,7 +17416,99 @@
   },
   "UWORLD_19531": {
     "question": "A 4-year-old boy is brought to the office for routine evaluation of a heart murmur. The patient has no fatigue, shortness of breath, or exercise intolerance. He has no other medical conditions and has had no surgeries. Vital signs are within normal limits. On examination, the patient has no cyanosis or clubbing of the fingers. There is a harsh, 3/6 holosystolic murmur best heard at the left lower sternal border. There are no rubs or gallops. Pulses are 2+ in the upper and lower extremities. Compared to an unaffected child, which of the following changes in oxygen saturation would be expected in this patient?",
-    "question_blocks": []
+    "question_blocks": [],
+    "status": "blocked",
+    "issues": [
+      "P0 wave-2 hold: option A contains column header text and rows shifted across letters. Repair from source PDF before re-enabling."
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 2163,
+        "bbox": [
+          304,
+          119,
+          992,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 2166,
+        "bbox": [
+          380,
+          135,
+          902,
+          580
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 2167,
+        "bbox": [
+          388,
+          117,
+          893,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 2168,
+        "bbox": [
+          377,
+          183,
+          900,
+          527
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 2169,
+        "bbox": [
+          376,
+          180,
+          898,
+          534
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 2162,
+        "bbox": [
+          23,
+          198,
+          620,
+          420
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with a harsh, holosystolic murmur along the lower left sternal border most likely has a ventricular septal defect (VSD), an abnormal connection between the right ventricle (RV) and the left ventricle (LV). Deoxygenated blood is normally delivered to the right atrium (RA) from the systemic circulation, and oxygenated blood is delivered to the left atrium (LA) via the pulmonary circulation. Because of increased pressure on the left side of the heart compared to the right, a VSD allows for left-to-right shunting of blood. The delivery of oxygenated blood to the RV via a VSD results in increased RV oxygen saturation (SaO2) compared to that of a patient with an anatomically normal heart. The SaO2 in the other cardiac chambers and systemic circulation remains unchanged, and patients are often asymptomatic (eg, no shortness of breath, cyanosis, or clubbing)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) In tricuspid atresia (absent communication between the RA and the RV), an atrial septal defect (ASD) is always present, allowing deoxygenated blood to flow from the RA to the LA. This decreases SaO2 in the LA, LV, and systemic circulation, causing neonatal cyanosis. The little blood that reaches the lungs usually does so through a VSD, causing a relative increase in RV SaO2."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) The pattern of increased right-sided and decreased left-sided SaO2 is seen in total anomalous pulmonary venous return, a condition in which the pulmonary veins (ie, oxygenated blood) drain into the RA rather than the LA."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) An ASD typically causes left-to-right shunting of oxygenated blood between the atria, increasing SaO2 in both the RA and RV. In contrast to a VSD, an ASD typically causes a systolic ejection murmur at the left upper sternal border (pulmonic flow murmur)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Over time, increased pulmonary blood flow from left-to-right shunting via a VSD can reverse to right-toleft shunting (ie, Eisenmenger syndrome). SaO2 on the right side will be normal, whereas that in the LV and systemic circulation is decreased because of mixing with deoxygenated blood from the RV. However, Eisenmenger syndrome takes years to develop and typically presents with signs of right heart failure and cyanosis in adolescents/adults."
+      }
+    ]
   },
   "UWORLD_8610": {
     "explanation": [
@@ -17501,16 +17593,16 @@
         "type": "figure",
         "page": 132,
         "bbox": [
-          151,
+          377,
           211,
-          1177,
-          703
+          897,
+          597
         ],
         "role": "explanation"
       },
       {
         "type": "paragraph",
-        "text": "(pleural effusion) •Transudate in pulmonary interstitial & alveolar spaces This patient has progressive dyspnea and orthopnea (cough when lying down), along with chest x-ray findings of prominent pulmonary vessels, patchy bilateral airspace opacities, blunting of the costophrenic angles (pleural effusions), and a fissure sign (created by fluid trapped between the right upper and middle lobe). These findings are consistent with acute decompensated heart failure (ADHF); chronic hypertension is a common cause of heart failure due to concentric left ventricular hypertrophy and resulting diastolic dysfunction. In ADHF, increased atrial and ventricular filling pressures are transmitted to the pulmonary vasculature, causing fluid transudation into pulmonary interstitial and alveolar spaces (cardiogenic pulmonary edema). The chest xray may also show Kerley B lines- short, horizontal lines perpendicular to the pleural surface that represent edema of the interlobular septa. Cardiomegaly (cardiac-to-thoracic width ratio >50%) is also common in heart failure, but it is difficult to assess on anteroposterior view due to magnification of the heart."
+        "text": "This patient has progressive dyspnea and orthopnea (cough when lying down), along with chest x-ray findings of prominent pulmonary vessels, patchy bilateral airspace opacities, blunting of the costophrenic angles (pleural effusions), and a fissure sign (created by fluid trapped between the right upper and middle lobe). These findings are consistent with acute decompensated heart failure (ADHF); chronic hypertension is a common cause of heart failure due to concentric left ventricular hypertrophy and resulting diastolic dysfunction. In ADHF, increased atrial and ventricular filling pressures are transmitted to the pulmonary vasculature, causing fluid transudation into pulmonary interstitial and alveolar spaces (cardiogenic pulmonary edema). The chest xray may also show Kerley B lines- short, horizontal lines perpendicular to the pleural surface that represent edema of the interlobular septa. Cardiomegaly (cardiac-to-thoracic width ratio >50%) is also common in heart failure, but it is difficult to assess on anteroposterior view due to magnification of the heart."
       },
       {
         "type": "paragraph",
@@ -17742,7 +17834,7 @@
       },
       {
         "type": "paragraph",
-        "text": "A = atrial contraction; C = venllicular contraction; x = atrial ,eIaxation; V = maximal atrial filling; y = atrial emptying, The jugular venous pulsation (JVP) waveform is representative of pressure changes in the right atrium throughout the cardiac cycle; the normal waveform consists of 3 peaks (A, C, and V) and 2 descents (x and y). The A wave is caused by atrial contraction at the end of right ventricular diastole, which occurs just before tricuspid valve closure (indicated by S1 ) (Choice D). The C wave then occurs due to right ventricular contraction"
+        "text": "A = atrial contraction; C = venllicular contraction; x = atrial ,eIaxation; V = maximal atrial filling; y = atrial emptying, The jugular venous pulsation (JVP) waveform is representative of pressure changes in the right atrium throughout the cardiac cycle; the normal waveform consists of 3 peaks (A, C, and V) and 2 descents (x and y). The A wave is caused by atrial contraction at the end of right ventricular diastole, which occurs just before tricuspid valve closure (indicated by S1) (Choice D). The C wave then occurs due to right ventricular contraction"
       },
       {
         "type": "paragraph",
@@ -17909,7 +18001,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Number of chromosomes in gametes During normal meiosis, homologous chromosomes separate to pass on individual chromatids to daughter cells. In meiotic nondisjunction, the chromosomes fail to separate, allowing one or more daughter cells to pass on with an extra copy of a chromosome. Increasing maternal age, particularly age >35, is associated with an elevated risk of nondisjunction that is likely due to cumulative oxidative stress, depletion of available mature oocytes, and shortening of oocyte telomeres. From highest to lowest prevalence, the most common consequences of maternal nondisjunction are trisomies 21 (Down syndrome), 18 (Edwards syndrome), and 13 (Patau syndrome). Less than 5% of Down syndrome cases are caused by a Robertsonian translocation (Choice B), which results from a break near the centromeres of 2 chromosomes (eg, chromosomes 14 and 21 ) and subsequent transfer of genetic material between these chromosomes. This translocation results in 46 chromosomes in the fetus with 3 effective copies of chromosome 21 . Classic features of Down syndrome include a flat facial profile, epicanthal folds, upslanting palpebral fissures, protruding tongue, and small ears. Congenital heart defects (eg, complete atrioventricular defect, ventricular or atrial septal defect) are seen in 50% of patients."
+        "text": "Number of chromosomes in gametes During normal meiosis, homologous chromosomes separate to pass on individual chromatids to daughter cells. In meiotic nondisjunction, the chromosomes fail to separate, allowing one or more daughter cells to pass on with an extra copy of a chromosome. Increasing maternal age, particularly age >35, is associated with an elevated risk of nondisjunction that is likely due to cumulative oxidative stress, depletion of available mature oocytes, and shortening of oocyte telomeres. From highest to lowest prevalence, the most common consequences of maternal nondisjunction are trisomies 21 (Down syndrome), 18 (Edwards syndrome), and 13 (Patau syndrome). Less than 5% of Down syndrome cases are caused by a Robertsonian translocation (Choice B), which results from a break near the centromeres of 2 chromosomes (eg, chromosomes 14 and 21) and subsequent transfer of genetic material between these chromosomes. This translocation results in 46 chromosomes in the fetus with 3 effective copies of chromosome 21 . Classic features of Down syndrome include a flat facial profile, epicanthal folds, upslanting palpebral fissures, protruding tongue, and small ears. Congenital heart defects (eg, complete atrioventricular defect, ventricular or atrial septal defect) are seen in 50% of patients."
       },
       {
         "type": "paragraph",
@@ -18021,7 +18113,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) The right coronary artery typically supplies the right ventricle and inferior aspect of the left ventricle. Occlusion of this vessel therefore results in inferior Ml, which corresponds to ST elevation in the inferior leads (II , Ill, and aVF)."
+        "text": "(Choice E) The right coronary artery typically supplies the right ventricle and inferior aspect of the left ventricle. Occlusion of this vessel therefore results in inferior Ml, which corresponds to ST elevation in the inferior leads (II, Ill, and aVF)."
       }
     ]
   },
@@ -18224,7 +18316,8 @@
         "type": "paragraph",
         "text": "(Choice F) Pulmonary infarction yields hemorrhagic, ischemic necrosis of the lung parenchyma. Histopathology shows a well-demarcated area of alveolar and vascular wall necrosis with cells that lack nuclei, and the alveolar spaces may contain red blood cells."
       }
-    ]
+    ],
+    "question": "A 62-year-old man is brought to the emergency department by a friend due to severe shortness of breath. He is agitated and gasping for air and is unable to provide history. His friend says the patient has a history of chronic alcohol use and attends Alcoholics Anonymous meetings. He is unaware of any other medical history. Temperature is 36.7 C (98 F), blood pressure is 110/70 mmHg, pulse is 104/min, and respirations are 32/min. Due to worsening respiratory distress, immediate endotracheal intubation is performed and mechanical ventilation is begun. The patient is admitted to the intensive care unit and, despite appropriate therapy, dies several hours later. Autopsy examination is performed, and histopathology of the lungs reveals engorged pulmonary capillaries and abundant intraalveolar, acellular, pink material that is more prominent at the bases. This patient most likely had which of the following conditions?"
   },
   "UWORLD_1973": {
     "explanation": [
@@ -18257,7 +18350,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Verapamil's calcium blocking activity reduces the action potential duration in nodal tissues, but it also increases the refractory period by slowing the recovery of inactivated calcium channels. Class IA ( eg, quinidine) and class Ill (eg, amiodarone) antiarrhythmics also increase the refractory period by blocking potassium channels and prolonging repolarization."
+        "text": "(Choice D) Verapamil's calcium blocking activity reduces the action potential duration in nodal tissues, but it also increases the refractory period by slowing the recovery of inactivated calcium channels. Class IA (eg, quinidine) and class Ill (eg, amiodarone) antiarrhythmics also increase the refractory period by blocking potassium channels and prolonging repolarization."
       }
     ]
   },
@@ -18403,7 +18496,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Thickened septum obstructs left ventricular outflow This patient's presentation suggests hypertrophic cardiomyopathy (HCM), an autosomal dominant disorder resulting from mutations in cardiac sarcomere proteins. HCM is characterized by asymmetric ventricular septal hypertrophy, which often causes left ventricular outflow tract (LVOT) obstruction. Systolic anterior motion of the mitral valve toward the interventricular septum can exacerbate the obstruction, with the anterior leaflet of the mitral valve physically blocking the LVOT. Many patients with HCM are asymptomatic and may be diagnosed via an abnormal ECG or murmur during routine evaluation. However, patients can also experience exertional dyspnea, chest pain, fatigue, palpitations, lightheadedness, syncope, or sudden cardiac death (due to ventricular arrhythmias). Examination often reveals a harsh crescendo-decrescendo systolic murmur at the apex and left lower sternal border; the murmur is caused by blood flow through the narrowed LVOT. Because the degree of LVOT obstruction is dynamic and changes with left ventricular blood volume, the murmur varies in intensity with physiologic maneuvers."
+        "text": "This patient's presentation suggests hypertrophic cardiomyopathy (HCM), an autosomal dominant disorder resulting from mutations in cardiac sarcomere proteins. HCM is characterized by asymmetric ventricular septal hypertrophy, which often causes left ventricular outflow tract (LVOT) obstruction. Systolic anterior motion of the mitral valve toward the interventricular septum can exacerbate the obstruction, with the anterior leaflet of the mitral valve physically blocking the LVOT. Many patients with HCM are asymptomatic and may be diagnosed via an abnormal ECG or murmur during routine evaluation. However, patients can also experience exertional dyspnea, chest pain, fatigue, palpitations, lightheadedness, syncope, or sudden cardiac death (due to ventricular arrhythmias). Examination often reveals a harsh crescendo-decrescendo systolic murmur at the apex and left lower sternal border; the murmur is caused by blood flow through the narrowed LVOT. Because the degree of LVOT obstruction is dynamic and changes with left ventricular blood volume, the murmur varies in intensity with physiologic maneuvers."
       },
       {
         "type": "paragraph",
@@ -18508,6 +18601,31 @@
         "letter": "E",
         "text": "Verapamil",
         "selection_percent": 11
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1962,
+        "bbox": [
+          143,
+          72,
+          617,
+          453
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with exertional chest pain, family history of sudden cardiac death, and a crescendo-decrescendo systolic murmur that intensifies on standing most likely has hypertrophic cardiomyopathy (HCM), an autosomal dominant inherited condition involving mutations in cardiac sarcomere proteins. The clinical manifestations of HCM result mostly from enlargement of the intraventricular septum that leads to left ventricular outflow tract (LVOT) obstruction. Patients may be asymptomatic or can experience exertional dyspnea, fatigue, anginal pain, lightheadedness, or syncope; sudden cardiac arrest (or death) can occur due to reduced cardiac output and ventricular arrhythmia. The degree of LVOT obstruction in HCM varies with changes in left ventricular (LV) blood volume. Low LV blood volume collapses the LVOT and worsens the obstruction; therefore, medications that decrease LV blood volume should be avoided. These medications include the following: • Preload reducers: Venous dilators (eg, nitrates) and diuretics (eg, furosemide) reduce venous return to the heart and decrease LV end-diastolic volume. • Afterload reducers: Arterial dilators (eg, hydralazine) facilitate increased stroke volume, which decreases LV end-systolic volume. • Balanced vasodilators: Combined venous and arterial dilators (eg, dihydropyridine calcium channel blockers, ACE inhibitors) can worsen LVOT obstruction via reductions in preload and afterload."
+      },
+      {
+        "type": "paragraph",
+        "text": "In contrast, negative chronotropic agents (which reduce heart rate, increasing diastolic filling time) and negative inotropic agents (which reduce contractility, decreasing the systolic ejection fraction) help improve LVOT obstruction by increasing LV volumes. Beta blockers (eg, metoprolol) and nondihydropyridine calcium channel blockers (eg, verapamil) have negative chronotropic and inotropic effects and are used for treating HCM (Choices D and E). Disopyramide, a class I antiarrhythmic (ie, sodium channel blocker) that has negative inotropic effects, is also effective via the same mechanism (Choice B)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Amiodarone is a class Ill antiarrhythmic (potassium channel blocker) that may be used in patients with HCM who develop arrhythmia complications (eg, atrial fibrillation, ventricular tachycardia)."
       }
     ]
   },
@@ -18879,7 +18997,7 @@
       },
       {
         "type": "paragraph",
-        "text": "LV = left ventricle. d This patient has a reduced left ventricular (LV) ejection fraction (<45%) due to acute myocardial infarction; echocardiography shows akinesia of the anterior and apical segments, findings consistent with infarction in those locations. In the months following infarction, the affected myocardium undergoes fibroblastic proliferation and fibrosis to repair the necrotic region (ie, initial remodeling phase); disproportionate thinning of the infarcted area can lead to ballooning of affected segments and marked LV cavity enlargement. Although LV cavity enlargement is initially beneficial as it acts as a compensatory mechanism for LV volume overload, progressive cavity enlargement (eg, eccentric hypertrophy) leads to overwhelming wall stress and further worsening of LV contractile dysfunction. With progressive dilation, the LV begins to assume a spherical, rather than its normal elliptical, shape. Much of the deleterious remodeling that occurs following myocardial infarction is likely driven by neurohormonal signaling via angiotensin II. Accordingly, ACE inhibitors (eg, lisinopril) reduce the deleterious remodeling that takes place following myocardial infarction, minimizing LV dilation and helping preserve LV function."
+        "text": "This patient has a reduced left ventricular (LV) ejection fraction (<45%) due to acute myocardial infarction; echocardiography shows akinesia of the anterior and apical segments, findings consistent with infarction in those locations. In the months following infarction, the affected myocardium undergoes fibroblastic proliferation and fibrosis to repair the necrotic region (ie, initial remodeling phase); disproportionate thinning of the infarcted area can lead to ballooning of affected segments and marked LV cavity enlargement. Although LV cavity enlargement is initially beneficial as it acts as a compensatory mechanism for LV volume overload, progressive cavity enlargement (eg, eccentric hypertrophy) leads to overwhelming wall stress and further worsening of LV contractile dysfunction. With progressive dilation, the LV begins to assume a spherical, rather than its normal elliptical, shape. Much of the deleterious remodeling that occurs following myocardial infarction is likely driven by neurohormonal signaling via angiotensin II. Accordingly, ACE inhibitors (eg, lisinopril) reduce the deleterious remodeling that takes place following myocardial infarction, minimizing LV dilation and helping preserve LV function."
       },
       {
         "type": "paragraph",
@@ -19066,7 +19184,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice A) Cardiac amyloidosis involves deposition of abnormal proteins in the myocardium and can lead to restrictive cardiomyopathy, which is characterized by impaired diastolic fil ling due to stiffening, rather than thickening, of the ventricular walls. Histopathology in cardiac amyloidosis reveals collections of pink amorphous material abutting normal cardiomyocytes."
+        "text": "(Choice A) Cardiac amyloidosis involves deposition of abnormal proteins in the myocardium and can lead to restrictive cardiomyopathy, which is characterized by impaired diastolic filling due to stiffening, rather than thickening, of the ventricular walls. Histopathology in cardiac amyloidosis reveals collections of pink amorphous material abutting normal cardiomyocytes."
       },
       {
         "type": "paragraph",
@@ -19260,21 +19378,22 @@
     "explanation": [
       {
         "type": "paragraph",
-        "text": "Cardiac output, expressed in liters per minute, is commonly calculated using the following formula: Cardiac output = stroke volume x heart rate Cardiac output can also be determined with a pulmonary artery (Swan-Ganz) catheter by applying the Fick principle, which uses the rate of oxygen consumption and the arteriovenous oxygen difference: Cardiac output= rate of 0 2 consumption I arteriovenous 0 2 content difference Arterial oxygen content is measured directly from arterial blood, and mixed venous oxygen content is measured from pulmonary arterial blood. The rate of oxygen consumption can be determined with an oxygen meter by measuring the rate of disappearance of oxygen in exhaled air."
+        "text": "Cardiac output, expressed in liters per minute, is commonly calculated using the following formula: Cardiac output = stroke volume x heart rate Cardiac output can also be determined with a pulmonary artery (Swan-Ganz) catheter by applying the Fick principle, which uses the rate of oxygen consumption and the arteriovenous oxygen difference: Cardiac output= rate of O2 consumption I arteriovenous O2 content difference Arterial oxygen content is measured directly from arterial blood, and mixed venous oxygen content is measured from pulmonary arterial blood. The rate of oxygen consumption can be determined with an oxygen meter by measuring the rate of disappearance of oxygen in exhaled air."
       },
       {
         "type": "paragraph",
-        "text": "(Choice A) The arteriovenous difference in oxygen content can be calculated using the information provided in the question stem (eg, arterial blood 0 2 content - venous blood 0 2 content)."
+        "text": "(Choice A) The arteriovenous difference in oxygen content can be calculated using the information provided in the question stem (eg, arterial blood O2 content - venous blood O2 content)."
       },
       {
         "type": "paragraph",
-        "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood 0 2 content= (O2-binding capacity x % saturation)+ dissolved 0 2 Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
+        "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood O2 content= (O2-binding capacity x % saturation)+ dissolved 0 2 Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
       },
       {
         "type": "paragraph",
         "text": "(Choice E) The respiratory quotient is the ratio of CO 2 to 0 2 across the alveolar membrane, and is used to estimate the metabolic rate. The normal value is typically 0.8."
       }
-    ]
+    ],
+    "educational_objective": "The Fick principle can be applied to calculate cardiac output using the rate of oxygen consumption and the arteriovenous oxygen content difference: Cardiac output = rate of O2 consumption / arteriovenous O2 content difference"
   },
   "UWORLD_233": {
     "explanation": [
@@ -19415,7 +19534,7 @@
     "explanation": [
       {
         "type": "paragraph",
-        "text": "This patient's clinical presentation is consistent with decompensated heart failure with reduced ejection fraction (HFrEF) (left ventricular [LV] systolic dysfunction with ejection fraction <40%). Given the absence of evidence of ischemia, this patient's presentation is most likely due to dilated cardiomyopathy as an adverse effect of chemotherapy for non-Hodgkin lymphoma. Beta blockers (eg, carvedilol, metoprolol) have been shown to improve long-term survival in patients with HFrEF. Much of the benefit of beta blockers in the treatment of HFrEF likely owes to neurohormonal blockade of sympathetic drive. This results in reduced heart rate and myocardial oxygen demand as well as decreased levels of circulating vasoconstrictors (eg, epinephrine, renin, endothelin), leading to reduced peripheral resistance (afterload) and myocardial work. These effects are cardioprotective, helping to reduce cardiomyocyte death and prevent deleterious cardiac remodeling. Beta blockers should not be initiated in patients with acute decompensated heart failure (ie, heart failure requiring hospitalization), as they can further impair cardiac output; they should be introduced slowly after the patient has been stabilized. Other drugs that improve long-term survival in patients with HFrEF include ACE inhibitors, angiotensin II receptor blockers, angiotensin receptor-neprilysin inhibitors (eg, sacubitril-valsartan), and aldosterone antagonists ( eg, spironolactone, eplerenone)."
+        "text": "This patient's clinical presentation is consistent with decompensated heart failure with reduced ejection fraction (HFrEF) (left ventricular [LV] systolic dysfunction with ejection fraction <40%). Given the absence of evidence of ischemia, this patient's presentation is most likely due to dilated cardiomyopathy as an adverse effect of chemotherapy for non-Hodgkin lymphoma. Beta blockers (eg, carvedilol, metoprolol) have been shown to improve long-term survival in patients with HFrEF. Much of the benefit of beta blockers in the treatment of HFrEF likely owes to neurohormonal blockade of sympathetic drive. This results in reduced heart rate and myocardial oxygen demand as well as decreased levels of circulating vasoconstrictors (eg, epinephrine, renin, endothelin), leading to reduced peripheral resistance (afterload) and myocardial work. These effects are cardioprotective, helping to reduce cardiomyocyte death and prevent deleterious cardiac remodeling. Beta blockers should not be initiated in patients with acute decompensated heart failure (ie, heart failure requiring hospitalization), as they can further impair cardiac output; they should be introduced slowly after the patient has been stabilized. Other drugs that improve long-term survival in patients with HFrEF include ACE inhibitors, angiotensin II receptor blockers, angiotensin receptor-neprilysin inhibitors (eg, sacubitril-valsartan), and aldosterone antagonists (eg, spironolactone, eplerenone)."
       },
       {
         "type": "paragraph",
@@ -19633,6 +19752,10 @@
         "type": "paragraph",
         "text": "(Choices C and E) Monomorphic ventricular tachycardia most commonly originates from areas of ischemic myocardium; however, it can sometimes originate from nonischemic sites in the papillary muscles or right ventricular outflow tract. ECG of ventricular tachycardia typically demonstrates regular R-R intervals and wide QRS complexes."
       }
+    ],
+    "status": "blocked",
+    "issues": [
+      "P0 wave-2 hold: stem refers to an exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
     ]
   },
   "UWORLD_315": {
@@ -19683,7 +19806,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This newborn has a continuous murmur, widened pulse pressure, and bounding pulses, find ings characteristic of a patent ductus arteriosus (PDA). After birth, closure of the ductus arteriosus normally occurs within 24-48 hours and is initiated by loss of placental prostaglandin E2 (PGE 2) and the vasoconstrictive effects of increased systemic oxygen levels. Persistence of the ductus arteriosus (ie, a PDA) most commonly occurs in premature infants and may be associated with elevated postnatal PGE2 or increased sensitivity to prostaglandins. Left-to-right shunting from the aorta to the pulmonary artery takes place, causing a continuous machinery-like murmur. Patients with a large PDA can develop decreased diastolic blood pressure (due to reduced systemic blood flow) and pulmonary overcirculation with left ventricular volume overload, leading to a compensatory increase in stroke volume that causes bounding pulses and widened pulse pressure. Treatment of PDA includes nonsteroidal anti-inflammatory drugs (NSAIDs) (eg, indomethacin, ibuprofen), which inhibit cyclooxygenase. Because cyclooxygenase normally synthesizes prostaglandins from arachidonic acid, NSAIDs inhibit PGE2 synthesis, thereby inducing ductal smooth muscle contraction and promoting PDA closure."
+        "text": "This newborn has a continuous murmur, widened pulse pressure, and bounding pulses, findings characteristic of a patent ductus arteriosus (PDA). After birth, closure of the ductus arteriosus normally occurs within 24-48 hours and is initiated by loss of placental prostaglandin E2 (PGE 2) and the vasoconstrictive effects of increased systemic oxygen levels. Persistence of the ductus arteriosus (ie, a PDA) most commonly occurs in premature infants and may be associated with elevated postnatal PGE2 or increased sensitivity to prostaglandins. Left-to-right shunting from the aorta to the pulmonary artery takes place, causing a continuous machinery-like murmur. Patients with a large PDA can develop decreased diastolic blood pressure (due to reduced systemic blood flow) and pulmonary overcirculation with left ventricular volume overload, leading to a compensatory increase in stroke volume that causes bounding pulses and widened pulse pressure. Treatment of PDA includes nonsteroidal anti-inflammatory drugs (NSAIDs) (eg, indomethacin, ibuprofen), which inhibit cyclooxygenase. Because cyclooxygenase normally synthesizes prostaglandins from arachidonic acid, NSAIDs inhibit PGE2 synthesis, thereby inducing ductal smooth muscle contraction and promoting PDA closure."
       },
       {
         "type": "paragraph",
@@ -19909,7 +20032,8 @@
         "type": "paragraph",
         "text": "(Choice E) Verapamil (a class IV antiarrhythmic) is a calcium channel blocker that slows sinoatrial and atrioventricular nodal conduction. It also increases coronary blood flow and reduces myocardial oxygen demand, which can mask ischemia during stress testing. Verapamil does not affect QRS duration."
       }
-    ]
+    ],
+    "question": "A 45-year-old man who was recently started on medication for paroxysmal atrial fibrillation undergoes stress ECG testing. The patient exercises on a treadmill for 9 minutes and reaches 98% of age-predicted maximal heart rate without chest pain or ST-segment changes. His pre-test resting QRS complex duration is 95 msec (normal: 80-120 msec) and corrected QT (QTc) interval duration is 410 msec (normal <440 msec). ECG findings recorded at his maximally achieved heart rate show a QRS complex duration of 125 msec and QTc interval duration of 400 msec. Based on the patient's test results, which of the following medications is most likely being used to treat his atrial fibrillation?"
   },
   "UWORLD_11849": {
     "explanation": [
@@ -20511,6 +20635,885 @@
       {
         "type": "paragraph",
         "text": "(Choice E) The right marginal branch of the right coronary artery supplies the wall of the right ventricle and may provide collateral circulation in patients with LAD occlusion."
+      }
+    ]
+  },
+  "UWORLD_232": {
+    "question": "A 42-year-old woman is brought to the hospital due to right-sided weakness and difficulty speaking. She has a longstanding history of ad iastolic murmur, but her medical follow-up has been poor. She does not use tobacco, alcohol, or ill icit drugs. ACT scan of the brain reveals a large ischemic stroke involving the left middle cerebral artery distribution. The patient dies 2 days later due to progressive neurologic deterioration. At autopsy, exploration of the left atrium shows diffuse fibrous thickening and distortion of the mitral valve leaflets, commissural fusion at the leaflet edges, and narrowing of the mitral valve orifice. This finding is most likely the result of which of the following conditions?",
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's presentation suggests mitral stenosis (MS) due to rheumatic heart disease. Fibrous thickening and fusion of the valve leaflets in chronic rheumatic heart disease following acute rheumatic fever is the most common cause of MS, accounting for up to 99% of cases. There is often a latency period of 10-20 years between the initial episode of rheumatic fever and symptomatic MS, with most patients manifesting during the fourth or fifth decade of life. Mitral stenosis can cause atrial enlargement, which may lead to atrial fibrillation and/or atrial mural thromboses. Thrombi dislodged from the wall of the left atrium may later cause an embolic stroke, which likely occurred in this patient. Cardiac auscultation in mitral stenosis often reveals a loud first heart sound (S1), an early diastolic sound (opening snap), followed by a mid-diastolic murmur from turbulent flow across the mitral valve."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Congenital endocardial cushion defects can result in mitral regurgitation. However, congenital mitral valve stenosis is rare and untreated newborns and infants typically have a grim prognosis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Degenerative calcific deposits most commonly develop in the mitral valve annulus in women over age 60 and generally do not impair valve function. This patient's autopsy did not show any peripherally located nodular calcific deposits."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Embolization of vegetations due to infective endocarditis can cause a stroke or septic infarct resulting in a brain abscess. However, infective endocarditis is usually associated with large friable vegetations on the valve cusps along with destruction (rather than fibrosis) of the valve leaflets."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Tertiary syphilis may result in aortitis, aortic aneurysm, and/or aortic regurgitation. Mitral valve lesions are not commonly observed."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Although cardiac involvement is uncommon in rheumatoid arthritis, patients can develop pericarditis and myocarditis. Rheumatoid nodules can also develop in the cardiac tissues (including valvular structures), but these are rarely symptomatic."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Rupture of papillary muscle (whether due to bacterial endocarditis, a connective tissue disease, or myocardial infarction) leads to prolapse of the valve leaflets and mitral regurgitation (holosystolic or early systolic murmur)."
+      }
+    ]
+  },
+  "UWORLD_464": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 259,
+        "bbox": [
+          388,
+          117,
+          890,
+          594
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 262,
+        "bbox": [
+          496,
+          179,
+          779,
+          535
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's presentation is most consistent with aortic dissection, which is characterized by severe retrosternal chest pain radiating to the mid-to-upper back that can move downward as the dissection progresses. It is initiated by a tear in the aortic intima that typically extends for about 1-5 cm in a transverse or oblique direction. The dissection can progress both proximally and distally as blood is forced through the tear, bisecting through the aortic media. Dissections involving any portion of the ascending aorta are classified as type A; those confined to the descending aorta are classified as typeB. As the dissecting intramural hematoma spreads along the aortic wall, it can compress major arterial branches. This patient's brachial blood pressure discrepancy suggests compromise of the brachiocephalic trunk servicing his right arm. Hypertension is the primary risk factor for aortic dissection. In many patients with longstanding hypertension, there is medial hypertrophy of the aortic vasa vasorum and, consequently, reduced blood flow to the aortic media. This can cause medial degeneration with a loss of smooth muscle cells, leading to aortic enlargement and increased wall stiffness. Both of these changes exacerbate aortic wall stress, which is already increased due to the hypertension itself. This synergistic increase in aortic wall stress greatly increases the risk of intimal tearing and subsequent development of aortic dissection."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) An intimal fatty streak is the initial lesion of atherosclerosis. Some fatty streaks progress to frank atheromas, which can progressively weaken the underlying media of the aortic wall. However, atherosclerosis predisposes more to aortic aneurysm formation than to aortic dissection."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Monckeberg sclerosis (medial calcific sclerosis) is a form of arteriosclerosis characterized by calcific deposits in the medial layer of muscular arteries. These lesions generally occur in patients age >50 and are thought to cause isolated systolic hypertension due to arterial hardening."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices D and E) Aortitis with medial inflammation can be caused by autoimmune conditions such as Takayasu and giant cell arteritis. Tertiary syphilis can also cause a form of aortitis characterized by obliterative endarteritis of the vasa vasorum. These conditions weaken the aortic wall and can predispose to aortic aneurysms and, rarely, dissections. However, hypertension is a more important risk factor for the development of intimal tearing, the primary triggering event of an aortic dissection."
+      }
+    ]
+  },
+  "UWORLD_1047": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 264,
+        "bbox": [
+          16,
+          417,
+          256,
+          561
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 265,
+        "bbox": [
+          42,
+          101,
+          718,
+          664
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Thiamine deficiency causes infantile and adult beriberi as well as Wernicke-Korsakoff syndrome (confusion, ataxia, oculomotor abnormalities, and permanent memory deficits). Manifestations of infantile beriberi appear at age 2-3 months and include a fulminant cardiac syndrome with cardiomegaly, tachycardia, cyanosis, dyspnea, and vomiting. Adult beriberi is categorized as dry or wet depending on cardiac involvement. Dry beriberi is characterized by symmetrical peripheral neuropathy of the distal extremities, with resulting sensory and motor impairments. Wet beriberi includes the addition of cardiac involvement (cardiomyopathy, high-output congestive heart failure, peripheral edema, and tachycardia). Central nervous system involvement (ie, Wernicke-Korsakoff syndrome) occurs primarily with heavy alcohol use."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Ascorbic acid (vitamin C) deficiency causes scurvy (petechial hemorrhages, gingival swelling, impaired wound healing, and weakened immune response)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Vitamin B, 2 (cobalamin) deficiency typically presents as macrocytic anemia. Neurologic involvement can cause upper and lower motor neuron dysfunction and sensory peripheral neuropathy."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Niacin deficiency causes pellagra (dementia, dermatitis, and diarrhea)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Pyridoxine (vitamin B 6) deficiency is characterized by cheilosis, glossitis, dermatitis, and affective symptoms."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Vitamin A (retinol) deficiency is characterized by night blindness, xerophthalmia, and vulnerability to infection (especially measles)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Common manifestations of vitamin B2 (riboflavin) deficiency include cheilosis, stomatitis, glossitis, anemia, and seborrheic dermatitis."
+      }
+    ]
+  },
+  "UWORLD_1528": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 282,
+        "bbox": [
+          406,
+          120,
+          841,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "In order to maintain blood flow through the body, the blood flow (ml/min) in the pulmonary circulation must closely match the blood flow in the systemic circulation. This is true for conditions of both exercise and rest as the circulatory system is a continuous circuit. If the flow of blood through the pulmonary circulation is less than the flow of blood through the systemic circulation, the left ventricle would soon empty completely. Alternately, if the flow of blood is significantly greater in the pulmonary circulation than it is in the systemic circulation, the left ventricle would soon be overloaded. The major exception to this is the bronchial circuit, which supplies oxygen and nutrients to the pulmonary parenchyma from the systemic circulation but drains mostly to the left atrium as opposed to the right atrium (creating a right to left shunt that acts as a partially independent circuit). However, this typically accounts for <5% of the systemic cardiac output."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The arterial oxygen contents of the pulmonary and systemic circulations are dramatically different due to deoxygenated blood in the pulmonary arterial circulation and oxygenated blood in the systemic arterial circulation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Although the resistance of the pulmonary vasculature may be increased in some circumstances (eg, high altitudes, idiopathic pulmonary hypertension), the arterial resistance in the systemic circulation is considerably higher in all scenarios."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices D, E, and F) The mean arterial pressure, diastolic arterial pressure, and driving pressure for blood flow (difference between mean arterial and venous pressures) are considerably different in the pulmonary and systemic circulations both at rest and during exercise. The normal mean systemic arterial pressure ranges between 70-100 mmHg and the normal mean pulmonary arterial pressure is approximately 14 mmHg, whereas venous pressures in both circuits approach 0 mmHg. Due to the low resistance of the pulmonary circuit, only a small difference between arterial and venous pressures is needed to maintain blood flow compared to the relatively large difference needed between systemic arterial and venous pressures."
+      }
+    ]
+  },
+  "UWORLD_20259": {
+    "question": "A 66-year-old woman comes to the office due to worsening chest discomfort and shortness of breath for the past 4 weeks. There is no history of recent upper respiratory illness, fever, cough, palpitations, or syncope. Medical history is significant for hypertension and breast adenocarcinoma treated with surgery and chemotherapy 6 years ago. The patient does not use tobacco or alcohol and has not traveled recently. Temperature is 37 C (98.6 F), blood pressure is 110/70 mmHg, and pulse is 90/min. Physical examination shows changes consistent with prior right mastectomy. The right axillary lymph nodes are enlarged. The lungs are clear to auscultation. Heart sounds are distant with no murmur. There is no extremity edema. Bedside echocardiography shows a large pericardial effusion. Pericardiocentesis in this patient is most likely to reveal which of the following findings?"
+  },
+  "UWORLD_20257": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 485,
+        "bbox": [
+          415,
+          161,
+          862,
+          511
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 482,
+        "bbox": [
+          67,
+          102,
+          693,
+          368
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with progressive dyspnea and chest tightness over a period of 2 weeks and a drop in systolic blood pressure >10 mmHg with inspiration (ie, pulsus paradoxus) likely has subacute cardiac tamponade; uremia in the setting of advanced renal failure can lead to pericarditis with associated pericardial effusion and sometimes tamponade. Tamponade classically presents with Beck's triad of hypotension (often less prominent with subacute compared to acute tamponade), distant heart sounds, and jugular venous distension. Normally, a pressure gradient exists between the vena cava and the right side of the heart, allowing blood to fill the right atrium during diastole. With inspiration, a reduction in intrathoracic pressure pulls additional blood into the right side of the heart and the pulmonary circulation, causing normal inspiratory collapse of the inferior vena cava (IVC). With cardiac tamponade, increasing pericardial pressure begins to compress the relatively low-pressure, rightsided heart chambers and restrict diastolic filling. The increased right-sided pressures are transmitted backward to the vena cava, causing engorgement of the IVC with decreased inspiratory collapse that can be seen on echocardiography. In addition, because the right ventricle is compressed and unable to expand during diastole, the increase in right-sided blood flow during inspiration causes the ventricular septum to bow into the left ventricle; this reduces left ventricular stroke volume during inspiration and is responsible for the observed >10 mmHg drop in systolic blood pressure. As tamponade progresses, impaired right-sided filling causes the left ventricle to receive less blood, resulting in decreased cardiac output and obstructive shock. Because the obstruction to blood flow is primarily right sided, there is no pulmonary edema and the lungs remain clear to auscultation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A, B, D, and E) A segmental (eg, apical) wall motion abnormality suggests myocardial ischemia or infarction, dilation of all 4 cardiac chambers is seen with dilated cardiomyopathy, severe tricuspid regurgitation can occur with carcinoid syndrome, and systolic anterior motion of the mitral valve is seen with hypertrophic cardiomyopathy (and often exacerbates obstruction of the left ventricular outflow tract). None of these conditions are expected to cause pulsus paradoxus or distant heart sounds."
+      }
+    ]
+  },
+  "UWORLD_12046": {
+    "question": "A 64-year-old man with type 2 diabetes mellitus is evaluated in the clinic due to occasional dizziness. His symptoms usually occur while playing table tennis. The patient has not had any falls or loss of consciousness. He has no known history of coronary artery disease or stroke. The patient has smoked a pack of cigarettes daily for the past 40 years and occasionally drinks alcohol. Orthostatic vital signs are normal. ECG shows normal sinus rhythm. Doppler ultrasound evaluation of the left vertebral artery reveals retrograde (caudal) flow instead of normal antegrade flow. Which of the following arteries is most likely to be occluded based on these ultrasound findings?",
+    "educational_objective": "Subclavian steal syndrome occurs due to severe stenosis of the proximal subclavian artery, which leads to reversal in blood flow from the contralateral vertebral artery to the ipsilateral vertebral artery. Patients may have symptoms related to arm ischemia in the affected extremity (eg, exercise-induced fatigue, pain, paresthesias) or vertebrobasilar insufficiency (eg, dizziness, vertigo)."
+  },
+  "UWORLD_19574": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 525,
+        "bbox": [
+          373,
+          272,
+          904,
+          442
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 528,
+        "bbox": [
+          381,
+          118,
+          887,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 529,
+        "bbox": [
+          417,
+          113,
+          864,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient is pale, lethargic, and diaphoretic with ECG findings consistent with supraventricular tachycardia (SVT), the most common pediatric arrhythmia. Normally, depolarization impulses originate at the sinoatrial node and travel through the atrial myocardium to the atrioventricular (AV) node, where the signal pauses to allow ventricular filling following atrial contraction. The impulse then continues through the His-Purkinje system to the ventricular myocardium. SVT occurs when an impulse originates at an abnormal focus above the ventricles, most commonly a reentrant circuit within the AV node (ie, AV nodal reentry tachycardia). Heart rate is elevated (usually > 150/min in adults or >220/min in infants), but rhythm is usually regular. QRS complexes are narrow, and P waves are generally buried within the QRS complex due to retrograde atrial depolarization occurring in conjunction with anterograde ventricular depolarization. With persistent tachycardia, ventricular diastole shortens, allowing less time for ventricular relaxation and filling. Stroke volume and cardiac output decrease, leading to hypotension and poor peripheral perfusion. Infants may become altered (eg, lethargic, poor feed ing) and develop signs of heart failure (eg, tachypnea, crackles, hepatomegaly)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Decreased effective intravascular volume is the mechanism for hypotension associated with hypovolemic shock. This patient has normal capillary refill without a history of volume depletion (eg, diarrhea, vomiting, blood loss)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Hypotension due to decreased myocardial contractility is seen with a myocardial infarction, which is extremely rare in infancy, or a viral-induced cardiomyopathy, which is unlikely in the absence of infectious symptoms (eg, fever, rhinorrhea)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Low cardiac output associated with SVT would lead to a compensatory increase, not a decrease, in peripheral vascular resistance."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) A large left-to-right intracardiac shunt (eg, ventricular septal defect [VSD]) can cause hypotension and tachycardia, but signs of heart failure (eg, crackles, hepatomegaly) would be expected. In addition, depending on the size of VSD, ECG may show left or biventricular hypertrophy, not narrow QRS complexes with absent P waves."
+      }
+    ]
+  },
+  "UWORLD_186": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 685,
+        "bbox": [
+          378,
+          126,
+          901,
+          546
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 687,
+        "bbox": [
+          413,
+          117,
+          863,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 688,
+        "bbox": [
+          378,
+          126,
+          901,
+          545
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has clinical signs and symptoms of decompensated heart failure (eg, dyspnea, fatigue, orthopnea, lower extremity edema, bibasilar crackles); however, echocardiography shows a preserved left ventricular (LV) ejection fraction (>50%) without chamber dilation. Heart failure with preserved ejection fraction (HFpEF) develops due to diastolic dysfunction, which frequently occurs in the setting of prolonged systemic hypertension (ie, increased afterload). Over time, increased pressure load causes the left ventricle to undergo concentric hypertrophy with the addition of myocardial contractile fibers in parallel to increase contractile strength. The thickened LV walls become stiff and less compliant, leading to impaired diastolic relaxation and increased LV end-diastolic pressure (point 1). Gradually, the elevated pressure transmits back to the pulmonary veins and capillaries, resulting in pulmonary edema. There is also an eventual decline in LV end-diastolic volume (also indicated at point 1) leading to reduced cardiac output and further decompensation (stroke volume decreases despite preserved ejection fraction)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The decreased cardiac output in heart failure leads to reduced renal perfusion pressure and glomerular hypofiltration. To compensate, the renin-angiotensin-aldosterone system is activated, and angiotensin II constricts glomerular efferent arterioles in an effort to increase glomerular filtration rate back to normal."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Diastolic dysfunction involves a decrease in LV compliance. LV compliance may increase with eccentric hypertrophy, as occurs in response to LV volume overload (eg, dilated cardiomyopathy)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) LV thrombus typically results from localized stagnation of blood as can occur with an LV aneurysm or in the setting of a severely dilated LV cavity with systolic dysfunction. It is not typically associated with diastolic dysfunction and HFpEF."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Atrial and ventricular septal defects are often asymptomatic but can eventually lead to right-to-left intracardiac shunting (Eisenmenger syndrome), typically characterized by cyanosis. This patient's orthopnea, lower extremity edema, and bibasilar crackles suggesting pulmonary edema are more consistent with heart failure."
+      }
+    ]
+  },
+  "UWORLD_2107": {
+    "educational_objective": "An S4 is a low frequency, extra heart sound that occurs at the end of diastole Uust before S 1). It is caused by blood striking a stiff ventricular wall during atrial contraction; it can be a normal finding in elderly patients (eg, age >70), but typically indicates pathologic ventricular wall stiffening in younger patients (most commonly due to concentric left ventricular hypertrophy in response to chronic hypertension).",
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 748,
+        "bbox": [
+          413,
+          117,
+          863,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 749,
+        "bbox": [
+          393,
+          117,
+          882,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has a low pitch, extra heart sound at the end of diastole Oust before S1) known as an S4. An S4 is thought to be caused by blood striking a stiff ventricular wall during atrial contraction. It can be a normal finding in elderly patients (eg, age >70) due to a physiologic, age-related decrease in left ventricular (LV) compliance. However, in younger patients it typically indicates pathologic LV wall stiffening, most commonly due to concentric LV hypertrophy in response to prolonged hypertension (likely the cause in this case). In comparison, an S3 is heard in early diastole Oust after S2) and is thought to result from reverberation of sound due to blood filling an enlarged and volume-overloaded ventricle (as occurs with eccentric hypertrophy in heart failure with reduced ejection fraction). Both S3 and S4 are best heard at the cardiac apex with the bell of the stethoscope."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Aortic root dilation can cause aortic regurgitation, which is recognized by a decrescendo early diastolic murmur. Aortic regurgitation resulting from aortic root (as opposed to valvular) pathology is typically best heard at the right upper sternal border."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) An atrial septal defect typically causes a faint, crescendo-decrescendo systolic murmur (best heard at the left upper sternal border) caused by increased blood flow through the pulmonic valve (ie, pulmonic flow murmur). Splitting of S2 is wide and fixed."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Mitral valve prolapse classically causes a midsystolic click followed by the late systolic murmur of mitral regurgitation (best heard at the cardiac apex). The click is relatively high pitched, and the timing varies with changes in LV blood volume."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Pericardial effusion commonly occurs as a complication of acute pericarditis, which may be recognized by a triphasic pericardial friction rub best heard at the left lower sternal border with the patient leaning forward."
+      }
+    ]
+  },
+  "UWORLD_20911": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 865,
+        "bbox": [
+          378,
+          185,
+          902,
+          528
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 866,
+        "bbox": [
+          417,
+          149,
+          863,
+          564
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 862,
+        "bbox": [
+          90,
+          72,
+          670,
+          482
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Transposition of the great arteries (TGA) is caused by impaired spiraling of the conotruncal septum (divides the truncus arteriosus into the aorta and the pulmonary artery), resulting in reversed connections between the ventricles and great arteries: • The right ventricle empties into the aorta, causing deoxygenated mixed venous blood to be pumped directly into the systemic circulation (bypassing the lungs), leading to neonatal cyanosis • The left ventricle ejects blood into the pulmonary artery, causing the pulmonary venous return to be pumped back into the lungs, trapping oxygenated blood in the pulmonary circulation"
+      },
+      {
+        "type": "paragraph",
+        "text": "The parallel (ie, separate) circulations in TGA are incompatible with life unless a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale, ventricular septal defect) is present to provide a path for partially oxygenated blood to enter the systemic circulation. Therefore, initial management of TGA involves ensuring adequate mixing of oxygenated and deoxygenated blood. For example, administration of prostaglandin E, to maintain patency of the ductus arteriosus or surgical procedures to open or widen the foramen ovale."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Sinoatrial node ablation is sometimes used for treating tachyarrhythmias involving the sinoatrial node."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Because deoxygenated blood bypasses the pulmonary circulation and is delivered directly to the systemic circulation in TGA, supplemental oxygen administration does not significantly improve hypoxemia or cyanos1s."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Digoxin is a positive inotropic agent that can treat heart failure due to left ventricular systolic dysfunction (a finding not present on this patient's echocardiogram). Increased myocyte contractility would not improve this patient's oxygenation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Ligating a patent ductus arteriosus in a patient with TGA would decrease mixing of blood between the parallel systemic and pulmonary circulations, worsening hypoxemia and cyanosis."
+      }
+    ]
+  },
+  "UWORLD_1040": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1058,
+        "bbox": [
+          103,
+          102,
+          657,
+          450
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's chest pain is characteristic of acute pericarditis, which along with her facial rash and proteinuria is suggestive of underlying systemic lupus erythematosus (SLE). SLE is a chronic autoimmune disease predominantly affecting women age 20-40 that causes constitutional and multisystemic symptoms. Serosal inflammation is common in SLE and most often manifests as pleuritis or pericarditis. Pericarditis presents with severe and constant middle or left chest pain that may radiate to the neck and shoulders (particularly the trapezius ridge). The pain increases on inspiration (pleuritic) and is relieved by sitting up and leaning forward (postural). Auscultation of the chest reveals a scratchy sound called a pericardial friction rub that is best heard when the patient is leaning forward or lying prone. Additional cardiovascular manifestations in SLE include pericardial effusion, verrucous (Libman-Sacks) endocarditis, and increased risk of coronary artery disease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Aortic dissection occurs in patients with long-standing hypertension and those with Marfan and Ehlers- Danlos syndromes (the 2 latter conditions cause cystic medial necrosis of the aortic wall). It presents with abruptonset, severe, tearing chest pain that radiates to the back."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Cardiac tamponade is caused by accumulation of fluid in the pericardial space that prevents the heart from filling properly in diastole. It presents with dyspnea and tachypnea. Physical examination shows distended neck veins, hypotension, diminished heart sounds, and pulsus paradoxus (drop in systolic blood pressure > 10 mmHg on inspiration)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Intimal hyperplasia of the pulmonary arteries is characteristic of both primary and secondary pulmonary hypertension. It presents with dyspnea, malaise, and findings associated with right ventricular failure (eg, jugular venous distention, pedal edema, hepatomegaly). Severe symptomatic pulmonary hypertension is a rare complication of SLE."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Non-bacterial endocarditis (verrucous or Libman-Sacks endocarditis) refers to small, wart-like fibrinous lesions and generalized thickening that can affect the heart valves of patients with SLE. These are typically asymptomatic but may lead to valvular insufficiency or embolism."
+      }
+    ]
+  },
+  "UWORLD_246": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1097,
+        "bbox": [
+          393,
+          118,
+          882,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1095,
+        "bbox": [
+          42,
+          102,
+          718,
+          390
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has an S4 (low-frequency sound occurring just before S1), which is most likely secondary to concentric left ventricular hypertrophy (LVH) from longstanding hypertension (hypertensive heart disease). The calcifications revealed on chest x-ray likely represent degenerative mitral and aortic valve calcification, which is age related and typically accelerated by systemic hypertension. An S4 is a sign of diastolic dysfunction. It occurs due to blood striking a stiffened ventricular wall during atrial contraction at the end of diastole. An S4 may be present in any condition that causes reduced ventricular compliance (eg, hypertensive heart disease, restrictive cardiomyopathy, acute myocardial infarction). A left-sided S4 is best heard with the bell of the stethoscope over the cardiac apex with the patient in the left lateral decubitus position; it will intensify during expiration due to increased blood flow from the lungs to the left atrium."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and D) Age-related aortic valve calcification can cause restricted motion of the aortic valve cusps and lead to aortic stenosis. There may be a high-frequency ejection click heard just after S1, followed by the crescendo-decrescendo systolic murmur of aortic stenosis created by increased flow velocity through the aortic valve (and best heard at the right upper sternal border). Aortic stenosis is also a potential cause of concentric LVH and an S4, but it is a less common cause than chronic hypertension."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) An S3 is caused by blood filling an enlarged (or overfull) ventricular cavity during early passive diastolic filling. It occurs shortly after S2 and is often heard in patients with heart failure with reduced ejection fraction or other causes of ventricular volume overload (eg, mitral or aortic regurgitation)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Systolic anterior motion of the mitral valve can exacerbate left ventricular outflow tract obstruction in patients with hypertrophic cardiomyopathy (HCM). HCM is expected to cause a systolic ejection murmur best heard at the left sternal border. An S4 is also sometimes heard with HCM."
+      }
+    ]
+  },
+  "UWORLD_244": {
+    "educational_objective": "In patients with chronic aortic stenosis and concentric left ventricular hypertrophy, atrial contraction contributes significantly to left ventricular filling. Loss of atrial contraction due to atrial fibrillation can reduce left ventricular preload and cardiac output sufficiently to cause systemic hypotension. Decreased forward filling of the left ventricle can also result in backup of blood in the left atrium and pulmonary veins, leading to acute pulmonary edema."
+  },
+  "UWORLD_241": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1135,
+        "bbox": [
+          51,
+          79,
+          709,
+          368
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's restlessness and purposeless jerking movements 3 months after having a sore throat are consistent with Sydenham chorea, a hyperkinetic extrapyramidal movement disorder that is the most common acquired chorea of childhood. Sydenham chorea is a neurologic manifestation of acute rheumatic fever that occurs 1-8 months after group A β-hemolytic streptococcal infection. It is caused by a delayed onset autoimmune reaction involving anti-streptococcal antibodies that cross-react with the basal ganglia. Because Sydenham chorea is a manifestation of acute rheumatic fever, patients with this disorder are at risk for chronic rheumatic heart disease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Although migratory polyarthritis is an early manifestation of acute rheumatic fever, it is generally transient and rarely, if ever, deforming."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Early-onset Alzheimer dementia is associated with Down syndrome (trisomy 21). Increased expression of the amyloid precursor protein gene located on chromosome 21 is thought to be the cause."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Parkinson disease is an extrapyramidal hypokinetic movement disorder consisting of tremor, rigidity, akinesia, and postural instability. Jerking extremity movements are generally not seen in Parkinson disease, except in cases of levodopa overdose."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Poststreptococcal glomerulonephritis occurs following infection with specific nephritogenic strains of group A Streptococcus. However, the nephritis manifests within 1-6 weeks and is typically self-limited. Renal failure is not part of the clinical syndrome associated with acute rheumatic fever."
+      }
+    ]
+  },
+  "UWORLD_18709": {
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's severe chest pain radiating to the back and a widened mediastinum on chest x-ray are consistent with acute aortic dissection. Uncontrolled hypertension, suggested by the patient's nonadherence with medical therapy and ECG evidence of left ventricular (LV) hypertrophy, is the strongest risk factor for aortic dissection. With each LV contraction, the ejected stroke volume rapidly increases aortic pressure and generates shear stress on the aortic wall. Medical therapy for aortic dissection is aimed at reducing aortic wall shear stress to limit extension of the dissection. This is accomplished via anti-impulse therapy to decrease the rate of change in aortic blood pressure per time (ie, reduce dP/dt). Esmolol is a selective beta-1 receptor blocker that is given by intravenous infusion. It is first-line therapy for acute aortic dissection as it has a short half-life (allowing for easy dose titration) and reduces shear stress in 2 ways: • Negative inotropy decreases LV contraction velocity. This decreases the rate of blood ejection and reduces stroke volume (Choice E) to decrease the rise in blood pressure with each contraction (ie, decreased rate and magnitude of blood pressure change). • Negative chronotropy decreases heart rate, subjecting the aortic wall to fewer LV contractions per minute (ie, decreased number of blood pressure changes)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Once shear stress has been minimized with adequate reduction in LV contractility and heart rate, decreasing peripheral vascular resistance (PVR) to further reduce blood pressure is also beneficial. Because esmolol has little effect on PVR (Choice C), vasodilators (eg, nitroprusside, nicardipine) may be added for this purpose. Vasodilators should never be given prior to a negative chronotropic agent because vasodilation causes reflex tachycardia that increases aortic wall shear stress."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Reduced LV contractility and heart rate decrease myocardial oxygen demand. Although this is the major goal of medical therapy for treating myocardial ischemia, reducing aortic wall shear stress is much more important for treating aortic dissection."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Reduced LV contractility and heart rate may slightly increase LV filling pressure (due to less blood being ejected with each contraction and increased LV filling time), but this effect is of minimal consequence in treating aortic dissection."
+      }
+    ]
+  },
+  "UWORLD_91": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1484,
+        "bbox": [
+          439,
+          103,
+          841,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1487,
+        "bbox": [
+          493,
+          111,
+          759,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's clinical presentation is suggestive of Jervell and Lange-Nielsen syndrome, an autosomal recessive disorder characterized by profound bilateral sensorineural hearing loss and congenital long QT syndrome, which predisposes individuals to syncope and sudden cardiac death. This syndrome occurs secondary to mutations in genes (eg, KCNQ1, KCNE1) that encode the alpha and beta subunits of voltage-gated potassium channels. These subunits contribute to the slow-acting component of the outward-rectifying potassium current, which is responsible for ventricular repolarization during phase 3 of the cardiac action potential. Mutations in the potassium channel lead to a decrease in potassium current with prolongation of action potential duration and the QT interval. QT interval prolongation predisposes to the development of life-threatening ventricular arrhythmias, such as torsades de pointes and ventricular fibrillation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and D) Brugada syndrome is an autosomal dominant condition that can be associated with mutations in cardiac sodium or L-type calcium channels, leading to characteristic ECG changes (eg, pseudo right bundle branch block, ST-segment elevation in leads V1 -V3) and an increased risk of ventricular tachyarrhythmias and sudden cardiac death."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Ouchenne muscular dystrophy is an X-linked disorder caused by mutations in dystrophin, a structural membrane protein that stabilizes the plasma membrane of myocytes. Patients typically present with progressive proximal muscle degeneration and weakness. Additional features may include cardiomyopathy and conduction abnormalities."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Genetic defects in the sodium-potassium ATPase pump typically are not associated with long QT syndrome. Cardiac glycosides (eg, digoxin) inhibit the sodium-potassium ATPase in myocardial cells, resulting in a mild increase in intracellular sodium and subsequent inhibition of the sodium-calcium exchanger. This leads to increased intracellular calcium and cardiac contractility, which can help reduce symptoms in patients with advanced systolic heart failure."
+      }
+    ]
+  },
+  "UWORLD_21156": {
+    "question": "A 17-year-old boy is brought to the emergency department after passing out. The patient was standing behind the dugout watching his friends play baseball when he suddenly felt warm and light-headed. Then he remembers awakening on the ground. Bystanders reported that the patient was unresponsive for approximately 2 minutes. He feels fatigued but does not have chest pain or shortness of breath. The patient has no significant medical history and does not use alcohol or drugs. Temperature is 36.7 C (98.1 F), supine blood pressure is 105/60 mmHg and standing blood pressure is 110/65 mmHg, pulse is 84/min, and respirations are 16/min. Pulse oximetry is 100% on room air. The patient is awake and alert. Pupils are equal and reactive. Heart and lung examinations are normal. The abdomen is soft and nontender. Neurologic examination is normal. ECG is unremarkable. Which of the following is the most likely cause of this patient's syncope?"
+  },
+  "UWORLD_898": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1623,
+        "bbox": [
+          16,
+          273,
+          256,
+          441
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient is exhibiting symptoms consistent with paroxysmal supraventricular tachycardia (PSVT). As the name implies, PSVT comes on suddenly and the focus of automaticity lies above the ventricles (ie, atria or atrioventricular node). When due to development of a reentrant circuit, the tachyarrhythmia may be terminated by the administration of adenosine. Adenosine is a coronary arteriole vasodilator, but it also affects cardiac conduction. As an anti-arrhythmic, it acts by hyperpolarizing the nodal pacemaker and conducting cells to briefly block conduction through the atrioventricular node. Its effects are rapid-onset and short-lived (half-life <10 seconds); by temporarily blocking signal conduction from the atria to the ventricles, administration of the drug will often terminate the reentrant circuit and lead to conversion of PSVT to normal sinus rhythm. The most frequent adverse effects associated with adenosine are flushing, chest burning (due to bronchospasm), hypotension, and high-grade atrioventricular block."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Amiodarone (class Ill anti-arrhythmic) is one of the broadest-spectrum anti-arrhythmic drugs available, and can be used to treat both supraventricular (eg, PSVT, atrial fibrillation) and ventricular arrhythmias. It has a wide range of adverse effects, including photodermatitis, blue/gray skin discoloration, pulmonary fibrosis, liver toxicity, and hyper- or hypothyroidism."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Oigoxin slows conduction through the atrioventricular node and is useful in treating supraventricular tachycardia, especially atrial fibrillation. It causes a well-characterized toxicity in overdose; symptoms include fatigue, yellow-tinted vision, nausea/vomiting, diarrhea, and confusion."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) lbutilide (class Ill anti-arrhythmic) is used in the treatment of atrial fibrillation and flutter. Its principal adverse effect is QTc prolongation leading to torsades de pointes."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Lidocaine (class 18 anti-arrhythmic) is sometimes used for ventricular arrhythmias but has little utility for supraventricular arrhythmias. Lidocaine toxicity most commonly causes neurologic symptoms or arrhythmias."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Verapamil (class IV anti-arrhythmic) is the most cardioselective of the calcium channel blockers, and is often used in the treatment of supraventricular tachycardia. Common adverse reactions noted with verapamil are bradycardia and constipation. Because verapamil decreases cardiac contractility, it can also exacerbate systolic heart failure."
+      }
+    ]
+  },
+  "UWORLD_14780": {
+    "question": "A 55-year-old man comes to the emergency department due to an hour of intense substernal chest burning accompanied by sweating. He has a history of obesity and diet-controlled type 2 diabetes mellitus. On initial evaluation, blood pressure is 110/70 mmHg and pulse is 60/min and regular. Oxygen saturation is 98% on room air. The patient is comfortable lying flat and no heart murmurs are heard. Lungs are clear on auscultation. Immediate ECG shows normal sinus rhythm with a 2-mm ST-segment elevation in leads II, Ill, and aVF. Aspirin and morphine are administered. As the patient is about to be transported to the catheterization lab for urgent percutaneous coronary intervention, he develops dizziness and the telemetry monitor shows sinus bradycardia at 40/min. The patient appears pale and diaphoretic and peripheral pulses are faint. Blood pressure is 70/40 mmHg. Which of the following is the best immediate step for managing this patient's condition?"
+  },
+  "UWORLD_15310": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1700,
+        "bbox": [
+          425,
+          111,
+          848,
+          558
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1697,
+        "bbox": [
+          164,
+          93,
+          595,
+          421
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient most likely has hypertrophic cardiomyopathy (HCM), an autosomal dominant inherited condition resulting from mutations in the cardiac sarcomere and leading to distorted myocardial structure and myofibril disarray. Recognition of HCM is important because it is one of the most common causes of sudden cardiac death (SCD) in young adults. Although patients may experience exertional dyspnea, chest pain, lightheadedness, or syncope, they are often asymptomatic. Echocardiographic fin dings consistent with HCM include: • Overall increase in left ventricular (LV) mass • Reduced LV cavity size (with impaired diastolic function) • Asymmetric increase in LV wall thickness predominantly affecting the septum • Normal or increased LVejection fraction • Left atrial enlargement (secondary to increased LV end-diastolic pressure)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Another characteristic of HCM is a poorly developed coronary capillary network in hypertrophied regions with evidence of chronic ischemia (ie, fibrosis, scarring)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Accumulation of amorphous substance in the cardiac interstitial space occurs with cardiac amyloidosis, which usually affects older patients (eg, age >60). In early disease, a restrictive pattern develops, with stiff and thickened LV walls leading to diastolic dysfunction. LV cavity size remains normal."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) An increase in individual myocardial fiber length more than width (ie, eccentric hypertrophy) occurs with athlete's heart, constituting physiologic adaptation to high-level endurance training. There is enlarged LV cavity size and a small degree of uniformly increased LV wall thickness. The changes of athlete's heart must be differentiated from those associated with pathologic disease; this patient's reduced LV cavity size and localized septal wall thickening are red flag features suggesting underlying pathology due to HCM."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Myocardial atrophy and replacement with fibrous fatty tissue occur with arrhythmogenic right ventricular cardiomyopathy, an autosomal dominant condition involving mutations affecting cardiac desmosomes. The disease primarily affects the right ventricle, causing ventricular arrythmias and sometimes right ventricular failure. When the left ventricle is involved, it commonly demonstrates eccentric enlargement with increased LV cavity size."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Subendocardial replacement fibrosis can occur following viral myocarditis and can lead to dilated cardiomyopathy. LV contractile function is disrupted, causing increased LV cavity size and reduced LVejection fraction."
+      }
+    ]
+  },
+  "UWORLD_11851": {
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1935,
+        "bbox": [
+          474,
+          207,
+          804,
+          502
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1936,
+        "bbox": [
+          429,
+          112,
+          848,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1933,
+        "bbox": [
+          152,
+          72,
+          608,
+          340
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has acute mitral regurgitation (MR) due to a spontaneous chordae tendineae rupture. In acute MR, the left atrium (LA) is of normal size and compliance and is suddenly exposed to a large volume of regurgitant blood from the left ventricle (LV). This leads to very high LA pressures and subsequent pulmonary edema. In addition, because the LV must accommodate the regurgitant blood volume along with normal pulmonary venous return, there is increased LV end-diastolic volume (preload). Meanwhile, the incompetent mitral valve forms a low-resistance regurgitant pathway for blood to flow into the LA during ventricular systole, decreasing LV afterload. The decreased afterload leads to increased LVejection fraction (via increased stroke volume); however, much of the stroke volume is lost to regurgitation into the LA, resulting in overall decreased forward stroke volume and reduced cardiac output (manifesting as hypotension and cardiogenic shock). In chronic MR, compensatory LA enlargement allows the LA to receive the regurgitant volume at lower filling pressures, preventing pulmonary edema from developing. Chronic volume overload also causes the LV to undergo substantial enlargement due to eccentric hypertrophy. Early on, the larger ventricular volume helps maintain forward stroke volume even in the setting of substantial regurgitant flow. However, with prolonged hemodynamic overload, progressive eccentric remodeling of the LV becomes maladaptive, resulting in an overwhelming increase in wall stress with eventual contractile dysfunction. The impaired contractility culminates in decompensation of chronic MR with reduced forward stroke volume (decreased cardiac output) and increased left-sided filling pressures (pulmonary edema)."
+      }
+    ]
+  },
+  "UWORLD_900": {
+    "question": "A 49-year-old woman is brought to the emergency department with squeezing chest pain and profuse sweating for the last 2 hours. Medical history includes d iet-controlled type 2 diabetes mellitus. ECG reveals ST-segment elevation in leads I, aVL, and V1-V4. The patient is immediately taken to the cardiac catheterization laboratory, where she is found to have complete occlusion of the left anterior descending coronary artery. The blockage is opened with percutaneous coronary intervention with stenting, but afterward she experiences recurrent and sustained episodes of ventricular arrhythmia. She is treated with an antiarrhythmic agent that preferentially binds to rapidly depolarizing and ischemic ventricular myocardial fibers and has minimal effect on normal ventricular myocardium. Which of the following agents was most likely used in this patient?",
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 2142,
+        "bbox": [
+          462,
+          119,
+          807,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient sustained an anterolateral ST elevation myocardial infarction (M l) with successful reperfusion following percutaneous coronary intervention. Ventricular arrhythmias (premature beats, ventricular tachycardia/fibrillation) are common in the first 24-48 hours after Ml and may be treated with antiarrhythmic medications (eg, amiodarone, lidocaine). Class 1B drugs like lidocaine are the weakest sodium channel blockers (dissociate the fastest) compared to other class I antiarrhythmics. They predominantly bind to sodium channels in the inactivated state, and dissociation from the channels occurs so rapidly that they have a negligible effect on QRS duration in normal cardiac tissues. Ischemic myocardium has higher than normal (less negative) resting membrane potential, which delays voltage-dependent recovery of sodium channels from the inactivated to the resting state. This allows increased binding of class 18 agents; therefore, class 18 antiarrhythmics are highly efficacious in inhibiting ischemia-induced ventricular arrhythmias."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Adenosine causes transient conduction delay through the atrioventricular (AV) node and is used in the acute treatment of paroxysmal supraventricular tachycardia; it is not indicated in ventricular arrhythmias."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Oigoxin enhances vagal tone and leads to an increased effective refractory period and decreased conduction velocity through the AV node. These actions are useful in management of patients with supraventricular tachyarrhythmias."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Oiltiazem is a class IV antiarrhythmic drug (calcium channel blocker) that slows the sinus rate, prolongs conduction through the AV node, and depresses myocardial contractility (ie, a negative inotropic effect). It is primarily used as a rate-control agent for the management of atrial tachyarrhythmias (eg, atrial flutter, atrial fibrillation)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) lbutilide is a class Ill antiarrhythmic drug (potassium channel blocker) and is occasionally used for acute termination of atrial flutter and fibrillation. It prolongs the QT interval and increases the risk of polymorphic ventricular tachycardia (torsades de pointes)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Metoprolol is a selective beta-1 receptor antagonist (class II antiarrhythmic) that acts as a negative inotropic and chronotropic agent (decreased myocardial contractility and heart rate). Beta blockers are frequently used in patients with acute or recent Ml; they reduce the risk of ventricular arrhythmia by decreasing automaticity and reduce the size of ischemic myocardium by decreasing myocardial oxygen demand."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Class IA antiarrhythmic drugs (eg, procainamide, disopyramide) tend to bind to sodium channels in the open state and are more specific for suppressing arrhythmias arising from areas of normal automaticity (lidocaine is more specific to inactivated channels that are more predominant in ischemic myocardium). Class IA agents also have significant potassium channel-blocking activity, leading to prolongation of action potential and an increased risk of ventricular arrhythmias."
+      }
+    ]
+  },
+  "UWORLD_952": {
+    "question": "Atherosclerotic lesions of the coronary arteries can limit blood flow to the myocardial regions supplied by the affected vessels. In some patients, certain medications can cause a redistribution of blood flow away from the ischemic areas, exacerbating existing myocardial ischemia. Which of the following drug effects is most likely to produce this phenomenon?"
+  },
+  "UWORLD_75": {
+    "question": "A 35-year-old man comes to the office with progressive fatigue, dyspnea on exertion, and lower extremity edema over the last 2 weeks. Preceding these symptoms, he had an episode of fever, runny nose, and myalgias that resolved after several days. The patient has no other medical history, takes no medications, and has no significant family history. He occasionally drinks alcohol and does not use tobacco. Blood pressure is 112/74 mmHg, and pulse is 98/min and regular. Physical examination reveals jugular venous distension, bibasilar crackles on lung auscultation, and 2+ pitting edema involving the lower extremities. Which of the following echocardiographic findings is most likely to be seen in this patient?"
+  },
+  "UWORLD_83": {
+    "question": "A 17-year-old boy collapses while jogging and dies despite resuscitation efforts. He has no medical history; however, his family history is significant for an uncle who died suddenly at age 20. The boy is 185.4 cm (6 ft 1 in) tall and weighs 80 kg (176.4 lb). Autopsy reveals significant left ventricular hypertrophy predominantly affecting the interventricular septum. There are no valvular abnormalities. Assuming the boy died of an inherited condition, which of the following proteins was most likely affected by the relevant mutation?"
+  },
+  "UWORLD_43": {
+    "question": "A 58-year-old man with dyspnea and chronic exertional angina is evaluated for coronary revascularization. He has a history of hypertension, type 2 diabetes mellitus, and hypercholesterolemia. His blood pressure is 130/80 mmHg and pulse is 72/min and regular. Cardiopulmonary examination is normal with the exception of a fourth heart sound. Echocardiogram reveals hypokinesia of the anterior wall of the left ventricle and a left ventricular ejection fraction (LVEF) of 35%. The patient undergoes coronary artery bypass grafting. Repeat echocardiogram 10 days after the surgery shows that hypokinesia is no longer evident and LVEF has increased to 50%. Which of the following best explains the changes in the cardiac contractility and wall motion seen in this patient?"
+  },
+  "UWORLD_568": {
+    "question": "A 15-year-old boy develops severe cardiomyopathy following myocarditis from Coxsackie virus and is placed on the cardiac transplant list. Two weeks following his cardiac transplantation from a matched donor, he develops dyspnea on exertion. Extensive evaluation is undertaken including cardiac catheterization and endomyocardial biopsy to assess for acute allograft rejection. Which of the following histologic findings is most consistent with this diagnosis?",
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 5,
+        "bbox": [
+          379,
+          118,
+          896,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 3,
+        "bbox": [
+          42,
+          102,
+          718,
+          481
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Acute cardiac transplant rejection typically occurs within 6 months of transplantation and can be diagnosed via endomyocardial biopsy. Acute rejection can be cell-mediated (ie, acute cellular rejection [ACR] or, less commonly, antibody-mediated (ie, acute antibody-mediated rejection). In ACR, host T-lymphocytes are sensitized against foreign human leukocyte antigens (HLA) in the cardiac allograft, which leads to inflammation and injury to the transplanted organ. Microscopic features of ACR include an interstitial lymphocytic infiltrate (primarily T-lymphocytes) and damaged myocytes. Symptoms consistent with progressive rejection include those found in systolic dysfunction (eg, dyspnea on exertion). However, cardiac transplant recipients undergo close surveillance with regular endomyocardial biopsies, and acute rejection is often diagnosed before patients become symptomatic."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Concentric intimal thickening of the coronary arteries can be seen in cardiac allograft vasculopathy, an important cause of ischemic damage and long-term graft dysfunction. The pathogenesis is complex and includes the release of cytokines that cause smooth muscle cell proliferation in the vessel wall."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Patchy necrosis with granulation tissue is indicative of ischemic damage to the donor heart. Ischemia in a donor heart can occur in a variety of situations including during attempted resuscitation of the donor patient, during transport of the organ from the donor to the recipient, and acutely during initial perfusion of the organ after transplantation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Perivascular infiltrate with abundant eosinophils is a histopathologic feature of hypersensitivity myocarditis. Hypersensitivity myocarditis often represents an immunologic response to a newly initiated drug."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Interstitial fibrosis with scant inflammation can be seen in chronic rejection of solid organ transplants. Chronic rejection is mediated by host T-lymphocytes as well as antibodies and classically occurs months to years following transplantation."
+      }
+    ]
+  },
+  "UWORLD_36": {
+    "status": "blocked",
+    "issues": [
+      "P1 wave-2 hold: option C is unreadable OCR (\"RuptuFecl ati'leFoseleFotie plaeiue\"). Repair from source PDF before re-enabling."
+    ]
+  },
+  "UWORLD_73": {
+    "question": "A 38-year-old woman suddenly collapses at home after experiencing severe chest pain and dies before reaching a hospital. Postmortem examination reveals an occluding thrombus overlying a ruptured atherosclerotic plaque on the left anterior descending artery. The patient is also found to have thickened mitral valve leaflets with multiple small vegetations on both valvular surfaces and fibrinoid necrosis of arterioles. Other findings include glomerular capillary basement membrane thickening with wire-loop changes. This patient was most likely suffering from which of the following conditions?"
+  },
+  "UWORLD_15839": {
+    "question": "An 80-year-old man is brought to the hospital due to increasing chest pain. Over the past 6 weeks, he has had dry cough, dysphagia, and a change in voice quality. The patient has a long history of hypertension. He is an exsmoker with a 35-pack-year history. On physical examination, the patient appears anxious, pale, and diaphoretic. Blood pressure is 80/60 mmHg, pulse is 120/min, and respirations are 20/min. While being evaluated in the emergency department, he develops cardiac arrest with pulseless electrical activity and cannot be resuscitated. Autopsy is most likely to show which of the following findings?"
+  },
+  "UWORLD_1589": {
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient with increased heart rate, cardiac output, and unchanged partial pressures of arterial oxygen (PaO 2) and carbon dioxide (PaCO2) is likely undergoing an exercise test. Heart rate and cardiac output increase to meet increased tissue oxygen demands, and the respiratory rate increases to eliminate the additional carbon dioxide produced. Changes in the partial pressures of oxygen and carbon dioxide during exercise occur predominantly in the venous blood as muscle tissue extracts a higher portion of oxygen and produces greater amounts of carbon dioxide. The PaO2 and PaC02 remain relatively close to resting values at most levels of exercise due to a number of adaptations in the lungs and pulmonary circulation, such as hyperventilation and improved ventilation-perfusion (V/Q) matching."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Carotid sinus massage causes reflex parasympathetic stimulation of the sinoatrial node, atrial myocytes, and atrioventricular node, resulting in a transient decrease in heart rate and cardiac output."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) High altitude simulation is associated with lower ambient oxygen pressures; consequently, heart rate and cardiac output increase in order to improve oxygen delivery to tissues. The lower oxygen pressures cause hypoxemia and result in hypoxic stimulation of respiration, causing hyperventilation and decreased PaCO2."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) A panic attack can increase heart rate and cardiac output via sympathetic stimulation of the heart; however, there is usually associated hyperventilation without a significant increase in muscle activity and therefore a fall in the PaC02,"
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Pulmonary artery occlusion as seen in pulmonary embolism (PE) results in increased pulmonary vascular resistance, right ventricular strain, and frequently decreased left ventricular stroke volume. Reflex tachycardia can result to maintain (not increase) cardiac output. Additionally, PE often causes hypoxemia (low PaO2) due to acute V/Q mismatching in the affected lung."
       }
     ]
   }

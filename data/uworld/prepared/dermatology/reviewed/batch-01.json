@@ -913,7 +913,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice A) Acantholysis forming suprabasal blisters is characteristic of pemphigus vulgaris. lmmunofluorescence reveals deposition of IgG-containing deposits in a reticular pattern around keratinocytes (targeting desmosome protein desmoglein 3)."
+          "text": "(Choice A) Acantholysis forming suprabasal blisters is characteristic of pemphigus vulgaris. Immunofluorescence reveals deposition of IgG-containing deposits in a reticular pattern around keratinocytes (targeting desmosome protein desmoglein 3)."
         },
         {
           "type": "paragraph",
@@ -941,7 +941,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "dde957c4041f2b4c69374d499a2d8ee519f5e37ea1f30c1e7155b801653802a9"
+      "source_record_sha256": "02c1f7bb27b0f7b9bad4b4549ab67848c765eb5b7fea04afc93b576a704bb412"
     },
     {
       "id": "UWORLD_1860",
@@ -1239,8 +1239,10 @@
           "E": 13
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P1 wave-2 hold: option A contains garbled column headers (\"estosteroneDihydrotestosterone Estradiol 0 A. Decreased\"). Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "1ad85f0cdec63e8e6e0889dfa34573728054b4e884460531f577e45b0587a84f"
     },
     {
@@ -2332,7 +2334,7 @@
       "options": [
         {
           "letter": "A",
-          "text": "CDS· T cells and interferon gamma",
+          "text": "CD8+ T cells and interferon gamma",
           "selection_percent": 40
         },
         {
@@ -2418,14 +2420,14 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) lmmunoglobulins produced by plasma cells are responsible for type II and Ill hypersensitivity reactions. ACD does not involve plasma cells or antibodies."
+          "text": "(Choice D) Immunoglobulins produced by plasma cells are responsible for type II and Ill hypersensitivity reactions. ACD does not involve plasma cells or antibodies."
         },
         {
           "type": "paragraph",
           "text": "(Choice E) Regulatory T cells are CD4· lymphocytes that play an inhibitory role in the immune response. They secrete cytokines (eg, interleukin-10) that inhibit macrophage function and antagonize proinflammatory cytokines (eg, interferon gamma). This anti-inflammatory effect is important in suppressing autoimmune diseases."
         }
       ],
-      "educational_objective": "Allergic contact dermatitis is a type IV (delayed-type) hypersensitivity reaction. Initially, Langerhans cells present haptens to naive T cells, leading to clonal expansion. On reexposure, sensitized CDS· T cells are recruited to skin and destroy tissue. Release of interferon gamma by T cells further amplifies the immune response.",
+      "educational_objective": "Allergic contact dermatitis is a type IV (delayed-type) hypersensitivity reaction. Initially, Langerhans cells present haptens to naive T cells, leading to clonal expansion. On reexposure, sensitized CD8+ T cells are recruited to skin and destroy tissue. Release of interferon gamma by T cells further amplifies the immune response.",
       "statistics": {
         "answered_correctly_percent": 40,
         "selection_percent": {
@@ -2438,7 +2440,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "ff5f23b13f06903d45a38e5c70e54b598c0c992661d404bd31e48d91e25509f5"
+      "source_record_sha256": "f65494e8dc23b07d5cc18bb2a0c4ac19cd6f67624610620c6e8415fb68d487d1"
     },
     {
       "id": "UWORLD_588",

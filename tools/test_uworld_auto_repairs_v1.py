@@ -136,7 +136,7 @@ def test_upscale_gate_and_rerender_dry_run():
 
 def test_excluded_ui_figures_pins():
     ledger = json.loads((ROOT / 'data/uworld/excluded_ui_figures.json').read_text(encoding='utf-8'))
-    assert ledger['count'] == len(ledger['excluded']) == 307
+    assert ledger['count'] == len(ledger['excluded']) == 468
     by_name = {}
     for fp in (ROOT / 'data/uworld/prepared').glob('*/figures/*.webp'):
         by_name[fp.name] = fp
