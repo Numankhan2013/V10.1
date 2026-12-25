@@ -3217,3 +3217,9 @@ Moved from STATE.md at the pause:
   - **Note on PR `#186` comment pagination:** PR `#186` has >30 comments; always use `gh api --paginate repos/Numankhan2013/V10.1/issues/186/comments`.
   - **Active scheduled triggers:** 0 (all earlier watchers deleted).
 - **Next step (awaiting Claude Code's instructions):** decide whether to exclude those 4 option-box screenshots and/or fix the 4 minor polish notes, then dispatch one combined `build-apk.yml` (`build_apk=false`, `promote_production=false`) on `fix/uworld-qbank-concrete` covering `49a1e1c7` + G4 (`aba2cf5c`) and verify the new preview (especially stem `Enlarge` pill + native 2× figures) before considering merging `#186` into `feature/mistake-ladder-review`.
+
+## 2026-12-25 — Claude Code (parent agent): UWorld workspace UI and data audit
+- Built `uworld_workspace.js` from research on real UWorld screens. A choice is now only selected; Submit records it. Other banks keep tap-to-answer. `source_visual_renderer.js` `reviewSticky` skips the workspace (it floated any "Next"/"Previous" button in CBT/review).
+- UWorld browser cases now press "Submit answer"; new `test_uworld_workspace_v1.py` and `verify_uworld_workspace_browser.py`, both wired into CI.
+- Local checks: `verify_local.py` 132 OK; UWorld biochemistry and workspace verifiers at 4 widths; 9 shared-session browser suites OK. Hand-reviewed UWorld figures were stand-ins (built only in CI).
+- Audit of 2,968 records (text only, source PDFs not opened): no wrong key letter found; 22 questions unsafe to practise. Sent to Antigravity on PR #186.

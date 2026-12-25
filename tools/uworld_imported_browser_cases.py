@@ -43,6 +43,7 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
             page.wait_for_function('''() => [...document.querySelectorAll('img[data-uworld-essential="true"]')].every(i=>i.complete&&i.naturalWidth>0)''')
             q = page.evaluate('__uworldTest.current()')
             page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+            page.get_by_role('button', name='Submit answer', exact=True).click()
             page.get_by_role('button', name='Next', exact=True).click()
             before = page.evaluate('QB.getState().activeSession')
             page.evaluate('QB.openSessionReview()')
@@ -71,6 +72,7 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
             if q['id'] == 'UWORLD_1272':
                 assert 'β' in page.locator('.option-list').inner_text()
             page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+            page.get_by_role('button', name='Submit answer', exact=True).click()
             expect(page.locator('.nk-uworld-objective')).to_be_visible()
             for option in q['options']:
                 percent = page.locator('.option-list').get_by_text(f"{option['selection_percent']}%", exact=True)

@@ -333,6 +333,7 @@ jobs:
           python3 tools/test_question_detail_packs.py
           python3 tools/test_uworld_biochemistry_v1.py
           python3 tools/test_uworld_runtime_v1.py
+          python3 tools/test_uworld_workspace_v1.py
           python3 tools/test_uworld_source_text.py
           python3 tools/test_uworld_reviewed_document.py
           python3 tools/test_uworld_poisoning.py
@@ -507,6 +508,8 @@ jobs:
           tools/verify_uworld_biochemistry_browser.py:--widths=820
           tools/verify_uworld_biochemistry_browser.py:--widths=1194
           tools/verify_uworld_biochemistry_browser.py:--widths=1440
+          tools/verify_uworld_workspace_browser.py:--widths=390,1194
+          tools/verify_uworld_workspace_browser.py:--widths=820,1440
           tools/verify_marrow_content_hygiene_browser.py
           tools/verify_marrow_structured_table_browser.py
           tools/verify_microbiology_marrow_browser.py

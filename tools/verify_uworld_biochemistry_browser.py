@@ -169,8 +169,10 @@ def main():
                 page.screenshot(path=str(output / f'question-before-answer-{width}.png'))
                 assert page.locator('.nk-uworld-explanation,.nk-uworld-option-percent,.nk-uworld-cohort').count() == 0, 'Practice leaked feedback before answer'
                 page.evaluate('window.__uworldStem=document.querySelector(".question-text")')
+                assert page.get_by_role('button', name='Submit answer', exact=True).is_disabled(), 'Submit is live before a choice is picked'
                 option_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
                 page.locator('.option-list button').nth(int(first['correctOption']) - 1).click()
+                page.get_by_role('button', name='Submit answer', exact=True).click()
                 assert page.evaluate('QB.getState().activeSession.answers[__uworldTest.current().id]===__uworldTest.current().correctOption')
                 assert page.evaluate('QB.getState().activeSession.submitted[__uworldTest.current().id]===true')
                 assert page.evaluate('__uworldStem.isConnected'), 'Answer replaced the visible question'
@@ -199,7 +201,8 @@ def main():
                 expect(cohort.locator('.nkr-tier')).to_have_text('Easy')
                 assert page.locator('.nk-uworld-statistics').count()==0
                 after_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
-                assert all(abs(a-b)<2 for a,b in zip(option_widths,after_widths)), 'Percentages rewrapped option text'
+                # From 1100px the explanation opens beside the question, so its column narrows.
+                assert width>=1100 or all(abs(a-b)<2 for a,b in zip(option_widths,after_widths)), 'Percentages rewrapped option text'
                 assert page.locator('.option-list .nk-uworld-option-percent').evaluate_all('nodes=>nodes.every(n=>n.getBoundingClientRect().left>=n.previousElementSibling.getBoundingClientRect().right-1 && n.getBoundingClientRect().right<=n.parentElement.getBoundingClientRect().right)'), 'Percentages are not in the option right column'
                 assert not reading.locator('.nk-uworld-original').get_attribute('open')
                 explanation.scroll_into_view_if_needed()
@@ -245,6 +248,7 @@ def main():
                     page.screenshot(path=str(output/f'recovered-diagram-{qid}-{width}.png'))
                     q=page.evaluate('__uworldTest.current()')
                     page.locator('.option-list button').nth(q['correctOption']-1).click()
+                    page.get_by_role('button', name='Submit answer', exact=True).click()
                     assert page.evaluate('QB.getState().activeSession.submitted[__uworldTest.current().id]===true')
                     page.wait_for_function("() => [...document.querySelectorAll('.nk-uworld-reading img')].every(i=>i.complete&&i.naturalWidth>0)")
                     if qid=='uw2024_biochem_12263':
@@ -267,6 +271,7 @@ def main():
                 open_question('uw2024_biochem_2044')
                 q=page.evaluate('__uworldTest.current()')
                 page.locator('.option-list button').nth(q['correctOption']-1).click()
+                page.get_by_role('button', name='Submit answer', exact=True).click()
                 table=page.locator('.nk-uworld-reading table')
                 expect(table.locator('tbody tr')).to_have_count(4)
                 assert table.locator('tbody tr').nth(2).locator('td').all_inner_texts()==['Protein','Antibody']
@@ -372,6 +377,7 @@ def main():
                     page.locator('.option-list button').first.wait_for()
                     due_q=page.evaluate('__uworldTest.current()')
                     page.locator('.option-list button').nth(due_q['correctOption']%len(due_q['options'])).click()
+                    page.get_by_role('button', name='Submit answer', exact=True).click()
                     assert page.evaluate('(id)=>QB.getState().attempts[id].at(-1).source',first['id'])=='fsrs-review'
                     assert page.evaluate('(id)=>QB.getState().reviews[id].repetitions',first['id'])==before_review+1
                     assert page.evaluate('__uworldTest.wrong().length')==0,'FSRS-only lapse entered Practice mistakes'

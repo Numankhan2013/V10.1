@@ -25,6 +25,7 @@ def verify_poisoning(page, output, width, reset_practice, open_question):
     for _ in range(2):
         q = page.evaluate('__uworldTest.current()')
         page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+        page.get_by_role('button', name='Submit answer', exact=True).click()
         page.get_by_role('button', name='Next', exact=True).click()
     unanswered = page.evaluate('__uworldTest.current().id')
     before = page.evaluate('QB.getState().activeSession')
@@ -45,6 +46,7 @@ def verify_poisoning(page, output, width, reset_practice, open_question):
     assert page.evaluate('__uworldTest.current().id') == 'UWORLD_16052'
     assert page.locator('.nk-uworld-option-percent,.nk-uworld-objective').count() == 0
     page.locator('.option-list button').nth(4).click()
+    page.get_by_role('button', name='Submit answer', exact=True).click()
     expect(page.locator('.option-list .correct .nk-uworld-option-percent')).to_have_text('78%')
     assert 'short half-life' in page.locator('.nk-uworld-objective').inner_text().lower()
     assert page.locator('.nk-uworld-reading table,.nk-uworld-reading img').count() > 0
@@ -54,6 +56,7 @@ def verify_poisoning(page, output, width, reset_practice, open_question):
     open_question('UWORLD_1321')
     expect(page.locator('.option-list button')).to_have_count(9)
     page.locator('.option-list button').nth(8).click()
+    page.get_by_role('button', name='Submit answer', exact=True).click()
     assert page.evaluate('QB.getState().activeSession.answers.UWORLD_1321') == 9
     expect(page.locator('.option-list .wrong .nk-uworld-option-percent')).to_have_text('0%')
     assert 'Physostigmine' in page.locator('.option-list .correct').inner_text()
@@ -86,6 +89,7 @@ def verify_poisoning(page, output, width, reset_practice, open_question):
     page.screenshot(path=str(output / f'poisoning-graphs-{width}.png'))
     q = page.evaluate('__uworldTest.current()')
     page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+    page.get_by_role('button', name='Submit answer', exact=True).click()
     expect(page.locator('.nk-uworld-option-percent')).to_have_count(3)
     assert page.evaluate('QB.getState().activeSession.submitted.UWORLD_18021') is True
     page.get_by_text('Enlarge option diagrams', exact=True).click()

@@ -24,6 +24,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
         page.wait_for_function('''() => [...document.querySelectorAll('img[data-uworld-essential="true"]')].every(i=>i.complete&&i.naturalWidth>0)''')
         q = page.evaluate('__uworldTest.current()')
         page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+        page.get_by_role('button', name='Submit answer', exact=True).click()
         page.get_by_role('button', name='Next', exact=True).click()
     before = page.evaluate('QB.getState().activeSession')
     page.evaluate('QB.openSessionReview()')
@@ -39,6 +40,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
     open_question('UWORLD_18804')
     assert page.locator('.nk-uworld-option-percent,.nk-uworld-objective,.nk-uworld-explanation').count() == 0
     page.locator('.option-list button').nth(2).click()
+    page.get_by_role('button', name='Submit answer', exact=True).click()
     expect(page.locator('.option-list .correct .nk-uworld-option-percent')).to_have_text('47%')
     assert 'cataract' in page.locator('.nk-uworld-objective').inner_text().lower()
     expect(page.locator('.nk-uworld-reading table')).to_have_count(1)
@@ -64,6 +66,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
     assert 'Left / Right' in page.locator('.nk-uworld-stem').inner_text()
     page.screenshot(path=str(output / f'ophthalmology-visual-fields-{width}.png'))
     page.locator('.option-list button').nth(3).click()
+    page.get_by_role('button', name='Submit answer', exact=True).click()
     expect(page.locator('.option-list .correct .nk-uworld-option-percent')).to_have_text('57%')
     page.get_by_text('Enlarge option diagrams', exact=True).click()
     page.get_by_role('button', name='Enlarge option E', exact=True).click()
@@ -127,6 +130,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
         page.wait_for_function('''() => [...document.querySelectorAll('img[data-uworld-essential="true"]')].every(i=>i.complete&&i.naturalWidth>0)''')
         q = page.evaluate('__uworldTest.current()')
         page.locator('.option-list button').nth(q['correctOption'] - 1).click()
+        page.get_by_role('button', name='Submit answer', exact=True).click()
         page.wait_for_function('''() => [...document.querySelectorAll('.nk-uworld-stem img,.nk-uworld-reading img')].every(i=>i.complete&&i.naturalWidth>0)''')
         assert '[object Object]' not in ' '.join(page.locator('.nk-uworld-stem,.nk-uworld-reading').all_inner_texts())
         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), qid
