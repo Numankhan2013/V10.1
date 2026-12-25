@@ -9,14 +9,14 @@ sheets are in `g1-before-after/`.
 | ID | Collection | Source | Result |
 |---|---|---|---|
 | `UWORLD_12299` | Immunology | p365 bbox `[213, 208, 547, 484]` | Graph now includes the flat radioactivity line. Explanation opening recovered from p368 OCR: “A radioimmunoassay is a laboratory technique…”. Key A, percentages, and the 3 explanation exhibits are unchanged. |
-| `UWORLD_1510` | Cardiovascular | p6 `[236, 162, 530, 358]` | Pressure-volume loop restored to `question_blocks`. |
+| `UWORLD_1510` | Cardiovascular | p6 `[236, 158, 530, 382]` | Pressure-volume loop restored to `question_blocks`. `y1` includes the `Volume` label. |
 | `UWORLD_1511` | Cardiovascular | p622 `[236, 158, 540, 358]` | Pressure-volume loop restored to `question_blocks`. |
 | `UWORLD_15542` | Cardiovascular | p2493 `[101, 166, 659, 633]` | Gross specimen restored to `question_blocks`. |
 | `UWORLD_8569` | Dermatology | p334 `[117, 132, 723, 669]` | Knee photograph restored to `question_blocks`. |
-| `UWORLD_1633` | ENT | p236 `[117, 259, 715, 630]` | Audiogram restored to `question_blocks`. |
-| `UWORLD_6643` | Microbiology | p246 `[48, 168, 468, 558]` | Sputum microscopy restored. Status unblocked to verified. |
+| `UWORLD_1633` | ENT | p237 `[430, 108, 820, 555]` | Full audiogram from the Exhibit Display popup, including `Frequency (Hz)`, `(HL)`, and 110 dB. |
+| `UWORLD_6643` | Microbiology | p246 `[112, 172, 640, 556]` | Full sputum slide, tight to the pink borders. Status unblocked to verified. |
 | `UWORLD_15362` | Microbiology | p1149 `[101, 121, 651, 649]` | Histology restored to `question_blocks`. |
-| `UWORLD_6547` | Microbiology | p1288 `[195, 168, 530, 258]` | Symptom graph restored. Dropped p1289 option-box leak and p1296 Q1622 leak. Status unblocked to verified. |
+| `UWORLD_6547` | Microbiology | p1288 `[190, 112, 535, 255]` | Full symptom graph, including `Symptom severity`, all 3 peaks, and `Time (years)`. Dropped p1289 option-box leak and p1296 Q1622 leak. Status unblocked to verified. |
 | `UWORLD_11805` | Rheumatology | p619 `[181, 189, 699, 701]` | Hand photograph restored to `question_blocks`. |
 
 Microbiology counts after this repair: **300 verified, 0 blocked**.

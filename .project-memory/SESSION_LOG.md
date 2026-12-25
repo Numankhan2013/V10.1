@@ -3109,6 +3109,7 @@ Moved from STATE.md at the pause:
 - Branch `cursor/uworld-g1-stem-figures-2629` from `fix/uworld-qbank-concrete` (`4af28d7e`). Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
 - Restored missing stem figures for `UWORLD_12299`, `1510`, `1511`, `15542`, `8569`, `1633`, `6643`, `15362`, `6547`, and `11805` from LFS source PDFs. Recovered the `UWORLD_12299` explanation opening from p368 OCR. Restored flattened stem tables for `UWORLD_18747` and `UWORLD_18419`. `UWORLD_18630` is text-only; `UWORLD_2105` stays blocked because the auscultation audio is absent from the PDF. Biostatistics `19806`/`1174`/`19848` already had structured stem tables.
 - Microbiology unblocked `6643` and `6547`: manifest now 300 verified / 0 blocked. Before/after sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g1-before-after/`.
+- Reviewer bbox follow-up: `UWORLD_6547` p1288 `[190, 112, 535, 255]`; `UWORLD_1510` p6 `[236, 158, 530, 382]`; `UWORLD_1633` switched to p237 popup `[430, 108, 820, 555]`; `UWORLD_6643` p246 `[112, 172, 640, 556]`. Sheets refreshed.
 - Next: G2 clipped explanation openings.
 
 
