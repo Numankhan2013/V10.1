@@ -139,7 +139,7 @@ Any change touching Home, Practice, session persistence, sync, question navigati
 - (2026-12-23) `app.css:3457` Geist figure-span rule (`font-size:0; width:32px`) overrides `.nk-uw-fig-count` (`app.css:8205`), hiding `1/13` inside a blank grey pill on `feature/uworld-workspace-ui`; 142 UWorld Qs still have 6+ explanation figures (needs LFS PDF page audit). Optional WebKit install hung 3× in CI until `timeout-minutes: 5` (`27e1795e`, not yet on `perf/ci-speedup`).
 ## Current priorities / Next step
 1. Finish Lane A (`fix/sync-outbox-main-hardened`): run local + Playwright checks, push, pass Engineering Gate + full Build CI, verify preview, open/merge clean PR → `main`.
-2. Next in Lane B (`feature/uworld-workspace-ui`): fix `.nk-uw-fig-count` (1-line CSS specificity), then inspect the next batch of functional UWorld QBank bugs (plus optional LFS PDF audit for 6+ figure Qs).
+2. UWorld debug report awaiting go-ahead: `docs/audits/uworld-qbank-debug-2026-12-25/README.md`. `UWORLD_12299` stem crop drops the flat result line; explanation opening is clipped. No repair until parent/owner approval. Lane B `.nk-uw-fig-count` and 6+ figure audit remain open.
 3. Lane C (`perf/ci-speedup`): cherry-pick `27e1795e` (`timeout-minutes: 5`) if keeping `perf/ci-speedup` separate from `main`.
 4. Earlier baselines/backlogs remain intact (23 Marrow source gates, 2 archival image gaps, 422 PrepLadder visual audit entries, Biostatistics review).
 ## Memory pointers
