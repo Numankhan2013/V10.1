@@ -879,8 +879,10 @@
           "E": 15
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P0 wave-2 hold: stem refers to a lymph node biopsy exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "933362a3cd0084d70be9429b94ca79f1c99c60758f1b8d08d4d8415cf7b6fd55"
     },
     {
@@ -954,7 +956,7 @@
           "text": "(Choice E) As a structural analog of para-aminobenzoic acid (PABA), sulfamethoxazole competes with PABA to inhibit dihydropteroate synthetase, one of the enzymes needed for dihydrofolic acid synthesis. This is an intermediate step in the formation of THF."
         }
       ],
-      "educational_objective": "Trimethoprim, methotrexate, and pyrimethamine inhibit dihydrofolate reductase. Trimethoprim restricts bacterial growth through this process, and works particularly well in conjunction with sulfonamide, which inhibits an earlier step in the bacterial folic acid pathway. Infectious Diseases Folate antimetabolites",
+      "educational_objective": "Trimethoprim, methotrexate, and pyrimethamine inhibit dihydrofolate reductase. Trimethoprim restricts bacterial growth through this process, and works particularly well in conjunction with sulfonamide, which inhibits an earlier step in the bacterial folic acid pathway.",
       "statistics": {
         "answered_correctly_percent": null,
         "selection_percent": {
@@ -967,7 +969,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "9c2354cf39138ab96fe37cd6e8252b9ea8443fdcbfa3a123e655c5be1015a452"
+      "source_record_sha256": "cbfee3aa39ca35fe6aa66aff983805cdda213ad8a43f6357935787b4046e00e4"
     },
     {
       "id": "UWORLD_722",
@@ -1846,7 +1848,7 @@
           "text": "This patient with recurrent boils and skin abscesses is likely colonized with Staphylococcus aureus, a grampositive cocci that grows in clusters. Methicillin-resistant strains are able to grow in the presence of oxacillin due to Methicillin-resistant strains are able to grow in the presence of oxacillin due to the acquisition of a mobile genetic element that contains the mecA gene, which encodes for penicillin-binding protein (PBP) 2a. PBPs catalyze peptidoglycan cross-linking during cell wall synthesis; they are the target of beta-lactam medications, which bind to and irreversibly destroy the enzyme. Unlike other PBPs, PBP 2a has a low affinity for beta-lactams and continues to cross-link peptidoglycan in the presence of oxacillin, methicillin, cephalosporins (eg, cefazolin), and other beta-lactam medications. Therefore, treatment of methicillin-resistant Saureus (MRSA) generally requires the use of a non-beta-lactam drug. Common medications for MRSA include trimethoprim-sulfamethoxazole (inhibits 2 steps in folate synthesis), clindamycin (inhibits bacterial protein synthesis by binding to the 50s ribosomal subunit), doxycycline (inhibits protein synthesis by binding to the 30s ribosomal subunit), or vancomycin (inhibits integration of peptidoglycan subunits) (Choices B, C, D, and E)."
         }
       ],
-      "educational_objective": "Methicillin-resistant Staphylococcus aureus (MRSA) is resistant to most beta-lactam medications (eg, oxacillin, methicillin, cephalosporins) due to the acquisition of a mobile genetic element that contains the mecA gene. This gene encodes for a specialized penicillin-binding protein that has low affinity for beta-lactam antibiotics. Treatment of MRSA therefore requires a non-beta-lactam medication such as trimethoprim-sulfamethoxazole, clindamycin, doxycycline, or vancomycin. Infectious Diseases Antimicrobial resistance",
+      "educational_objective": "Methicillin-resistant Staphylococcus aureus (MRSA) is resistant to most beta-lactam medications (eg, oxacillin, methicillin, cephalosporins) due to the acquisition of a mobile genetic element that contains the mecA gene. This gene encodes for a specialized penicillin-binding protein that has low affinity for beta-lactam antibiotics. Treatment of MRSA therefore requires a non-beta-lactam medication such as trimethoprim-sulfamethoxazole, clindamycin, doxycycline, or vancomycin.",
       "statistics": {
         "answered_correctly_percent": null,
         "selection_percent": {
@@ -1859,7 +1861,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "cca8644c109c849620c849f55064f147c0f97ebd9c3df7c386073f3c0b4323d3"
+      "source_record_sha256": "85257c7c4f6db20c0377a2047137029f887dd07e5c8bc6a4d6e66823c010572f"
     },
     {
       "id": "UWORLD_8538",
@@ -1921,7 +1923,7 @@
           "text": "(Choice E) Infections caused by Schistosoma (schistosomiasis), Clonorchis sinensis (clonorchiasis), and Paragonimus westermani (paragonimiasis) are treated with praziquantel."
         }
       ],
-      "educational_objective": "Enterobius vermicularis infection (enterobiasis) occurs most frequently in children and presents with perianal pruritus. Diagnosis is made by identifying eggs in the perianal region (cellulose tape test). Treatment options include albendazole, mebendazole, and pyrantel pamoate. Infectious Diseases Intestinal helminth parasites",
+      "educational_objective": "Enterobius vermicularis infection (enterobiasis) occurs most frequently in children and presents with perianal pruritus. Diagnosis is made by identifying eggs in the perianal region (cellulose tape test). Treatment options include albendazole, mebendazole, and pyrantel pamoate.",
       "statistics": {
         "answered_correctly_percent": null,
         "selection_percent": {
@@ -1934,7 +1936,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4de398c41227a204f4ab879cdc8c50f861f87aa270466b449ea43af31ad7389a"
+      "source_record_sha256": "bc9ce148fb133d36b5281fa51cc4cfdea23d31eb1a1f1d93ce173f9f920eef69"
     },
     {
       "id": "UWORLD_8282",
@@ -2078,7 +2080,7 @@
           "text": "(Choice E) Vancomycin binds to D-alanyl-D-alanine residues, inhibiting polymerization and cross-linking of the glycopeptides forming the cell wall of gram-positive bacteria (not mycobacteria)."
         }
       ],
-      "educational_objective": "Isoniazid is an antimycobacterial agent that specifically inhibits the synthesis of mycolic acids, which are essential components of the mycobacterial peptidoglycan cell wall. Without mycolic acids, the mycobacteria lose their acid- fastness and become unable to synthesize new cell walls or multiply. Infectious Diseases Tuberculosis",
+      "educational_objective": "Isoniazid is an antimycobacterial agent that specifically inhibits the synthesis of mycolic acids, which are essential components of the mycobacterial peptidoglycan cell wall. Without mycolic acids, the mycobacteria lose their acid- fastness and become unable to synthesize new cell walls or multiply.",
       "statistics": {
         "answered_correctly_percent": null,
         "selection_percent": {
@@ -2091,7 +2093,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "bee99a967250bddb99dd70a6c643397d419e758492c71746b44aa1bb8d54bac3"
+      "source_record_sha256": "1e7c43ce49173f0a9545871bc03ed874e2bb24b803b20bb85e800b915f1454a2"
     },
     {
       "id": "UWORLD_726",

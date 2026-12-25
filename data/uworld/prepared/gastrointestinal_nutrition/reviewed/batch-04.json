@@ -91,7 +91,7 @@
         545,
         546
       ],
-      "question": "A 56-year-old man comes to the cardiology clinic because of fatigue, palpitations, and exertional dyspnea over the last several weeks. On physical examination, his heart rate is irregular and measures 122 beats per minute, while his blood pressure is 11 0/70 mmHg. The patient undergoes further work-up, including ECG, radiographic studies, and laboratory studies. His ECG shows atrial fibrillation and trans-esophageal echocardiography reveals a thrombus in a dilated left atrium. In the event of an interruption of blood flow secondary to arterial occlusion, which of the following organs would be least vulnerable to infarction?",
+      "question": "A 56-year-old man comes to the cardiology clinic because of fatigue, palpitations, and exertional dyspnea over the last several weeks. On physical examination, his heart rate is irregular and measures 122 beats per minute, while his blood pressure is 110/70 mmHg. The patient undergoes further work-up, including ECG, radiographic studies, and laboratory studies. His ECG shows atrial fibrillation and trans-esophageal echocardiography reveals a thrombus in a dilated left atrium. In the event of an interruption of blood flow secondary to arterial occlusion, which of the following organs would be least vulnerable to infarction?",
       "options": [
         {
           "letter": "A",
@@ -156,7 +156,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "99fd38b38757c706f32dd7266d20a81480687719046cd47ecc89cf85068bca43"
+      "source_record_sha256": "416ff323b0bbee1ee0b8dd34c0a566c7c892a1c5327913029d1236e428c9f54b"
     },
     {
       "id": "UWORLD_324",
@@ -907,7 +907,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The vomiting reflex can be activated by either humeral or neuronal stimuli. The area postrema in the fourth ventricle has a chemoreceptor trigger zone that can respond to many neurotransmitters, drugs, or toxins. The nucleus tractus solitarius (NTS) in the medulla receives information from the area postrema, gastrointestinal (GI) tract via the vagus nerve, vestibular system, and central nervous system (eg, meninges, hypothalamus). Neurons from the NTS project to other medullary nuclei and coordinate the vomiting process. The 5 major receptors involved in stimulating the vomiting reflex in the area postrema and adjacent vomiting center nuclei are M, muscarinic, 0 2 dopaminergic, H, histaminic, 5-HT₃ serotonergic, and neurokinin 1 (NK1 ) receptors. 5-HT3 receptor antagonists (eg, ondansetron, granisetron, dolasetron) are highly effective in preventing chemotherapy-induced vomiting. These agents act by 2 primary mechanisms: blocking v agus-mediated nausea and vomiting (from the GI tract stimuli) and blocking central serotonin receptors in the area postrema and the NTS. Other agents useful for chemotherapy-induced vomiting include NK1 receptor antagonists (eg, aprepitant), which inhibit substance P and help prevent both acute vomiting and delayed emesis; and dopamine receptor antagonists (eg, metoclopramide), which are associated with drowsiness and dystonic reactions."
+          "text": "The vomiting reflex can be activated by either humeral or neuronal stimuli. The area postrema in the fourth ventricle has a chemoreceptor trigger zone that can respond to many neurotransmitters, drugs, or toxins. The nucleus tractus solitarius (NTS) in the medulla receives information from the area postrema, gastrointestinal (GI) tract via the vagus nerve, vestibular system, and central nervous system (eg, meninges, hypothalamus). Neurons from the NTS project to other medullary nuclei and coordinate the vomiting process. The 5 major receptors involved in stimulating the vomiting reflex in the area postrema and adjacent vomiting center nuclei are M, muscarinic, 0 2 dopaminergic, H, histaminic, 5-HT₃ serotonergic, and neurokinin 1 (NK1) receptors. 5-HT3 receptor antagonists (eg, ondansetron, granisetron, dolasetron) are highly effective in preventing chemotherapy-induced vomiting. These agents act by 2 primary mechanisms: blocking v agus-mediated nausea and vomiting (from the GI tract stimuli) and blocking central serotonin receptors in the area postrema and the NTS. Other agents useful for chemotherapy-induced vomiting include NK1 receptor antagonists (eg, aprepitant), which inhibit substance P and help prevent both acute vomiting and delayed emesis; and dopamine receptor antagonists (eg, metoclopramide), which are associated with drowsiness and dystonic reactions."
         },
         {
           "type": "paragraph",
@@ -935,7 +935,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6bb9b8668f3c66429844b84b14a134ef3a107070a79e8a7ec6a5e28ccaf3c99f"
+      "source_record_sha256": "6af0c7d9c8968b540b11e8364810773da0f426bbd699342b595a99d1f6eb1353"
     },
     {
       "id": "UWORLD_87",
@@ -1027,8 +1027,10 @@
           "E": 2
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P0 wave-2 hold: stem refers to an abdominal CT exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "b321a42695990d2b407f220e064a3732d7f17639d6c6ff97c8f2d45bda7ff2f9"
     },
     {
@@ -1112,8 +1114,10 @@
           "E": 0
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P0 wave-2 hold: stem refers to pancreatic fluid tracings that are missing from question_blocks. Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "1173928940e34d8ba6f99f354edf35bb6fbb3d2ab558969fec35008ed08a9439"
     },
     {

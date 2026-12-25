@@ -438,8 +438,10 @@
           "E": 1
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P0 wave-2 hold: stem/question refers to rash appearance without a stem figure in question_blocks. Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "73199c9759866c5a8c20f955ce63397ab5e4637b73886faf96d6564064e08d39"
     },
     {
@@ -549,7 +551,7 @@
         333,
         334
       ],
-      "question": "A 21-year-old woman comes to the office due to recurrent episodes of self-limited, colicky abdominal pain. She also had an episode of facial swelling that resolved spontaneously. The patient has no other significant past medical history and takes no medications. Examination is unremarkable. Evaluation shows that her complement protein C1 , even when not attached to an antigen-antibody complex, is excessively cleaving C2 and C4. Which of the following is most likely increased in this patient?",
+      "question": "A 21-year-old woman comes to the office due to recurrent episodes of self-limited, colicky abdominal pain. She also had an episode of facial swelling that resolved spontaneously. The patient has no other significant past medical history and takes no medications. Examination is unremarkable. Evaluation shows that her complement protein C1, even when not attached to an antigen-antibody complex, is excessively cleaving C2 and C4. Which of the following is most likely increased in this patient?",
       "options": [
         {
           "letter": "A",
@@ -593,7 +595,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient with recurrent episodes of abdominal pain and an episode of facial swelling likely has angioedema due to C1 inhibitor (C1 INH) deficiency. C1 INH prevents C1 -mediated cleavage of C2 and C4, thereby limiting activation of the complement cascade. It also blocks kallikrein-induced conversion of kininogen to bradykinin, a potent vasodilator that also causes increased vascular permeability. Acquired or hereditary C1 INH deficiency ( due to the complete absence of C1 INH or the presence of a dysfunctional variant or an anti-C1 INH antibody) leads to elevated levels of bradykinin, and patients can develop bradykinin-associated angioedema. Symptoms include facial swelling (without urticaria), life-threatening laryngeal edema, and gastrointestinal manifestations (eg, nausea/vomiting, colicky pain, diarrhea). Management of acute attacks involves supportive care and the administration of C1 INH concentrate or a kallikrein inhibitor."
+          "text": "This patient with recurrent episodes of abdominal pain and an episode of facial swelling likely has angioedema due to C1 inhibitor (C1 INH) deficiency. C1 INH prevents C1 -mediated cleavage of C2 and C4, thereby limiting activation of the complement cascade. It also blocks kallikrein-induced conversion of kininogen to bradykinin, a potent vasodilator that also causes increased vascular permeability. Acquired or hereditary C1 INH deficiency (due to the complete absence of C1 INH or the presence of a dysfunctional variant or an anti-C1 INH antibody) leads to elevated levels of bradykinin, and patients can develop bradykinin-associated angioedema. Symptoms include facial swelling (without urticaria), life-threatening laryngeal edema, and gastrointestinal manifestations (eg, nausea/vomiting, colicky pain, diarrhea). Management of acute attacks involves supportive care and the administration of C1 INH concentrate or a kallikrein inhibitor."
         },
         {
           "type": "paragraph",
@@ -625,7 +627,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4c3fe46912510c54a5afab0b1c7c84ddd6985ee8868ef8fb74afc7e5ee0130f0"
+      "source_record_sha256": "d6268244755c8046a26efe63462ecf5d557af14db363fe9247ecea17cd49e761"
     },
     {
       "id": "UWORLD_2078",
@@ -683,7 +685,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Severe combined immunodeficiency (SCIO) is a group of X-linked and autosomal recessive genetic disorders marked by the impaired development and activity of both T-lymphocytes and B-lymphocytes. Loss of T-lymphocyte activity results in deficient cell-mediated immunity, leading to recurrent viral, fungal, and opportunistic ( eg, Pneumocystis jirovecit) infections. Because T-lymphocytes are required for B-cells to produce IgG and IgA (T-cell-induced immunoglobulin class switching), patients with SCIO also have a dramatic impairment in humoral immunity; this is typically marked by recurrent sinopulmonary bacterial infections (eg, pneumonia, otitis media) and chronic diarrhea due to the lack of IgG and IgA. Recurrent infections often cause failure to thrive. Laboratory find ings of SCIO include lymphopenia and hypogammaglobulinemia. Stem cell transplant is the only treatment."
+          "text": "Severe combined immunodeficiency (SCIO) is a group of X-linked and autosomal recessive genetic disorders marked by the impaired development and activity of both T-lymphocytes and B-lymphocytes. Loss of T-lymphocyte activity results in deficient cell-mediated immunity, leading to recurrent viral, fungal, and opportunistic (eg, Pneumocystis jirovecit) infections. Because T-lymphocytes are required for B-cells to produce IgG and IgA (T-cell-induced immunoglobulin class switching), patients with SCIO also have a dramatic impairment in humoral immunity; this is typically marked by recurrent sinopulmonary bacterial infections (eg, pneumonia, otitis media) and chronic diarrhea due to the lack of IgG and IgA. Recurrent infections often cause failure to thrive. Laboratory findings of SCIO include lymphopenia and hypogammaglobulinemia. Stem cell transplant is the only treatment."
         },
         {
           "type": "paragraph",
@@ -720,7 +722,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "64c662c26103898a9fe9f7ae314cc107c6f16478970e1a701576430653a4a16f"
+      "source_record_sha256": "ac5850936b57adb10f86d6d6d1051d34be17d409ab09cf13ab90b92737ae4bd5"
     },
     {
       "id": "UWORLD_21342",
@@ -949,7 +951,7 @@
         },
         {
           "letter": "D",
-          "text": "lmmunoglobulin M",
+          "text": "Immunoglobulin M",
           "selection_percent": 9
         },
         {
@@ -1016,7 +1018,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c689bbdbdeb04cc7bd5e106c221f463663668b729991a49e20c81e51611b5e9e"
+      "source_record_sha256": "987050361a374d36bed3e70f3e80f2a8532fe9ca405000a310c2b90a3e1c2c62"
     },
     {
       "id": "UWORLD_19629",
@@ -1374,7 +1376,7 @@
         },
         {
           "type": "paragraph",
-          "text": "infections due to an inability to mount a humoral immune response against organisms with a polysaccharide capsule (eg, Neisseria meningitidis, Haemophilus influenzae, Streptococcus pneumoniae). Patients also have Tcell deficiency, leading to infections with opportunistic pathogens ( eg, Pneumocystis jiroveci). Severe recurrent infections develop after transplacental maternal IgG and maternal mucosal IgA are degraded around 6 months of age. Treatment is with HLA-matched bone marrow transplantation."
+          "text": "infections due to an inability to mount a humoral immune response against organisms with a polysaccharide capsule (eg, Neisseria meningitidis, Haemophilus influenzae, Streptococcus pneumoniae). Patients also have Tcell deficiency, leading to infections with opportunistic pathogens (eg, Pneumocystis jiroveci). Severe recurrent infections develop after transplacental maternal IgG and maternal mucosal IgA are degraded around 6 months of age. Treatment is with HLA-matched bone marrow transplantation."
         },
         {
           "type": "paragraph",
@@ -1411,7 +1413,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f02c7b479f5e03c9aa585d86f063f18bf1dd415831a8df0f52fc6034c6761594"
+      "source_record_sha256": "c3440b5068808fe016ce049d2e03b15baa937b3e150997792852d1a6d0440c88"
     },
     {
       "id": "UWORLD_746",
@@ -2135,7 +2137,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice C) Impaired neutrophil chemotaxis is seen in leukocyte adhesion defects, which prevent neutrophil extravasation and migration to areas of infection. Although recurrent bacterial infection is common, patients often have a variety of other find ings (eg, absence of pus, delayed umbilical cord separation, impaired wound healing)."
+          "text": "(Choice C) Impaired neutrophil chemotaxis is seen in leukocyte adhesion defects, which prevent neutrophil extravasation and migration to areas of infection. Although recurrent bacterial infection is common, patients often have a variety of other findings (eg, absence of pus, delayed umbilical cord separation, impaired wound healing)."
         },
         {
           "type": "paragraph",
@@ -2155,7 +2157,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f55f063e6ef2638ef1fe64d1da074505b803289173f05d78232204ceb5374cfe"
+      "source_record_sha256": "1209a654759597f4c56f4111862f815004d0b82db67c08f19813985b2a06fb04"
     },
     {
       "id": "UWORLD_18613",
