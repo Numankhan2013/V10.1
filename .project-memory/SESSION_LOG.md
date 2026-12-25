@@ -3104,5 +3104,13 @@ Moved from STATE.md at the pause:
   - **5 follow-up fixes applied in polish commit on PR `#184` (`53fab088`):** `.nk-uwt-page [hidden] { display: none !important; }` (fixes `Duration` row showing in Tutor mode because `display: flex` overrode `[hidden]`), `#app .nk-uwt-search input[type="search"]` border reset (eliminates double border from `app.css:3143`), `position: sticky` directly on `.nk-uwt-rail` (fixes scrolling off-screen), singular verb `"1 gets 1"` in `uworld_test_builder.js`, `refined_analysis.js` `backLabel` mapping `uworld` → `'My UWorld'`, and exact `Nm Ns total` in `examPage` subtitle when not a whole minute. (Known pre-existing UI item left out of scope: floating `CONTINUE LEARNING` card on `#topics` overlaps Block 4 at `1024×768`.)
   - **CI flake fix (`verify_scheduled_mock_ipad_browser.py`):** Build `51527618279` (A1 & A2) failed solely at `verify_scheduled_mock_ipad_browser.py:167` (`AssertionError: ('.nk-sched-makeup', None, 1180)`) — every other browser verifier passed. Root cause: `nav('tests'); nav('dashboard')` queued async `hashchange` renders so `expect(loc).to_be_visible()` matched the pre-navigation DOM while the queued `hashchange` detached `.nk-sched-makeup` right before `loc.bounding_box()`. Fixed with a `go()` helper awaiting `hashchange` completion plus a single retry in `visible_card()` (no app behavior change).
 
+## 2026-12-25 — UWorld G1 stem-figure repair
+
+- Branch `cursor/uworld-g1-stem-figures-2629` from `fix/uworld-qbank-concrete` (`4af28d7e`). Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Restored missing stem figures for `UWORLD_12299`, `1510`, `1511`, `15542`, `8569`, `1633`, `6643`, `15362`, `6547`, and `11805` from LFS source PDFs. Recovered the `UWORLD_12299` explanation opening from p368 OCR. Restored flattened stem tables for `UWORLD_18747` and `UWORLD_18419`. `UWORLD_18630` is text-only; `UWORLD_2105` stays blocked because the auscultation audio is absent from the PDF. Biostatistics `19806`/`1174`/`19848` already had structured stem tables.
+- Microbiology unblocked `6643` and `6547`: manifest now 300 verified / 0 blocked. Before/after sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g1-before-after/`.
+- Reviewer bbox follow-up: `UWORLD_6547` p1288 `[190, 112, 535, 255]`; `UWORLD_1510` p6 `[236, 158, 530, 382]`; `UWORLD_1633` switched to p237 popup `[430, 108, 820, 555]`; `UWORLD_6643` p246 `[112, 172, 640, 556]`. Sheets refreshed.
+- Next: G2 clipped explanation openings.
+
 
 

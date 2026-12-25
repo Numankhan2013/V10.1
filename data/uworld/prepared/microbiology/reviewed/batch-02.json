@@ -2358,7 +2358,19 @@
     }
    ],
    "correct_label": "B",
-   "question_blocks": [],
+   "question_blocks": [
+    {
+     "type": "figure",
+     "page": 246,
+     "bbox": [
+      112,
+      172,
+      640,
+      556
+     ],
+     "role": "question"
+    }
+   ],
    "explanation": [
     {
      "type": "paragraph",
@@ -2400,10 +2412,8 @@
      "E": 5
     }
    },
-   "status": "blocked",
-   "issues": [
-    "review: Recovered the missing 'Streptococcus pneumoniae' opening of the explanation and fixed OCR errors (Spneumoniae, lgA, dup 'Submit' stem text); stem's sputum microscopy figure (page 246) is not captured in question_blocks, so status stays blocked; 79% answered correctly; green tick on B."
-   ],
+   "status": "verified",
+   "issues": [],
    "source_record_sha256": "e4680742f9e22c2492b4c36e4da5320cb9467f3aab6065533135c914ee0b37fe"
   },
   {

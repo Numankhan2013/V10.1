@@ -1307,7 +1307,7 @@
         82,
         83
       ],
-      "question": "A group of premenopausal women participate in a clinical trial for a medication used to treat endometriosis. Prior to initiation of the medication, all the women had normal premenopausal levels of gonadotropin-releasing hormone (GnRH), FSH, and estrogen. The medication is administered as an intramuscular depot that results in unchanging steady-state serum drug levels. The participants' hormone levels are recorded over the next two months, with the results shown below: Day 3 Day 60 GnRH Normal Low FSH High Low Estrogen High Low The observed hormone levels are most consistent with administration of which of the following medications?",
+      "question": "A group of premenopausal women participate in a clinical trial for a medication used to treat endometriosis. Prior to initiation of the medication, all the women had normal premenopausal levels of gonadotropin-releasing hormone (GnRH), FSH, and estrogen. The medication is administered as an intramuscular depot that results in unchanging steady-state serum drug levels. The participants' hormone levels are recorded over the next two months, with the results shown below:",
       "options": [
         {
           "letter": "A",
@@ -1341,7 +1341,37 @@
         }
       ],
       "correct_label": "F",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Day 3",
+            "Day 60"
+          ],
+          "rows": [
+            [
+              "GnRH",
+              "Normal",
+              "Low"
+            ],
+            [
+              "FSH",
+              "High",
+              "Low"
+            ],
+            [
+              "Estrogen",
+              "High",
+              "Low"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The observed hormone levels are most consistent with administration of which of the following medications?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
