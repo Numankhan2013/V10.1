@@ -127,6 +127,13 @@ def block_menu(page, sheet, index: int, item: str) -> None:
         if not target.is_visible():
             sheet.locator(f'.nk-nb[data-i="{index}"] .nk-nb-dots').click()
         try:
+            page.wait_for_function(
+                "() => { const m = document.querySelector('.nk-nb-menu:not(.is-ghost)');"
+                " if (!m) return false;"
+                " if (m.classList.contains('nkg-goo') && m.dataset.open !== 'true') return false;"
+                " return (m.getAnimations ? m.getAnimations({subtree: true}) : []).every(a => a.playState !== 'running'); }",
+                timeout=3000,
+            )
             live_menu(page).get_by_role("menuitem", name=item, exact=True).click(timeout=4000)
             return
         except Exception as error:
