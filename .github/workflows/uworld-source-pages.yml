@@ -1,0 +1,84 @@
+name: Render UWorld source pages
+# One pass over the UWorld source PDFs, so questions can be compared with the
+# printed page without PyMuPDF or LFS downloads outside CI. Runs only when this
+# file changes on its branch.
+on:
+  push:
+    branches: ['claude/affectionate-noether-4p223d']
+    paths: ['.github/workflows/uworld-source-pages.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      pdfs: ${{ steps.list.outputs.pdfs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          sparse-checkout: data/uworld/Source_pdfs
+      - id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          from pathlib import Path
+          rows = []
+          for p in sorted(Path('data/uworld/Source_pdfs').rglob('*.pdf')):
+              oid = re.search(r'oid sha256:([0-9a-f]{64})', p.read_text(errors='replace')[:400])
+              if oid:
+                  rows.append({'path': str(p), 'sha': oid.group(1), 'name': re.sub(r'\W+', '-', p.parent.name).strip('-').lower()})
+          assert len({r['name'] for r in rows}) == len(rows)
+          print('pdfs=' + json.dumps(rows))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        pdf: ${{ fromJSON(needs.plan.outputs.pdfs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          sparse-checkout: data/uworld/Source_pdfs
+      - run: python3 -m pip install --disable-pip-version-check PyMuPDF Pillow
+      - env:
+          PDF: ${{ matrix.pdf.path }}
+          SHA: ${{ matrix.pdf.sha }}
+        run: |
+          git lfs pull --include="$PDF" --exclude=""
+          cat > render.py <<'PY'
+          import hashlib, io, json, os
+          from multiprocessing import Pool
+          import fitz
+          from PIL import Image
+          PDF, SHA = os.environ['PDF'], os.environ['SHA']
+          def render(i):
+              page = fitz.open(PDF)[i]
+              scale = min(2.0, 1500 / page.rect.width)
+              pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+              im = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+              im.save(f'pages/{i+1:04d}.jpg', quality=78, optimize=True)
+              return {'page': i + 1, 'width': page.rect.width, 'height': page.rect.height, 'scale': scale, 'text': page.get_text()}
+          if __name__ == '__main__':
+              h = hashlib.sha256()
+              with open(PDF, 'rb') as f:
+                  for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+              assert h.hexdigest() == SHA, 'source PDF does not match its pointer'
+              os.makedirs('pages', exist_ok=True)
+              with Pool(4) as p: rows = p.map(render, range(len(fitz.open(PDF))), 8)
+              json.dump({'pdf': PDF, 'sha256': SHA, 'pages': rows}, open('pages/index.json', 'w'))
+              print('RENDERED', len(rows))
+          PY
+          python3 render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uworld-pages-${{ matrix.pdf.name }}
+          path: pages/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
