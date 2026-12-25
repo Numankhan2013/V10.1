@@ -134,7 +134,7 @@ def test_upscale_gate_and_rerender_dry_run():
 
 def test_excluded_ui_figures_pins():
     ledger = json.loads((ROOT / 'data/uworld/excluded_ui_figures.json').read_text(encoding='utf-8'))
-    assert ledger['count'] == len(ledger['excluded']) == 149
+    assert ledger['count'] == len(ledger['excluded']) == 307
     by_name = {}
     for fp in (ROOT / 'data/uworld/prepared').glob('*/figures/*.webp'):
         by_name[fp.name] = fp
@@ -144,6 +144,35 @@ def test_excluded_ui_figures_pins():
         assert fp and fp.exists(), f'Missing excluded asset: {fname}'
         digest = hashlib.sha256(fp.read_bytes()).hexdigest()
         assert digest == entry['sha256'], f'SHA mismatch for {fname}'
+
+
+def test_offline_cache_and_packaging_guards():
+    sw = (ROOT / 'app/src/main/assets/sw.js').read_text(encoding='utf-8')
+    assert "const IMAGE_CACHE='nk-qbank-images';" in sw
+    assert 'isOnDemandImage(url)' in sw and "key!==IMAGE_CACHE" in sw
+    assert "[SHELL_CACHE,RUNTIME_CACHE,MEDIA_CACHE,IMAGE_CACHE]" in sw
+    web_dist = (ROOT / 'tools/build_web_dist.py').read_text(encoding='utf-8')
+    assert "glob('collection-*.js')" in web_dist
+    fig_builder = (ROOT / 'tools/build_uworld_reviewed_figures.py').read_text(encoding='utf-8')
+    assert "for pattern in ('*.png', '*.webp'):" in fig_builder
+    verifier = (ROOT / 'tools/verify_uworld_media_package.py').read_text(encoding='utf-8')
+    assert '_excluded_assets()' in verifier and 'packaged_uworld' in verifier
+    auto_col = (ROOT / 'tools/uworld_auto_collection.py').read_text(encoding='utf-8')
+    assert "st_mtime_ns" in auto_col and "_drop_excluded(opt.get('figure'))" in auto_col
+
+
+def test_uworld_session_and_abandon_contracts():
+    cpr = (ROOT / 'app/src/main/modules/continue_practice_resume.js').read_text(encoding='utf-8')
+    assert 'pending.options||null' in cpr and "s.practiceContext?.topicId==='uworld-custom'" in cpr
+    assert 'uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))' in cpr
+    abandon = (ROOT / 'app/src/main/modules/session_abandon.js').read_text(encoding='utf-8')
+    assert "s.originRoute==='uworld'?'uworld':'tests'" in abandon
+    assert "'uworld']" in abandon
+    search = (ROOT / 'app/src/main/modules/search_scopes.js').read_text(encoding='utf-8')
+    assert 'educational_objective' in search
+    html = (ROOT / 'app/src/main/assets/index.html').read_text(encoding='utf-8')
+    assert 'if(NK_UWORLD_BIOCHEMISTRY_BANK){' in html
+    assert 'nkUworldEligible' in html
 
 
 def test_uworld_renderer_transforms():
@@ -157,6 +186,8 @@ const navIcon = () => '<svg></svg>';
 let nkStudySupport = q => 'INC:' + q.id, nkQuestionStemMarkup = q => q.question;
 let nkValidQuestionOption = () => true, render = () => {}, startSession = () => true, practiceOne = () => true;
 let nkCbtEligible = () => true, nkQuestionsForModuleDraft = () => [], nkRevisionDeskData = () => ({});
+nkRevisionDeskData.peek = () => ({wrong: [{id:'ok',bank:'Marrow'},{id:'bad',bank:'UWorld'}]});
+let nkQuestionPresentationFor = q => ({valid: q.id !== 'bad'});
 let chapterStats = () => ({}), activeBank = 'UWorld', chapterQuestions = () => [];
 let dashboard = () => '', nkStudyLibraryPage = () => '', bankPage = () => '', topics = () => '';
 let nkTopicSection = () => 'Inc', chapterPage = () => '', nkModuleSelectedRecords = () => [];
@@ -165,11 +196,12 @@ const nkFormatQuestionTime = String, NK_UWORLD_COLLECTIONS = [], NK_UWORLD_BIOCH
 const qAttempts = () => [], fmtNum = String, shell = x => x, state = {activeSession: null}, location = {hostname: 'localhost'};
 const document = {addEventListener: () => {}, querySelectorAll: () => [], querySelector: () => null};
 ''' + mod + r'''
-const q = {id: 'UWORLD_999', bank: 'UWorld', options: [{letter:'A',text:'x'}]};
+const q = {id: 'UWORLD_999', bank: 'UWorld', options: [{letter:'A',text:'x'}], uworldDocument: {question_blocks: [{type:'figure',asset:'stem.webp',role:'question'},{type:'figure',asset:'extra.webp',role:'explanation'}]}};
 const html = nkUworldNodes([
   {type: 'figure', asset: 'a.webp', role: 'explanation'},
   {type: 'figure', asset: 'b.webp', role: 'explanation'},
-  {type: 'paragraph', text: 'QUWorld Main mechanism: • Alpha: First effect • Beta: Second effect. (Choice B) Other option text.'},
+  {type: 'paragraph', text: 'QUWorld Main mechanism: • Alpha: First effect • Beta: Second effect.\n\nTrailing summary paragraph.(Choice J) Option J text.'},
+  {type: 'paragraph', text: '(Choice E).'},
   {type: 'paragraph', text: '(Choice C).'},
   {type: 'paragraph', text: 'Dangling body text explaining choice C.'},
 ], q, {proseFirst: true});
@@ -177,8 +209,17 @@ assert(html.indexOf('Main mechanism:') < html.indexOf('nk-uworld-exhibits'), 'Pr
 assert(html.indexOf('nk-uworld-exhibits') < html.indexOf('nk-uworld-choices'), 'Exhibits must precede choice discussions');
 assert(!html.includes('QUWorld'), 'QUWorld OCR watermark must be stripped');
 assert(html.includes('<ul class="nk-uworld-list"><li><strong>Alpha:</strong> First effect</li>'), 'Inline bullets must render semantic ul');
-assert(html.includes('<h4>Choice B</h4>'), 'Mid-paragraph (Choice B) must split cleanly');
+assert(html.includes('</ul><p>Trailing summary paragraph.</p>'), 'Trailing paragraph after blank line must stay outside ul');
+assert(html.includes('<h4>Choice J</h4>'), 'Glued .(Choice J) must split and use singular Choice J');
+assert(!html.includes('<h4>Choice E</h4>'), 'Orphan label-only (Choice E). followed by another choice must be skipped');
 assert(html.includes('<h4>Choice C</h4><p>Dangling body text explaining choice C.</p>'), 'Dangling (Choice C). must merge with body');
+assert(nkUworldCleanProse('Glycolysis <0uworld This patient') === 'Glycolysis This patient', 'Inline <0uworld watermark stripped');
+assert(nkUworldCleanProse('TXA2. <euworld Peptic ulcers') === 'TXA2. Peptic ulcers', 'Inline <euworld watermark stripped');
+assert(nkUworldCleanProse('GMP OUWorld Gout') === 'GMP Gout', 'Inline OUWorld watermark stripped');
+assert(nkUworldCleanProse('USMLEWorld, LLC This patient') === 'This patient', 'USMLEWorld, LLC watermark stripped');
+assert.deepStrictEqual(nkUworldRequiredAssets(q), ['stem.webp'], 'Required assets must only include role=question stem figures');
+assert.strictEqual(typeof nkRevisionDeskData.peek, 'function', 'nkRevisionDeskData.peek must survive wrapping');
+assert.deepStrictEqual(nkRevisionDeskData.peek().wrong.map(x => x.id), ['ok'], 'peek must filter ineligible UWorld questions');
 console.log('UWORLD_RENDERER_REPAIRS_OK');
 '''
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as tf:
@@ -198,6 +239,8 @@ def main():
     test_extract_source_guards_and_ordering()
     test_upscale_gate_and_rerender_dry_run()
     test_excluded_ui_figures_pins()
+    test_offline_cache_and_packaging_guards()
+    test_uworld_session_and_abandon_contracts()
     test_uworld_renderer_transforms()
     print('UWORLD_AUTO_REPAIRS_V1_OK')
 

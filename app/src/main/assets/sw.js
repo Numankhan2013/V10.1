@@ -5,6 +5,9 @@ const RUNTIME_CACHE=`nk-qbank-runtime-${BUILD_VERSION}`;
 // Content-hashed figures live in one unversioned cache that survives deploys.
 // It fills as figures are viewed; NK_MEDIA_SYNC downloads all ~600 MB on request.
 const MEDIA_CACHE='nk-qbank-media';
+// On-demand WebP exhibits live in their own persistent cache so viewing UWorld
+// figures never evicts scripts from RUNTIME_CACHE and NK_MEDIA_SYNC never prunes them.
+const IMAGE_CACHE='nk-qbank-images';
 const SHELL=['./app.css','./redesign/nk-pdf-loader.js','./redesign/nk-viewer.js','./pdf_glyph_repairs.json','./redesign/nk-feel.js','./redesign/vendor/motion-12.23.12.min.js','./redesign/nk-icons.js','./redesign/nk-redesign.js','./redesign/fonts/Geist-Variable.woff2','./redesign/fonts/GeistMono-Variable.woff2','./vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js','./vendor/ts-fsrs/LICENSE','./','./index.html','./manifest.webmanifest','./qbank-config.js','./nk-store.js','./qbank-icon-192.png','./qbank-icon-512.png','./nk-icon-maskable-192.png','./nk-icon-maskable-512.png','./apple-touch-icon.png','./nk-icon.svg','./favicon-32.png','./subjects_qbank_data.js','./qbank_data.js','./source_visual_metadata.js','./source_visual_renderer.js','./biochemistry_source_solution_map.js','./subject_source_solution_maps.js','./physiology_image_pages.js','./web_pdf_renderer.mjs','./vendor/pdfjs/pdf.min.mjs','./vendor/pdfjs/pdf.worker.min.mjs'];
 const MEDIA=[];
 // Never store a response that is not this app's own file. 'basic' means the
@@ -33,7 +36,7 @@ function pageBuildVersion(html){
   return null;
 }
 async function matchCurrent(request,includeMedia=false){
-  const names=includeMedia?[SHELL_CACHE,RUNTIME_CACHE,MEDIA_CACHE]:[SHELL_CACHE,RUNTIME_CACHE];
+  const names=includeMedia?[SHELL_CACHE,RUNTIME_CACHE,MEDIA_CACHE,IMAGE_CACHE]:[SHELL_CACHE,RUNTIME_CACHE];
   for(const name of names){const cache=await caches.open(name);const hit=await cache.match(request);if(hit)return hit;}
   return undefined;
 }
@@ -56,8 +59,9 @@ function trimRuntime(){
   if(trimming)return;
   trimming=caches.open(RUNTIME_CACHE).then(async cache=>{const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-RUNTIME_LIMIT)))await cache.delete(key);}).finally(()=>{trimming=null;});
 }
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('nk-qbank-')&&key!==MEDIA_CACHE&&key!==SHELL_CACHE&&key!==RUNTIME_CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('nk-qbank-')&&key!==MEDIA_CACHE&&key!==IMAGE_CACHE&&key!==SHELL_CACHE&&key!==RUNTIME_CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 function isCloud(url){return /(?:^|\.)(?:googleapis\.com|firebaseio\.com)$/.test(url.hostname);}
+function isOnDemandImage(url){return /\.webp$/i.test(url.pathname);}
 let mediaPaths=null;
 function mediaUrl(path){return new URL(path,self.registration.scope).href;}
 function isMedia(url){if(!mediaPaths)mediaPaths=new Set(MEDIA.map(mediaUrl));return mediaPaths.has(url.href.split('#')[0]);}
@@ -119,7 +123,7 @@ self.addEventListener('fetch',event=>{
   }
   if(url.origin!==self.location.origin)return;
   if(event.request.headers.has('range')){event.respondWith(rangeResponse(event.request));return;}
-  event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url);caches.open(media?MEDIA_CACHE:RUNTIME_CACHE).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media)trimRuntime();});}return response;})));
+  event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url),image=!media&&isOnDemandImage(url),target=media?MEDIA_CACHE:image?IMAGE_CACHE:RUNTIME_CACHE;caches.open(target).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media&&!image)trimRuntime();});}return response;})));
 });
 self.addEventListener('message',event=>{
   if(event.data==='SKIP_WAITING')self.skipWaiting();

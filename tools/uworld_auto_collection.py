@@ -66,22 +66,28 @@ class AutoCollection(ImportedCollection):
             raise ValueError('Finish source review before shipping: ' + self.slug)
         excluded = _excluded_ui_figures()
         if excluded:
+            def _drop_excluded(node):
+                asset = node.get('asset') if isinstance(node, dict) and node.get('type') == 'figure' else None
+                if not asset or asset not in excluded:
+                    return False
+                expected_sha = excluded[asset]
+                crop = self.FIGURES / asset.rsplit('/', 1)[-1]
+                if not crop.exists() or hashlib.sha256(crop.read_bytes()).hexdigest() != expected_sha:
+                    raise ValueError('Excluded UI figure hash mismatch: ' + asset)
+                return True
+
             for doc in docs.values():
                 for role in ('question_blocks', 'explanation'):
                     nodes = doc.get(role) or []
                     if not nodes:
                         continue
-                    kept = []
-                    for node in nodes:
-                        asset = node.get('asset') if node.get('type') == 'figure' else None
-                        if asset and asset in excluded:
-                            expected_sha = excluded[asset]
-                            crop = self.FIGURES / asset.rsplit('/', 1)[-1]
-                            if not crop.exists() or hashlib.sha256(crop.read_bytes()).hexdigest() != expected_sha:
-                                raise ValueError('Excluded UI figure hash mismatch: ' + asset)
-                            continue
-                        kept.append(node)
-                    doc[role] = kept
+                    doc[role] = [node for node in nodes if not _drop_excluded(node)]
+                opts = doc.get('options') or []
+                if opts:
+                    doc['options'] = [
+                        {k: v for k, v in opt.items() if k != 'figure'} if _drop_excluded(opt.get('figure')) else opt
+                        for opt in opts
+                    ]
         return docs
 
 
@@ -90,11 +96,13 @@ _EXCLUDED_UI_CACHE = None
 
 def _excluded_ui_figures():
     global _EXCLUDED_UI_CACHE
-    if _EXCLUDED_UI_CACHE is None:
-        ledger = ROOT / 'data/uworld/excluded_ui_figures.json'
-        if ledger.exists():
+    ledger = ROOT / 'data/uworld/excluded_ui_figures.json'
+    stamp = (ledger.stat().st_mtime_ns, ledger.stat().st_size) if ledger.exists() else None
+    if _EXCLUDED_UI_CACHE is None or _EXCLUDED_UI_CACHE[0] != stamp:
+        if stamp is not None:
             data = json.loads(ledger.read_text(encoding='utf-8'))
-            _EXCLUDED_UI_CACHE = {entry['asset']: entry['sha256'] for entry in data.get('excluded', [])}
+            mapping = {entry['asset']: entry['sha256'] for entry in data.get('excluded', [])}
         else:
-            _EXCLUDED_UI_CACHE = {}
-    return _EXCLUDED_UI_CACHE
+            mapping = {}
+        _EXCLUDED_UI_CACHE = (stamp, mapping)
+    return _EXCLUDED_UI_CACHE[1]

@@ -250,6 +250,7 @@ def main() -> None:
     data_shell=(
         ['./marrow_visual_metadata.js','./microbiology_visual_metadata.js','./prepladder_microbiology_visual_metadata.js','./prepladder_pathology_visual_metadata.js','./prepladder_pharmacology_visual_metadata.js','./prepladder_biochemistry_visual_metadata.js','./prepladder_physiology_visual_metadata.js','./prepladder_anatomy_visual_metadata.js','./marrow_qbank_visual_metadata.js','./prepladder_qbank_visual_metadata.js','./marrow_visual_renderer.js','./source_visual_inventory.json']
         + ['./'+name for name in data_files]
+        + (['./'+p.relative_to(out).as_posix() for p in sorted((out/'uworld_data').glob('collection-*.js'))] if (out/'uworld_data').is_dir() else [])
     )
     # Figures are content-hashed: the worker fills them into a persistent cache
     # in the background instead of blocking installation on every deploy.

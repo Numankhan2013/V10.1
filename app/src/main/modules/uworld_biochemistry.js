@@ -1,7 +1,14 @@
   /* NK_UWORLD_BIOCHEMISTRY_V1_START */
   // Questions that can be shown: the counts match the builder and sessions, and 100% is reachable.
-  const nkUworldAvailableCache=new Map();
-  function nkUworldAvailable(r){if(!nkUworldAvailableCache.has(r))nkUworldAvailableCache.set(r,r.questions.filter(nkUworldEligible));return nkUworldAvailableCache.get(r);}
+  const nkUworldAvailableCache=new WeakMap();
+  function nkUworldAvailable(r){
+    if(!r||!Array.isArray(r.questions))return [];
+    const hit=nkUworldAvailableCache.get(r);
+    if(hit&&hit.source===r.questions&&hit.len===r.questions.length)return hit.items.slice();
+    const items=r.questions.filter(nkUworldEligible);
+    nkUworldAvailableCache.set(r,{source:r.questions,len:r.questions.length,items});
+    return items.slice();
+  }
   function nkUworldLibraryCards(){
     return NK_UWORLD_COLLECTIONS.map(r=>{
     const available=nkUworldAvailable(r),answered=available.filter(q=>qAttempts(q.id).length).length;
@@ -25,11 +32,13 @@
   const nkUworldOriginalTopics=topics;
   topics=function(){
     const out=nkUworldOriginalTopics.apply(this,arguments);if(activeBank!=='UWorld')return out;
+    const collectionName=nkBankRecord(activeSubject,'UWorld')?.collection||activeSubject;
     return out.replace(/<svg class="nk-topic-path"[\s\S]*?<\/svg>/g,'')
       .replaceAll('<span class="nk-topic-copy">','<span class="nk-uworld-topic-icon" aria-hidden="true">'+nkSubjectGraphic(activeSubject,24)+'</span><span class="nk-topic-copy">')
       .replace(/<div class="nk-subject-switch"[^>]*>[\s\S]*?<\/div>/,'')
       .replace(/aria-label="Back to question banks" onclick="[^"]*"/,'aria-label="Back to My UWorld" onclick="window.QB.nav(\'uworld\')"')
-      .replace('<h1>'+esc(activeSubject)+'<small>','<h1>'+esc(nkBankRecord(activeSubject,'UWorld').collection)+'<small>')
+      .replace('<span class="nk-journey-title">'+esc(activeSubject)+'</span>','<span class="nk-journey-title">'+esc(collectionName)+'</span>')
+      .replace('<h1>'+esc(activeSubject)+'<small>','<h1>'+esc(collectionName)+'<small>')
       .replace('<h2>Topics</h2>','<h2>Blocks</h2>').replace('Choose a chapter and move directly into focused recall.','Choose a source block and move directly into focused recall.')
       .replace(/> topics</g,'> blocks<').replace(/<b>1<\/b> blocks/g,'<b>1</b> block').replaceAll(activeSubject+' · UWorld',activeSubject).replace('Topic index','Block index').replace('Search chapters or questions','Search blocks or questions');
   };
@@ -40,26 +49,31 @@
   };
   function nkUworldLegacyScope(draft){
     if(!draft)return draft;
-    const translate=key=>{try{const parts=JSON.parse(key);if(parts[0]==='Biochemistry'&&parts[1]==='UWorld'){parts[0]=NK_UWORLD_BIOCHEMISTRY_BANK.subject;return JSON.stringify(parts);}}catch(_error){}return key;};
+    const translate=key=>{try{const parts=JSON.parse(key);if(NK_UWORLD_BIOCHEMISTRY_BANK&&parts[0]==='Biochemistry'&&parts[1]==='UWorld'){parts[0]=NK_UWORLD_BIOCHEMISTRY_BANK.subject;return JSON.stringify(parts);}}catch(_error){}return key;};
     return {...draft,scopeIds:draft.scopeIds?.map(translate),topicIds:draft.topicIds?.map(translate)};
   }
   const nkUworldOriginalModuleRecords=nkModuleSelectedRecords;
   nkModuleSelectedRecords=function(draft){return nkUworldOriginalModuleRecords(nkUworldLegacyScope(draft));};
   // Presentation adapter only. The incumbent engine owns answer commits and FSRS.
-  function nkUworldAssetUrl(asset){return (location.hostname==='qbank.local'?'/app/':'./')+asset;}
+  function nkUworldAssetUrl(asset){const s=String(asset||'');return /^https:\/\//.test(s)?s:(location.hostname==='qbank.local'?'/app/':'./')+s.replace(/^\/+/,'');}
   function nkUworldFigureMarkup(node,q,option=false){
     const caption=node.caption||'Source figure';
-    const img=`<img src="${esc(nkUworldAssetUrl(node.asset))}" alt="${esc(caption)}" loading="eager" decoding="async" data-uworld-essential="${option||node.role==='question'?'true':'false'}" data-uworld-qid="${esc(q.id)}" onerror="this.setAttribute('data-uworld-failed','')"><span class="nk-uworld-figure-missing" aria-hidden="true">Figure unavailable</span>`;
+    const essential=Boolean(option||node.role==='question');
+    const img=`<img src="${esc(nkUworldAssetUrl(node.asset))}" alt="${esc(caption)}" loading="eager" decoding="async" data-uworld-asset="${esc(node.asset)}" data-uworld-essential="${essential?'true':'false'}" data-uworld-qid="${esc(q.id)}" onerror="this.setAttribute('data-uworld-failed','true')"><span class="nk-uworld-figure-missing">Figure unavailable</span>`;
     if(option)return `<span class="nk-uworld-option-figure">${img}</span>`;
     return `<figure class="nk-uworld-figure"><button type="button" aria-label="Enlarge source figure" onclick="window.QB.uworldFigure(${esc(JSON.stringify(String(node.asset)))})">${img}<span>${navIcon('search',16)} Enlarge</span></button>${node.caption||node.source_note?`<figcaption>${nkScientificMarkup(node.caption||'')}${node.source_note?`<span class="nk-uworld-source-note">${nkScientificMarkup(node.source_note)}</span>`:''}</figcaption>`:''}</figure>`;
   }
   function nkUworldFigure(asset){
-    const known=nkAllStudyQuestions().filter(q=>q.bank==='UWorld').some(q=>[...(q.uworldDocument?.question_blocks||[]),...(q.uworldDocument?.explanation||[]),...(q.options||[]).map(o=>o.figure)].some(n=>n?.asset===asset));
+    const known=NK_UWORLD_COLLECTIONS.some(r=>(r.questions||[]).some(q=>[...(q.uworldDocument?.question_blocks||[]),...(q.uworldDocument?.explanation||[]),...(q.options||[]).map(o=>o.figure)].some(n=>n?.asset===asset)));
     if(known)window.NKSourceVisualViewer?.({type:'asset',source:asset},'UWorld source figure');
   }
   function nkUworldOptionMarkup(q,o){const text=String(o.text).trim()===o.letter?'Label '+o.letter:o.text;return nkScientificMarkup(text)+(o.figure?nkUworldFigureMarkup(o.figure,q,true):'');}
   function nkUworldCleanProse(raw){
-    return String(raw||'').replace(/^\s*(?:[CQO©0]\s*UWorld|©\s*UWorld)\b[:\s-]*/i,'').trim();
+    return String(raw||'')
+      .replace(/^\s*(?:[CQO©0]\s*UWorld|©\s*UWorld)\b[:\s-]*/i,'')
+      .replace(/(?:(?<=\s)|^)(?:<[0e]|[CQO©0c])?\s*U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?:,\s+LLC)?,?(?=\s|$|[.,;:])/gi,'')
+      .replace(/  +/g,' ')
+      .trim();
   }
   function nkUworldLineMarkup(text){
     const parts=String(text||'').split(/\n+/);
@@ -68,6 +82,11 @@
   function nkUworldParagraph(text){
     const cleaned=nkUworldCleanProse(text);
     if(!cleaned)return '';
+    // Keep trailing summary paragraphs separated by blank lines outside the bullet list.
+    const sections=cleaned.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
+    if(sections.length>1&&sections.some(s=>(s.match(/(?:^|\s)•\s+/g)||[]).length>=2)){
+      return sections.map(s=>nkUworldParagraph(s)).join('');
+    }
     // Split flattened inline "Intro: • item 1 • item 2" bullets into semantic <ul> lists.
     const bulletCount=(cleaned.match(/(?:^|\s)•\s+/g)||[]).length;
     if(bulletCount>=2){
@@ -94,7 +113,7 @@
     const out=[];
     // Expand paragraphs that contain a sentence-ending "(Choice X) Body" heading
     // glued onto the end of a preceding sentence (without splitting inline citations).
-    const splitChoice=new RegExp('([.!?])\\s+(?=\\(Choices?\\s+[A-I0O](?:,?\\s+[A-I0O]|,?\\s+(?:and|or)\\s+[A-I0O]|\\s*-\\s*[A-I0O]){0,8}\\s*\\)\\s+[A-Z])','g');
+    const splitChoice=new RegExp('([.!?])\\s*(?=\\(Choices?\\s+[A-L0O](?:,?\\s+[A-L0O]|,?\\s+(?:and|or)\\s+[A-L0O]|\\s*-\\s*[A-L0O]){0,8}\\s*\\)\\s+[A-Z])','g');
     let blocks=[];
     for(const n of (nodes||[])){
       if(n?.type==='paragraph'&&typeof n.text==='string'&&splitChoice.test(n.text)){
@@ -137,9 +156,16 @@
     for(let index=0;index<blocks.length;index++){
       let node=blocks[index];
       // Some reviewed source paragraphs separate a choice label (with optional trailing ".") from its body.
-      if(node.type==='paragraph'&&/^\(Choices?\s+[^)]*\)[.:]?\s*$/i.test(node.text)&&blocks[index+1]?.type==='paragraph'&&!/^\(Choices?\s+/i.test(blocks[index+1].text)){
-        const cleanLabel=node.text.replace(/[.:]+\s*$/,'').trim();
-        node={...node,text:cleanLabel+' '+blocks[++index].text};
+      if(node.type==='paragraph'&&/^\(Choices?\s+[^)]*\)[.:]?\s*$/i.test(node.text)){
+        const next=blocks[index+1];
+        if(next?.type==='paragraph'&&!/^\(Choices?\s+/i.test(next.text)){
+          const cleanLabel=node.text.replace(/[.:]+\s*$/,'').trim();
+          node={...node,text:cleanLabel+' '+next.text};
+          index++;
+        }else if(next?.type==='paragraph'&&/^\(Choices?\s+/i.test(next.text)){
+          // Drop orphan label-only choice markers with no body text (e.g., UWORLD_15560).
+          continue;
+        }
       }
       const choice=node.type==='paragraph'&&String(node.text).match(/^\(Choices?\s+([^)]*)\)\s*([\s\S]*)$/i);
       if(choice){
@@ -148,7 +174,7 @@
           out.push(`<section class="nk-uworld-choices">${heading?'':'<h3>Understanding the other choices</h3>'}`);
           discussion=true;heading=true;
         }
-        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-I])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4><p>${nkUworldLineMarkup(nkUworldCleanProse(choice[2]))}</p></article>`);
+        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-L])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4><p>${nkUworldLineMarkup(nkUworldCleanProse(choice[2]))}</p></article>`);
       }else{
         if(discussion){out.push('</section>');discussion=false;}
         out.push(node.type==='table'?nkUworldTable(node):node.type==='figure'?nkUworldFigureMarkup(node,q):nkUworldParagraph(node.text));
@@ -201,15 +227,23 @@
     const time=unattempted?'<span>Not answered in this test</span>':`<span>Answered in <strong>${esc(nkFormatQuestionTime(timeMs||0))}</strong></span>`;
     return `<div class="nk-study-support is-uworld"><div class="nk-answer-time">${navIcon('clock',19)}${time}</div>${nkUworldStatistics(q)}<section class="nk-source-section nk-uworld-explanation"><header><div>${navIcon('book',19)}<strong>Explanation</strong></div><span>UWorld 2024${q.uworldDocument?' · Source reviewed':' · Source pending'}</span></header>${nkUworldReading(q)}</section></div>`;
   };
-  function nkUworldRequiredAssets(q){return [...(q?.uworldDocument?.question_blocks||[]).filter(n=>n.type==='figure'),...(q?.options||[]).map(o=>o.figure).filter(Boolean)].map(n=>n.asset);}
+  function nkUworldRequiredAssets(q){return [...(q?.uworldDocument?.question_blocks||[]).filter(n=>n.type==='figure'&&n.role==='question'),...(q?.options||[]).map(o=>o.figure).filter(Boolean)].map(n=>n.asset);}
+  function nkUworldImgAsset(img){
+    if(img?.dataset?.uworldAsset)return img.dataset.uworldAsset;
+    const src=img?.getAttribute?.('src');
+    return src?src.split('?')[0]:'';
+  }
   function nkUworldMediaReady(q){
     const required=nkUworldRequiredAssets(q);if(!required.length)return true;
     const images=[...document.querySelectorAll('img[data-uworld-essential="true"]')].filter(img=>img.dataset.uworldQid===String(q.id));
-    return required.every(asset=>images.some(img=>img.getAttribute('src').split('?')[0].endsWith(asset)&&img.complete&&img.naturalWidth>0));
+    return required.every(asset=>images.some(img=>{
+      const key=nkUworldImgAsset(img);
+      return (key===asset||key.endsWith(asset))&&img.complete&&img.naturalWidth>0;
+    }));
   }
   function nkUworldRefreshMedia(){
     const q=typeof nkCurrentQuestion==='function'?nkCurrentQuestion():null;if(q?.bank!=='UWorld'||!nkUworldRequiredAssets(q).length)return;
-    const ready=nkUworldMediaReady(q),s=state.activeSession,answered=Boolean(s?.submitted?.[q.id]);
+    const ready=nkUworldMediaReady(q),s=state.activeSession,answered=Boolean(s?.submitted?.[q.id]),review=s?.mode==='review';
     document.querySelectorAll('.option-list button').forEach(button=>{
       if(!ready&&!answered&&!button.disabled){button.disabled=true;button.dataset.uworldWaiting='true';}
       else if(ready&&button.dataset.uworldWaiting){button.disabled=false;delete button.dataset.uworldWaiting;}
@@ -219,10 +253,20 @@
     if(ready){status?.remove();return;}
     if(!status){status=document.createElement('span');status.className='nk-uworld-media-status';status.setAttribute('role','status');stem.append(status);}
     const failed=[...document.querySelectorAll('img[data-uworld-essential="true"]')].some(img=>img.dataset.uworldQid===String(q.id)&&img.complete&&!img.naturalWidth);
-    const message=failed?`The source figure could not load. <button type="button" onclick="window.QB.uworldRetryFigures()">Retry figures</button>`:'Loading the source figure needed to answer this question…';
+    const message=failed?`The source figure could not load. <button type="button" onclick="window.QB.uworldRetryFigures()">Retry figures</button>`:(review?'Loading the source figure…':'Loading the source figure needed to answer this question…');
     if(status.innerHTML!==message)status.innerHTML=message;
   }
-  function nkUworldRetryFigures(){document.querySelectorAll('img[data-uworld-qid]').forEach(img=>{if(!img.naturalWidth)img.src=img.getAttribute('src').split('?')[0]+'?retry='+Date.now();});nkUworldRefreshMedia();}
+  function nkUworldRetryFigures(){
+    document.querySelectorAll('img[data-uworld-qid]').forEach(img=>{
+      if(!img.naturalWidth){
+        const raw=img.getAttribute?.('src');
+        if(!raw)return;
+        delete img.dataset.uworldFailed;
+        img.src=raw.split('?')[0]+'?retry='+Date.now();
+      }
+    });
+    nkUworldRefreshMedia();
+  }
   const nkUworldOriginalValidOption=nkValidQuestionOption;
   nkValidQuestionOption=function(q,n){
     if(!nkUworldOriginalValidOption(q,n))return false;
@@ -237,10 +281,12 @@
   const nkUworldOriginalChapterStats=chapterStats;
   chapterStats=function(cid){
     if(activeBank!=='UWorld')return nkUworldOriginalChapterStats.apply(this,arguments);
-    const qs=chapterQuestions(cid).filter(nkUworldEligible),attempts=qs.flatMap(q=>qAttempts(q.id));
+    const qs=chapterQuestions(cid).filter(nkUworldEligible);
+    const attempts=qs.flatMap(q=>qAttempts(q.id)||[]).filter(a=>a&&!a.isUndo&&!a.isRatingRevision&&!a.learningRound&&typeof a.correct==='boolean');
     const correct=attempts.filter(a=>a.correct).length,incorrect=attempts.filter(a=>!a.correct).length;
     return {total:qs.length,attempted:qs.filter(q=>qAttempts(q.id).length).length,correct,incorrect,accuracy:correct+incorrect?correct/(correct+incorrect)*100:0};
   };
+  if(typeof nkMemoByState==='function')chapterStats=nkMemoByState(chapterStats,cid=>`${typeof activeBank!=='undefined'?activeBank:''}|${activeSubject}|${cid}`,stats=>({...stats}));
   // Tests draw only answerable questions, so the builder's counts match the topic rows.
   nkCbtEligible=q=>nkUworldEligible(q)&&(typeof nkCountable!=='function'||nkCountable(q));
   const nkUworldModulePool=nkQuestionsForModuleDraft;
@@ -251,10 +297,19 @@
     for(const key of ['wrong','bookmarked','unseen','due','dueCards'])data[key]=(data[key]||[]).filter(nkUworldEligible);
     return data;
   };
+  if(typeof nkUworldRevisionData.peek==='function'){
+    nkRevisionDeskData.peek=function(){
+      const data=nkUworldRevisionData.peek.apply(this,arguments);
+      if(!data)return data;
+      const copy={...data};
+      for(const key of ['wrong','bookmarked','unseen','due','dueCards'])if(Array.isArray(copy[key]))copy[key]=copy[key].filter(nkUworldEligible);
+      return copy;
+    };
+  }
   const nkUworldStartSession=startSession;
   startSession=function(ids){
-    const questions=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q]));
-    const eligible=(ids||[]).filter(id=>nkUworldEligible(questions.get(String(id))));
+    const lookup=typeof nkBankQuestionById==='function'?id=>nkBankQuestionById(String(id))||nkFindStudyQuestion(id):id=>nkFindStudyQuestion(id);
+    const eligible=(ids||[]).filter(id=>nkUworldEligible(lookup(id)));
     if(!eligible.length&&ids?.length){showToast('These questions are missing part of their source. Open them individually to read the available explanation.','bad');return false;}
     const args=[...arguments];args[0]=eligible;return nkUworldStartSession.apply(this,args);
   };
@@ -262,7 +317,14 @@
     const q=nkFindStudyQuestion(id);if(q?.bank!=='UWorld'||nkUworldEligible(q))return false;
     if(state.activeSession?.mode==='exam'){showToast('Finish or leave your timed test before opening another question.','bad');return false;}
     closeModal();
-    document.body.insertAdjacentHTML('beforeend',`<div class="modal-backdrop nk-modal-v114" id="modal"><section class="modal nk-uworld-reference" role="dialog" aria-modal="true" aria-labelledby="nk-uworld-reference-title"><button type="button" class="nk-modal-close" aria-label="Close" onclick="window.QB.closeModal()">${navIcon('close',20)}</button><h2 id="nk-uworld-reference-title">Reference only</h2><p class="nk-uworld-source-note">Part of this question's source, such as a diagram or audio clip, is missing. Reading it does not record an answer or affect your score.</p><div class="nk-uworld-reference-question">${nkScientificMarkup(q.question)}</div><details class="nk-uworld-reference-explanation"><summary>Read explanation</summary>${nkUworldReading(q)}</details></section></div>`);
+    const stemBlocks=q.uworldDocument?.question_blocks?nkUworldNodes(q.uworldDocument.question_blocks,q):'';
+    document.body.insertAdjacentHTML('beforeend',`<div class="modal-backdrop nk-modal-v114" id="modal"><section class="modal nk-uworld-reference" role="dialog" aria-modal="true" aria-labelledby="nk-uworld-reference-title"><button type="button" class="nk-modal-close" aria-label="Close" onclick="window.QB.closeModal()">${navIcon('close',20)}</button><h2 id="nk-uworld-reference-title">Reference only</h2><p class="nk-uworld-source-note">Part of this question's source, such as a diagram or audio clip, is missing. Reading it does not record an answer or affect your score.</p><div class="nk-uworld-reference-question">${nkScientificMarkup(q.uworldDocument?.question||q.question)}${stemBlocks}</div><details class="nk-uworld-reference-explanation"><summary>Read explanation</summary>${nkUworldReading(q)}</details></section></div>`);
+    const backdrop=document.getElementById('modal');
+    if(backdrop){
+      backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});
+      const onKey=e=>{if(e.key==='Escape'){closeModal();document.removeEventListener('keydown',onKey,true);}};
+      document.addEventListener('keydown',onKey,true);
+    }
     return true;
   }
   const nkUworldPracticeOne=practiceOne;

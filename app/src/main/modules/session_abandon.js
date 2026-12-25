@@ -189,11 +189,11 @@
     return true;
   }
   function nkAbDestination(s){
-    if(s.mode==='exam')return 'tests';
+    if(s.mode==='exam')return s.originRoute==='uworld'?'uworld':'tests';
     if(s.studyModuleId)return 'dashboard';
     if(typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s))return 'quick-revision';
     const origin=String(s.originRoute||'');
-    return ['topics','dashboard','study-library','notes','question-search','quick-revision','fsrs','tests'].includes(origin)?origin:'dashboard';
+    return ['topics','dashboard','study-library','notes','question-search','quick-revision','fsrs','tests','uworld'].includes(origin)?origin:'dashboard';
   }
   // The single place a session is abandoned. Confirmation happens before this.
   function nkAbandonCommit(s,options={}){

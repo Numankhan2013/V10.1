@@ -61,9 +61,10 @@ def build(output):
                     assets[asset] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'width': crop.width, 'height': crop.height, 'sourcePdfSha256': manifest['source_sha256'],
                                      'sourcePage': node['page'], 'bbox': bbox}
     expected = {Path(asset).name for asset in assets}
-    for stale in target.glob('*.png'):
-        if stale.name not in expected:
-            stale.unlink()
+    for pattern in ('*.png', '*.webp'):
+        for stale in target.glob(pattern):
+            if stale.name not in expected:
+                stale.unlink()
     report = {'sourcePdfSha256': sources[0]['sourcePdfSha256'], 'reviewedQuestions': sum(s['reviewedQuestions'] for s in sources), 'sources': sources, 'assets': assets}
     (output / 'uworld_figure_inventory.json').write_text(json.dumps(report, indent=2))
     print(f'UWORLD_REVIEWED_FIGURES_OK questions={report["reviewedQuestions"]} assets={len(assets)} lossless=true')

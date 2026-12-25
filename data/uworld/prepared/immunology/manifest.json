@@ -1,54 +1,54 @@
 {
- "schema_version": 1,
- "collection": "Immunology",
- "source_sha256": "6919bce5b568c6fb2ce1d5f1d5f89fcf7a75a7662192007e1d7c62b2ac2c31a3",
- "source_pdf": "data/uworld/Source_pdfs/immunology/Immunology - 2 blocks.pdf",
- "page_count": 592,
- "record_count": 109,
- "jsonl_file": "normalized.jsonl",
- "jsonl_sha256": "2c86d4475360e742cc49e04da3cefa92289d32a606428496a26bee4c490bca02",
- "source_extraction_method": "uworld-auto-extract",
- "blocks": {
-  "1": 40,
-  "2": 39,
-  "3": 30
- },
- "unowned_pages": [
-  {
-   "pages": [
-    335
-   ],
-   "reason": "no answered page"
+  "schema_version": 1,
+  "collection": "Immunology",
+  "source_sha256": "6919bce5b568c6fb2ce1d5f1d5f89fcf7a75a7662192007e1d7c62b2ac2c31a3",
+  "source_pdf": "data/uworld/Source_pdfs/immunology/Immunology - 2 blocks.pdf",
+  "page_count": 592,
+  "record_count": 109,
+  "jsonl_file": "normalized.jsonl",
+  "jsonl_sha256": "41a3e671d8e918a3547b69e90f8127c0d9eb0ff09064ec3a4c18f16767573f3e",
+  "source_extraction_method": "uworld-auto-extract",
+  "blocks": {
+    "1": 40,
+    "2": 39,
+    "3": 30
   },
-  {
-   "pages": [
-    336,
-    337
-   ],
-   "reason": "empty explanation; no educational objective; rescue: reviewer held it: Stem/options/answer captured (green tick D on page 0337, 61% answered correctly), but the explanation "
-  },
-  {
-   "pages": [
-    341,
-    342
-   ],
-   "reason": "no answered page"
-  },
-  {
-   "pages": [
-    446
-   ],
-   "reason": "no answered page"
-  },
-  {
-   "pages": [
-    447
-   ],
-   "reason": "no answered page"
-  }
- ],
- "figures_dir": "data/uworld/prepared/immunology/figures",
- "verified": 109,
- "blocked": 0,
- "reviewed_by": "claude-haiku (flagged questions only)"
+  "unowned_pages": [
+    {
+      "pages": [
+        335
+      ],
+      "reason": "no answered page"
+    },
+    {
+      "pages": [
+        336,
+        337
+      ],
+      "reason": "empty explanation; no educational objective; rescue: reviewer held it: Stem/options/answer captured (green tick D on page 0337, 61% answered correctly), but the explanation "
+    },
+    {
+      "pages": [
+        341,
+        342
+      ],
+      "reason": "no answered page"
+    },
+    {
+      "pages": [
+        446
+      ],
+      "reason": "no answered page"
+    },
+    {
+      "pages": [
+        447
+      ],
+      "reason": "no answered page"
+    }
+  ],
+  "figures_dir": "data/uworld/prepared/immunology/figures",
+  "verified": 109,
+  "blocked": 0,
+  "reviewed_by": "claude-haiku (flagged questions only)"
 }
