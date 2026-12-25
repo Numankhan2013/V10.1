@@ -100,10 +100,22 @@ def open_app(browser, origin, viewport, ua, touch):
     return context, page, errors
 
 
+def go(page, route):
+    """Navigate and wait for the async hashchange render (WebKit can otherwise detach cards between checks)."""
+    page.evaluate("""r => new Promise(resolve => {
+        if (location.hash === '#' + r) { window.QB.nav(r); resolve(); return; }
+        window.addEventListener('hashchange', () => resolve(), { once: true });
+        window.QB.nav(r);
+    })""", route)
+
+
 def visible_card(page, selector, width):
     loc = page.locator(selector).first
     expect(loc).to_be_visible()
     box = loc.bounding_box()
+    if box is None:
+        expect(loc).to_be_visible()
+        box = loc.bounding_box()
     assert box and box['width'] > 200 and box['height'] > 40 and box['x'] >= 0 and box['x'] + box['width'] <= width + 1, (selector, box, width)
     return loc
 
@@ -133,7 +145,7 @@ def main():
             ids = phone.evaluate('window.__nkSchedSync.questions()')
             assert len(ids) >= 30, len(ids)
             phone.evaluate(SEED, ids)
-            phone.evaluate("window.QB.nav('tests')"); phone.evaluate("window.QB.nav('dashboard')")
+            go(phone, 'tests'); go(phone, 'dashboard')
             visible_card(phone, '.nk-sched-makeup', 390)
             expect(phone.locator('.nk-sched-makeup')).to_contain_text('Make-up owed', ignore_case=True)
             expect(phone.locator('.nk-sched-makeup')).to_contain_text('Mixed Subjects CBT')
@@ -141,7 +153,7 @@ def main():
             visible_card(phone, '.nk-sched-home .nk-sched-ticket.is-upcoming', 390)
             ref = phone_home(phone)
             assert ref['order'] == ['makeup', 'tickets', 'sets'], ref['order']
-            phone.evaluate("window.QB.nav('tests')")
+            go(phone, 'tests')
             expect(phone.locator('.nk-sched-attend')).to_contain_text('Kept 2 of 3')
             ref_attend = phone.locator('.nk-sched-attend').inner_text()
             assert 'Streak broken' in ref_attend, ref_attend
@@ -156,12 +168,13 @@ def main():
                 ua = ipad.evaluate('navigator.userAgent')
                 assert 'Macintosh' in ua and 'Mobile' not in ua, ua
                 # Before sync: the owner's symptom (no bookings on this device, so no card).
-                ipad.evaluate("(()=>{const s=window.QB.getState();s.scheduledMocks=[];s.tests=[];s.savedMocks=[];window.QB.saveState();window.QB.nav('tests');window.QB.nav('dashboard')})()")
+                ipad.evaluate("(()=>{const s=window.QB.getState();s.scheduledMocks=[];s.tests=[];s.savedMocks=[];window.QB.saveState()})()")
+                go(ipad, 'tests'); go(ipad, 'dashboard')
                 expect(ipad.locator('.nk-sched-makeup')).to_have_count(0)
                 # The phone's envelopes arrive through the real merge path.
                 assert ipad.evaluate('list=>window.__nkSchedSync.apply(list)', outbox) == 4
                 assert ipad.evaluate('list=>window.__nkSchedSync.apply(list)', outbox) == 4, 'a second pull adds no duplicate'
-                ipad.evaluate("window.QB.nav('tests')"); ipad.evaluate("window.QB.nav('dashboard')")
+                go(ipad, 'tests'); go(ipad, 'dashboard')
                 assert ipad.evaluate("window.QB.getState().tests.filter(t=>t.id==='missed_sm_wed').length") == 1, 'one zero, not two'
                 assert ipad.evaluate('window.__nkSchedSync.changed()') == [], 'received bookings are not re-uploaded'
                 card = visible_card(ipad, '.nk-sched-makeup', width)
@@ -172,7 +185,7 @@ def main():
                 assert same(ticket.inner_text()) == same(ref['ticket']), (ticket.inner_text(), ref['ticket'])
                 assert phone_home(ipad)['order'] == ref['order']
                 expect(card.locator('button', has_text='Sit it')).to_be_visible()
-                ipad.evaluate("window.QB.nav('tests')")
+                go(ipad, 'tests')
                 expect(ipad.locator('.nk-sched-attend')).to_be_visible()
                 assert ipad.locator('.nk-sched-attend').inner_text() == ref_attend
                 expect(ipad.locator('.nk-sched-ticket.is-missed')).to_have_count(1)
@@ -189,7 +202,7 @@ def main():
                 assert booked == [when['at']], (booked, when)
                 assert ipad.evaluate("window.__nkSchedSync.parse('2026-11-18 10:00')") == ipad.evaluate('new Date(2026,10,18,10,0).getTime()')
                 # Sit the make-up from Home; its stamp travels back to the phone.
-                ipad.evaluate("window.QB.nav('dashboard')")
+                go(ipad, 'dashboard')
                 ipad.locator('.nk-sched-makeup button', has_text='Sit it').click()
                 ipad.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 assert ipad.evaluate('window.QB.getState().activeSession.makeupFor') == 'sm_wed'
@@ -197,7 +210,7 @@ def main():
                 ipad.wait_for_function("location.hash.startsWith('#result/')")
                 made = ipad.evaluate("(()=>{const s=window.QB.getState();return [s.scheduledMocks.find(m=>m.id==='sm_wed').makeupTestId,s.tests.find(t=>t.makeupFor==='sm_wed')?.id]})()")
                 assert made[0] and made[0] == made[1], made
-                ipad.evaluate("window.QB.nav('dashboard')")
+                go(ipad, 'dashboard')
                 expect(ipad.locator('.nk-sched-makeup')).to_have_count(0)
                 # A live scheduled mock still refuses Abandon.
                 ipad.evaluate("(()=>{const s=window.QB.getState();s.activeSession={id:'live-sm',mode:'exam',title:'Live',questionIds:s.scheduledMocks[0].questionIds,index:0,answers:{},startedAt:Date.now(),questionTimes:{},timerMode:'global',scheduledMockId:'sm_up',originRoute:'tests'};})()")
@@ -209,7 +222,7 @@ def main():
 
             # The phone receives the iPad's make-up and bookings; its card clears, nothing is duplicated or lost.
             phone.evaluate('list=>window.__nkSchedSync.apply(list)', back)
-            phone.evaluate("window.QB.nav('dashboard')")
+            go(phone, 'dashboard')
             expect(phone.locator('.nk-sched-makeup')).to_have_count(0)
             assert phone.evaluate("window.QB.getState().scheduledMocks.find(m=>m.id==='sm_wed').makeupTestId"), 'make-up stamp merged on the phone'
             names = phone.evaluate("window.QB.getState().scheduledMocks.map(m=>m.id)")

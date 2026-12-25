@@ -7573,6 +7573,427 @@ html[data-nk-ui][data-nk-theme="dark"] .nk-mi-is-recurring { background: #d97706
 .nk-review-dues.is-ladder .nk-rd-legend i.is-mature,
 .nk-review-dues.is-ladder .nk-rd-bar i.is-mature { background: var(--nkg-green, #0a7d35); }
 
+/* ── nk-uworld-test-builder-v1 ── */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-page [hidden] { display: none !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) main.page > .nk-uwt-page {
+  max-width: 980px !important; margin-left: auto !important; margin-right: auto !important;
+  width: 100% !important; padding: 0 0 112px !important;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-hub {
+  margin: 0 0 28px; padding: 18px; border-radius: var(--nkg-r-xl, 16px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-surface);
+  display: grid; gap: 16px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-hub-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-hub-stat {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-hub-stat strong {
+  font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em;
+  color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-hub-stat span {
+  font-size: var(--nkg-t-sm, 13px); color: var(--nkg-fg-3);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--nkg-inverse-bg); color: var(--nkg-inverse-fg);
+  font: 600 14px/1 var(--nkg-font-sans); cursor: pointer;
+  transition: transform 120ms var(--nkg-ease), opacity 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-cta:active { transform: scale(0.98); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-cta.is-subtle {
+  background: var(--nkg-surface); color: var(--nkg-fg); border-color: var(--nkg-border-strong);
+  min-height: 38px; padding: 0 14px; font-size: 13px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subject-action { margin: 4px 0 18px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-meter {
+  display: flex; height: 7px; width: 100%; border-radius: 999px; overflow: hidden;
+  background: var(--nkg-surface-2);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-meter i { display: block; height: 100%; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-meter .is-correct { background: var(--nkg-green); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-meter .is-wrong { background: var(--nkg-red); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-metrics > div {
+  display: grid; gap: 2px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-metrics b {
+  font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--nkg-fg);
+  font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-metrics span {
+  font-size: 12px; color: var(--nkg-fg-3);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-quick {
+  display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-quick-pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 13px;
+  border-radius: 999px; border: 1px solid var(--nkg-border); background: var(--nkg-bg-subtle);
+  color: var(--nkg-fg); font: 500 13px/1 var(--nkg-font-sans); cursor: pointer;
+  font-variant-numeric: tabular-nums; transition: background 140ms var(--nkg-ease), border-color 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-quick-pill.is-incorrect:not(:disabled) {
+  color: var(--nkg-red); border-color: var(--nkg-red-border); background: var(--nkg-red-bg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-quick-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 12px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-section-head :is(h2,h3) {
+  margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--nkg-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-section-head span {
+  font-size: 13px; color: var(--nkg-fg-3); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subjects-label { margin-top: 8px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent { margin: 0 0 28px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-list {
+  display: grid; gap: 0; border: 1px solid var(--nkg-border); border-radius: var(--nkg-r-lg, 12px);
+  overflow: hidden; background: var(--nkg-surface);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 12px 15px; border: 0; border-bottom: 1px solid var(--nkg-border);
+  background: transparent; text-align: left; cursor: pointer;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-row:last-child { border-bottom: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-copy { display: grid; gap: 2px; min-width: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-copy strong {
+  font-size: 14px; font-weight: 500; color: var(--nkg-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-copy small { font-size: 12px; color: var(--nkg-fg-3); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-score {
+  font-size: 14px; font-weight: 600; color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+
+/* Create Test dedicated screen */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 12px 0 22px; flex-wrap: wrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-header h1 {
+  margin: 0; font-size: var(--nkg-t-title, 28px); line-height: 1.15; font-weight: 600;
+  letter-spacing: -0.03em; color: var(--nkg-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-header-pool {
+  font-size: 14px; font-weight: 500; color: var(--nkg-fg-2); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-main { display: grid; gap: 24px; min-width: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-section {
+  display: grid; gap: 16px; padding: 18px; border-radius: var(--nkg-r-xl, 16px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-surface);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-label {
+  display: block; font-size: 13px; font-weight: 600; color: var(--nkg-fg-2); margin-bottom: 8px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-control-row {
+  display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-end;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-field { min-width: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-seg {
+  display: inline-flex; padding: 3px; border-radius: var(--nkg-r-md, 8px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-surface-2); gap: 2px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-seg button {
+  min-height: 36px; padding: 0 18px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--nkg-fg-2); font: 500 14px/1 var(--nkg-font-sans);
+  cursor: pointer; transition: background 140ms var(--nkg-ease), color 140ms var(--nkg-ease), box-shadow 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-seg.is-compact button {
+  min-height: 34px; padding: 0 12px; font-size: 13px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-seg button.is-active {
+  background: var(--nkg-surface); color: var(--nkg-fg); font-weight: 600;
+  box-shadow: var(--nkg-shadow-sm);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--nkg-border); background: var(--nkg-surface);
+  color: var(--nkg-fg-2); font: 500 13px/1 var(--nkg-font-sans); cursor: pointer;
+  transition: border-color 140ms var(--nkg-ease), background 140ms var(--nkg-ease), color 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill b {
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  padding: 3px 7px; border-radius: 999px; background: var(--nkg-surface-2); color: var(--nkg-fg-2);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill.is-active {
+  border-color: var(--nkg-inverse-bg); background: var(--nkg-inverse-bg); color: var(--nkg-inverse-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill.is-active b {
+  background: color-mix(in srgb, var(--nkg-inverse-fg) 18%, transparent); color: var(--nkg-inverse-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill.is-zero:not(.is-active) { opacity: 0.6; }
+
+/* Count & mixing controls */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-count-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-preset {
+  min-height: 36px; min-width: 44px; padding: 0 12px; border-radius: var(--nkg-r-md, 8px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-surface); color: var(--nkg-fg-2);
+  font: 500 13px/1 var(--nkg-font-sans); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-preset.is-active {
+  border-color: var(--nkg-fg); background: var(--nkg-fg); color: var(--nkg-inverse-fg); font-weight: 600;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-preset:disabled { opacity: 0.35; cursor: not-allowed; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-stepper {
+  display: inline-flex; align-items: center; border: 1px solid var(--nkg-border-strong);
+  border-radius: var(--nkg-r-md, 8px); overflow: hidden; background: var(--nkg-surface);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-stepper button {
+  width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; color: var(--nkg-fg); cursor: pointer;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-stepper input {
+  width: 56px; height: 38px; border: 0; border-left: 1px solid var(--nkg-border);
+  border-right: 1px solid var(--nkg-border); background: transparent; text-align: center;
+  font: 600 15px/1 var(--nkg-font-sans); color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-stepper input::-webkit-outer-spin-button,
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-slider-wrap { display: grid; gap: 6px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-slider {
+  width: 100%; accent-color: var(--nkg-fg); cursor: pointer; height: 24px; margin: 0;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-slider-scale {
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--nkg-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-mix-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding-top: 12px; border-top: 1px solid var(--nkg-border);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-mix-copy .nk-uwt-label { margin-bottom: 4px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-mix-copy p {
+  margin: 0; font-size: 13px; color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-mix-actions {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-link-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; border: 0;
+  background: transparent; color: var(--nkg-fg-2); font: 500 13px/1.2 var(--nkg-font-sans);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--nkg-border-strong);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-breakdown {
+  display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-break-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid var(--nkg-border); background: var(--nkg-surface-2);
+  font-size: 12px; color: var(--nkg-fg-2);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-break-chip b {
+  color: var(--nkg-fg); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+
+/* Subjects multi-select grid */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subjects-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subjects-head h2 {
+  margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--nkg-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subjects-head h2 span {
+  font-size: 13px; font-weight: 500; color: var(--nkg-fg-3); margin-left: 6px; font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-bulk { display: flex; gap: 8px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-bulk button {
+  min-height: 32px; padding: 0 11px; border-radius: var(--nkg-r-sm, 6px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-bg-subtle);
+  color: var(--nkg-fg); font: 500 12px/1 var(--nkg-font-sans); cursor: pointer;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-tools {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-search {
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+  border-radius: var(--nkg-r-md, 8px); border: 1px solid var(--nkg-border); background: var(--nkg-bg-subtle);
+  color: var(--nkg-fg-3);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-search:focus-within {
+  border-color: var(--nkg-border-strong); outline: 2px solid var(--nkg-focus); outline-offset: 1px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-uwt-search input[type="search"] {
+  width: 100%; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: transparent !important; color: var(--nkg-fg) !important;
+  font: 400 14px/1.2 var(--nkg-font-sans); outline: none !important;
+  padding: 0 !important; height: auto !important; min-height: 36px !important;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-sort {
+  height: 40px; padding: 0 10px; border-radius: var(--nkg-r-md, 8px);
+  border: 1px solid var(--nkg-border); background: var(--nkg-surface); color: var(--nkg-fg);
+  font: 500 13px/1 var(--nkg-font-sans); cursor: pointer;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center; gap: 11px; width: 100%; padding: 12px 13px 14px;
+  border-radius: var(--nkg-r-lg, 12px); border: 1px solid var(--nkg-border);
+  background: var(--nkg-surface); text-align: left; cursor: pointer;
+  transition: border-color 140ms var(--nkg-ease), background 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj.is-selected {
+  border-color: var(--nkg-border-strong); background: var(--nkg-surface-2);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj.is-empty {
+  opacity: 0.48; cursor: not-allowed;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-check {
+  width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--nkg-border-strong);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: transparent; background: var(--nkg-surface);
+  transition: background 140ms var(--nkg-ease), border-color 140ms var(--nkg-ease), color 140ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj.is-selected .nk-uwt-check {
+  background: var(--nkg-inverse-bg); border-color: var(--nkg-inverse-bg); color: var(--nkg-inverse-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-copy { display: grid; gap: 2px; min-width: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-copy strong {
+  font-size: 13.5px; font-weight: 500; line-height: 1.25; color: var(--nkg-fg);
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-copy small {
+  font-size: 12px; color: var(--nkg-fg-3); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-right {
+  display: grid; justify-items: end; gap: 3px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-avail {
+  font-size: 13px; font-weight: 600; color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-alloc {
+  font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 999px;
+  background: var(--nkg-inverse-bg); color: var(--nkg-inverse-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj-bar i {
+  display: block; height: 100%; background: var(--nkg-fg); transition: width 180ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-empty {
+  grid-column: 1 / -1; margin: 12px 0; font-size: 14px; color: var(--nkg-fg-3); text-align: center;
+}
+
+/* Hover refinements only on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-cta:hover { opacity: 0.9; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-quick-pill:hover:not(:disabled),
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-preset:hover:not(:disabled):not(.is-active),
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-pool-pill:hover:not(.is-active),
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-subj:hover:not(.is-empty):not(.is-selected),
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-recent-row:hover {
+    background: var(--nkg-hover); border-color: var(--nkg-border-strong);
+  }
+}
+
+/* Desktop/iPad landscape sticky summary rail */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail { display: none; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail-card {
+  position: sticky; top: calc(var(--nkg-topbar-h, 56px) + 20px);
+  padding: 18px; border-radius: var(--nkg-r-xl, 16px); border: 1px solid var(--nkg-border);
+  background: var(--nkg-surface); display: grid; gap: 14px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail-card h3 {
+  margin: 0; font-size: 15px; font-weight: 600; color: var(--nkg-fg);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dl { margin: 0; display: grid; gap: 8px; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dl > div {
+  display: flex; justify-content: space-between; gap: 12px; font-size: 13px;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dl dt { color: var(--nkg-fg-3); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dl dd {
+  margin: 0; font-weight: 500; color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail-dist {
+  margin: 0; padding-top: 10px; border-top: 1px solid var(--nkg-border);
+  font-size: 12.5px; line-height: 1.45; color: var(--nkg-fg-2);
+}
+
+/* Sticky launch dock (mobile & portrait tablet) */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px var(--nkg-gutter, 16px) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--nkg-surface); border-top: 1px solid var(--nkg-border);
+  box-shadow: var(--nkg-shadow-md);
+}
+@media (max-width: 767px), (max-height: 599px) {
+  html[data-nk-ui="geist"][data-nkg-route="uworld-create"] .bottom-nav,
+  html[data-nk-ui="geist"]:has(.nk-uwt-page) .bottom-nav { display: none !important; }
+}
+@media (min-width: 768px) and (min-height: 600px) and (max-width: 919px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { left: 88px; }
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-launch-summary { display: grid; gap: 2px; min-width: 0; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-launch-summary strong {
+  font-size: 14px; font-weight: 600; color: var(--nkg-fg); font-variant-numeric: tabular-nums;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-launch-summary small {
+  font-size: 12px; color: var(--nkg-fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-start {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; flex: none;
+  background: var(--nkg-inverse-bg); color: var(--nkg-inverse-fg);
+  font: 600 14px/1 var(--nkg-font-sans); cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: opacity 140ms var(--nkg-ease), transform 120ms var(--nkg-ease);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-start:active:not(:disabled) { transform: scale(0.98); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-start:disabled { opacity: 0.4; cursor: not-allowed; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail-card .nk-uwt-launch-summary { display: none; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail-card .nk-uwt-start { width: 100%; }
+
+/* Accessible focus rings */
+html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-uwt-cta,.nk-uwt-quick-pill,.nk-uwt-seg button,.nk-uwt-pool-pill,.nk-uwt-preset,.nk-uwt-subj,.nk-uwt-start,.nk-uwt-recent-row,.nk-uwt-bulk button,.nk-uwt-link-btn):focus-visible {
+  outline: 2px solid var(--nkg-focus); outline-offset: 2px;
+}
+
+@media (min-width: 920px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-rail { display: block; position: sticky; top: calc(var(--nkg-topbar-h, 56px) + 20px); }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { display: none; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) main.page > .nk-uwt-page { padding-bottom: 48px !important; }
+}
+@media (max-width: 600px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-tools { grid-template-columns: minmax(0, 1fr); }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-section { padding: 15px; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { flex-direction: column; align-items: stretch; gap: 10px; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-start { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-uwt-cta,.nk-uwt-quick-pill,.nk-uwt-seg button,.nk-uwt-pool-pill,.nk-uwt-subj,.nk-uwt-check,.nk-uwt-subj-bar i,.nk-uwt-start) {
+    transition: none !important;
+  }
+}
+
 /* ── nk-visual-refinement-v1 ── */
 /* NK QBank: the incumbent violet identity, composed for long study sessions. */
 :root{

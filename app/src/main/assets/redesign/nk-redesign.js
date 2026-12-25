@@ -42,7 +42,7 @@
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (!ios) return;
     doc.classList.add('nk-ios');
-    var PINNED = '.nk-session-footer, .nk-v114-session > .nk-session-head, .nk-v114-session > .nk-session-progress, .nk-continue-learning, .nk-module-topic-actions, .nk-module-builder-actions, .nk-cbt-main-actions, .bottom-nav, .nkg-topbar';
+    var PINNED = '.nk-session-footer, .nk-v114-session > .nk-session-head, .nk-v114-session > .nk-session-progress, .nk-continue-learning, .nk-module-topic-actions, .nk-module-builder-actions, .nk-cbt-main-actions, .nk-uwt-dock, .bottom-nav, .nkg-topbar';
     var timer = 0;
     function redraw() {
       timer = 0;
@@ -260,7 +260,7 @@
   var TITLES = {
     dashboard: 'Home', 'quick-revision': 'Revision', fsrs: 'Revision', 'revision-browse': 'Revision', 'fsrs-settings': 'Revision settings',
     tests: 'Tests', 'test-builder': 'New test', analytics: 'Insights', more: 'More', profile: 'Profile',
-    topics: 'Topics', chapter: 'Topic', banks: 'Question banks', uworld: 'My UWorld', 'study-library': 'Library',
+    topics: 'Topics', chapter: 'Topic', banks: 'Question banks', uworld: 'My UWorld', 'uworld-create': 'Create Test', 'study-library': 'Library',
     'question-search': 'Find a question', notes: 'My notes', bookmarks: 'Bookmarks', wrong: 'Mistakes', review: 'Review',
     'module-builder': 'Study module', result: 'Result'
   };

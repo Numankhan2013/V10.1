@@ -6,6 +6,9 @@ Check off only when build-verified **and** device-verified where UI is involved.
 
 ## Immediate (next 1–2 sessions)
 
+- [ ] **UWorld Create Test (`feature/uworld-create-test`, preview-only from `5688f59f`):**
+      Subject-pooled mixed test builder inside **My UWorld** (hero pool hub + dedicated `#uworld-create` screen, Tutor/Timed with `60s`/`90s`/`120s` pace, live Unused/Incorrect/Marked/All/`Not studied` counts, fair water-filling `balanced` + Hamilton `proportional` mixing, anti-clump round-robin interleaving, original `Blocks` retained secondary). Remaining gate: CI + browser preview QA (iPad/desktop/phone, light/dark) + physical device QA + explicit user sign-off before any `main` merge/promotion.
+
 - [ ] **TOP PRIORITY — Integrated 58-bug stabilization release candidate (`feature/mistake-ladder-review`, merge `6d88fc33`, preview-only, NO `main` merge/promotion):**
       All 6 debug-wave PRs (`#180` `424e0ef2` + `#181` `5d14f5bd` Wave A; `#182` `75a16415` Wave B; `#179` `ad959979` + `#183` `f8ae9ef7` Waves C/E; `#178` `6d88fc33` Wave D) are merged on top of the Mistake ladder baseline (`0f4a0867`) + PR `#177` (`b8ffc03c`). Remaining gate before any `main` merge/promotion decision: pass combined CI + preview browser smoke check + physical Android/iPad verification, then review integrating Lane B (`feature/uworld-workspace-ui` @ `336c3421`) and Lane C (`perf/ci-speedup` @ `d139c42a`).
 

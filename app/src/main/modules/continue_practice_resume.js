@@ -50,7 +50,7 @@
       if(typeof nkStorageError==='function')nkStorageError(`Practice ${checkpoint.sessionId} cannot resume because ${missing.length||ids.length} saved question ID${(missing.length||ids.length)===1?' is':'s are'} unavailable`);
       return null;
     }
-    const savedOrigin=String(checkpoint.context?.originRoute||''),originRoute=['notes','question-search','dashboard','study-library','fsrs-insights'].includes(savedOrigin)?savedOrigin:'topics';
+    const savedOrigin=String(checkpoint.context?.originRoute||''),originRoute=['notes','question-search','dashboard','study-library','fsrs-insights','uworld'].includes(savedOrigin)?savedOrigin:'topics';
     const position=checkpoint.position||{},mapped=ids.indexOf(String(position.currentQuestionId||'')),index=mapped>=0?mapped:Math.max(0,Math.min(ids.length-1,Number(position.index)||0));
     return {id:String(checkpoint.sessionId),mode:'practice',title:String(checkpoint.context?.title||'Practice'),questionIds:[...ids],sessionQuestionIds:[...ids],index,
       answers:{...(checkpoint.answers||{})},submitted:{...(checkpoint.submitted||{})},startedAt:Number(checkpoint.startedAt||Date.now()),lastTick:Number(checkpoint.lastTick||Date.now()),
