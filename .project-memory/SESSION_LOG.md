@@ -3114,12 +3114,20 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 clipped explanation openings
 
-- Branch `cursor/uworld-g2-clipped-openings-2629` from `fix/uworld-qbank-concrete` (`6c45ec5f`), after G1 merge `d2dd065a`. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-clipped-openings-2629` from `fix/uworld-qbank-concrete` (`6c45ec5f`), after G1 merge `d2dd065a`. Merged to `fix/uworld-qbank-concrete` as PR `#188`. Not merged to `main`.
 - Restored source-PDF explanation openings for the live lowercase/clipped set and dropped diagram-label fragments that were sitting in front of the real prose. The base already removed the 8 watermark leaks and the `UWORLD_20099` prefix; this pass also dropped leftover `Fumarate` / `GMP AMP` debris. `UWORLD_21168` Choice E and educational objective were recovered from p159; Ethics is 116 verified / 0 blocked.
 - Left unrepaired: `UWORLD_136` (`cGMP` legend), `UWORLD_106637` (`β-hCG`), `UWORLD_19031` (opening covered on p114), blocked `UWORLD_2001`, and empty objectives `UWORLD_1262` / `UWORLD_327` (popup fragments only). Male Reproductive `UWORLD_707` display text was restored; imported `normalized.jsonl` stayed pinned.
 - Audit after repair: 2,773 questions, 2,762 verified, 11 blocked, 4 lowercase openings, 0 watermark leaks, 2 empty objectives. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-clipped-openings-repair.md`.
 - Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
-- Next: G3 chrome recrops / native rerender pilot.
+- Next: remaining G2 text repairs, then G3 chrome recrops / native rerender pilot.
+
+## 2026-12-25 — UWorld G2 leaked educational objectives
+
+- Branch `cursor/uworld-g2-objective-leaks-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#188` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Restored the source Educational objective for `UWORLD_8569`, `2011`, `11592`, `11605`, `483`, `472`, `15027`, and `1648`. Each stored objective had absorbed the next question vignette. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-objective-leak-repair.md`.
+- Rebase kept the PR `#188` clipped-opening rows and refreshed overlapping `source_record_sha256` / `jsonl_sha256` values.
+- Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: remaining narrow G2 text repairs.
 
 
 
