@@ -620,7 +620,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Acetaminophen is a commonly used antipyretic and analgesic drug that is metabolized by the liver. Although it is mostly converted to nontoxic metabolites by sulfation and glucuronidation, a small amount of the drug is metabolized by cytochrome P450 enzymes (including subtype 2E1 ) into the toxic metabolite N-acetyl-pbenzoquinone imine (NAPQI). When acetaminophen dosage is appropriate, NAPQI is conjugated by glutathione into a nontoxic compound and eliminated in the urine. However, an acetaminophen overdose depletes intrahepatic glutathione, causing the NAPQI level to rise and cause hepatotoxicity. Concomitant acute ethanol ingestion can potentially reduce acetaminophen-induced hepatotoxicity. Although ethanol is primarily metabolized by alcohol dehydrogenase, it can also be converted to acetaldehyde by cytochrome P450 2E1. Through competitive inhibition of cytochrome P450 2E1, ethanol can decrease metabolism of acetaminophen to NAPQI and therefore decrease NAPQI concentrations. Notably, although some of these patients may experience less hepatotoxicity from acetaminophen overdose than expected, the amount of ethanol that confers this protective effect is unknown and ethanol should therefore not be considered an antidote for acetaminophen toxicity. Moreover, ethanol itself can cause hepatotoxicity when consumed excessively."
+          "text": "Acetaminophen is a commonly used antipyretic and analgesic drug that is metabolized by the liver. Although it is mostly converted to nontoxic metabolites by sulfation and glucuronidation, a small amount of the drug is metabolized by cytochrome P450 enzymes (including subtype 2E1) into the toxic metabolite N-acetyl-pbenzoquinone imine (NAPQI). When acetaminophen dosage is appropriate, NAPQI is conjugated by glutathione into a nontoxic compound and eliminated in the urine. However, an acetaminophen overdose depletes intrahepatic glutathione, causing the NAPQI level to rise and cause hepatotoxicity. Concomitant acute ethanol ingestion can potentially reduce acetaminophen-induced hepatotoxicity. Although ethanol is primarily metabolized by alcohol dehydrogenase, it can also be converted to acetaldehyde by cytochrome P450 2E1. Through competitive inhibition of cytochrome P450 2E1, ethanol can decrease metabolism of acetaminophen to NAPQI and therefore decrease NAPQI concentrations. Notably, although some of these patients may experience less hepatotoxicity from acetaminophen overdose than expected, the amount of ethanol that confers this protective effect is unknown and ethanol should therefore not be considered an antidote for acetaminophen toxicity. Moreover, ethanol itself can cause hepatotoxicity when consumed excessively."
         },
         {
           "type": "paragraph",
@@ -648,7 +648,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f717c76a8ae9914f3e53585c8f8d5ec451d95979e970e3f7cf6d06fa6bf05a8c"
+      "source_record_sha256": "8c3b2800d2ea788b57aed692c366204331c7ff0a408a5a4035d376d381ffb2b2"
     },
     {
       "id": "UWORLD_287",
@@ -968,7 +968,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient likely has hereditary hemochromatosis, an autosomal recessive disorder characterized by excessive intestinal iron absorption and accumulation within parenchymal tissues that result in end-organ damage (eg, cirrhosis, diabetes mellitus, cardiomyopathy, arthropathy). The condition is frequently caused by a missense mutation in the HFE gene (eg, C282Y). The HFE protein interacts with the transferrin receptor on the cell surface to facilitate endocytosis of the irontransferrin complex. Once inside the cell, transferrin is degraded and the released iron is added to the labile iron pool. Mutation of the HFE protein leads to reduced iron uptake and causes enterocytes and hepatocytes to sense falsely low iron levels. This enhances iron accumulation in the body via 2 mechanisms: 1. Enterocytes increase apical expression of divalent metal transporter 1 (DMT1 ), increasing intestinal iron absorption from the lumen. 2. Hepatocytes decrease hepcidin synthesis, which increases ferroportin expression on the basolateral surface of enterocytes and promotes iron secretion into the circulation."
+          "text": "This patient likely has hereditary hemochromatosis, an autosomal recessive disorder characterized by excessive intestinal iron absorption and accumulation within parenchymal tissues that result in end-organ damage (eg, cirrhosis, diabetes mellitus, cardiomyopathy, arthropathy). The condition is frequently caused by a missense mutation in the HFE gene (eg, C282Y). The HFE protein interacts with the transferrin receptor on the cell surface to facilitate endocytosis of the irontransferrin complex. Once inside the cell, transferrin is degraded and the released iron is added to the labile iron pool. Mutation of the HFE protein leads to reduced iron uptake and causes enterocytes and hepatocytes to sense falsely low iron levels. This enhances iron accumulation in the body via 2 mechanisms: 1. Enterocytes increase apical expression of divalent metal transporter 1 (DMT1), increasing intestinal iron absorption from the lumen. 2. Hepatocytes decrease hepcidin synthesis, which increases ferroportin expression on the basolateral surface of enterocytes and promotes iron secretion into the circulation."
         },
         {
           "type": "paragraph",
@@ -1000,7 +1000,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "271f581f184f430419045ddde97a5525bd6900a31084814cc379f9ed3cebdc10"
+      "source_record_sha256": "f9cd12df8b288f6d4029d3191a2556b622bfee4960551ca4fd7a8f2a7c904024"
     },
     {
       "id": "UWORLD_1068",
@@ -1683,8 +1683,10 @@
           "E": 4
         }
       },
-      "status": "verified",
-      "issues": [],
+      "status": "blocked",
+      "issues": [
+        "P1 wave-2 hold: option A contains garbled column headers (\"nterohepatic Bilirubin Bilirubin bilirubin production c\"). Repair from source PDF before re-enabling."
+      ],
       "source_record_sha256": "77cba1db0fc1de15957af74073ee41cf02612c2803a1a80ac5e108c98be18829"
     },
     {
@@ -1741,7 +1743,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has abdominal pain, diarrhea, and leukocytosis. The formation of pseudomembranes (white-yellow plaques composed of fibrin, inflammatory cells, and cellular debris) on the colonic mucosa is highly consistent with pseudomembranous colitis due to C/ostridioides difficile, a spore-forming bacillus that colonizes up to 50% of hospitalized adults. Antibiotic therapy (eg, fluoroquinolones for bacterial pneumonia) increases the risk of C difficile infection because it kills intestinal microbes that normally keep potential pathogens in check. C difficile can proliferate in the altered microbiome, leading to overgrowth and clinical disease. C difficile produces 2 toxins- toxin A ( enterotoxin) and toxin B ( cytotoxin)- which penetrate colonic epithelial cells and damage cellular cytoskeletons and intercellular tight junctions. This results in widespread inflammation, edema, necrosis, and fibrin deposition. Clinical manifestations range from watery diarrhea and mild abdominal cramping to fulminant colitis with nonobstructive colonic enlargement (megacolon) and intestinal perforation."
+          "text": "This patient has abdominal pain, diarrhea, and leukocytosis. The formation of pseudomembranes (white-yellow plaques composed of fibrin, inflammatory cells, and cellular debris) on the colonic mucosa is highly consistent with pseudomembranous colitis due to C/ostridioides difficile, a spore-forming bacillus that colonizes up to 50% of hospitalized adults. Antibiotic therapy (eg, fluoroquinolones for bacterial pneumonia) increases the risk of C difficile infection because it kills intestinal microbes that normally keep potential pathogens in check. C difficile can proliferate in the altered microbiome, leading to overgrowth and clinical disease. C difficile produces 2 toxins- toxin A (enterotoxin) and toxin B (cytotoxin)- which penetrate colonic epithelial cells and damage cellular cytoskeletons and intercellular tight junctions. This results in widespread inflammation, edema, necrosis, and fibrin deposition. Clinical manifestations range from watery diarrhea and mild abdominal cramping to fulminant colitis with nonobstructive colonic enlargement (megacolon) and intestinal perforation."
         },
         {
           "type": "paragraph",
@@ -1769,7 +1771,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "50ac0a74f4dd3c7fe7b926e48cf9d7cf634b401904c9bac2b114ef9055dc2f91"
+      "source_record_sha256": "eaeaad999d1db7a831f40b352e921040d3f6e0b94418ada3f1cd5bdc11461d20"
     },
     {
       "id": "UWORLD_22149",
