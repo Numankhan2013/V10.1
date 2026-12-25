@@ -7994,6 +7994,15 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-uwt-cta,.nk-uwt-quick-pill,
   }
 }
 
+/* ── UWorld explanation readability & mobile clearance (2026-12-25) ── */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--nkg-border); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits > h3 { margin: 0 0 10px; font: 600 13px/18px var(--nkg-font-sans); letter-spacing: .01em; color: var(--nkg-fg-2); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list { margin: 10px 0 14px; padding-left: 20px; list-style: disc; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list li { margin: 4px 0; font: 400 16px/1.65 var(--nkg-font-sans); color: var(--nkg-fg); }
+@media (max-width: 760px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-study-support.is-uworld { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
 /* ── nk-visual-refinement-v1 ── */
 /* NK QBank: the incumbent violet identity, composed for long study sessions. */
 :root{
@@ -8583,12 +8592,3 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v3-subject-card.nkg-banked .nk-
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v3-subject-card.nkg-banked .nkg-subj-head { min-width: 0; }
 html[data-nk-ui="geist"] :is(body,#nkg-root):has(.modal-backdrop) .nk-fsrs-settings-save { z-index: 1 !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-cloud-pwa { padding: 10px 12px !important; }
-
-/* ── UWorld explanation readability & mobile clearance (2026-12-25) ── */
-html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--nkg-border); }
-html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits > h3 { margin: 0 0 10px; font: 600 13px/18px var(--nkg-font-sans); letter-spacing: .01em; color: var(--nkg-fg-2); }
-html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list { margin: 10px 0 14px; padding-left: 20px; list-style: disc; }
-html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list li { margin: 4px 0; font: 400 16px/1.65 var(--nkg-font-sans); color: var(--nkg-fg); }
-@media (max-width: 760px) {
-  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-study-support.is-uworld { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
-}
