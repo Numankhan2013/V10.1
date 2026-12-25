@@ -3137,12 +3137,20 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 empty educational objectives
 
-- Branch `cursor/uworld-g2-empty-objectives-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#190` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-empty-objectives-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#190` merged. Merged to `fix/uworld-qbank-concrete` as PR `#191`. Not merged to `main`.
 - Filled 17 empty Biochemistry display objectives from the source PDF. Left `uw2024_biochem_1486` empty because p242 shows only the heading. `UWORLD_1262` and `UWORLD_327` stay blocked and empty. `UWORLD_21168` stays on the clipped-opening repair already merged in PR `#188`. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-empty-objective-repair.md`.
 - The rebase did not overlap Biochemistry reviewed batches, so no `normalized.jsonl` or manifest hash refresh was required.
 - Local verification: reviewed-document, biochemistry, and source-text tests, plus `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
 - Next: structural G2 repairs and percent mismatches.
 
+
+## 2026-12-25 — UWorld G2 structural repair
+
+- Branch `cursor/uworld-g2-structural-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#191` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Source-confirmed structural repairs: `UWORLD_106039` options D/E and page-visible subscripts; `UWORLD_15560` reviewed Choice E/A reconstruction; `UWORLD_15521` duplicated sentence and `REM` objective; `UWORLD_2045` `≥` glyphs and completed objective; `UWORLD_1871` dropped viewer label; `UWORLD_22331` dropped chart legend from the stem; `UWORLD_1877` dropped a leading glyph; `uw2024_biochem_12066` Choice D ending; `uw2024_biochem_21503` leaked item header and duplicated GAGs sentence.
+- Rebase kept the merged G2 rows, including the `#188` opening on `UWORLD_939` and the `#191` objective on `uw2024_biochem_107111`. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes. Imported jsonl files stayed pinned.
+- Left unchanged: `uw2024_biochem_108893` (source repeats the genotype list), blocked `UWORLD_2107` and `UWORLD_2108` (audio absent from the PDF). Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-structural-repair.md`.
+- Next: percent-mismatch repairs after this structural PR. G3/G4 stay later.
 
 
 
