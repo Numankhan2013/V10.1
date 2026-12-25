@@ -544,7 +544,7 @@
   "issues": []
  },
  "UWORLD_18419": {
-  "question": "A novel antiretroviral medication, Drug X, is being developed for treating patients with HIV infection. Initial studies show a high rate of treatment failure due to continued viral proliferation in the brain. However, treatment success rates improve when Drug X is combined with an adjuvant agent. Data comparing the two medication regimens is shown in the table below.\n[Table]\n | Drug X only | Drug X + adjuvant\nAverage cerebral spinal fluid (CSF) viral load (1 month) | 1860 copies/mL | 480 copies/mL\nAverage CSF viral load (6 months) | 1640 copies/mL | undetectable\nAverage serum concentration of Drug X | 550 ng/ml | 560 ng/ml\n[End table]\nBased on the data, the adjuvant agent most likely improves viral control through which of the following mechanisms?",
+  "question": "A novel antiretroviral medication, Drug X, is being developed for treating patients with HIV infection. Initial studies show a high rate of treatment failure due to continued viral proliferation in the brain. However, treatment success rates improve when Drug X is combined with an adjuvant agent. Data comparing the two medication regimens is shown in the table below.",
   "options": [
    {
     "letter": "A",
@@ -603,7 +603,38 @@
    }
   },
   "status": "verified",
-  "issues": []
+  "issues": [],
+  "question_blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "",
+     "Drug X only",
+     "Drug X + adjuvant"
+    ],
+    "rows": [
+     [
+      "Average cerebral spinal fluid (CSF) viral load (1 month)",
+      "1860 copies/mL",
+      "480 copies/mL"
+     ],
+     [
+      "Average CSF viral load (6 months)",
+      "1640 copies/mL",
+      "undetectable"
+     ],
+     [
+      "Average serum concentration of Drug X",
+      "550 ng/ml",
+      "560 ng/ml"
+     ]
+    ]
+   },
+   {
+    "type": "paragraph",
+    "text": "Based on the data, the adjuvant agent most likely improves viral control through which of the following mechanisms?"
+   }
+  ]
  },
  "UWORLD_14919": {
   "question": "A 68-year-old woman comes to the office due to a burning sensation in her chest and throat for the past 2 weeks. Associated symptoms include trouble swallowing. Medical history is significant for osteoporosis, and she has no known drug allergies. The patient has smoked half a pack of cigarettes daily for 50 years, and does not use alcohol or illicit drugs. Temperature is 36.7 C (98 F), blood pressure is 110/70 mm Hg, and pulse is 70/min. BMI is 20 kg/m². Cardiopulmonary examination shows clear lungs and normal S1 and S2. The abdomen is soft and nontender. Laboratory results are normal. It is determined that the patient's current symptoms are caused by one of her medications, which is discontinued. Her symptoms subsequently resolve. The medication responsible for this patient's presentation is also associated with which of the following side effects?",

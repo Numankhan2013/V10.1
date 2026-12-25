@@ -10,7 +10,7 @@
     72,
     73
    ],
-   "question": "A novel antiretroviral medication, Drug X, is being developed for treating patients with HIV infection. Initial studies show a high rate of treatment failure due to continued viral proliferation in the brain. However, treatment success rates improve when Drug X is combined with an adjuvant agent. Data comparing the two medication regimens is shown in the table below.\n[Table]\n | Drug X only | Drug X + adjuvant\nAverage cerebral spinal fluid (CSF) viral load (1 month) | 1860 copies/mL | 480 copies/mL\nAverage CSF viral load (6 months) | 1640 copies/mL | undetectable\nAverage serum concentration of Drug X | 550 ng/ml | 560 ng/ml\n[End table]\nBased on the data, the adjuvant agent most likely improves viral control through which of the following mechanisms?",
+   "question": "A novel antiretroviral medication, Drug X, is being developed for treating patients with HIV infection. Initial studies show a high rate of treatment failure due to continued viral proliferation in the brain. However, treatment success rates improve when Drug X is combined with an adjuvant agent. Data comparing the two medication regimens is shown in the table below.",
    "options": [
     {
      "letter": "A",
@@ -39,7 +39,37 @@
     }
    ],
    "correct_label": "D",
-   "question_blocks": [],
+   "question_blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "",
+      "Drug X only",
+      "Drug X + adjuvant"
+     ],
+     "rows": [
+      [
+       "Average cerebral spinal fluid (CSF) viral load (1 month)",
+       "1860 copies/mL",
+       "480 copies/mL"
+      ],
+      [
+       "Average CSF viral load (6 months)",
+       "1640 copies/mL",
+       "undetectable"
+      ],
+      [
+       "Average serum concentration of Drug X",
+       "550 ng/ml",
+       "560 ng/ml"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Based on the data, the adjuvant agent most likely improves viral control through which of the following mechanisms?"
+    }
+   ],
    "explanation": [
     {
      "type": "paragraph",

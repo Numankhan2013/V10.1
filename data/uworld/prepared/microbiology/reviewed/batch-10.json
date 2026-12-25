@@ -1197,7 +1197,19 @@
     }
    ],
    "correct_label": "B",
-   "question_blocks": [],
+   "question_blocks": [
+    {
+     "type": "figure",
+     "page": 1288,
+     "bbox": [
+      195,
+      168,
+      530,
+      258
+     ],
+     "role": "question"
+    }
+   ],
    "explanation": [
     {
      "type": "figure",
@@ -1218,28 +1230,6 @@
       110,
       848,
       326
-     ],
-     "role": "explanation"
-    },
-    {
-     "type": "figure",
-     "page": 1289,
-     "bbox": [
-      21,
-      307,
-      430,
-      468
-     ],
-     "role": "explanation"
-    },
-    {
-     "type": "figure",
-     "page": 1296,
-     "bbox": [
-      21,
-      175,
-      246,
-      336
      ],
      "role": "explanation"
     },
@@ -1279,10 +1269,8 @@
      "E": null
     }
    },
-   "status": "blocked",
-   "issues": [
-    "review: Rebuilt garbled options (A-E, green tick on B); stem references a symptom-severity/time graph on page 1288 that is not captured in question_blocks, so status stays blocked; ignored page 1296 (Question Id 1622); no percentages (Collecting Statistics)."
-   ],
+   "status": "verified",
+   "issues": [],
    "source_record_sha256": "0f19131ca11300c7e5da3c7f4710d031ff197eaee9decb93047619ca682d940d"
   },
   {
