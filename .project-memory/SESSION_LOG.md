@@ -3154,11 +3154,19 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 percent repair
 
-- Branch `cursor/uworld-g2-percent-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#192` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-percent-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#192` merged. Merged to `fix/uworld-qbank-concrete` as PR `#193`. Not merged to `main`.
 - Source answered pages restored percents for `UWORLD_1572` (choice D 90), `UWORLD_379` (83), `UWORLD_285` (93), `UWORLD_318` (63), `UWORLD_93` (48), `UWORLD_1505` (76), and `UWORLD_171` (65).
 - The rebase kept the merged G2 rows. No same-record overlap. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes.
 - Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-percent-repair.md`.
 - Next: breadcrumb footers only if source-confirmed. Null percents stay until each source page is checked. G3/G4 stay later.
+
+## 2026-12-25 — UWorld G2 breadcrumb footer repair
+
+- Branch `cursor/uworld-g2-breadcrumb-footers-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#193` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Removed the source Subject/System/Topic footer from 54 reviewed educational objectives. Female imported `normalized.jsonl` stayed byte-identical. `UWORLD_20932` stays blocked.
+- `UWORLD_194` and `UWORLD_19577` keep the PR `#188` explanation openings and the footer removals. Their `source_record_sha256` values were recomputed from the combined jsonl rows. Overlapping manifest `jsonl_sha256` values were refreshed from the merged jsonl bytes.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-breadcrumb-footer-repair.md`.
+- Next: null percents only after each source page is checked. G3/G4 stay later.
 
 
 
