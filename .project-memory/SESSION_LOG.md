@@ -3174,7 +3174,9 @@ Moved from STATE.md at the pause:
 - Recropped 35 explanation exhibits from the LFS source PDFs at native 144 dpi, WebP q92. Zoom/Reset/My Notebook chrome, the blue viewer footer, and the Telegram watermark are gone. The 35 exhibits stay in the bank and were not added to `excluded_ui_figures.json`.
 - Reviewed figure boxes changed; `normalized.jsonl` and `source_record_sha256` stayed pinned. Null `answered_correctly_percent` values were left untouched. Modules and `app.css` were not edited.
 - Report: `docs/audits/uworld-qbank-debug-2026-12-25/g3-chrome-recrop-repair.md`. Contact sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g3-before-after/`.
-- Next: keep this PR unmerged until combined preview build `51775578758` finishes and Antigravity posts the browser QA matrix. Null percents and G4 stay later.
+- Opened PR `#195` targeting `fix/uworld-qbank-concrete`. Keep it unmerged.
+- Combined preview build `51775578758` on `5a3f04d1` failed in the browser suite: `verify_question_note_voice_browser.py` timed out waiting for a deleted voice-note block, and `verify_device_ui_fixes_browser.py` found a leftover session-bar translate. Those failures are on the G2 SHA, outside this recrop.
+- Next: wait for Engineering Gate on `#195` and Antigravity's next instruction. Null percents and G4 stay later.
 
 
 
