@@ -3112,5 +3112,15 @@ Moved from STATE.md at the pause:
 - Reviewer bbox follow-up: `UWORLD_6547` p1288 `[190, 112, 535, 255]`; `UWORLD_1510` p6 `[236, 158, 530, 382]`; `UWORLD_1633` switched to p237 popup `[430, 108, 820, 555]`; `UWORLD_6643` p246 `[112, 172, 640, 556]`. Sheets refreshed.
 - Next: G2 clipped explanation openings.
 
+## 2026-12-25 — UWorld G2 clipped explanation openings
+
+- Branch `cursor/uworld-g2-clipped-openings-2629` from `fix/uworld-qbank-concrete` (`6c45ec5f`), after G1 merge `d2dd065a`. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Restored source-PDF explanation openings for the live lowercase/clipped set and dropped diagram-label fragments that were sitting in front of the real prose. The base already removed the 8 watermark leaks and the `UWORLD_20099` prefix; this pass also dropped leftover `Fumarate` / `GMP AMP` debris. `UWORLD_21168` Choice E and educational objective were recovered from p159; Ethics is 116 verified / 0 blocked.
+- Left unrepaired: `UWORLD_136` (`cGMP` legend), `UWORLD_106637` (`β-hCG`), `UWORLD_19031` (opening covered on p114), blocked `UWORLD_2001`, and empty objectives `UWORLD_1262` / `UWORLD_327` (popup fragments only). Male Reproductive `UWORLD_707` display text was restored; imported `normalized.jsonl` stayed pinned.
+- Audit after repair: 2,773 questions, 2,762 verified, 11 blocked, 4 lowercase openings, 0 watermark leaks, 2 empty objectives. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-clipped-openings-repair.md`.
+- Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: G3 chrome recrops / native rerender pilot.
+
+
 
 
