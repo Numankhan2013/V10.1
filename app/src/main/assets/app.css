@@ -7999,6 +7999,8 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits { margin: 18px 
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits > h3 { margin: 0 0 10px; font: 600 13px/18px var(--nkg-font-sans); letter-spacing: .01em; color: var(--nkg-fg-2); }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list { margin: 10px 0 14px; padding-left: 20px; list-style: disc; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list li { margin: 4px 0; font: 400 16px/1.65 var(--nkg-font-sans); color: var(--nkg-fg); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-figure > button > span.nk-uworld-figure-missing { display: none !important; position: static; width: auto; height: auto; font-size: 13px !important; line-height: 1.3; background: transparent !important; color: var(--nkg-fg-3) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-figure > button > img[data-uworld-failed] + span.nk-uworld-figure-missing { display: grid !important; }
 @media (max-width: 760px) {
   html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-study-support.is-uworld { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 }
