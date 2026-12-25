@@ -1,0 +1,51 @@
+{
+  "status": "awaiting_go_ahead",
+  "debug_base": "b8ffc03c48df4396fee03273572277b1bbbd05c6",
+  "preview_seen_by_owner": "https://a492d958.nk-qbank.pages.dev",
+  "question": {
+    "id": "UWORLD_12299",
+    "collection": "Immunology",
+    "block": 2,
+    "item": 28,
+    "source_pages": [365, 366, 367, 368, 369, 370],
+    "correct_choice": "A",
+    "shipped_ok": false,
+    "stem_text_ok": true,
+    "choices_ok": true,
+    "key_ok": true,
+    "percentages_ok": true,
+    "stem_graph_ok": false,
+    "explanation_opening_ok": false,
+    "extractor_status": "verified",
+    "extractor_issues": [],
+    "extractor_notes": ["explanation heading not found"]
+  },
+  "stem_graph": {
+    "shipped_asset": "UWORLD_12299-922df63e3526507d.webp",
+    "page": 365,
+    "bbox": [216, 265, 544, 481],
+    "source_line_y": 259,
+    "defect": "flat result line is above the crop box"
+  },
+  "explanation_opening": {
+    "source_starts_with": "A radioimmunoassay is a laboratory technique",
+    "shipped_starts_with": "antigen to determine the amount of antigen present",
+    "first_line_canvas_y": 713.7,
+    "collect_cutoff_y": 715.9
+  },
+  "corpus_signals": {
+    "reviewed_questions": 2968,
+    "collections": 21,
+    "explanations_starting_lowercase": 56,
+    "explanation_opening_overlaps_objective": 67,
+    "questions_with_6plus_explanation_figures": 142,
+    "explicit_visual_cue_no_stem_figure": 19,
+    "duplicate_figure_hashes_across_ids": 304
+  },
+  "suggested_milestones": [
+    "keep plot lines inside graph crops",
+    "keep the first explanation line when the heading is missing",
+    "store and render explanation prose before trailing exhibits",
+    "corpus audit after the extractor fixes"
+  ]
+}
