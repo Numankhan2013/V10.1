@@ -3130,10 +3130,18 @@ Moved from STATE.md at the pause:
 
 ## 2026-12-25 — UWorld G2 truncated explanation text
 
-- Branch `cursor/uworld-g2-truncated-text-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#189` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Branch `cursor/uworld-g2-truncated-text-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#189` merged. Merged to `fix/uworld-qbank-concrete` as PR `#190`. Not merged to `main`.
 - Restored source-visible truncated explanation and objective text for 13 records, including mid-tag `(Choice` endings, cut Choice E/D tails, and the leaked `UWORLD_1390` table footer. `UWORLD_18747` display text was completed; imported jsonl stayed pinned and the display-repair ledger hash was refreshed. `UWORLD_18803` keeps the PR `#188` opening and the `(Choice F)` tail. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-truncated-text-repair.md`.
 - Local verification: UWorld auto/hygiene/source/imported tests and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
 - Next: remaining narrow G2 text repairs.
+
+## 2026-12-25 — UWorld G2 empty educational objectives
+
+- Branch `cursor/uworld-g2-empty-objectives-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#190` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Filled 17 empty Biochemistry display objectives from the source PDF. Left `uw2024_biochem_1486` empty because p242 shows only the heading. `UWORLD_1262` and `UWORLD_327` stay blocked and empty. `UWORLD_21168` stays on the clipped-opening repair already merged in PR `#188`. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-empty-objective-repair.md`.
+- The rebase did not overlap Biochemistry reviewed batches, so no `normalized.jsonl` or manifest hash refresh was required.
+- Local verification: reviewed-document, biochemistry, and source-text tests, plus `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: structural G2 repairs and percent mismatches.
 
 
 
