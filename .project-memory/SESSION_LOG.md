@@ -3178,5 +3178,13 @@ Moved from STATE.md at the pause:
 - Combined preview build `51775578758` on `5a3f04d1` failed in the browser suite: `verify_question_note_voice_browser.py` timed out waiting for a deleted voice-note block, and `verify_device_ui_fixes_browser.py` found a leftover session-bar translate. Those failures are on the G2 SHA, outside this recrop.
 - Next: wait for Engineering Gate on `#195` and Antigravity's next instruction. Null percents and G4 stay later.
 
+## 2026-12-25 — UWorld G4 native 2× re-renders
+
+- Branch `cursor/uworld-g4-native-rerenders-2629` from `fix/uworld-qbank-concrete` at `49a1e1c7`. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Re-rendered 2,371 shipped Real-ESRGAN crops from the LFS source PDFs at native 144 dpi, WebP q92. `--only-upscaled` now skips the 149 hash-pinned excluded UI figures.
+- Reviewed boxes, `normalized.jsonl`, and `source_record_sha256` stayed unchanged. Null percents, `UWORLD_8610`, and `UWORLD_18803` were left untouched. Modules and `app.css` were not edited.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g4-native-rerender.md`. Contact sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g4-before-after/`.
+- Next: keep the G4 PR unmerged, then hand remaining preview QA and follow-ups to Antigravity. Not build-verified and not device-verified.
+
 
 
