@@ -8,7 +8,7 @@ CHROME = re.compile(
     r'Exhibit Display|Answered correctly|Collecting Statistics|Correct answer|'
     r'Block Time Elapsed|(?-i:Time Spent)|My Notebook|Flashcards|End Block|'
     r'https?://t\.me|alee\s+mme|Ela»|\[\s*\[\s*@|©U\w+|'
-    r'(?:(?<=\s)|^)(?:<[0e]|[CQO©0c])?U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?=\s|$|[.,;:])|'
+    r'(?:(?<=\s)|^)(?!UWorld(?!,\s+LLC)(?=\s|$|[.,;:]))(?:<[0e]|[CQO©0c])?U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?:,\s+LLC)?(?=\s|$|[.,;:])|'
     r't,\.\.\._cAA|s•-{8,}', re.I)
 
 

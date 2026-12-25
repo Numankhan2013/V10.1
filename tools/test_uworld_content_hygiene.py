@@ -31,6 +31,11 @@ def main():
         lambda d: d['explanation'].append({'type': 'table', 'columns': ['One'], 'rows': [['Exhibit Display']]}),
         lambda d: d.update(question='Gene schematic t,..._cAA _ :r ___ TA_I_A'),
         lambda d: d['explanation'].extend([{'type':'paragraph','text':' '.join('word'+str(i) for i in range(40))}] * 2),
+        lambda d: d['explanation'].append({'type': 'paragraph', 'text': 'GMP OUWorld Gout'}),
+        lambda d: d['explanation'].append({'type': 'paragraph', 'text': 'USMLEWorld explanation'}),
+        lambda d: d['explanation'].append({'type': 'paragraph', 'text': 'TXA2. <euworld Peptic ulcers'}),
+        lambda d: d['explanation'].append({'type': 'paragraph', 'text': 'UWon1d note'}),
+        lambda d: d['explanation'].append({'type': 'paragraph', 'text': 'UWorld, LLC'}),
     ]:
         bad = deepcopy(first); mutate(bad)
         try:
@@ -39,9 +44,9 @@ def main():
             pass
         else:
             raise AssertionError('Screenshot debris or overlap accepted')
-    # Scientific inequality, nomenclature and brackets must not be censored.
+    # Scientific inequality, nomenclature, brackets and plain UWorld must not be censored.
     safe = deepcopy(first)
-    safe['explanation'] = [{'type':'paragraph','text':'Age <25; β-hCG >100,000 mIU/mL; Cl−; [GnRH]; 45,X/46,XX. A correct response to therapy.'}]
+    safe['explanation'] = [{'type':'paragraph','text':'Age <25; β-hCG >100,000 mIU/mL; Cl−; [GnRH]; 45,X/46,XX. A correct response to therapy. UWorld 2024 · Source reviewed.'}]
     validate_display(safe)
     assert questions['UWORLD_20083']['options'][-1]['text'] == 'Yolk sac tumor'
     assert questions['UWORLD_1096']['options'][-1]['text'] == 'Staphylococcus saprophyticus'

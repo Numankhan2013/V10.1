@@ -217,6 +217,8 @@ assert(nkUworldCleanProse('Glycolysis <0uworld This patient') === 'Glycolysis Th
 assert(nkUworldCleanProse('TXA2. <euworld Peptic ulcers') === 'TXA2. Peptic ulcers', 'Inline <euworld watermark stripped');
 assert(nkUworldCleanProse('GMP OUWorld Gout') === 'GMP Gout', 'Inline OUWorld watermark stripped');
 assert(nkUworldCleanProse('USMLEWorld, LLC This patient') === 'This patient', 'USMLEWorld, LLC watermark stripped');
+assert(nkUworldCleanProse('UWorld, LLC This patient') === 'This patient', 'UWorld, LLC watermark stripped');
+assert(nkUworldCleanProse('Reviewed in UWorld 2024.') === 'Reviewed in UWorld 2024.', 'Plain UWorld mention preserved');
 assert.deepStrictEqual(nkUworldRequiredAssets(q), ['stem.webp'], 'Required assets must only include role=question stem figures');
 assert.strictEqual(typeof nkRevisionDeskData.peek, 'function', 'nkRevisionDeskData.peek must survive wrapping');
 assert.deepStrictEqual(nkRevisionDeskData.peek().wrong.map(x => x.id), ['ok'], 'peek must filter ineligible UWorld questions');

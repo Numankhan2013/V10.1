@@ -71,7 +71,7 @@
   function nkUworldCleanProse(raw){
     return String(raw||'')
       .replace(/^\s*(?:[CQO©0]\s*UWorld|©\s*UWorld)\b[:\s-]*/i,'')
-      .replace(/(?:(?<=\s)|^)(?:<[0e]|[CQO©0c])?\s*U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?:,\s+LLC)?,?(?=\s|$|[.,;:])/gi,'')
+      .replace(/(?:(?<=\s)|^)(?!UWorld(?!,\s+LLC)(?=\s|$|[.,;:]))(?:<[0e]|[CQO©0c])?\s*U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?:,\s+LLC)?,?(?=\s|$|[.,;:])/gi,'')
       .replace(/  +/g,' ')
       .trim();
   }
