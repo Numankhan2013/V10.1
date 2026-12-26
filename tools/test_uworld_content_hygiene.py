@@ -102,6 +102,12 @@ def main():
     framed = [qid for qid, doc in raw_docs.items() if 'biochem' in qid for n in doc['explanation'] if n['type'] == 'figure'
               and n['bbox'][2] > 790 and (n['bbox'][1] < 103 or n['bbox'][3] > 610)]
     assert not framed, f'Exhibit window frame inside a figure: {framed[:20]}'
+    # In a full-height exhibit the picture starts at 110; a crop from 111-115 shaves the title.
+    # These six start lower with clear space above their content (seen on the source page).
+    clear = {'uw2024_biochem_' + n for n in ('1486', '1122', '1472', '998', '8283', '1369')}
+    shaved = [qid for qid, doc in raw_docs.items() if 'biochem' in qid and qid not in clear for n in doc['explanation'] + doc.get('question_blocks', []) if n['type'] == 'figure'
+              and 110 < n['bbox'][1] <= 115 and n['bbox'][3] > 590]
+    assert not shaved, f'Exhibit title shaved: {shaved[:20]}'
     ids = set()
     for entry in ledger['records']:
         qid = entry['question_id']; assert qid not in ids; ids.add(qid)

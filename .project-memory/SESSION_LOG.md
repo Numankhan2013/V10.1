@@ -3275,3 +3275,9 @@ Moved from STATE.md at the pause:
 - The 289 option-list screenshots found among the figures were already hidden by `excluded_ui_figures.json`; none reaches a learner.
 - `test_uworld_content_hygiene.py` now rejects objectives that stop mid-sentence and exhibit-window frames inside a crop.
 - Mishap: a scratch script reset the uncommitted `data/uworld` files; they were rebuilt from the saved ledger and compared with the previous build (38,494 texts, no difference). Lesson: commit content work before running helper scripts.
+
+## 2026-12-26 — Claude Code (parent agent): round-3 build live and checked
+- Build `51953340294` (`28c4ad6a`, preview only) green on the first try, 25 min; deployed to the branch preview.
+- Checked on the live site: 3,075 questions; all 88 redrawn crops load and were viewed; UWorld biochemistry and workspace suites pass at 390/820/1194/1440 (the biochemistry one needs a browser user agent, the host answers Python's with 403); joined tables 8884, 741, 31; a day-7 review shows in the forecast. Not device-verified.
+- Study time = answering plus reading: confirmed by the owner. Reading is added when the block is finished; an open block counts answering only, on Home and Insights alike (live check: 3m on both).
+- Found live and fixed, NOT built: 13 redrawn crops started 3 points low and three of them (2037, 1475, 11595) shaved the title; Home said "0m" under a minute where Insights says "<1m". Both have tests.

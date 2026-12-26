@@ -61,6 +61,7 @@ def main():
     if 'nk-test-mode-tabs' in tests or 'Custom Module' in tests or 'Full Question Bank' in tests:raise SystemExit('Tests retained duplicate setup paths')
     if 'Questions Attempted' in home or ' / ${fmtNum(total)}' in home or 'nk-home-progress-track' in home:
         raise SystemExit('Home period metrics still imply full-bank coverage or a target')
+    assert "mins<1?'<1m'" in html, 'Under a minute reads <1m, as in Insights'
     for label in ('Unique questions answered','Answer accuracy','Study Time'):
         if label not in home:raise SystemExit(f'Home period metric missing: {label}')
     for fn in ('dashboard','bottomNav','testsPage','examPage','startExamTicker','submitExam'):
