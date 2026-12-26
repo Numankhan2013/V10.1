@@ -8,7 +8,7 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
     reports = []
     for name, key, counts in [('Male Reproductive System', 'male-reproductive', [39, 13]),
                               ('Female Reproductive System & Breast', 'female-reproductive', [41, 40]),
-                              ('Biostatistics & Epidemiology', 'biostatistics', [40, 20])]:
+                              ('Biostatistics & Epidemiology', 'biostatistics', [40, 40, 41])]:
         page.evaluate('QB.nav("uworld")')
         card = page.locator('.nk-uworld-collection').filter(has_text=re.compile(re.escape(name)))
         assert card.locator('.nk-v3-subject-icon svg').get_attribute('data-nk-icon') == key
@@ -65,7 +65,8 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
             if q['id'] == 'UWORLD_1902':
                 assert all(text in stem for text in ['Testosterone', 'Inhibin', 'FSH', 'LH'])
                 expect(page.locator('.nk-uworld-stem table')).to_have_count(1)
-            if q['id'] in ['UWORLD_15800', 'UWORLD_16001', 'UWORLD_14853', 'UWORLD_1187', 'UWORLD_1285', 'UWORLD_20250', 'UWORLD_20088']:
+            if q['id'] in ['UWORLD_15800', 'UWORLD_16001', 'UWORLD_14853', 'UWORLD_1187', 'UWORLD_1285', 'UWORLD_20250', 'UWORLD_20088',
+                           'UWORLD_10579', 'UWORLD_1191', 'UWORLD_1209', 'UWORLD_20086', 'UWORLD_1210']:
                 expect(page.locator('.nk-uworld-stem img')).to_have_count(1)
             if q['id'] == 'UWORLD_19691':
                 assert 'hepatitis C (HCV)' in stem and 'HGV' not in stem
@@ -95,6 +96,12 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
                 assert '0.45' in explanation and '66/60' in explanation
             if q['id'] == 'UWORLD_14853':
                 expect(page.locator('.nk-uworld-stem img')).to_have_count(1)
+            if q['id'] == 'UWORLD_10443':
+                assert '14' in stem and '(25/73)' in explanation and 'Risk_{' not in explanation
+            if q['id'] == 'UWORLD_18995':
+                assert all(value in stem for value in ['8.36', '0.0074', '1.66'])
+            if q['id'] == 'UWORLD_19309':
+                assert '_{' not in explanation and '0.33' in explanation
             if q['id'] == 'UWORLD_1299':
                 assert '√n' in explanation
             if q['id'] == 'UWORLD_19262':

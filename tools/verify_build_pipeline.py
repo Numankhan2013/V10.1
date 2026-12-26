@@ -69,6 +69,9 @@ if not shards or not total or [int(n) for n in shards[1].split(",")] != list(ran
     raise SystemExit("Browser suite shards do not cover the whole list")
 if "needs: build\n" not in jobs["browser"] or "needs: [build, browser]" not in jobs["deploy"]:
     raise SystemExit("Deploying must wait for the build and every browser suite")
+if not (jobs["browser"].index("name: browser-pwa") < jobs["browser"].index("tools/link_tracked_media.py")
+        < jobs["browser"].index("tools/run_browser_suite.py")) or "name: V11.7-pwa" not in jobs["deploy"]:
+    raise SystemExit("The browser copy must be checked against the build before the suites; deploy uses the full build")
 if "pages deploy" in jobs["build"] or "pages deploy" in jobs["browser"]:
     raise SystemExit("Only the deploy job may deploy")
 if not (text.index("PyMuPDF Pillow") < text.index("tools/verification_preflight.py --require-pdf")

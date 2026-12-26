@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import build_uworld_reviewed_figures as crops
+import link_tracked_media as media
 import run_browser_suite as suite
 import verify_built_page_markers as markers
 
@@ -47,6 +48,27 @@ def main():
     assert markers.problems(good) == []
     assert markers.problems(good.replace(markers.REQUIRED[0].encode(), b'')) == ['missing: ' + markers.REQUIRED[0]]
     assert markers.problems(good + markers.FORBIDDEN[0].encode()) == ['must not return: ' + markers.FORBIDDEN[0]]
+    # The browser copy takes its Marrow pictures from git and must equal the build byte for byte.
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name, raw in {'build/web/index.html': b'page', media.TRACKED + 'x.jpg': b'picture'}.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_bytes(raw)
+        entry = lambda path, src: {'path': path, 'bytes': (root / src).stat().st_size, 'sha256': crops.digest(root / src)}
+        (root / 'build/NK-QBank-web-manifest.json').write_text(json.dumps({'files': [
+            entry('build/web/index.html', 'build/web/index.html'), entry(media.MEDIA + 'x.jpg', media.TRACKED + 'x.jpg')]}))
+        media.complete(root)
+        assert (root / media.MEDIA / 'x.jpg').read_bytes() == b'picture'
+        for path, raw in ((media.TRACKED + 'x.jpg', b'swapped'), ('build/web/extra.js', b'x')):
+            old = (root / path).read_bytes() if (root / path).exists() else None
+            (root / path).write_bytes(raw)
+            try:
+                media.complete(root)
+            except SystemExit:
+                pass
+            else:
+                raise AssertionError('A browser copy that differs from the build was accepted: ' + path)
+            (root / path).write_bytes(old) if old else (root / path).unlink()
     print(f'CI_SPEED_CONTRACTS_OK verifiers={len(listed)} machine_seconds={loads}')
 
 

@@ -97,6 +97,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
           df -h /
       - name: Checkout V11 source visuals
+        timeout-minutes: 8
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Validate explicit production release target
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.promote_production }}
@@ -432,6 +433,19 @@ jobs:
         run: python3 tools/verify_product_contract.py --stage packaged --html build/web/index.html
       - name: Write PWA reproducibility manifest
         run: python3 tools/write_build_manifest.py --web-only
+      # Without the 2.1 GB of Marrow pictures: those are tracked files the browser
+      # machines already have; link_tracked_media.py checks every hash.
+      - name: Upload the browser machines' copy
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: browser-pwa
+          retention-days: 1
+          compression-level: 1
+          path: |
+            build/web/**
+            !build/web/marrow_visuals/**
+            build/NK-QBank-web-manifest.json
+          if-no-files-found: error
       - name: Upload verified PWA artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -584,6 +598,7 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - name: Check out the tested source
+        timeout-minutes: 8
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Set up Python for the browser suites
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -592,8 +607,10 @@ jobs:
       - name: Download the built PWA
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: V11.7-pwa
+          name: browser-pwa
           path: build
+      - name: Complete and verify the copy against the build manifest
+        run: python3 tools/link_tracked_media.py
       - name: Install Linux browser verification dependencies
         run: |
           python3 -m pip install --disable-pip-version-check playwright PyMuPDF Pillow
@@ -601,6 +618,7 @@ jobs:
       # Safari's engine for the iPad verifier; if it cannot be installed the verifier says so and runs on Chromium.
       - name: Install WebKit for the iPad verifier
         continue-on-error: true
+        timeout-minutes: 5
         run: python3 -m playwright install --with-deps webkit
       # Every verifier serves build/web on its own port and writes its own
       # build/ folder: four at a time on each of four machines. The suite deals the

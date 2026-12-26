@@ -1,0 +1,1179 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_10579",
+      "source_record_sha256": "e0521474223587f9f05221fe1a6dbf7d25f9c6832c3d13cef2b78548990447ec",
+      "reviewed_pages": [
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "The graph below shows the yearly incidence of viral hepatitis per 100,000 population from 1982-2012 in the United States (US).",
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 279,
+          "bbox": [
+            382,
+            156,
+            921,
+            565
+          ],
+          "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "During this period, the total population in the US continued to increase, as shown in the table below:"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Year",
+            "1982",
+            "1987",
+            "1992",
+            "1997",
+            "2002",
+            "2007",
+            "2012"
+          ],
+          "rows": [
+            [
+              "US population (in millions)",
+              "~230",
+              "~243",
+              "~258",
+              "~275",
+              "~290",
+              "~303",
+              "~315"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At any given time point, the number of individuals at risk for hepatitis infection is assumed to be equal to the total US population. Based on these data, which of the following is most likely to be true?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "After 2006, hepatitis B prevalence surpassed hepatitis A and hepatitis C prevalence",
+          "selection_percent": 5
+        },
+        {
+          "letter": "B",
+          "text": "In 1987, there were as many individuals with hepatitis A as with hepatitis B in the US",
+          "selection_percent": 4
+        },
+        {
+          "letter": "C",
+          "text": "In 1989, there were more individuals with hepatitis A than with hepatitis B in the US",
+          "selection_percent": 6
+        },
+        {
+          "letter": "D",
+          "text": "In 1997, there were more new cases of hepatitis A than of hepatitis B and C combined",
+          "selection_percent": 78
+        },
+        {
+          "letter": "E",
+          "text": "The number of new cases of hepatitis A diagnosed in 1982 and 1998 were exactly the same",
+          "selection_percent": 4
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Incidence corresponds to the number of new cases of a disease diagnosed in a population at risk over a given time period. In 1997, incidence was >10 new cases/100,000 population for hepatitis A virus (HAV), <5/100,000 for hepatitis B virus (HBV), and <3/100,000 for hepatitis C virus (HCV)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Assuming, as instructed, that the entire United States (US) population is at risk (reasonable theory given low number of hepatitis cases among the total population), then, in 1997 (US population ≥275 million):"
+        },
+        {
+          "type": "paragraph",
+          "text": "New HAV cases in 1997 = >10 new cases/100,000 population × 275,000,000 population = >27,500"
+        },
+        {
+          "type": "paragraph",
+          "text": "New HBV cases in 1997 = <5/100,000 × 275,000,000 = <13,750"
+        },
+        {
+          "type": "paragraph",
+          "text": "New HCV cases in 1997 = <3/100,000 × 275,000,000 = <8,250"
+        },
+        {
+          "type": "paragraph",
+          "text": "There were thousands more new HAV (>27,500) than HBV and HCV cases combined (<13,750 + <8,250 = <22,000). The calculations incorporating total population (included for completion) are not needed to answer the question."
+        },
+        {
+          "type": "paragraph",
+          "text": "After 2006, HBV incidence surpassed HAV and HCV incidence. However, no information can be deduced regarding prevalence, which is the total number of cases in the population (Choice A). Compared to new HBV cases, there were approximately just as many new HAV cases in 1987 and more new HAV cases in 1989. However, the total number of HAV or HBV cases in the population cannot be calculated without additional information. In fact, there were likely more total cases (ie, higher prevalence) of HBV as it can progress to a chronic form (Choices B and C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A simplified diagram compares incidence and prevalence to adding new drops (incident cases) into a water-containing sink (prevalent cases)."
+        },
+        {
+          "type": "figure",
+          "page": 284,
+          "bbox": [
+            431,
+            132,
+            889,
+            602
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) HAV incidence per 100,000 population was similar in 1982 and 1998. However, the overall US population, and consequently the number of new HAV cases, was different. Assuming HAV incidence was ~10 new cases/100,000 population for both years, then, in 1982 (US population ~230 million): New HAV cases in 1982 = 10/100,000 × 230,000,000 = 23,000. Also, in 1998 (US population ~275 million at least): New HAV cases in 1998 = 10/100,000 × 275,000,000 = 27,500. Even with different incidences, it is unlikely that exactly the same number of new HAV diagnoses were made."
+        }
+      ],
+      "educational_objective": "Incidence corresponds to the number of new cases of a disease in a certain population at risk over a given time period. Prevalence is the total number of cases in the population over a given period.",
+      "statistics": {
+        "answered_correctly_percent": 78,
+        "time_spent_seconds": 12,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 5,
+          "B": 4,
+          "C": 6,
+          "D": 78,
+          "E": 4
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1186",
+      "source_record_sha256": "c3c2f3ce2418a915c31efbfccd7e5e15553e347fa3e2ba90e23b4448d36fd0ab",
+      "reviewed_pages": [
+        285,
+        286,
+        287
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A large cohort study is conducted to assess the association between smoking and squamous cell carcinoma of the esophagus among middle-aged Chinese men. During 10 years of follow-up, smokers have 5 times the risk of esophageal carcinoma compared to non-smokers (relative risk = 5.0, 95% confidence interval = 2.9-7.1). According to the study results, what percentage of squamous cell carcinoma of the esophagus in smokers can be attributed to smoking?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "25%",
+          "selection_percent": 12
+        },
+        {
+          "letter": "B",
+          "text": "50%",
+          "selection_percent": 13
+        },
+        {
+          "letter": "C",
+          "text": "70%",
+          "selection_percent": 10
+        },
+        {
+          "letter": "D",
+          "text": "80%",
+          "selection_percent": 52
+        },
+        {
+          "letter": "E",
+          "text": "90%",
+          "selection_percent": 11
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The attributable risk percent in the exposed (ARP_{exposed}) is an important measure of the impact of a risk factor. ARP_{exposed} represents the excess risk in an exposed population that can be explained by exposure to a particular risk factor. It is calculated using the following formula:"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARP_{exposed} = 100 × [(risk in exposed − risk in unexposed) / risk in exposed]"
+        },
+        {
+          "type": "paragraph",
+          "text": "This basic definition can be used to derive an equivalent formula involving relative risk (RR):"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARP_{exposed} = 100 × [(RR − 1) / RR], where RR = risk in exposed / risk in unexposed"
+        },
+        {
+          "type": "paragraph",
+          "text": "Applying the formula to this example:"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARP_{exposed} = 100 × [(RR − 1) / RR] = 100 × [(5 − 1) / 5] = 100 × (4/5) = 100 × 0.8 = 80%"
+        },
+        {
+          "type": "paragraph",
+          "text": "Therefore, according to the study results, 80% of esophageal squamous cell carcinoma cases in smokers were attributable to smoking."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ARP_{exposed} is related to the attributable risk (AR), which is simply the difference between risk in the exposed and risk in the unexposed."
+        }
+      ],
+      "educational_objective": "The attributable risk percent (ARP) in the exposed represents the excess risk in the exposed population that can be attributed to the risk factor. It can be easily derived from the relative risk (RR) using the formula: ARP_{exposed} = 100 × [(RR − 1) / RR].",
+      "statistics": {
+        "answered_correctly_percent": 52,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 12,
+          "B": 13,
+          "C": 10,
+          "D": 52,
+          "E": 11
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1201",
+      "source_record_sha256": "191c00b59c1ddf46bb8278dd496a39767b3d8ae819b93084512046960beeeb0b",
+      "reviewed_pages": [
+        288,
+        289,
+        290,
+        291,
+        292
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "An intern in the endocrinology department is asked to complete a chart review of cholesterol levels of all patients hospitalized with diabetes mellitus-related cardiovascular complications in the past 6 months. The intern's preliminary data analysis reveals that there were 400 such patients, and that serum cholesterol levels were normally distributed among the patients with a mean of 220 mg/dL and a standard deviation of 10 mg/dL. Based on these results, how many patients in this study would be expected to have serum cholesterol ≥240 mg/dL?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "2",
+          "selection_percent": 9
+        },
+        {
+          "letter": "B",
+          "text": "10",
+          "selection_percent": 65
+        },
+        {
+          "letter": "C",
+          "text": "20",
+          "selection_percent": 18
+        },
+        {
+          "letter": "D",
+          "text": "64",
+          "selection_percent": 4
+        },
+        {
+          "letter": "E",
+          "text": "128",
+          "selection_percent": 1
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "figure",
+          "page": 290,
+          "bbox": [
+            388,
+            129,
+            940,
+            594
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "A normal distribution refers to a symmetrical, bell-shaped distribution pattern with a fixed proportion of observations lying within a certain distance of the mean. This distance is called the standard deviation (SD) and is a measure of the degree of dispersion from the mean. When the SD is small, the observations tend to have minimal variation and are tightly clustered around the mean. In contrast, a large SD implies that the observations are spread over a large range."
+        },
+        {
+          "type": "paragraph",
+          "text": "According to the properties of normal distribution, 68% of all observations lie within 1 SD of the mean, with half of those above and half of those below the mean. The remaining 32% of observations lie outside 1 SD from the mean, with half of those remaining observations above and the other half below 1 SD from the mean. In addition, 95% of all observations lie within 2 SDs of the mean, and 99.7% of all observations lie within 3 SDs from the mean. This is commonly known as the \"68-95-99.7 rule.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on the above example:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 68% of observations lie within 1 SD: 220 mg/dL ± 10 mg/dL = 210-230 mg/dL"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 95% of observations lie within 2 SDs: 220 mg/dL ± 20 mg/dL = 200-240 mg/dL"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 99.7% of observations lie within 3 SDs: 220 mg/dL ± 30 mg/dL = 190-250 mg/dL"
+        },
+        {
+          "type": "paragraph",
+          "text": "Because the cutoff point of ≥240 mg/dL is 2 SDs from the mean, it follows that 2.5% of the observations must lie below 200 mg/dL and 2.5% above 240 mg/dL. Therefore, of 400 patients included in the analysis, 10 patients (ie, 2.5%) would have a cholesterol level ≥240 mg/dL."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) No more than 1-2 patients (0.25%-0.5% of the study population) would be expected to have cholesterol levels that lie 3 SDs above or below the mean (ie, ≤190 mg/dL or ≥250 mg/dL)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) 20 patients (5% of the study population) would be expected to have cholesterol levels that lie outside 2 SDs from the mean. Only half of these observations would lie above 2 SDs (ie, ≥240 mg/dL) from the mean."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) 64 patients (16% of the study population) would be expected to have cholesterol levels that lie 1 SD above the mean (ie, ≥230 mg/dL)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) 128 patients (32% of the study population) would be expected to have cholesterol levels that lie 1 SD above or below the mean (ie, ≥230 mg/dL or ≤210 mg/dL)."
+        }
+      ],
+      "educational_objective": "In a normal (bell-shaped) distribution: 68% of all values are within 1 standard deviation from the mean; 95% of all values are within 2 standard deviations from the mean; 99.7% of all values are within 3 standard deviations from the mean.",
+      "statistics": {
+        "answered_correctly_percent": 65,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 9,
+          "B": 65,
+          "C": 18,
+          "D": 4,
+          "E": 1
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_14857",
+      "source_record_sha256": "1d10a9fb71135d616d94bbc41dbbd0be6dcf197c8331d461a45f646051ba27b4",
+      "reviewed_pages": [
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers want to explore the association between selective serotonin reuptake inhibitor (SSRI) use and pulmonary tuberculosis. A random sample of subjects age 20-84 with newly diagnosed pulmonary tuberculosis and an independent random sample of subjects without pulmonary tuberculosis are enrolled in the study. Subsequently, subjects who never had a prescription for an SSRI are defined as \"never users,\" and those who have had a prescription for an SSRI are defined as \"users.\" The study compares the frequency of SSRI use in subjects with and without a diagnosis of pulmonary tuberculosis and determines that SSRI use is not associated with pulmonary tuberculosis. Which of the following best describes the design of this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Case-control study",
+          "selection_percent": 62
+        },
+        {
+          "letter": "B",
+          "text": "Cross-sectional study",
+          "selection_percent": 13
+        },
+        {
+          "letter": "C",
+          "text": "Prospective cohort study",
+          "selection_percent": 2
+        },
+        {
+          "letter": "D",
+          "text": "Randomized controlled trial",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "Retrospective cohort study",
+          "selection_percent": 18
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Research studies are broadly classified as having an observational or experimental design depending on the control the researcher has over the independent variables (eg, exposure to risk factors, treatments)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• In observational studies (eg, case series, case-control studies, cohort studies, cross-sectional studies), the researcher has no control over the independent variables (eg, exposures, risk factors)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• In experimental studies (eg, randomized controlled trials), the researcher controls and randomly assigns the independent variables (eg, treatments, interventions)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A case-control study is an observational design in which potential participants are initially identified as cases or controls according to the dependent variable or outcome (eg, disease of interest). In the study described above, subjects age 20-84 newly diagnosed with pulmonary tuberculosis are cases, and subjects without pulmonary tuberculosis are controls. Once cases and controls are identified, the presence of past exposure to ≥1 risk factors of interest is determined in each group."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study, the risk factor is selective serotonin reuptake inhibitor (SSRI) use (\"never users\" are subjects who never had a prescription for an SSRI, and \"users\" are subjects who have had a prescription for an SSRI). Finally, the frequency of exposure to the risk factor is compared between cases and controls to estimate the association between the risk factor and the outcomes. Conducted as designed, this study can determine if SSRI use is associated with pulmonary tuberculosis."
+        },
+        {
+          "type": "figure",
+          "page": 295,
+          "bbox": [
+            442,
+            115,
+            877,
+            602
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) In contrast to participants in a case-control study, who are selected based on outcome status (eg, presence or absence of tuberculosis), participants in a cross-sectional study are randomly selected from a population of interest (eg, random sample from a region with high tuberculosis prevalence) and then simultaneously categorized according to risk factor (eg, SSRI use) and outcome (eg, tuberculosis) status. The goal is to determine prevalence by providing a snapshot of the population."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and E) In a cohort study, 2 groups of individuals (ie, cohorts) are initially identified based on their exposure status to a specific risk factor (eg, SSRI use) rather than based on their outcome status (eg, pulmonary tuberculosis), as seen in this example. These 2 cohorts are then followed over time (ie, prospectively) to assess development of the outcome. Sometimes the exposure status is determined retrospectively, typically using medical records, and patients are tracked from the point of exposure onward."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) A randomized controlled trial follows individuals who have been randomized to either a treatment arm or a control arm and compares the effect of the intervention."
+        }
+      ],
+      "educational_objective": "A case-control study is an observational study design; it begins with individuals who have the outcome (cases) and compares them with individuals who do not have the outcome (controls) according to history of exposure to ≥1 risk factors.",
+      "statistics": {
+        "answered_correctly_percent": 62,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 62,
+          "B": 13,
+          "C": 2,
+          "D": 2,
+          "E": 18
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19239",
+      "source_record_sha256": "f1bb9d06c755afaffbf32d7bca362e60a16c8a265080f7cc9beafb0b3fbd2584",
+      "reviewed_pages": [
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers want to study the effects of labyrinthectomy with cochlear implantation on hearing, vertigo, and tinnitus. A random sample of medical charts is selected from a cohort of patients who had undergone labyrinthectomy with cochlear implantation in the same ear for intractable vertigo and hearing loss and who had documentation of both preoperative and postoperative audiometric evaluations. Tinnitus is quantified using the Tinnitus Handicap Inventory (THI) before and after the interventions. The THI score ranges from 0 to 100, with higher values indicating greater tinnitus severity. Which of the following statistical tests is most appropriate for comparing preoperative and postoperative THI scores?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Analysis of variance",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "Chi-square test",
+          "selection_percent": 11
+        },
+        {
+          "letter": "C",
+          "text": "Correlation analysis",
+          "selection_percent": 13
+        },
+        {
+          "letter": "D",
+          "text": "Meta-analysis",
+          "selection_percent": 1
+        },
+        {
+          "letter": "E",
+          "text": "Paired t-test",
+          "selection_percent": 69
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Choosing a statistical test",
+          "columns": [
+            "",
+            "Dependent variable: qualitative (categorical)",
+            "Dependent variable: quantitative"
+          ],
+          "rows": [
+            [
+              "Independent variable: qualitative (categorical)",
+              "Chi-square, logistic regression*",
+              "t test, ANOVA, linear regression"
+            ],
+            [
+              "Independent variable: quantitative",
+              "Logistic regression*",
+              "Correlation, linear regression"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "*Dependent variable must be dichotomous. ANOVA = analysis of variance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Variables are broadly classified as qualitative (ie, categorical) or quantitative (ie, continuous) based on their scale of measurement. Qualitative variables (eg, type of treatment, blood type) represent categories or groups, whereas quantitative variables (eg, temperature, glucose levels) represent numerical values. The scale of measurement of the dependent (eg, outcome) and independent (eg, exposures, risk factors) variables in a study determines the correct statistical test for any given situation. A t-test compares the mean of 2 groups. It requires that a quantitative dependent variable (ie, outcome) be evaluated in 2 groups that are classified based upon a categorical independent variable (ie, exposure)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• The quantitative dependent variable was the Tinnitus Handicap Inventory (THI) score."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The categorical independent variable was the audiometric evaluation (with categories \"preoperative\" and \"postoperative\")."
+        },
+        {
+          "type": "paragraph",
+          "text": "A t-test will determine whether there is a statistically significant difference in mean THI scores between the preoperative and postoperative audiometric evaluations. A large, statistically significant difference in mean scores indicates that labyrinthectomy with cochlear implantation is associated with changes in tinnitus (ie, the null hypothesis is rejected)."
+        },
+        {
+          "type": "paragraph",
+          "text": "There are 2 types of t-tests: the independent samples t-test (used when 2 groups are independent) and the paired t-test (used with 2 related groups with matched pairs). Matched groups are formed when each observation in one group is paired with an observation from the other group. Examples include a study in which individuals have been assessed twice (eg, before and after an intervention) and one in which 2 groups of individuals have been matched based on certain attributes (eg, age, severity of disease)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, THI scores are assessed twice for each patient (preoperative and postoperative audiometric evaluations); therefore, a paired t-test is used."
+        },
+        {
+          "type": "figure",
+          "page": 302,
+          "bbox": [
+            384,
+            266,
+            943,
+            454
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "figure",
+          "page": 303,
+          "bbox": [
+            524,
+            239,
+            805,
+            474
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) The analysis of variance (ANOVA) test compares the mean of ≥3 independent groups, as in a study comparing serum ferritin concentrations (ie, quantitative variable) in children (age 0-17), adults (age 18-59), and seniors (age 2:60)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The chi-square test evaluates the association between 2 categorical variables, as in a study evaluating the association between sex (ie, \"male\" and \"female\") and myocardial infarction (ie, presence or absence)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) A correlation analysis uses the correlation coefficient to describe the linear relationship between 2 quantitative variables, as in a study evaluating the linear relationship between hours of sleep and irritability score."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Meta-analysis is a statistical technique used to combine and analyze data from several studies to conduct an analysis with a greater statistical power than that of the individual studies."
+        }
+      ],
+      "educational_objective": "The paired t-test compares the mean of 2 related groups. The test requires that a quantitative dependent variable (ie, outcome) be evaluated in 2 related (ie, matched, paired) groups.",
+      "statistics": {
+        "answered_correctly_percent": 69,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 11,
+          "C": 13,
+          "D": 1,
+          "E": 69
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1230",
+      "source_record_sha256": "6bb4cba25bfdb3296b78281f45984858ec303248bf0e65c6dfb5bc0384d9c505",
+      "reviewed_pages": [
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A research laboratory is evaluating a new dipstick test for diagnosing urinary tract infections (UTIs). The new test is compared to urinalysis of a midstream urine specimen (considered the diagnostic gold standard) to establish diagnostic test parameters. The study enrolls 300 patients, of which 100 have a UTI as determined by urinalysis. The new dipstick test is determined to be 70% sensitive and 90% specific for the diagnosis of UTIs. How many false positives are present in the study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "20",
+          "selection_percent": 63
+        },
+        {
+          "letter": "B",
+          "text": "30",
+          "selection_percent": 25
+        },
+        {
+          "letter": "C",
+          "text": "70",
+          "selection_percent": 4
+        },
+        {
+          "letter": "D",
+          "text": "120",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "180",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Disease positive",
+            "Disease negative",
+            ""
+          ],
+          "rows": [
+            [
+              "Test positive",
+              "a: true positive",
+              "b: false positive",
+              "a + b"
+            ],
+            [
+              "Test negative",
+              "c: false negative",
+              "d: true negative",
+              "c + d"
+            ],
+            [
+              "",
+              "a + c",
+              "b + d",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sensitivity = a/(a + c); Specificity = d/(b + d)"
+        },
+        {
+          "type": "paragraph",
+          "text": "False positives describe people who test positive for a disease but do not actually have it."
+        },
+        {
+          "type": "paragraph",
+          "text": "The number of false positives can be calculated using the test's specificity and total number of patients without urinary tract infections (UTIs). The specificity of a test refers to the number of true negatives (d) divided by the total number of patients without the disease (b + d). In this case, the specificity is 90% (ie, 0.9) and the total number of patients without UTIs (b + d) equals 300 − 100 = 200. Using this information, the number of true negatives (d) can be calculated:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Specificity = d/(b + d); 0.9 = d/200; d = 180"
+        },
+        {
+          "type": "paragraph",
+          "text": "The total number of patients without the disease (b + d) equals 200, and the number of true negatives (d) equals 180. Using this information, the number of false positives (b) can be calculated:"
+        },
+        {
+          "type": "paragraph",
+          "text": "False positives = (b + d) − d = 200 − 180 = 20"
+        },
+        {
+          "type": "paragraph",
+          "text": "For the sake of thoroughness, the 2 × 2 table can be completed as follows. Sensitivity refers to the number of true positives (a) divided by all people with the disease (a + c). Repeating the same exercise as above gives the completed table:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sensitivity = a/(a + c); 0.7 = a/100; a = 70; c = (a + c) − a = 100 − 70 = 30"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "+ UTI",
+            "− UTI",
+            ""
+          ],
+          "rows": [
+            [
+              "Test positive",
+              "70",
+              "20",
+              "90"
+            ],
+            [
+              "Test negative",
+              "30",
+              "180",
+              "210"
+            ],
+            [
+              "",
+              "100",
+              "200",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The number of true negatives and false positives can be more quickly calculated using the following equations:"
+        },
+        {
+          "type": "paragraph",
+          "text": "True negatives = (Specificity) × (Number of patients confirmed without the disease)"
+        },
+        {
+          "type": "paragraph",
+          "text": "False positives = (1 − Specificity) × (Number of patients confirmed without the disease)"
+        }
+      ],
+      "educational_objective": "Specificity is the number of true negatives divided by the total number of subjects confirmed as not having the disease. True negatives = (Specificity) × (Number of patients confirmed without the disease). False positives = (1 − Specificity) × (Number of patients confirmed without the disease).",
+      "statistics": {
+        "answered_correctly_percent": 63,
+        "time_spent_seconds": 7,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 63,
+          "B": 25,
+          "C": 4,
+          "D": 2,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_18995",
+      "source_record_sha256": "434c38f5a196b433bc5842bca0ebd382e5b68b4626a2b14bdb28c1c1fe1031f9",
+      "reviewed_pages": [
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A genome-wide association study (GWAS) of rheumatoid arthritis (RA) is performed in a cohort of Portuguese patients, including 907 cases with RA and 1,524 controls without RA. Logistic regression is used to test the association between RA and hundreds of thousands of loci. These association results are then compared with data from a European GWAS cohort of 4,036 patients with RA and 6,959 patients without RA. Finally, the Portuguese and European study results are combined into a meta-analysis. Based on these data, the investigators identify 3 new loci that are associated with RA based on a significance level threshold of 5 × 10⁻⁸:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "European study: odds ratio",
+            "European study: p-value",
+            "Portuguese study: odds ratio",
+            "Portuguese study: p-value",
+            "Meta-analysis: odds ratio",
+            "Meta-analysis: p-value"
+          ],
+          "rows": [
+            [
+              "Locus 1",
+              "0.53",
+              "8.36 × 10⁻⁷",
+              "0.61",
+              "0.013",
+              "0.55",
+              "3.5 × 10⁻⁸"
+            ],
+            [
+              "Locus 2",
+              "1.16",
+              "8.40 × 10⁻⁷",
+              "1.14",
+              "0.019",
+              "1.16",
+              "4.9 × 10⁻⁸"
+            ],
+            [
+              "Locus 3",
+              "1.63",
+              "0.0000015",
+              "1.77",
+              "0.0074",
+              "1.66",
+              "4.1 × 10⁻⁸"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Previous studies had identified 30 loci that accounted for <35% of disease heritability for RA. Which of the following statements is correct regarding this study?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Combining the results of the European and Portuguese studies into a meta-analysis decreases the power",
+          "selection_percent": 5
+        },
+        {
+          "letter": "B",
+          "text": "Logistic regression is used because there is a stepwise increase in the strength of association from Locus 1 to Locus 3",
+          "selection_percent": 26
+        },
+        {
+          "letter": "C",
+          "text": "The association between Locus 1 and RA in the meta-analysis is not statistically significant because the odds ratio is <1",
+          "selection_percent": 19
+        },
+        {
+          "letter": "D",
+          "text": "The threshold used for the p-value in the meta-analysis is 5 × 10⁻⁸ because of the large number of loci studied",
+          "selection_percent": 38
+        },
+        {
+          "letter": "E",
+          "text": "With this meta-analysis, the 33 identified loci account for most disease heritability in RA",
+          "selection_percent": 10
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Genome-wide association studies (GWAS) are typically case-control studies that involve scanning thousands of genetic markers in subjects with and without a disease to identify associations between genetic variants (eg, loci) and that disease. GWAS often use single-nucleotide polymorphisms (SNPs), with several million SNPs analyzed on 1 microscope slide."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, GWAS are used to analyze hundreds of thousands of loci in Portuguese patients with and without rheumatoid arthritis (RA). The results are compared to those from a larger European cohort; both studies are then combined in a meta-analysis. A few loci have SNPs with an allele that is significantly more common among patients with RA than those without RA; these loci are therefore associated with RA."
+        },
+        {
+          "type": "paragraph",
+          "text": "Whenever multiple tests are performed simultaneously (eg, analyzing thousands of loci), the possibility of false-positive results increases. Using a much smaller threshold for the p-value is a method to minimize this. Traditionally, a p-value <5% is considered statistically significant. However, if 100,000 loci are studied at that 5% (ie, 0.05, 5 × 10⁻²) level, then 100,000 × 0.05 = 5,000 false positives would be expected. With a much smaller p-value, this number decreases substantially."
+        },
+        {
+          "type": "paragraph",
+          "text": "For this reason, a p-value of 5 × 10⁻⁸ (\"genome-wide p-value\"), as seen here, is often chosen in GWAS."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) A meta-analysis combines results from different studies, thereby increasing sample size, which increases power (eg, to detect statistical differences between groups)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Logistic regression was used because it analyzes the association between exposures (eg, multiple loci) and binary outcomes (eg, yes = cases with RA; no = controls without RA)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) An odds ratio (OR) <1 does not imply a lack of statistically significant association. If an OR >1 means that patients with RA have higher odds of having a specific locus compared to those without RA (ie, risk factor), an OR <1 means that patients with RA have lower odds of having that specific locus (ie, protective factor). The OR for the association between Locus 1 and RA is statistically significant because its p-value (3.5 × 10⁻⁸) is less than the genome-wide p-value (5 × 10⁻⁸)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) GWAS help explain disease heritability (ie, effect of genotypic differences on phenotypic differences). Although this study identified 3 new loci, there is no indication that the full group of 33 loci will explain most RA disease heritability. GWAS have identified many genes associated with specific conditions, but these genes only seem to explain a small amount of the variance (\"missing heritability\")."
+        }
+      ],
+      "educational_objective": "Genome-wide association studies aim to identify associations between thousands of genetic variants and a disease. Because of the increased risk of false-positive results when multiple tests are performed simultaneously, a smaller genome-wide p-value is typically used.",
+      "statistics": {
+        "answered_correctly_percent": 38,
+        "time_spent_seconds": 5,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 5,
+          "B": 26,
+          "C": 19,
+          "D": 38,
+          "E": 10
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1273",
+      "source_record_sha256": "6fc4de56a97f3ac03bbb1b8195af6f733c329db9e16fdefc967e8c9b5986aa67",
+      "reviewed_pages": [
+        316,
+        317,
+        318,
+        319
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A geneticist is interested in the potential causes of a congenital abnormality. She hypothesizes that acetaminophen use during the first trimester of pregnancy might be associated with the abnormality. In her study, a sample of mothers of children with and without the abnormality are randomly selected from government birth records. Personal interviews are then conducted with the mothers to determine fetal exposure to acetaminophen. Results show that mothers of children who do not have the abnormality did not take acetaminophen as frequently during the first trimester. This type of study is most susceptible to which of the following types of bias?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Allocation bias",
+          "selection_percent": 0
+        },
+        {
+          "letter": "B",
+          "text": "Detection bias",
+          "selection_percent": 2
+        },
+        {
+          "letter": "C",
+          "text": "Recall bias",
+          "selection_percent": 92
+        },
+        {
+          "letter": "D",
+          "text": "Referral bias",
+          "selection_percent": 0
+        },
+        {
+          "letter": "E",
+          "text": "Selection bias",
+          "selection_percent": 4
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Recall bias results from study participants' inaccurate recall of past exposure and occurs most often in retrospective studies such as case-control studies. People who have experienced an adverse event (eg, congenital abnormalities in their children) are more likely to recall previous potential risk factors (eg, acetaminophen use) than people who have not experienced an adverse event."
+        },
+        {
+          "type": "paragraph",
+          "text": "Contrary to case-control studies, which evaluate exposure to potential risk factors retrospectively, prospective studies begin with exposed and unexposed individuals. Because the exposure status is determined at the time of enrollment in the study, recall bias is minimized."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) Allocation bias can result from the way patients are assigned to the treatment and control groups. It may occur when subjects are nonrandomly assigned to the study groups of a clinical trial (eg, physicians may preferentially enroll sicker patients into the experimental group). Allocation bias is different from selection bias, which occurs when the studied sample does not represent the general population (eg, because of nonrandom selection)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Detection bias refers to the fact that a risk factor itself may lead to extensive diagnostic investigation and increase the probability that a disease is identified. For instance, patients who smoke may undergo increased imaging surveillance due to their smoking status, which would detect more cases of cancer in general."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Referral (admission rate) bias occurs when the case and control populations differ due to admission or referral practices. For instance, a study involving asbestos as a risk factor for lung cancer conducted at a hospital specializing in treating asbestosis may select patients with lung cancer (cases) from the respiratory department and a control group without lung cancer from other departments. Because the hospital specializes in asbestosis treatment, patients in the respiratory department with lung cancer are more likely to have a history of asbestos exposure (compared to patients with lung cancer at other, nonspecialized institutions). Therefore, the study may erroneously report a stronger association than actually exists."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Selection bias occurs when the method of selection used in a particular study results in a sample of participants who are not representative of the intended population. A common example is patients with cancer who fail standard therapy and who are therefore the most likely to enroll in experimental trials (self-selection), leading to results that are not applicable to patients with less advanced cancers."
+        }
+      ],
+      "educational_objective": "Recall bias results from study participants' inaccurate recall of past exposure and occurs most often in retrospective studies such as case-control studies. People who have experienced an adverse event are more likely to recall risk factors than those who have not experienced an adverse event.",
+      "statistics": {
+        "answered_correctly_percent": 92,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 0,
+          "B": 2,
+          "C": 92,
+          "D": 0,
+          "E": 4
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19315",
+      "source_record_sha256": "be14d08a3045c8c2d6b80ea2645475861dab4c1f3e312ad8735d979f9e926781",
+      "reviewed_pages": [
+        320,
+        321,
+        322,
+        323
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A new study is conducted to investigate the efficacy of intravenous immunoglobulin versus analgesics on pain alleviation in patients with idiopathic small fiber neuropathy. A total of 100 eligible patients who fulfilled the inclusion/exclusion criteria are assigned to one of two groups based on random selection by a computer. The method of assigning patients to treatment groups in this study is most likely intended to produce which of the following?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "One group in which participants are blinded to the intervention they receive and another in which participants are not",
+          "selection_percent": 1
+        },
+        {
+          "letter": "B",
+          "text": "One group in which researchers but not participants are aware of the intervention received and another in which participants but not researchers are aware of the intervention received",
+          "selection_percent": 1
+        },
+        {
+          "letter": "C",
+          "text": "Two groups of participants that will only be analyzed based on their initial treatment allocation",
+          "selection_percent": 24
+        },
+        {
+          "letter": "D",
+          "text": "Two groups that have equal numbers of participants",
+          "selection_percent": 29
+        },
+        {
+          "letter": "E",
+          "text": "Two groups in which participants are similar in underlying characteristics",
+          "selection_percent": 42
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Randomization refers to the process of randomly (ie, by chance) assigning subjects to experimental groups (eg, treatment vs control group). Randomization prevents selection bias and potentially produces comparable groups by balancing the frequency of confounding variables (eg, sex, age, severity of disease) between experimental groups. Making experimental groups as similar as possible (except for the treatment assigned) cancels the effect that these characteristics may have on the outcome of interest. For example, having groups that are dissimilar (ie, unbalanced) with respect to severity of disease may underestimate or overestimate the effect of a treatment, depending on which group has a greater proportion of severe cases."
+        },
+        {
+          "type": "paragraph",
+          "text": "The best way to account for the effects of these variables is to randomly assign subjects to experimental groups."
+        },
+        {
+          "type": "paragraph",
+          "text": "Afterward, the groups are analyzed to ensure that they are statistically similar in underlying variables, with the results often reported in a baseline characteristics table (eg, weight, sex, age). Therefore, randomization increases the likelihood that any difference observed between groups is due exclusively to the treatment and not to other characteristics."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) A blind study is a type of clinical trial in which either the participants or the researchers (ie, single blind) or both the participants and the researchers (ie, double blind) are unaware of treatment assignments. Although this study used randomization to assign patients to treatment groups, no information is provided regarding the awareness of participants or researchers to treatment assignments. By itself, randomization does not make a study blind."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) A study that analyzes all participants as initially allocated after randomization, regardless of what happens during the study period, is using an intention-to-treat (ITT) analysis. ITT is not a result of randomization; instead, it is used to preserve the effect of randomization."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Depending on the randomization method (eg, simple, complete) used to allocate participants into experimental groups, a study may or may not result in groups that are similar in sample size. Regardless, the goal of randomization is not to create groups of similar size (which can be done trivially by alternating group assignment as patients enroll) but rather to make the underlying characteristics of experimental groups as similar as possible."
+        }
+      ],
+      "educational_objective": "Randomization refers to the process of using random methods to assign subjects to experimental groups. Its purpose is to make experimental groups as similar as possible (except for the treatment assignment) to ensure that any difference observed between the groups is due exclusively to the treatment and not to other underlying factors.",
+      "statistics": {
+        "answered_correctly_percent": 42,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 1,
+          "B": 1,
+          "C": 24,
+          "D": 29,
+          "E": 42
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19619",
+      "source_record_sha256": "51bf01b7e281b73f13ca4775546000f0e56f7dd03eb165a10ff33a1cf6396424",
+      "reviewed_pages": [
+        324,
+        325,
+        326,
+        327
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A group of researchers wants to identify factors related to hospital-acquired bacteremia caused by methicillin-resistant Staphylococcus aureus (MRSA). A total of 45 patients were enrolled in the study after MRSA was isolated from a blood sample taken from them on the third or subsequent day after admission. In addition, 90 patients admitted to the hospital over the same period with a length of stay >2 days who did not have bacteremia were randomly selected. The frequency of factors such as insertion of a central line or urinary catheter and surgical site infection were then compared between the 2 groups. Which of the following is the most appropriate null hypothesis for this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hazard ratio is equal to 1",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "Hazard ratio is not equal to 1",
+          "selection_percent": 2
+        },
+        {
+          "letter": "C",
+          "text": "Odds ratio is equal to 1",
+          "selection_percent": 52
+        },
+        {
+          "letter": "D",
+          "text": "Odds ratio is not equal to 1",
+          "selection_percent": 9
+        },
+        {
+          "letter": "E",
+          "text": "Relative risk is equal to 1",
+          "selection_percent": 23
+        },
+        {
+          "letter": "F",
+          "text": "Relative risk is not equal to 1",
+          "selection_percent": 7
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "A statistical hypothesis is an initial assumption (that may or may not be true) regarding population parameters (eg, mean values in two different groups) or the relationship between variables within a population (eg, association between an exposure and a disease)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The null hypothesis (H₀) is a statement of no difference or no association. The alternative hypothesis (Hₐ) is a statement of difference or association."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, patients are initially identified based on their disease status (ie, cases: patients with methicillin-resistant Staphylococcus aureus [MRSA] bacteremia, controls: patients without MRSA bacteremia). The frequency of factors (ie, exposure to insertion of a central line or urinary catheter, surgical site infection) is subsequently compared between cases and controls."
+        },
+        {
+          "type": "paragraph",
+          "text": "Therefore, this is a case-control study; the most appropriate measure of association between an exposure and a disease in case-control studies is the odds ratio (OR), which represents the odds of disease among exposed patients relative to nonexposed patients."
+        },
+        {
+          "type": "paragraph",
+          "text": "The OR may be interpreted as follows:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• OR = 1.0 (null value) indicates that the odds of exposure among cases are the same as the odds of exposure among controls; therefore, exposure is not associated with the disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "• OR ≠ 1.0 indicates that the odds of exposure are lower (ie, OR <1) or higher (ie, OR >1) among cases than among controls; therefore, exposure is associated with the disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because H₀ is a statement of no association, the most appropriate H₀ for the study is that the OR = 1 (Choice D)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, B, E, and F) Measures of association based on risk/incidence (eg, relative risk, hazard ratio) are calculated in cohort studies and experimental designs, in which participants are initially selected based on exposure status (ie, exposed or nonexposed to a risk factor or treatment) and then are followed over time to assess development of disease. However, in case-control studies, cases (by definition) already have the disease. Therefore, case-control studies cannot calculate and compare the risk/incidence of disease between the case and control groups. Instead, case-control studies must compare the odds of exposure (to a risk modifier) between cases and controls."
+        }
+      ],
+      "educational_objective": "The odds ratio (OR) is a measure of association used in case-control studies. It quantifies the relationship between an exposure and a disease; its null value (ie, null hypothesis value) is always 1 (ie, OR = 1 ).",
+      "statistics": {
+        "answered_correctly_percent": 52,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 2,
+          "C": 52,
+          "D": 9,
+          "E": 23,
+          "F": 7
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

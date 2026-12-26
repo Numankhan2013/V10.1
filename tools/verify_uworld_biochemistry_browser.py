@@ -88,7 +88,7 @@ def main():
                             ('UWorld · Ophthalmology', 'UWorld'): 30,
                             ('UWorld · Male Reproductive System', 'UWorld'): 52,
                             ('UWorld · Female Reproductive System & Breast', 'UWorld'): 81,
-                            ('UWorld · Biostatistics & Epidemiology', 'UWorld'): 60}
+                            ('UWorld · Biostatistics & Epidemiology', 'UWorld'): 121}
                 # PrepLadder Version XI web export (tools/prepladder_qbank_bank.py): the questions the six
                 # PrepLadder banks lacked join them; Third and Final Prof subjects get a PrepLadder bank.
                 import sys as _sys

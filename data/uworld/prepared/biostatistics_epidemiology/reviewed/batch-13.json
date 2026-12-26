@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_19197",
+      "source_record_sha256": "d86be4b4846439d6b9c7b6bebb8e6678e4187ab69ddba60e421c3f92196412bf",
+      "reviewed_pages": [
+        544,
+        545,
+        546,
+        547
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Public health officials involved in developing nutritional guidelines commission a study to determine how dietary eating patterns influence total body iron stores in children age 5-17. As part of the study, researchers want to assess how 2 independent variables, red meat consumption and egg consumption (both reported in units of ounces/week), affect serum ferritin concentrations while adjusting for age and gender. Which of the following statistical techniques is most helpful for determining the association between the study variables?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Analysis of variance",
+          "selection_percent": 37
+        },
+        {
+          "letter": "B",
+          "text": "Meta-analysis",
+          "selection_percent": 6
+        },
+        {
+          "letter": "C",
+          "text": "Odds ratio",
+          "selection_percent": 5
+        },
+        {
+          "letter": "D",
+          "text": "Regression analysis",
+          "selection_percent": 40
+        },
+        {
+          "letter": "E",
+          "text": "Relative risk",
+          "selection_percent": 9
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Choosing a statistical test",
+          "columns": [
+            "",
+            "Dependent variable: qualitative (categorical)",
+            "Dependent variable: quantitative"
+          ],
+          "rows": [
+            [
+              "Independent variable: qualitative (categorical)",
+              "Chi-square, logistic regression*",
+              "t test, ANOVA, linear regression"
+            ],
+            [
+              "Independent variable: quantitative",
+              "Logistic regression*",
+              "Correlation, linear regression"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "*Dependent variable must be dichotomous. ANOVA = analysis of variance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Variables are broadly classified as qualitative (ie, categorical) or quantitative (eg, continuous) based on their scale of measurement. Qualitative variables (eg, type of treatment, blood type) represent categories or groups whereas quantitative variables (eg, temperature, glucose levels) represent numerical values. The scale of measurement of the dependent (eg, outcome) and independent (eg, exposures, risk factors) variables in a study determines the correct statistical test."
+        },
+        {
+          "type": "paragraph",
+          "text": "Regression analysis is used to describe the association between 1 or more independent variables (eg, exposures, risk factors), which may be quantitative or qualitative, and 1 quantitative dependent variable (ie, a quantitative outcome [eg, laboratory values]) while adjusting for other variables of interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• The quantitative dependent variable was serum ferritin concentration."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The independent variables were consumption of red meat and eggs reported in ounces/week (2 quantitative variables)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The effect of the main independent variables (eg, consumption of red meat and eggs) on the dependent variable (eg, serum ferritin concentration) is adjusted to account for the effects of other independent variables, which are called adjustment variables (eg, age, gender). Controlling for these variables reduces the potential confounding."
+        },
+        {
+          "type": "paragraph",
+          "text": "Calculation of a regression line (eg, line of best fit) can then determine whether dietary consumption of red meat and eggs has a statistically significant effect on serum ferritin concentrations (after adjusting for age and gender)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) The analysis of variance (ANOVA) test compares the mean of a quantitative variable of ≥3 independent groups. For example, it could be used in a study comparing serum ferritin concentrations (ie, quantitative variable) in children (age 0-12), adolescents (age 13-17), adults (age 18-59), and seniors (age ≥60)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Meta-analysis is a quantitative statistical technique used to combine and analyze data from several studies to conduct an analysis with a greater statistical power than that of the individual studies."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and E) The odds ratio (OR) and the relative risk (RR) measure the strength of association between 2 categorical variables: a categorical risk factor (eg, smoker or nonsmoker) and a categorical outcome/disease (eg, presence or absence of myocardial infarction). The OR is used in case-control studies whereas the RR is used in cohort studies."
+        }
+      ],
+      "educational_objective": "A regression analysis is a statistical technique used to describe the effect that 1 or more independent variables (eg, exposures, risk factors), which may be quantitative or qualitative, can have on 1 quantitative dependent variable (ie, outcome).",
+      "statistics": {
+        "answered_correctly_percent": 40,
+        "time_spent_seconds": 10,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 37,
+          "B": 6,
+          "C": 5,
+          "D": 40,
+          "E": 9
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

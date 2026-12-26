@@ -5,7 +5,7 @@ This validates display documents; it never rewrites medical text or sources.
 import re
 
 CHROME = re.compile(
-    r'Exhibit Display|Answered correctly|Collecting Statistics|Correct answer|'
+    r'Exhibit Display|Answered correctly|Collecting Statistics|(?<!the )Correct answer|'
     r'Block Time Elapsed|(?-i:Time Spent)|My Notebook|Flashcards|End Block|'
     r'https?://t\.me|alee\s+mme|Ela»|\[\s*\[\s*@|©U\w+|'
     r'(?:(?<=\s)|^)(?!UWorld(?!,\s+LLC)(?=\s|$|[.,;:]))(?:<[0e]|[CQO©0c])?U(?:SMLE)?W(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord)(?:,\s+LLC)?(?=\s|$|[.,;:])|'
