@@ -105,7 +105,20 @@
     const label=cleaned.match(/^(\(Choices?[^)]*\)|[1-9]\.\s+[A-Z][a-z]+:)(\s*)([\s\S]*)$/);
     return label?`<p><strong>${nkScientificMarkup(label[1])}</strong> ${nkUworldLineMarkup(label[3])}</p>`:`<p>${nkUworldLineMarkup(cleaned)}</p>`;
   }
+  // A plain result list prints like the source: no grid, no header, group names above their rows.
+  const NK_UWORLD_LABS=/^(?:Group\|)?(?:Test|Urinalysis|Measurement|Measure|Finding|Ion|Location|Arterial blood gas)\|(?:Result|Value|Equilibrium potential|Conduction velocity)(?:\|(?:Normal|Reference) range)?$/;
+  function nkUworldLabs(node){
+    const cols=node.columns,grouped=cols[0]==='Group',names=grouped?cols.slice(1):cols,ranged=/range$/.test(names[names.length-1]);
+    let group=names[0]==='Urinalysis'?'Urinalysis':'';
+    const head=g=>`<tr class="nk-uworld-labs-group"><th scope="rowgroup" colspan="${names.length}">${nkScientificMarkup(g)}</th></tr>`;
+    const rows=node.rows.map(row=>{
+      const cells=grouped?row.slice(1):row,g=grouped?row[0]:'',top=g&&g!==group?head(g):'';if(grouped)group=g;
+      return `${top}<tr${group?' class="is-grouped"':''}>${cells.map((c,i)=>i?`<td>${nkScientificMarkup(ranged&&i===cells.length-1&&c?`(normal: ${c})`:c)}</td>`:`<th scope="row">${nkScientificMarkup(c)}</th>`).join('')}</tr>`;
+    }).join('');
+    return `<figure class="nk-uworld-table nk-uworld-labs"><div class="nk-uworld-table-scroll" role="region" aria-label="${esc(node.caption||'Results')}" tabindex="0"><table><tbody>${!grouped&&group?head(group):''}${rows}</tbody></table></div></figure>`;
+  }
   function nkUworldTable(node){
+    if(NK_UWORLD_LABS.test(node.columns.join('|')))return nkUworldLabs(node);
     return `<figure class="nk-uworld-table">${node.caption?`<figcaption>${nkScientificMarkup(node.caption)}</figcaption>`:''}<div class="nk-uworld-table-scroll" role="region" aria-label="${esc(node.caption||'Source table')}" tabindex="0"><table><thead><tr>${node.columns.map(c=>`<th scope="col">${nkScientificMarkup(c)}</th>`).join('')}</tr></thead><tbody>${node.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${nkScientificMarkup(cell)}</td>`:`<th scope="row">${nkScientificMarkup(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
   }
   function nkUworldNodes(nodes,q,opts){

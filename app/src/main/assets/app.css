@@ -8150,6 +8150,12 @@ html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .questio
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card .nk-uworld-figure > button > span:not(.nk-uworld-figure-missing) svg { margin:0 !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure > button img { width:auto !important; max-width:100% !important; max-height:70vh; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-table-scroll { border-radius:0 !important; border-color:var(--uw-line) !important; }
+/* Result lists print like the source: borderless, compact, indented under their group. */
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs .nk-uworld-table-scroll { border:0 !important; background:none !important; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs table { width:auto; margin-inline:clamp(12px,10%,120px); }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs :is(th,td) { padding:5px 28px 5px 0; border:0 !important; background:none !important; font-weight:400; text-align:start; vertical-align:top; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs .is-grouped > th { padding-inline-start:20px; }
+@media(max-width:600px){ html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs table { margin-inline:4px; } html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs :is(th,td) { padding-inline-end:14px; } }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session details.nk-uworld-original { margin-top:26px !important; border-top:1px solid var(--uw-line) !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-question-note { max-width:900px; margin:0 0 16px !important; border-radius:3px !important; border-color:var(--uw-line) !important; background:var(--uw-card) !important; }
 
