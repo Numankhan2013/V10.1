@@ -68,17 +68,43 @@
 <script src="vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js"></script>
 
 <!-- NK_MARROW_IMAGES_V1 -->
-<script defer src="marrow_visual_metadata.js"></script>
-<script defer src="microbiology_visual_metadata.js"></script>
-<script defer src="prepladder_microbiology_visual_metadata.js"></script>
-<script defer src="prepladder_pathology_visual_metadata.js"></script>
-<script defer src="prepladder_pharmacology_visual_metadata.js"></script>
-<script defer src="prepladder_biochemistry_visual_metadata.js"></script>
-<script defer src="prepladder_physiology_visual_metadata.js"></script>
-<script defer src="prepladder_anatomy_visual_metadata.js"></script>
-<script defer src="marrow_qbank_visual_metadata.js"></script>
-<script defer src="prepladder_qbank_visual_metadata.js"></script>
-<script defer src="marrow_visual_renderer.js"></script>
+<script id="nk-picture-rescue">
+/* Pictures load beside the app, so a slow or failed file never holds it up;
+   files that have not run are fetched again. Lists merge in any order. */
+(()=>{'use strict';
+  const lists={},ran=new Set(),file=src=>src.split('?')[0];
+  Object.defineProperty(window,'MARROW_VISUALS',{configurable:true,get:()=>lists,set:value=>{if(value&&value!==lists)Object.assign(lists,value);window.nkMountFigures?.();}});
+  window.addEventListener('load',event=>{const node=event.target;if(node?.tagName==='SCRIPT'&&node.src){ran.add(file(node.src));if(/visual/.test(node.src))window.nkMountFigures?.();}},true);
+  let round=0;
+  const rescue=()=>{
+    const late=[...new Set([...document.querySelectorAll('script[src*="_visual_metadata.js"],script[src*="_visual_renderer.js"]')].map(node=>file(node.src)))].filter(src=>!ran.has(src));
+    document.querySelector('.nk-picture-retry')?.remove();
+    if(!late.length)return;
+    if(round>2){
+      const again=document.createElement('button');again.type='button';again.className='nk-picture-retry';
+      again.textContent='Pictures did not load. Tap to retry';again.onclick=()=>{round=0;rescue();};
+      document.body.append(again);
+    }
+    round++;
+    late.forEach(src=>{const node=document.createElement('script');node.src=src+'?again='+round;document.head.append(node);});
+    if(round<6)setTimeout(rescue,4000*round);
+  };
+  const wait=()=>window.QB?.getState?setTimeout(rescue,4000):setTimeout(wait,500);
+  wait();
+  window.addEventListener('online',()=>{round=0;rescue();});
+})();
+</script>
+<script async src="marrow_visual_metadata.js"></script>
+<script async src="microbiology_visual_metadata.js"></script>
+<script async src="prepladder_microbiology_visual_metadata.js"></script>
+<script async src="prepladder_pathology_visual_metadata.js"></script>
+<script async src="prepladder_pharmacology_visual_metadata.js"></script>
+<script async src="prepladder_biochemistry_visual_metadata.js"></script>
+<script async src="prepladder_physiology_visual_metadata.js"></script>
+<script async src="prepladder_anatomy_visual_metadata.js"></script>
+<script async src="marrow_qbank_visual_metadata.js"></script>
+<script async src="prepladder_qbank_visual_metadata.js"></script>
+<script async src="marrow_visual_renderer.js"></script>
 </head>
 <body>
 <div id="app" class="app-shell"></div>
@@ -2532,8 +2558,8 @@ function dashboard(){
 </script>
 
 <!-- NK_SOURCE_VISUALS_V11 -->
-<script src="source_visual_metadata.js"></script>
-<script src="source_visual_renderer.js"></script>
+<script async src="source_visual_metadata.js"></script>
+<script async src="source_visual_renderer.js"></script>
 <script id="cbt-final-lock-v2">
 (function(){
   function cleanExamUi(owner){

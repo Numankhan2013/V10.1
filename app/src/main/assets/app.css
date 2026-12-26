@@ -8862,3 +8862,7 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v3-subject-card.nkg-banked .nk-
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-v3-subject-card.nkg-banked .nkg-subj-head { min-width: 0; }
 html[data-nk-ui="geist"] :is(body,#nkg-root):has(.modal-backdrop) .nk-fsrs-settings-save { z-index: 1 !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-cloud-pwa { padding: 10px 12px !important; }
+
+/* Shown over a question only while the picture files still fail after three tries. */
+.nk-picture-retry{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);min-height:44px;padding:0 18px;border:1px solid var(--nkg-border-strong,#d4d4d4);border-radius:999px;background:var(--nkg-bg,#fff);color:var(--nkg-fg,#171717);font-family:inherit;font-size:14px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.14);white-space:nowrap}
+body:has(.question-card) .nk-picture-retry{display:block}

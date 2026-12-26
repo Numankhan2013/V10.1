@@ -3317,3 +3317,9 @@ Moved from STATE.md at the pause:
 - About 430 learner texts no longer talk about the import ("source-keyed", "printed key"). The review checksums in the wave, queue and cleanup files follow the new text. `test_marrow_anatomy_explanation_rollout.py` guards it.
 - `physiology-9-3` (chronaxie the wrong way round) and leaked style code in two surgery explanations: `data/source_corrections.json`.
 - Key takeaway: no linking word at the start, and never a sentence about an unnamed "it".
+
+## 2026-12-26 — Claude Code (parent agent): third retest findings on `edfd3c2d` (branch `fix/uworld-qbank-concrete`)
+- Marrow first-year pictures: a picture printed at the top of a page had been given to the question after it. Every picture in the three source PDFs is now mapped to the heading before it (`data/marrow/images/source_positions.json`, guarded by `test_marrow_images.py`): 148 wrong bindings removed, 425 solution and 26 question pictures added, 395 questions improved.
+- "No Marrow picture until reopened": the picture files were `defer`, so one that hung held back every later one and the page's own start (that is why the "Question 1 of 20" line vanished too). They are now `async`, their lists merge in any order, the renderer waits for a late list, and files that have not run after 4 s are asked for again (`nk-picture-rescue` in `index.html`). `verify_phys_final_images_browser.py` makes the files hang and fail.
+- If every try fails a "Pictures did not load. Tap to retry" button shows over the question. A leaked importer paragraph left `ANAT_CH30_Q019`. The browser core test expected the plot of Solution 6 on `PHYS_CH03_Q005`; updated.
+- `ANAT_CH40_Q007`: the arrow marks the lower opening of the interosseous membrane; the takeaway said "proximal". `PHYS_CH06_Q033` wording and the `PHYSIO_CH29_Q007` crop fixed.

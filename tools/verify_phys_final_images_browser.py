@@ -19,6 +19,57 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def slow_picture_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
+    """A picture file that hangs or fails must not hold up the app, and its pictures must still arrive."""
+    for name in ('marrow_visual_metadata.js', 'marrow_visual_renderer.js'):
+        for fault in ('hangs', 'fails'):
+            context = browser.new_context(viewport={'width': 820, 'height': 1180}, service_workers='block')
+            page = context.new_page()
+            asked, held = [], []
+
+            def answer(route):
+                asked.append(route.request.url)
+                if len(asked) > 1:
+                    route.continue_()
+                elif fault == 'fails':
+                    route.abort()
+                else:
+                    held.append(route)
+
+            page.route(f'**/{name}*', answer)
+            page.goto(f'http://127.0.0.1:{port}/index.html', wait_until='commit')
+            page.wait_for_function("() => typeof window.QB?.practiceOne === 'function'", polling=200, timeout=60000)
+            page.wait_for_function('document.readyState !== "loading"', timeout=60000)
+            page.evaluate('id => window.QB.practiceOne(id)', qid)
+            page.locator('.nkg-q-eyebrow').first.wait_for(state='visible', timeout=10000)
+            page.wait_for_function('document.querySelector(".question-card .nk-marrow-figure-button img")?.naturalWidth > 0', timeout=30000)
+            assert len(asked) == 2, f'{name} {fault}: asked {len(asked)} times'
+            for route in held:
+                route.abort()
+            context.close()
+            print('PICTURE_FILE_RESCUE_OK', name, fault, flush=True)
+
+
+def dead_picture_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
+    """When every try fails the learner is told, and one tap brings the pictures back."""
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    page = context.new_page()
+    broken = [True]
+    page.route('**/marrow_visual_metadata.js*', lambda route: route.abort() if broken[0] else route.continue_())
+    page.goto(f'http://127.0.0.1:{port}/index.html', wait_until='commit')
+    page.wait_for_function("() => typeof window.QB?.practiceOne === 'function'", polling=200, timeout=60000)
+    page.wait_for_function('document.readyState !== "loading"', timeout=60000)
+    page.evaluate('id => window.QB.practiceOne(id)', qid)
+    retry = page.locator('.nk-picture-retry')
+    retry.wait_for(state='visible', timeout=60000)
+    page.screenshot(path=str(OUT / 'picture-retry.png'))
+    broken[0] = False
+    retry.click()
+    page.wait_for_function('document.querySelector(".question-card .nk-marrow-figure-button img")?.naturalWidth > 0', timeout=30000)
+    context.close()
+    print('PICTURE_RETRY_BUTTON_OK', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--size', choices=['phone', 'tablet'], help='One screen only, so CI can split the work')
@@ -105,6 +156,8 @@ def main():
                                     'questionFigures': len(expected_question),
                                     'explanationFigures': len(expected_explanation)})
                     context.close()
+            slow_picture_file(browser, server.server_address[1])
+            dead_picture_file(browser, server.server_address[1])
             browser.close()
         server.shutdown()
     (OUT / f'final-physiology-image-report{"-" + only if only else ""}.json').write_text(json.dumps(results, indent=2) + '\n')

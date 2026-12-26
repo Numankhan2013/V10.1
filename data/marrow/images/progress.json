@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "assets": {
-    "total": 1308,
+    "total": 1621,
     "byStatus": {
-      "PASS": 1166,
+      "PASS": 1479,
       "REJECTED": 1,
       "REVIEW_REQUIRED": 1,
       "SOURCE_LIMITED": 140
@@ -13,49 +13,50 @@
       "hybrid": 32,
       "medical": 241,
       "table": 4,
-      "unknown": 92
+      "unknown": 405
     },
     "byMethod": {
-      "native-jpeg-stream": 1047,
-      "region-render": 257,
+      "native-jpeg-stream": 1316,
+      "region-render": 301,
       "svg-reconstruction": 4
     }
   },
   "bindings": {
-    "total": 1516,
+    "total": 1946,
     "byStatus": {
-      "PASS": 1483,
-      "REJECTED": 26,
+      "PASS": 1781,
+      "REJECTED": 158,
       "REVIEW_REQUIRED": 4,
       "SOURCE_LIMITED": 3
     },
     "releasedByRole": {
-      "explanation": 1125,
-      "question": 361
+      "explanation": 1440,
+      "question": 344
     },
-    "releasedQuestionCount": 1128
+    "releasedQuestionCount": 1317
   },
   "subjects": {
     "Anatomy": {
-      "approvedAssets": 950,
-      "assets": 951,
-      "releasedQuestions": 771
+      "approvedAssets": 1056,
+      "assets": 1057,
+      "releasedQuestions": 795
     },
     "Biochemistry": {
-      "approvedAssets": 123,
-      "assets": 124,
-      "releasedQuestions": 126
+      "approvedAssets": 178,
+      "assets": 179,
+      "releasedQuestions": 184
     },
     "Physiology": {
-      "approvedAssets": 233,
-      "assets": 233,
-      "releasedQuestions": 231
+      "approvedAssets": 385,
+      "assets": 385,
+      "releasedQuestions": 338
     }
   },
   "batches": {
     "MANUAL_PHYSIOLOGY_BATCH01_20260912": {
       "bindings": 2,
-      "releasedBindings": 2
+      "rejectedBindings": 1,
+      "releasedBindings": 1
     },
     "NKQ_ANATOMY_20260910": {
       "bindings": 6,
@@ -75,7 +76,7 @@
     },
     "NKQ_BIOCHEM_COVERAGE_Q21_20260912_R2": {
       "bindings": 1,
-      "releasedBindings": 1
+      "rejectedBindings": 1
     },
     "NKQ_BIOCHEM_COVERAGE_Q26_20260912": {
       "bindings": 1,
@@ -107,62 +108,70 @@
       "releasedBindings": 14
     },
     "manual-resume-anatomy-ch60-63-20260930": {
-      "bindings": 52,
+      "bindings": 50,
       "pendingBindings": 1,
-      "releasedBindings": 51
+      "rejectedBindings": 3,
+      "releasedBindings": 46
     },
     "manual-resume-biochem-physiology-tail-20260930": {
       "bindings": 4,
-      "releasedBindings": 4
+      "rejectedBindings": 1,
+      "releasedBindings": 3
     },
     "manual-resume-physiology-ch08-14-20260930": {
       "bindings": 19,
-      "releasedBindings": 19
+      "rejectedBindings": 9,
+      "releasedBindings": 10
     },
     "manual-wave2-anatomy-ch01-26": {
-      "bindings": 324,
-      "releasedBindings": 324
+      "bindings": 351,
+      "rejectedBindings": 43,
+      "releasedBindings": 308
     },
     "manual-wave2-anatomy-ch27-44": {
-      "bindings": 352,
+      "bindings": 373,
       "pendingBindings": 1,
-      "releasedBindings": 351
+      "rejectedBindings": 14,
+      "releasedBindings": 358
     },
     "manual-wave2-anatomy-ch45-63": {
       "bindings": 1,
       "pendingBindings": 1
     },
     "manual-wave2-anatomy-ch56-63": {
-      "bindings": 58,
-      "releasedBindings": 58
+      "bindings": 68,
+      "rejectedBindings": 7,
+      "releasedBindings": 61
     },
     "manual-wave2-biochem-physiology": {
       "bindings": 153,
-      "releasedBindings": 153
+      "rejectedBindings": 33,
+      "releasedBindings": 120
     },
     "pilot": {
-      "bindings": 191,
+      "bindings": 561,
       "pendingBindings": 1,
-      "releasedBindings": 190
+      "rejectedBindings": 6,
+      "releasedBindings": 554
     },
     "rollout-01": {
-      "bindings": 18,
-      "rejectedBindings": 2,
-      "releasedBindings": 16
+      "bindings": 19,
+      "rejectedBindings": 5,
+      "releasedBindings": 14
     },
     "rollout-02-small": {
       "bindings": 6,
       "releasedBindings": 6
     },
     "rollout-03-native": {
-      "bindings": 30,
-      "rejectedBindings": 3,
-      "releasedBindings": 27
+      "bindings": 32,
+      "rejectedBindings": 6,
+      "releasedBindings": 26
     },
     "rollout-04-native": {
-      "bindings": 30,
-      "rejectedBindings": 3,
-      "releasedBindings": 27
+      "bindings": 31,
+      "rejectedBindings": 7,
+      "releasedBindings": 24
     },
     "rollout-05-native": {
       "bindings": 30,
@@ -181,7 +190,8 @@
     },
     "wave2-anatomy-ch45-63": {
       "bindings": 111,
-      "releasedBindings": 111
+      "rejectedBindings": 4,
+      "releasedBindings": 107
     }
   }
 }
