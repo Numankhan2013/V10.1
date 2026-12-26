@@ -1,7 +1,7 @@
   /* NK_PRACTICE_CORRECTION_V1_START */
   // Keep the first saved Practice result intact. Each correction is a fresh
   // retrieval attempt with its own saved result and normal FSRS scheduling.
-  function nkCorrectionQuestionMap(){return new Map(nkAllStudyQuestions().map(q=>[String(q.id),q]));}
+  function nkCorrectionQuestionMap(){return new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q]));}
   function nkCorrectionMisses(test,questions=nkCorrectionQuestionMap()){
     const ids=[],missing=[],unanswerable=[];
     for(const raw of test?.questionIds||[]){

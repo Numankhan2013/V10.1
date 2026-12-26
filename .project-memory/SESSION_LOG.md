@@ -3296,3 +3296,10 @@ Moved from STATE.md at the pause:
 - `tools/verify_cloud_sync_browser.py` covers all of it against a fake cloud (old code fails it). Known and left: two devices with the same unfinished session exchange two small records per pull.
 - Build `51964494463` (66ccd67f) failed in one suite: on phones the choice text widened into the room of the crossing-out mark after answering, so lines moved. The percentage now sits in that room after the last word; the width check is back as it was. Not rebuilt yet.
 - PrepLadder and Marrow sweep (40,533 questions, scripts plus 12 sampled on screen): no explanation contradicts its key. Fixed through `data/source_corrections.json`: 17 stems that pointed to a picture the source lacks, 11 repeated or garbled options, 1 empty explanation (new `explanation` field), all marked reconstructed. Left: `physiology-24-6`, whose choices were pictures; the app already disables it.
+
+## 2026-12-26 — Claude Code (parent agent): repeated questions (branch `fix/uworld-qbank-concrete`)
+- Owner noticed PrepLadder Immunity repeating its first questions at the end. Cause: merging the newer edition dropped earlier copies only on an exact match, so a respelling or a stray "A)" kept both.
+- 293 repeats folded within one bank and subject (`data/question_repeats.json`). A lesson question also printed in a Previous Year section stays in both, and so do cross-subject copies and variants with another picture, table or patient. UWorld has none.
+- `tools/test_question_repeats.py` requires the same answer and table; `REWORDED` lists the 19 reviewed pairs whose answer is only worded differently. A generic stem ("Match the following") is no proof of a repeat.
+- Comparing copies exposed three wrong keys, fixed in `data/source_corrections.json`: `pathology-82-23` (FFP: AB), `anatomy-49-5`, `microbiology-19-7`.
+- Checked locally: `verify_local.py`, UWorld at four widths, the general browser suites and `tools/verify_question_repeats_browser.py`. Local-only gaps (source PDF pages, visuals, progress-store 404s) are left to the build. `verify_insights_focus_browser.py` fails and is not part of the build; not investigated.

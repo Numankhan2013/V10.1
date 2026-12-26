@@ -225,7 +225,7 @@ console.log('MARROW_CONTENT_CORPUS_HYGIENE_OK questions=2711 fields='+fields);
         "function nkSanitizeMarrowQuestion(question)",
         "function nkCleanQuestionStem(value)",
         "function nkTableTakeaway(lines,tokens,answer)",
-        "SUBJECTS.forEach(record=>(record.questions||[]).forEach(question=>nkSanitizeMarrowQuestion(question)))",
+        "SUBJECTS.forEach(record=>[...(record.questions||[]),...(record.repeats||[])].forEach(question=>nkSanitizeMarrowQuestion(question)))",
     ]
     for marker in required:
         if marker not in source:

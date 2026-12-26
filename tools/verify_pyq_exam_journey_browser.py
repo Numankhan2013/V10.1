@@ -14,7 +14,8 @@ import prepladder_qbank_bank as web_export
 PDF_BANKS = (('Anatomy', 14), ('Physiology', 20), ('Biochemistry', 19), ('Microbiology', 6), ('Pathology', 27), ('Pharmacology', 16))
 PYQ = {subject: web_export.shipped_counts(subject.lower())['pyq'] for subject, _ in PDF_BANKS}
 # The web-export subjects bring their own PYQ lessons.
-NEW_PYQ = [t for r in web_export.app_records() for t in r['topics'] if t.get('pyq')]
+from question_repeats import offered
+NEW_PYQ = [t for r in web_export.app_records() for t in offered(r)['topics'] if t.get('pyq')]
 ALL_TOPICS = 102 + len(NEW_PYQ)
 ALL_PYQ = 3293 + sum(PYQ.values()) - (475 + 451 + 492 + 610 + 615 + 650) + sum(t['questionCount'] for t in NEW_PYQ)
 

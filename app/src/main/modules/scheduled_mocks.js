@@ -215,7 +215,7 @@
     if(status==='live'){navigate('exam');return true;}
     if(status!=='open'){showToast(status==='taken'?'You already sat this mock.':'This mock has closed and is recorded as missed.');return false;}
     if(state.activeSession?.mode==='exam'){showToast('Finish or leave your current timed test first.','bad');return false;}
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),ids=m.questionIds.map(String).filter(qid=>map.has(qid));
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),ids=m.questionIds.map(String).filter(qid=>map.has(qid));
     if(!ids.length){showToast('This mock’s questions are unavailable.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(qid=>[qid,map.get(qid)]))};
     const started=startSession(ids,'exam',m.name,`scheduled-mock:${m.id}`);
@@ -238,7 +238,7 @@
     if(nkSchedStatus(m)!=='missed'){showToast('Only a missed mock can be made up.');return false;}
     if(m.makeupTestId||nkSchedMakeup(m)){showToast('You already made this one up.');return false;}
     if(state.activeSession?.mode==='exam'){showToast('Finish or leave your current timed test first.','bad');return false;}
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),ids=m.questionIds.map(String).filter(qid=>map.has(qid));
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),ids=m.questionIds.map(String).filter(qid=>map.has(qid));
     if(!ids.length){showToast('This mock’s questions are unavailable.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(qid=>[qid,map.get(qid)]))};
     const started=startSession(ids,'exam',`Make-up · ${m.name}`.slice(0,80),`makeup-mock:${m.id}`);

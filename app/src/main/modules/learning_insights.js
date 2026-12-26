@@ -29,7 +29,7 @@
   function nkLearningPct(value){return value===null?'—':`${Math.round(value)}%`;}
   function nkLearningDelta(current,previous,points=false){if(current===null||previous===null)return '<span class="nk-li-delta is-neutral">No comparison yet</span>';if(!previous&&!points)return `<span class="nk-li-delta is-neutral">${current?'New activity':'No change'}</span>`;const diff=points?current-previous:(current-previous)/previous*100;return `<span class="nk-li-delta ${diff>0?'is-up':diff<0?'is-down':'is-neutral'}">${diff>0?'↑ ':diff<0?'↓ ':''}${Math.abs(diff)<.05?'No change':`${Math.abs(diff).toFixed(points?1:0)}${points?' pp':'%'}`}</span>`;}
   function nkLearningCollect(){
-    const questions=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),events=[],histories=new Map(),seen=new Set(),repeats=[];
+    const questions=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),events=[],histories=new Map(),seen=new Set(),repeats=[];
     questions.forEach((q,qid)=>{
       // A learning card's repeat inside the same due review (round 2+, review_learning_queue.js) is
       // FSRS history, not another answered question: Insights count each question once per session.

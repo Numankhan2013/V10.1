@@ -137,7 +137,7 @@ def externalize_data(page: str, out: Path, packs: DetailPacks | None = None) -> 
         data = json.loads(literal)  # fails the build rather than shipping broken data
         if packs and const == "MARROW_DATA":
             for record in data.get("records", [data]):
-                for question in record.get("questions", []):
+                for question in record.get("questions", []) + record.get("repeats", []):
                     packs.split(f"{record.get('bank') or 'Marrow'}-{record.get('subject', '')}", question)
             literal = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         elif packs:

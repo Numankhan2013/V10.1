@@ -1,7 +1,7 @@
   /* NK_CBT_RESULT_ANALYSIS_V1_START */
   function nkCbtQuestionLookup(){
     if(typeof nkBankQuestionById==='function')return {get:key=>nkBankQuestionById(key),has:key=>!!nkBankQuestionById(key)};
-    return new Map(nkAllStudyQuestions().map(q=>[String(q.id),q]));
+    return new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q]));
   }
   function nkCbtResultAnalysis(test){
     // Indexed lookup: a result screen reads only its own questions, never the whole bank.

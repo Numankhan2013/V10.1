@@ -170,7 +170,7 @@
   nkCbtStart=function(){if(!nkCbtDraft?.name?.trim())return nkAnalysisOriginalCbtStart();let mock=nkMockList().find(m=>m.id===nkCbtDraft.savedMockId);if(!mock){const ids=nkMockPick();if(!ids.length)return nkAnalysisOriginalCbtStart();mock=nkMockStore(nkCbtDraft.name,ids);}if(mock){nkCbtDraft.savedMockId=mock.id;if(nkMockStart(mock.id)!==false){nkCbtDraft=null;return true;}return false;}return false;};
   function nkMockStart(id){
     const mock=nkMockList().find(m=>String(m.id)===String(id));if(!mock)return false;
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),ids=mock.questionIds||[];
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),ids=mock.questionIds||[];
     if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!map.has(String(id))||!nkMockEligible(map.get(String(id))))){showToast('Some saved questions are unavailable. This mock cannot start.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,map.get(String(id))]))};
     const initial=(state.tests||[]).filter(t=>!t.missed&&t.kind!=='practice'&&t.timerMode!=='per-question'&&nkCbtSameQuestions(t,{questionIds:ids})).sort((a,b)=>Number(a.createdAt)-Number(b.createdAt))[0];
@@ -243,7 +243,7 @@
     if(typeof document==='undefined'||!document.body?.insertAdjacentHTML)return false;
     const m=nkMockList().find(x=>String(x.id)===String(id));if(!m)return false;
     const opener=document.getElementById?.('nk-mock-sheet')?nkMockOpener:document.activeElement;nkMockClose();nkMockOpener=opener&&opener!==document.body?opener:null;
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),sum=nkMockSummary(m,map),arg=esc(JSON.stringify(String(m.id)));
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),sum=nkMockSummary(m,map),arg=esc(JSON.stringify(String(m.id)));
     const stack=sum.subjects.map(([name,n],i)=>`<i style="--nk-share:${n/sum.total*100}%;--nk-tone:${i}" title="${esc(name)} ${n}"></i>`).join('');
     const legend=sum.subjects.map(([name,n],i)=>`<li style="--nk-tone:${i}"><span class="nk-mock-dot"></span><span class="nk-mock-legend-name">${esc(name)}</span><b>${n}</b><small>${Math.round(n/sum.total*100)}%</small></li>`).join('');
     const topic=t=>`<li><span><strong>${esc(t.title)}</strong>${sum.subjects.length>1||sum.banks.length>1?`<small>${esc(sum.banks.length>1?`${t.subject} · ${t.bank}`:t.subject)}</small>`:''}</span><b>${t.count}</b></li>`;

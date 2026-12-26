@@ -82,6 +82,9 @@ def marrow_data() -> str:
     # Where a source would teach something wrong, the reviewed ledger corrects it.
     from source_corrections import apply_corrections
     print("SOURCE_CORRECTIONS_OK " + " ".join(f"{k}={v}" for k, v in apply_corrections(shipped).items()))
+    # A question printed twice is offered once; the repeat stays reachable by its ID.
+    from question_repeats import fold_repeats
+    print(f"QUESTION_REPEATS_OK folded={fold_repeats(shipped)}")
     return js_json({"records": shipped})
 
 

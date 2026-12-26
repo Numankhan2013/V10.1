@@ -34,7 +34,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def merged():
     """The bank as the app ships it: the PDF bank plus the questions the web export added (prepladder_qbank_bank)."""
     import prepladder_qbank_bank as web  # noqa: PLC0415
-    return web.merged_record("microbiology", web.existing_bank("microbiology"))
+    from question_repeats import offered
+    return offered(web.merged_record("microbiology", web.existing_bank("microbiology")))
 
 
 def fail(message: str) -> None:

@@ -112,7 +112,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   ];
 /* @module question_content_hygiene.js */
   const SUBJECT_BY_NAME = Object.fromEntries(SUBJECTS.map(x=>[x.subject,x]));
-  SUBJECTS.forEach(record=>(record.questions||[]).forEach(question=>nkSanitizeMarrowQuestion(question)));
+  SUBJECTS.forEach(record=>[...(record.questions||[]),...(record.repeats||[])].forEach(question=>nkSanitizeMarrowQuestion(question)));
   const MARROW_RECORDS = (Array.isArray(MARROW_DATA.records) ? MARROW_DATA.records : [MARROW_DATA]).filter(record=>record&&record.bank!=='PrepLadder');
   // The PrepLadder text banks (Microbiology, Pathology, Pharmacology) were extracted
   // as structured text, not PDF pages, so they ship with the Marrow records and
@@ -183,14 +183,20 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     const sources=Object.values(BANKS_BY_SUBJECT).flatMap(records=>records),c=nkAllBankQuestionsCache;
     if(c&&c.sources.length===sources.length&&sources.every((r,i)=>r===c.sources[i]&&r.questions===c.lists[i]&&(r.questions||[]).length===c.lengths[i]))return c;
     const all=sources.flatMap(record=>(record.questions||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
-    return nkAllBankQuestionsCache={sources,lists:sources.map(r=>r.questions),lengths:sources.map(r=>(r.questions||[]).length),all,byId:null};
+    // Printed-twice questions (tools/question_repeats.py) are offered nowhere, but past work still opens them by ID.
+    const repeats=sources.flatMap(record=>(record.repeats||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
+    return nkAllBankQuestionsCache={sources,lists:sources.map(r=>r.questions),lengths:sources.map(r=>(r.questions||[]).length),all,repeats,byId:null};
   }
   function nkAllBankQuestions(){
     return nkAllBankQuestionsBuild().all.slice();
   }
+  // Every question that ships, repeats included: for looking up past work, never for choosing questions.
+  function nkEveryBankQuestion(){
+    const c=nkAllBankQuestionsBuild();return c.all.concat(c.repeats||[]);
+  }
   function nkBankQuestionById(id){
     const c=nkAllBankQuestionsBuild();
-    if(!c.byId){c.byId=new Map();c.all.forEach(q=>{const k=String(q.id);if(!c.byId.has(k))c.byId.set(k,q);});}
+    if(!c.byId){c.byId=new Map();c.all.concat(c.repeats||[]).forEach(q=>{const k=String(q.id);if(!c.byId.has(k))c.byId.set(k,q);});}
     return c.byId.get(String(id))||null;
   }
   /* NK_UWORLD_BANK_DATA_START */
@@ -226,7 +232,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     DATA={chapters:source.topics||[],questions:source.questions||[]};
     QUESTIONS=Array.isArray(source.questions)?source.questions.map(q=>({...q,subject:q.subject||source.subject,bank:q.bank||activeBank})):[];
     CHAPTERS=Array.isArray(source.topics)?source.topics.map((t,i)=>({...t,id:String(t.id),subject:t.subject||source.subject,bank:t.bank||activeBank,questionCount:Number(t.questionCount||0),startPage:t.startPage||null})):[];
-    BY_ID=Object.fromEntries(nkAllBankQuestions().map(q=>[String(q.id),q]));
+    BY_ID=Object.fromEntries(nkEveryBankQuestion().map(q=>[String(q.id),q]));
     CHAPTER_BY_ID=Object.fromEntries(CHAPTERS.map(c=>[String(c.id),c]));
   }
   applySubject(activeSubject,activeBank);
@@ -742,6 +748,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     if(typeof nkAllQuestionBank==='function') return nkAllQuestionBank();
     return (SUBJECTS||[]).flatMap(r=>(r.questions||[]).map(q=>({...q,subject:q.subject||r.subject,bank:q.bank||r.bank||'PrepLadder'})));
   }
+  function nkEveryStudyQuestion(){return typeof nkEveryBankQuestion==='function'?nkEveryBankQuestion():nkAllStudyQuestions();}
   function nkFindStudyQuestion(qid){const hit=typeof nkBankQuestionById==='function'?nkBankQuestionById(qid):null;return hit||nkAllStudyQuestions().find(q=>String(q.id)===String(qid))||BY_ID?.[String(qid)]||null;}
   function nkPreferredRecord(subject){
     const records=typeof nkBankRecords==='function'?nkBankRecords(subject):[];
@@ -1158,7 +1165,7 @@ function dashboard(){
     const pct=t=>t.total?Math.round(Number(t.correct||0)/Number(t.total)*100):0;
     // Saved mocks: a shelf of the newest five; "See all" turns it into a searchable list.
     const mocks=typeof nkMockList==='function'?nkMockList().slice().reverse():[],many=mocks.length>5;
-    const map=mocks.length?new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])):null;
+    const map=mocks.length?new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])):null;
     const sec=typeof nkExamSettings==='function'?Number(nkExamSettings().seconds)||60:60;
     const cards=mocks.map((m,i)=>{
       const sum=nkMockSummary(m,map),names=sum.subjects.map(([n])=>n),last=sum.attempts[0];

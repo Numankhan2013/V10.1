@@ -61,7 +61,8 @@
       (qAttempts(String(id))||[]).filter(a=>a&&!a.isUndo);
     const wrong=questions.filter(q=>typeof nkFsrsPracticeMistake==='function'?
       nkFsrsPracticeMistake(q.id):attempts(q.id).at(-1)?.correct===false);
-    const bookmarked=questions.filter(q=>Boolean(state.bookmarks?.[String(q.id)]));
+    // A saved question stays saved even when its topic now offers only the other copy.
+    const bookmarked=(typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).filter(q=>nkRevisionScopeMatches(q,scope)&&Boolean(state.bookmarks?.[String(q.id)]));
     const unseen=questions.filter(q=>!attempts(q.id).length&&state.fsrsReviewEligible?.[String(q.id)]?.reason!=='skipped'&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q)));
     const due=typeof nkFsrsQueue==='function'?nkFsrsQueue(scope):
       (typeof nkFsrsLaunchQueue==='function'?nkFsrsLaunchQueue(scope.subject):{cards:[],due:[]});
