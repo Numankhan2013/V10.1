@@ -29,7 +29,7 @@ FSRS acceptance status as of 2026-09-07: the new APK was installed and confirmed
 After a correct answer is submitted, the Hard / Good / Easy recall dock appears
 inside the fixed practice footer, immediately above Previous / Next. It uses the
 approved brain medallion, Rate recall / Default: Good label, text-only pills,
-purple Good default, and a static lilac glow. It is absent before answering and
+ink (inverse) Good default, on a neutral hairline surface. It is absent before answering and
 in CBT/review modes. Incorrect answers retain automatic Again; Next still commits
 an unanswered recall prompt as Good. Scheduler semantics are unchanged.
 
