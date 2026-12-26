@@ -228,6 +228,11 @@
      "field": "explanation",
      "find": "Ml.",
      "replace": "MI."
+    },
+    {
+     "field": "explanation",
+     "find": "B) Prostate-specifi c antigen",
+     "replace": "B) Prostate-specific antigen"
     }
    ]
   },
@@ -241,6 +246,11 @@
      "field": "objective",
      "find": "anthracycl ine- topoisomerase",
      "replace": "anthracycline–topoisomerase"
+    },
+    {
+     "field": "explanation",
+     "find": "of iron -associated free",
+     "replace": "of iron-associated free"
     }
    ]
   },
@@ -319,6 +329,13 @@
       634
      ],
      "at": 1
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "USMLE Step1 . A",
+     "replace": "USMLE Step 1. A"
     }
    ]
   },
@@ -404,6 +421,11 @@
      "field": "explanation",
      "find": "10",
      "replace": "≥10"
+    },
+    {
+     "field": "explanation",
+     "find": "with abruptonset, severe,",
+     "replace": "with abrupt-onset, severe,"
     }
    ]
   },
@@ -614,6 +636,11 @@
      "field": "explanation",
      "find": "B, 2",
      "replace": "B12"
+    },
+    {
+     "field": "explanation",
+     "find": "(vitamin B 6) deficiency",
+     "replace": "(vitamin B6) deficiency"
     }
    ]
   },
@@ -648,6 +675,18 @@
      "field": "explanation",
      "find": "incl ude",
      "replace": "include"
+    },
+    {
+     "field": "explanation",
+     "find": "iate for the physician to disclose the error to his daughter",
+     "replace": "iate for the physician to disclose the error to his daughter (Choice D)."
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice D)."
     }
    ]
   },
@@ -909,6 +948,13 @@
      ],
      "at": 2
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "patient's acuteonset bloody",
+     "replace": "patient's acute-onset bloody"
+    }
    ]
   },
   {
@@ -1146,6 +1192,26 @@
      "field": "option:E",
      "find": "B 12",
      "replace": "B12"
+    },
+    {
+     "field": "objective",
+     "find": "wall frag ility (eg,",
+     "replace": "wall fragility (eg,"
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin C- rich foods",
+     "replace": "vitamin C-rich foods"
+    },
+    {
+     "field": "explanation",
+     "find": "and 8 , 2 (cobalamin)",
+     "replace": "and B12 (cobalamin)"
+    },
+    {
+     "field": "option:D",
+     "find": "Vitamin B 7 (biotin)",
+     "replace": "Vitamin B7 (biotin)"
     }
    ],
    "figures": [
@@ -1298,6 +1364,11 @@
      "field": "explanation",
      "find": "NAO·,",
      "replace": "NAD⁺,"
+    },
+    {
+     "field": "objective",
+     "find": "a CO 2 carrier",
+     "replace": "a CO₂ carrier"
     }
    ],
    "figures": [
@@ -1391,6 +1462,11 @@
      "field": "explanation",
      "find": "B, 2,",
      "replace": "B2,"
+    },
+    {
+     "field": "question",
+     "find": "has fa llen down",
+     "replace": "has fallen down"
     }
    ],
    "figures": [
@@ -1457,7 +1533,12 @@
     {
      "field": "explanation",
      "find": "mass)",
-     "replace": "mass) (Choice B). About 3-4 days following fertilization, the morula enters the uterine cavity and also forms its own central cavity, converting it into a blastocyst. Cellular differentiation within the blastocyst forms an inner cell mass (embryoblast) and an outer layer of trophoblasts (trophectoderm). The trophectoderm contains 2 different cell populations: undifferen tiated cytotrophoblasts (ie, placental stem cells) and differentiated syncytiotrophoblasts that invade the endometrium. Following invasion, the syncytiotrophoblasts begin secreting β-hCG and other hormones (eg, progesterone, human placental lactogen) into the maternal circulation. β-hCG prevents corpus luteum degradation, thereby sustaining ovarian progesterone production to help maintain the endometrium in a secretory state that supports early pregnancy. After 10 weeks of gestation, the placental mass and syncytiotrophoblasts volume have grown large enough to become the dominant source of progesterone production."
+     "replace": "mass) (Choice B). About 3-4 days following fertilization, the morula enters the uterine cavity and also forms its own central cavity, converting it into a blastocyst. Cellular differentiation within the blastocyst forms an inner cell mass (embryoblast) and an outer layer of trophoblasts (trophectoderm). The trophectoderm contains 2 different cell populations: undifferentiated cytotrophoblasts (ie, placental stem cells) and differentiated syncytiotrophoblasts that invade the endometrium. Following invasion, the syncytiotrophoblasts begin secreting β-hCG and other hormones (eg, progesterone, human placental lactogen) into the maternal circulation. β-hCG prevents corpus luteum degradation, thereby sustaining ovarian progesterone production to help maintain the endometrium in a secretory state that supports early pregnancy. After 10 weeks of gestation, the placental mass and syncytiotrophoblasts volume have grown large enough to become the dominant source of progesterone production."
+    },
+    {
+     "field": "explanation",
+     "find": "populations: undifferen tiated cytotrophoblasts",
+     "replace": "populations: undifferentiated cytotrophoblasts"
     }
    ],
    "paragraphs": [
@@ -1537,6 +1618,11 @@
      "field": "explanation",
      "find": "21",
      "replace": "≥1"
+    },
+    {
+     "field": "objective",
+     "find": "for 14-alpha- demethylase can",
+     "replace": "for 14-alpha-demethylase can"
     }
    ]
   },
@@ -1578,6 +1664,11 @@
      "field": "explanation",
      "find": "F1 Pinto dihydroxy acetone phosphate (CHAP)",
      "replace": "F1P into dihydroxyacetone phosphate (DHAP)"
+    },
+    {
+     "field": "option:A",
+     "find": "F ructose-1-phosphate",
+     "replace": "Fructose-1-phosphate"
     }
    ],
    "paragraphs": [
@@ -1626,6 +1717,11 @@
      "field": "explanation",
      "find": "inhtbit",
      "replace": "inhibit"
+    },
+    {
+     "field": "objective",
+     "find": "include rapid- onset systemic",
+     "replace": "include rapid-onset systemic"
     }
    ]
   },
@@ -1938,6 +2034,11 @@
      "field": "explanation",
      "find": "Ill,",
      "replace": "III,"
+    },
+    {
+     "field": "explanation",
+     "find": "for longterm management.",
+     "replace": "for long-term management."
     }
    ]
   },
@@ -1954,6 +2055,11 @@
      "field": "explanation",
      "find": "He/icobacter",
      "replace": "Helicobacter"
+    },
+    {
+     "field": "option:B",
+     "find": "E6 protein- mediated P53",
+     "replace": "E6 protein-mediated P53"
     }
    ]
   },
@@ -2180,6 +2286,11 @@
      "field": "option:A",
      "find": "COB",
      "replace": "CD8⁺"
+    },
+    {
+     "field": "option:C",
+     "find": "lgAagainst capsular",
+     "replace": "IgA against capsular"
     }
    ]
   },
@@ -2214,6 +2325,16 @@
      "field": "explanation",
      "find": "dunng",
      "replace": "during"
+    },
+    {
+     "field": "explanation",
+     "find": "the heparinbinding epidermal",
+     "replace": "the heparin-binding epidermal"
+    },
+    {
+     "field": "explanation",
+     "find": "nonspecifically toT cell",
+     "replace": "nonspecifically to T cell"
     }
    ],
    "figures": [
@@ -2373,6 +2494,11 @@
      "field": "option:E",
      "find": "Oysters",
      "replace": "Dysters"
+    },
+    {
+     "field": "explanation",
+     "find": "causes selflimited nausea,",
+     "replace": "causes self-limited nausea,"
     }
    ]
   },
@@ -2397,6 +2523,11 @@
      "field": "question",
      "find": "37. 1",
      "replace": "37.1"
+    },
+    {
+     "field": "objective",
+     "find": "Pul monary actinomycosis",
+     "replace": "Pulmonary actinomycosis"
     }
    ]
   },
@@ -2419,6 +2550,16 @@
      "field": "explanation",
      "find": "and H, receptor",
      "replace": "and H₁ receptor"
+    },
+    {
+     "field": "explanation",
+     "find": "Escherichia coll) , viruses",
+     "replace": "Escherichia coli), viruses"
+    },
+    {
+     "field": "explanation",
+     "find": "E) H 2 blockers",
+     "replace": "E) H2 blockers"
     }
    ]
   },
@@ -2452,6 +2593,11 @@
      "field": "question",
      "find": "fianc~",
      "replace": "fiancé"
+    },
+    {
+     "field": "explanation",
+     "find": "microbiome, gram- positive Lactobacillus",
+     "replace": "microbiome, gram-positive Lactobacillus"
     }
    ]
   },
@@ -2522,6 +2668,13 @@
       639.0,
       556.0
      ]
+    }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "facilitate complement- mediated phagocytosis",
+     "replace": "facilitate complement-mediated phagocytosis"
     }
    ]
   },
@@ -2702,6 +2855,21 @@
      "field": "explanation",
      "find": "ONA",
      "replace": "DNA"
+    },
+    {
+     "field": "explanation",
+     "find": "triphosphate (IP 3)/calcium second",
+     "replace": "triphosphate (IP3)/calcium second"
+    },
+    {
+     "field": "explanation",
+     "find": "into IP 3 and",
+     "replace": "into IP3 and"
+    },
+    {
+     "field": "explanation",
+     "find": "by IP 3 lead",
+     "replace": "by IP3 lead"
     }
    ]
   },
@@ -2749,6 +2917,11 @@
      "field": "explanation",
      "find": "and Ill hypersensitivity",
      "replace": "and III hypersensitivity"
+    },
+    {
+     "field": "explanation",
+     "find": "cell bound-specifi c IgE,",
+     "replace": "cell bound-specific IgE,"
     }
    ]
   },
@@ -2770,6 +2943,11 @@
      "field": "explanation",
      "find": "ONA",
      "replace": "DNA"
+    },
+    {
+     "field": "explanation",
+     "find": "kill catalaseproducing organisms",
+     "replace": "kill catalase-producing organisms"
     }
    ]
   },
@@ -3163,6 +3341,11 @@
      "field": "explanation",
      "find": "incl ude",
      "replace": "include"
+    },
+    {
+     "field": "explanation",
+     "find": "an alcohol-i ntoxicated individual.",
+     "replace": "an alcohol-intoxicated individual."
     }
    ]
   },
@@ -3385,6 +3568,11 @@
      "field": "question",
      "find": "kg/m.",
      "replace": "kg/m²."
+    },
+    {
+     "field": "explanation",
+     "find": "inhibiting osteoclastmediated bone",
+     "replace": "inhibiting osteoclast-mediated bone"
     }
    ]
   },
@@ -3406,6 +3594,11 @@
      "field": "question",
      "find": "39 mg/dl. Which",
      "replace": "39 mg/dL. Which"
+    },
+    {
+     "field": "explanation",
+     "find": "with sulfonylu reas can",
+     "replace": "with sulfonylureas can"
     }
    ]
   },
@@ -3789,6 +3982,11 @@
      "field": "explanation",
      "find": "26",
      "replace": "≥6"
+    },
+    {
+     "field": "objective",
+     "find": "IMajor depressive",
+     "replace": "Major depressive"
     }
    ]
   },
@@ -3886,6 +4084,11 @@
      "field": "explanation",
      "find": " 2 ",
      "replace": " ≥2 "
+    },
+    {
+     "field": "explanation",
+     "find": "and substanceinduced causes.",
+     "replace": "and substance-induced causes."
     }
    ],
    "figures": [
@@ -3972,6 +4175,13 @@
       856,
       593
      ]
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "by lowdose dexamethasone,",
+     "replace": "by low-dose dexamethasone,"
     }
    ]
   },
@@ -4242,6 +4452,26 @@
      "field": "explanation",
      "find": "t112",
      "replace": "t½"
+    },
+    {
+     "field": "objective",
+     "find": "distribution (V 0) refers",
+     "replace": "distribution (Vd) refers"
+    },
+    {
+     "field": "explanation",
+     "find": "distribution (V 0). V 0 refers",
+     "replace": "distribution (Vd). Vd refers"
+    },
+    {
+     "field": "explanation",
+     "find": "the V 0 , the",
+     "replace": "the Vd, the"
+    },
+    {
+     "field": "explanation",
+     "find": "the V 0 (30",
+     "replace": "the Vd (30"
     }
    ]
   },
@@ -4316,6 +4546,11 @@
      "field": "explanation",
      "find": "In this case, there",
      "replace": "(Choice C) Length-time bias occurs when subjects with a rapidly progressive form of disease are less likely to be detected by screening compared to those with slowly progressive disease. This bias tends to overstate the beneficial effects of screening on length of survival and mortality. In this case, there"
+    },
+    {
+     "field": "question",
+     "find": "secondary ana lysis reveals",
+     "replace": "secondary analysis reveals"
     }
    ],
    "paragraphs": [
@@ -5024,6 +5259,11 @@
      "field": "explanation",
      "find": "type Ill hypersensitivities",
      "replace": "type III hypersensitivities"
+    },
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
     }
    ],
    "figures": [
@@ -5341,6 +5581,11 @@
      "field": "explanation",
      "find": "IBenzodiazepines",
      "replace": "Benzodiazepines"
+    },
+    {
+     "field": "option:C",
+     "find": "IMonoamine oxidase",
+     "replace": "Monoamine oxidase"
     }
    ]
   },
@@ -5476,6 +5721,16 @@
      "field": "explanation",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "explanation",
+     "find": "medication-induced lgEindependent mast",
+     "replace": "medication-induced IgE-independent mast"
+    },
+    {
+     "field": "explanation",
+     "find": "cause lgEdependent degranulation;",
+     "replace": "cause IgE-dependent degranulation;"
     }
    ]
   },
@@ -5784,6 +6039,26 @@
      "field": "option:E",
      "find": "factor-a",
      "replace": "factor-α"
+    },
+    {
+     "field": "objective",
+     "find": "infection. NF- KB is",
+     "replace": "infection. NF-κB is"
+    },
+    {
+     "field": "explanation",
+     "find": "Immunity Inflammation Cell proliferation Nuclear",
+     "replace": "Nuclear"
+    },
+    {
+     "field": "explanation",
+     "find": "to TGF-g binding",
+     "replace": "to TGF-β binding"
+    },
+    {
+     "field": "explanation",
+     "find": "not lKB.",
+     "replace": "not IκB."
     }
    ]
   },
@@ -5931,6 +6206,11 @@
      "field": "question",
      "find": "oel Is",
      "replace": "cells"
+    },
+    {
+     "field": "objective",
+     "find": "Poststreptococcal ,glomerulonephritis is",
+     "replace": "Poststreptococcal glomerulonephritis is"
     }
    ]
   },
@@ -6215,6 +6495,11 @@
      "field": "explanation",
      "find": "Ca 2•",
      "replace": "Ca²⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "(ie, functiona lly similar",
+     "replace": "(ie, functionally similar"
     }
    ]
   },
@@ -6228,6 +6513,11 @@
      "field": "explanation",
      "find": "hormoneresponsive",
      "replace": "hormone–responsive"
+    },
+    {
+     "field": "explanation",
+     "find": "of T 4 and",
+     "replace": "of T4 and"
     }
    ]
   },
@@ -6327,6 +6617,11 @@
      "field": "explanation",
      "find": "narve",
      "replace": "naive"
+    },
+    {
+     "field": "option:B",
+     "find": "Bacterial toxin- induced cell",
+     "replace": "Bacterial toxin-induced cell"
     }
    ]
   },
@@ -6378,6 +6673,18 @@
       279
      ],
      "at": 1
+    }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "Harmless red- orange discoloration",
+     "replace": "Harmless red-orange discoloration"
+    },
+    {
+     "field": "explanation",
+     "find": "blocking DNAdependent RNA",
+     "replace": "blocking DNA-dependent RNA"
     }
    ]
   },
@@ -6559,6 +6866,11 @@
      "field": "question",
      "find": "longacting",
      "replace": "long-acting"
+    },
+    {
+     "field": "objective",
+     "find": "the renin- angiotensin-aldosterone axis.",
+     "replace": "the renin-angiotensin-aldosterone axis."
     }
    ]
   },
@@ -6606,6 +6918,13 @@
       239
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "of tricycl ic antidepressants",
+     "replace": "of tricyclic antidepressants"
     }
    ]
   },
@@ -6789,6 +7108,11 @@
      "field": "question",
      "find": "air,",
      "replace": "air."
+    },
+    {
+     "field": "objective",
+     "find": "their acid- fastness and",
+     "replace": "their acid-fastness and"
     }
    ]
   },
@@ -6867,6 +7191,26 @@
      "field": "explanation",
      "find": "forM",
      "replace": "for M"
+    },
+    {
+     "field": "objective",
+     "find": "CD4+ T,1 cell- mediated immune",
+     "replace": "CD4+ Th1 cell-mediated immune"
+    },
+    {
+     "field": "objective",
+     "find": "weak T,1 cell-mediated",
+     "replace": "weak Th1 cell-mediated"
+    },
+    {
+     "field": "explanation",
+     "find": "weak T,1 cell-mediated",
+     "replace": "weak Th1 cell-mediated"
+    },
+    {
+     "field": "explanation",
+     "find": "the T,1 cell-mediated",
+     "replace": "the Th1 cell-mediated"
     }
    ]
   },
@@ -7364,6 +7708,11 @@
      "field": "explanation",
      "find": "bladder muscle contraction",
      "replace": "bladder muscle contraction (Choice A), pupillary constriction or miosis (Choice E), and exocrine gland secretion (eg, salivation) (Choice F)."
+    },
+    {
+     "field": "explanation",
+     "find": "a G- protein-coupled decrease",
+     "replace": "a G-protein-coupled decrease"
     }
    ],
    "paragraphs": [
@@ -7547,6 +7896,11 @@
      "field": "explanation",
      "find": "downregulating the GABA, receptor, leading",
      "replace": "downregulating the GABA-A receptor, leading"
+    },
+    {
+     "field": "option:G",
+     "find": "Val proate",
+     "replace": "Valproate"
     }
    ]
   },
@@ -7579,6 +7933,13 @@
       234
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to thirdgeneration cephalosporins",
+     "replace": "to third-generation cephalosporins"
     }
    ]
   },
@@ -7760,6 +8121,16 @@
      "field": "question",
      "find": "7 .2%.",
      "replace": "7.2%."
+    },
+    {
+     "field": "explanation",
+     "find": "D) Sulfonylu reas directly",
+     "replace": "D) Sulfonylureas directly"
+    },
+    {
+     "field": "explanation",
+     "find": "weight loss- related) are",
+     "replace": "weight loss-related) are"
     }
    ]
   },
@@ -7802,6 +8173,21 @@
      "field": "option:D",
      "find": "Na•-K•",
      "replace": "Na⁺-K⁺"
+    },
+    {
+     "field": "objective",
+     "find": "from CO 2 and",
+     "replace": "from CO₂ and"
+    },
+    {
+     "field": "explanation",
+     "find": "blood CO 2 is",
+     "replace": "blood CO₂ is"
+    },
+    {
+     "field": "explanation",
+     "find": "and H⁺ . •",
+     "replace": "and H⁺. •"
     }
    ]
   },
@@ -7871,6 +8257,11 @@
      "field": "explanation",
      "find": "theG.",
      "replace": "the Gs"
+    },
+    {
+     "field": "explanation",
+     "find": "dysfunction (tadalafi l, sildenafil,",
+     "replace": "dysfunction (tadalafil, sildenafil,"
     }
    ]
   },
@@ -8008,6 +8399,11 @@
      "field": "explanation",
      "find": "PC02",
      "replace": "PCO₂"
+    },
+    {
+     "field": "explanation",
+     "find": "reduced PO 2 . This",
+     "replace": "reduced PO2. This"
     }
    ]
   },
@@ -8251,6 +8647,11 @@
      "field": "option:B",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "explanation",
+     "find": "primase (DNAdependent RNA",
+     "replace": "primase (DNA-dependent RNA"
     }
    ],
    "figures": [
@@ -8344,6 +8745,11 @@
      "field": "explanation",
      "find": "class Ill antiarrhythmics.",
      "replace": "class III antiarrhythmics."
+    },
+    {
+     "field": "explanation",
+     "find": "beta-1 receptor- driven chronotropy)",
+     "replace": "beta-1 receptor-driven chronotropy)"
     }
    ],
    "figures": [
@@ -8494,6 +8900,11 @@
      "field": "question",
      "find": "mg/dl",
      "replace": "mg/dL"
+    },
+    {
+     "field": "explanation",
+     "find": "the sodiumcalcium exchanger,",
+     "replace": "the sodium-calcium exchanger,"
     }
    ]
   },
@@ -8649,6 +9060,11 @@
      "field": "explanation",
      "find": "mucosaassociated",
      "replace": "mucosa-associated"
+    },
+    {
+     "field": "objective",
+     "find": "esophagus. Long- standing gastroesophageal",
+     "replace": "esophagus. Long-standing gastroesophageal"
     }
    ]
   },
@@ -8899,6 +9315,11 @@
      "field": "explanation",
      "find": " Na• ",
      "replace": " Na⁺ "
+    },
+    {
+     "field": "explanation",
+     "find": "a tissuespecific manner.",
+     "replace": "a tissue-specific manner."
     }
    ]
   },
@@ -8975,6 +9396,11 @@
      "field": "explanation",
      "find": "Klebsiel/a",
      "replace": "Klebsiella"
+    },
+    {
+     "field": "explanation",
+     "find": "(health care- associated) pneumonia",
+     "replace": "(health care-associated) pneumonia"
     }
    ]
   },
@@ -8993,6 +9419,11 @@
      "field": "explanation",
      "find": "Jts",
      "replace": "Its"
+    },
+    {
+     "field": "question",
+     "find": "reveals lancetshaped, gram-positive",
+     "replace": "reveals lancet-shaped, gram-positive"
     }
    ]
   },
@@ -9119,6 +9550,16 @@
      "field": "question",
      "find": "ill icit",
      "replace": "illicit"
+    },
+    {
+     "field": "explanation",
+     "find": "(eg, fam ilial adenomatous",
+     "replace": "(eg, familial adenomatous"
+    },
+    {
+     "field": "explanation",
+     "find": "certain fam ilial cancer",
+     "replace": "certain familial cancer"
     }
    ]
   },
@@ -9288,6 +9729,21 @@
      "field": "question",
      "find": "130170",
      "replace": "130/70"
+    },
+    {
+     "field": "explanation",
+     "find": "thyroid foll icular epithelium",
+     "replace": "thyroid follicular epithelium"
+    },
+    {
+     "field": "explanation",
+     "find": "diarrhea, flush ing, and",
+     "replace": "diarrhea, flushing, and"
+    },
+    {
+     "field": "option:C",
+     "find": "the foll icles and",
+     "replace": "the follicles and"
     }
    ]
   },
@@ -9738,6 +10194,11 @@
      "field": "explanation",
      "find": "Class 18 drugs",
      "replace": "Class IB drugs"
+    },
+    {
+     "field": "objective",
+     "find": "potassium channel- blocking activity,",
+     "replace": "potassium channel-blocking activity,"
     }
    ],
    "figures": [
@@ -10499,6 +10960,21 @@
      "field": "explanation",
      "find": "Band",
      "replace": "B and"
+    },
+    {
+     "field": "explanation",
+     "find": "portal tract- predominant lymphocytic",
+     "replace": "portal tract-predominant lymphocytic"
+    },
+    {
+     "field": "explanation",
+     "find": "ratio >2:1 . The",
+     "replace": "ratio >2:1. The"
+    },
+    {
+     "field": "option:D",
+     "find": "Portal tract- predominant lymphocytic",
+     "replace": "Portal tract-predominant lymphocytic"
     }
    ]
   },
@@ -10771,6 +11247,11 @@
      "field": "question",
      "find": "a2week",
      "replace": "a 2-week"
+    },
+    {
+     "field": "explanation",
+     "find": "demonstrates flaskshaped ulcers",
+     "replace": "demonstrates flask-shaped ulcers"
     }
    ]
   },
@@ -10810,6 +11291,13 @@
      "op": "remove",
      "role": "explanation",
      "text": "Early distal Late distal convoluted tubule convoluted tubule"
+    }
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "IMedullary collecting",
+     "replace": "Medullary collecting"
     }
    ]
   },
@@ -10893,6 +11381,21 @@
      "field": "explanation",
      "find": "na'i'v e",
      "replace": "naive"
+    },
+    {
+     "field": "explanation",
+     "find": "microorganism. Antigen -specifi c B",
+     "replace": "microorganism. Antigen-specific B"
+    },
+    {
+     "field": "explanation",
+     "find": "the antigenspecific B",
+     "replace": "the antigen-specific B"
+    },
+    {
+     "field": "explanation",
+     "find": "the Bcell population",
+     "replace": "the B cell population"
     }
    ]
   },
@@ -11033,6 +11536,16 @@
      "field": "explanation",
      "find": "arterial-venous 0 2 gradient",
      "replace": "arterial-venous O₂ gradient"
+    },
+    {
+     "field": "objective",
+     "find": "saturation (SaO2) , which",
+     "replace": "saturation (SaO2), which"
+    },
+    {
+     "field": "explanation",
+     "find": "and SaO2 , with",
+     "replace": "and SaO2, with"
     }
    ],
    "paragraphs": [
@@ -11228,6 +11741,11 @@
      "field": "explanation",
      "find": "to 0 2 across",
      "replace": "to O₂ across"
+    },
+    {
+     "field": "explanation",
+     "find": "of CO 2 to",
+     "replace": "of CO₂ to"
     }
    ],
    "paragraphs": [
@@ -11350,6 +11868,21 @@
      "field": "explanation",
      "find": "0ownregulation",
      "replace": "Downregulation"
+    },
+    {
+     "field": "objective",
+     "find": "enhanced beta- adrenergic response",
+     "replace": "enhanced beta-adrenergic response"
+    },
+    {
+     "field": "explanation",
+     "find": "beta-1 receptor- mediated increased",
+     "replace": "beta-1 receptor-mediated increased"
+    },
+    {
+     "field": "option:C",
+     "find": "cyclic AMP- mediated messaging",
+     "replace": "cyclic AMP-mediated messaging"
     }
    ]
   },
@@ -11419,6 +11952,21 @@
      "field": "explanation",
      "find": "Explanation",
      "replace": ""
+    },
+    {
+     "field": "objective",
+     "find": "increased LVejection fraction.",
+     "replace": "increased LV ejection fraction."
+    },
+    {
+     "field": "explanation",
+     "find": "increased LVejection fraction",
+     "replace": "increased LV ejection fraction"
+    },
+    {
+     "field": "explanation",
+     "find": "reduced LVejection fraction.",
+     "replace": "reduced LV ejection fraction."
     }
    ],
    "paragraphs": [
@@ -11482,6 +12030,11 @@
      "field": "explanation",
      "find": "donnant",
      "replace": "dormant"
+    },
+    {
+     "field": "explanation",
+     "find": "However, ringshaped erythrocyte",
+     "replace": "However, ring-shaped erythrocyte"
     }
    ],
    "paragraphs": [
@@ -11568,6 +12121,11 @@
      "field": "explanation",
      "find": "J,APC activity 1' Treg production J, Bcell proliferation J, Tcell activation ",
      "replace": ""
+    },
+    {
+     "field": "option:A",
+     "find": "Defective 8 -cell differentiation",
+     "replace": "Defective B cell differentiation"
     }
    ]
   },
@@ -11638,6 +12196,11 @@
      "field": "explanation",
      "find": "llgM.",
      "replace": "IgM."
+    },
+    {
+     "field": "option:B",
+     "find": "IgAnephropathy",
+     "replace": "IgA nephropathy"
     }
    ]
   },
@@ -11742,6 +12305,13 @@
      "before": "(Choice A)",
      "text": "• Perinuclear cytoplasmic vacuolization (koilocytosis)"
     }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "rough, skin- colored papules.",
+     "replace": "rough, skin-colored papules."
+    }
    ]
   },
   {
@@ -11805,6 +12375,11 @@
      "field": "explanation",
      "find": "HIV/AIOs)",
      "replace": "HIV/AIDS)"
+    },
+    {
+     "field": "explanation",
+     "find": "cottage cheese- like plaques.",
+     "replace": "cottage cheese-like plaques."
     }
    ]
   },
@@ -11820,6 +12395,11 @@
      "field": "explanation",
      "find": "oombi ned",
      "replace": "combined"
+    },
+    {
+     "field": "option:D",
+     "find": "IMonoami ne oxidase",
+     "replace": "Monoamine oxidase"
     }
    ]
   },
@@ -12151,6 +12731,11 @@
      "field": "explanation",
      "find": "B,",
      "replace": "B₁₂"
+    },
+    {
+     "field": "explanation",
+     "find": "as depressionrelated cognitive",
+     "replace": "as depression-related cognitive"
     }
    ]
   },
@@ -12302,6 +12887,11 @@
      "field": "option:C",
      "find": "GABA,",
      "replace": "GABA-A"
+    },
+    {
+     "field": "explanation",
+     "find": "and selfmedication with",
+     "replace": "and self-medication with"
     }
    ]
   },
@@ -12362,6 +12952,11 @@
      "field": "explanation",
      "find": "26",
      "replace": "≥6"
+    },
+    {
+     "field": "objective",
+     "find": "and self- limited form",
+     "replace": "and self-limited form"
     }
    ]
   },
@@ -12398,6 +12993,11 @@
      "field": "explanation",
      "find": "with IBIED are",
      "replace": "with BED are"
+    },
+    {
+     "field": "explanation",
+     "find": "(eg, selfinduced vomiting,",
+     "replace": "(eg, self-induced vomiting,"
     }
    ],
    "figures": [
@@ -12694,6 +13294,11 @@
      "field": "explanation",
      "find": "lxodes",
      "replace": "Ixodes"
+    },
+    {
+     "field": "option:E",
+     "find": "Viral infection- induced cardiac",
+     "replace": "Viral infection-induced cardiac"
     }
    ]
   },
@@ -12890,6 +13495,26 @@
      "field": "explanation",
      "find": "0 2)",
      "replace": "O₂)"
+    },
+    {
+     "field": "question",
+     "find": "7.32; PaCO 2 is",
+     "replace": "7.32; PaCO2 is"
+    },
+    {
+     "field": "question",
+     "find": "Hg, PaO 2 is",
+     "replace": "Hg, PaO2 is"
+    },
+    {
+     "field": "question",
+     "find": "and HCO 3 is",
+     "replace": "and HCO₃⁻ is"
+    },
+    {
+     "field": "explanation",
+     "find": "high CO 2, low",
+     "replace": "high CO₂, low"
     }
    ]
   },
@@ -12955,6 +13580,11 @@
      "field": "option:A",
      "find": "CD8-",
      "replace": "CD8⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "free lightchain deposition",
+     "replace": "free light chain deposition"
     }
    ]
   },
@@ -13097,6 +13727,11 @@
      "field": "question",
      "find": "kg/m.",
      "replace": "kg/m²."
+    },
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
     }
    ],
    "figures": [
@@ -13138,6 +13773,11 @@
      "field": "explanation",
      "find": "orms",
      "replace": "forms"
+    },
+    {
+     "field": "objective",
+     "find": "shows well- differentiated, mature",
+     "replace": "shows well-differentiated, mature"
     }
    ]
   },
@@ -13155,6 +13795,11 @@
      "field": "question",
      "find": "kg/m.",
      "replace": "kg/m²."
+    },
+    {
+     "field": "explanation",
+     "find": "a softtissue mass.",
+     "replace": "a soft tissue mass."
     }
    ]
   },
@@ -13392,6 +14037,16 @@
      "field": "explanation",
      "find": "fam ily.",
      "replace": "family."
+    },
+    {
+     "field": "explanation",
+     "find": "show fil amentous branching",
+     "replace": "show filamentous branching"
+    },
+    {
+     "field": "explanation",
+     "find": "histologic fin dings make",
+     "replace": "histologic findings make"
     }
    ]
   },
@@ -13415,6 +14070,11 @@
      "field": "explanation",
      "find": "Vitamin B,2 deficiency",
      "replace": "Vitamin B₁₂ deficiency"
+    },
+    {
+     "field": "explanation",
+     "find": "biliary obstru ction due",
+     "replace": "biliary obstruction due"
     }
    ]
   },
@@ -13442,6 +14102,16 @@
      "field": "explanation",
      "find": "because 0 2 cannot",
      "replace": "because O₂ cannot"
+    },
+    {
+     "field": "objective",
+     "find": "oxygen [PaO 2]): alveolar",
+     "replace": "oxygen [PaO2]): alveolar"
+    },
+    {
+     "field": "explanation",
+     "find": "the PAO 2. However,",
+     "replace": "the PAO2. However,"
     }
    ]
   },
@@ -13522,8 +14192,8 @@
     },
     {
      "field": "explanation",
-     "find": " post-Ml ",
-     "replace": " post-MI "
+     "find": "post-Ml",
+     "replace": "post-MI"
     },
     {
      "field": "explanation",
@@ -13544,6 +14214,16 @@
      "field": "explanation",
      "find": "months post-Ml, remodeling",
      "replace": "months post-MI, remodeling"
+    },
+    {
+     "field": "explanation",
+     "find": "days post-MI , macrophages",
+     "replace": "days post-MI, macrophages"
+    },
+    {
+     "field": "explanation",
+     "find": "y producing cytokines (eg, IL-10) and growth factors (TGF-β)",
+     "replace": "y producing cytokines (eg, IL-10) and growth factors (TGF-β) (Choice C). • From 10 to 14 days post-MI, prominent fibroblast proliferation, collagen deposition, and neovascularization of granulation tissue are present. • From 2 weeks to 2 months post-MI, collagen remodeling and fibroblast differentiation into myofibroblasts drive the formation of scar tissue (Choice D). • After 2 months post-MI, remodeling continues to a slower rate as the scar matures and contracts (Choice E)."
     }
    ],
    "figures": [
@@ -13559,6 +14239,13 @@
      ],
      "at": 0
     }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice C). • From 10 to 14 days post-MI, prominent fibroblast proliferation, collagen deposition, and neovascularization of granulation tissue are present. • From 2 weeks to 2 months post-MI, collagen remodeling and fibroblast differentiation into myofibroblasts drive the formation of scar tissue (Choice D). • After 2 months post-MI, remodeling continues to a slower rate as the scar matures and contracts (Choice E)."
+    }
    ]
   },
   {
@@ -13571,6 +14258,11 @@
      "field": "question",
      "find": "mg/dl. Serum betahydroxybutyrate",
      "replace": "mg/dL. Serum beta-hydroxybutyrate"
+    },
+    {
+     "field": "question",
+     "find": "5-kg (11 -lb) weight",
+     "replace": "5-kg (11-lb) weight"
     }
    ]
   },
@@ -13613,6 +14305,11 @@
      "field": "option:D",
      "find": "B,2 deficiency",
      "replace": "B2deficiency"
+    },
+    {
+     "field": "explanation",
+     "find": "change. Sulfonylu reas are",
+     "replace": "change. Sulfonylureas are"
     }
    ]
   },
@@ -13647,6 +14344,11 @@
      "field": "explanation",
      "find": "PaC02,",
      "replace": "PaCO₂."
+    },
+    {
+     "field": "explanation",
+     "find": "oxygen (PaO 2) and",
+     "replace": "oxygen (PaO2) and"
     }
    ]
   },
@@ -13706,6 +14408,26 @@
      "field": "option:C",
      "find": "0 2",
      "replace": "O₂"
+    },
+    {
+     "field": "objective",
+     "find": "muscle CO 2 production",
+     "replace": "muscle CO₂ production"
+    },
+    {
+     "field": "objective",
+     "find": "the CO 2 content",
+     "replace": "the CO₂ content"
+    },
+    {
+     "field": "objective",
+     "find": "and CO 2 content",
+     "replace": "and CO₂ content"
+    },
+    {
+     "field": "explanation",
+     "find": "and CO 2 production,",
+     "replace": "and CO₂ production,"
     }
    ]
   },
@@ -13922,6 +14644,11 @@
      "field": "objective",
      "find": "HOL",
      "replace": "HDL"
+    },
+    {
+     "field": "explanation",
+     "find": "to non-IgE- mediated mast",
+     "replace": "to non-IgE-mediated mast"
     }
    ]
   },
@@ -14050,6 +14777,21 @@
      "field": "option:E",
      "find": "B,2 deficiency",
      "replace": "B2deficiency"
+    },
+    {
+     "field": "question",
+     "find": "of somatostatinproducing antral",
+     "replace": "of somatostatin-producing antral"
+    },
+    {
+     "field": "explanation",
+     "find": "of somatostatinproducing cells",
+     "replace": "of somatostatin-producing cells"
+    },
+    {
+     "field": "explanation",
+     "find": "Vitamin 8 , 2 deficiency",
+     "replace": "Vitamin B12 deficiency"
     }
    ]
   },
@@ -14072,6 +14814,16 @@
      "field": "explanation",
      "find": "(B, 2",
      "replace": "(B12"
+    },
+    {
+     "field": "objective",
+     "find": "into CO 2 and",
+     "replace": "into CO₂ and"
+    },
+    {
+     "field": "explanation",
+     "find": "to T-cell- mediated destruction",
+     "replace": "to T-cell-mediated destruction"
     }
    ]
   },
@@ -14166,6 +14918,31 @@
      "field": "explanation",
      "find": "CD4· and CD8·",
      "replace": "CD4⁺ and CD8⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "and Bcell sensitization",
+     "replace": "and B cell sensitization"
+    },
+    {
+     "field": "option:A",
+     "find": "Graft Bcell sensitization",
+     "replace": "Graft B cell sensitization"
+    },
+    {
+     "field": "option:B",
+     "find": "Graft Tcell sensitization",
+     "replace": "Graft T cell sensitization"
+    },
+    {
+     "field": "option:C",
+     "find": "Host Bcell sensitization",
+     "replace": "Host B cell sensitization"
+    },
+    {
+     "field": "option:D",
+     "find": "Host Tcell sensitization",
+     "replace": "Host T cell sensitization"
     }
    ]
   },
@@ -14190,6 +14967,16 @@
      "field": "explanation",
      "find": "Bcell",
      "replace": "B cell"
+    },
+    {
+     "field": "explanation",
+     "find": "become long-l ived memory",
+     "replace": "become long-lived memory"
+    },
+    {
+     "field": "explanation",
+     "find": "into short-l ived plasma",
+     "replace": "into short-lived plasma"
     }
    ]
   },
@@ -14230,6 +15017,11 @@
      "field": "explanation",
      "find": "Explanation",
      "replace": ""
+    },
+    {
+     "field": "explanation",
+     "find": "and third -spacing of",
+     "replace": "and third-spacing of"
     }
    ]
   },
@@ -14407,6 +15199,11 @@
      "field": "question",
      "find": "7 4/min,",
      "replace": "74/min,"
+    },
+    {
+     "field": "explanation",
+     "find": "(eg, sulfonylu reas, meglitinides,",
+     "replace": "(eg, sulfonylureas, meglitinides,"
     }
    ]
   },
@@ -14443,6 +15240,11 @@
      "field": "explanation",
      "find": "characterized",
      "replace": "characterized by:"
+    },
+    {
+     "field": "option:E",
+     "find": "small foll icles",
+     "replace": "small follicles"
     }
    ],
    "paragraphs": [
@@ -14631,6 +15433,13 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "RET proto- oncogene.",
+     "replace": "RET proto-oncogene."
+    }
    ]
   },
   {
@@ -14697,6 +15506,11 @@
      "field": "explanation",
      "find": "Explanation",
      "replace": ""
+    },
+    {
+     "field": "question",
+     "find": "An HIVpositive blood",
+     "replace": "An HIV-positive blood"
     }
    ]
   },
@@ -14897,6 +15711,13 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a cocaineinduced myocardial",
+     "replace": "a cocaine-induced myocardial"
+    }
    ]
   },
   {
@@ -14989,6 +15810,11 @@
      "field": "explanation",
      "find": "(GO)",
      "replace": "(G0)"
+    },
+    {
+     "field": "explanation",
+     "find": "the G 1 /S transition",
+     "replace": "the G1/S transition"
     }
    ]
   },
@@ -15323,6 +16149,31 @@
      "field": "explanation",
      "find": "(CD4•)",
      "replace": "(CD4⁺)"
+    },
+    {
+     "field": "objective",
+     "find": "the Tcell receptor",
+     "replace": "the T cell receptor"
+    },
+    {
+     "field": "explanation",
+     "find": "A) Bcell differentiation",
+     "replace": "A) B cell differentiation"
+    },
+    {
+     "field": "explanation",
+     "find": "with Tcell receptors",
+     "replace": "with T cell receptors"
+    },
+    {
+     "field": "option:A",
+     "find": "Bcell differentiation",
+     "replace": "B cell differentiation"
+    },
+    {
+     "field": "option:B",
+     "find": "Cytotoxic Tcell activation",
+     "replace": "Cytotoxic T cell activation"
     }
    ]
   },
@@ -15406,6 +16257,11 @@
      "field": "option:E",
      "find": "CD4•",
      "replace": "CD4⁺"
+    },
+    {
+     "field": "objective",
+     "find": "a cell- mediated immune",
+     "replace": "a cell-mediated immune"
     }
    ]
   },
@@ -15434,6 +16290,26 @@
      "field": "objective",
      "find": "CD19·, CD20·.",
      "replace": "CD19⁺, CD20⁺."
+    },
+    {
+     "field": "explanation",
+     "find": "cytotoxic Tcell surface",
+     "replace": "cytotoxic T cell surface"
+    },
+    {
+     "field": "explanation",
+     "find": "specific Bcell surface",
+     "replace": "specific B cell surface"
+    },
+    {
+     "field": "explanation",
+     "find": "Giardia /amblia , due",
+     "replace": "Giardia lamblia, due"
+    },
+    {
+     "field": "explanation",
+     "find": "helper Tcell surface",
+     "replace": "helper T cell surface"
     }
    ]
   },
@@ -15531,6 +16407,11 @@
      "field": "explanation",
      "find": "H•/K•-ATPase",
      "replace": "H⁺/K⁺-ATPase"
+    },
+    {
+     "field": "explanation",
+     "find": "via gastrinreleasing peptide",
+     "replace": "via gastrin-releasing peptide"
     }
    ]
   },
@@ -15789,6 +16670,11 @@
      "field": "explanation",
      "find": "TNF-a,",
      "replace": "TNF-α,"
+    },
+    {
+     "field": "explanation",
+     "find": "main fun ction is",
+     "replace": "main function is"
     }
    ]
   },
@@ -15921,6 +16807,11 @@
      "field": "question",
      "find": "g/dl.",
      "replace": "g/dL."
+    },
+    {
+     "field": "question",
+     "find": "of lymph-nodepositive breast",
+     "replace": "of lymph-node-positive breast"
     }
    ]
   },
@@ -16168,7 +17059,22 @@
     {
      "field": "explanation",
      "find": "vitamin 8 12 -dependent",
-     "replace": "vitamin B12 -dependent"
+     "replace": "vitamin B12-dependent"
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin B12 -dependent recycling",
+     "replace": "vitamin B12-dependent recycling"
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin 8 , 2 deficiency.",
+     "replace": "vitamin B12 deficiency."
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin B 6 , which",
+     "replace": "vitamin B6, which"
     }
    ]
   },
@@ -16459,6 +17365,11 @@
      "field": "option:E",
      "find": "igh Low Low 0 E. Low Low Low",
      "replace": "Serum osmolality: Low; Urine osmolality: Low; Urine sodium: Low"
+    },
+    {
+     "field": "explanation",
+     "find": "ion of natriuretic peptides (eg, brain natriuretic peptides)",
+     "replace": "ion of natriuretic peptides (eg, brain natriuretic peptides) (Choice D)"
     }
    ],
    "figures": [
@@ -16474,7 +17385,14 @@
      ]
     }
    ],
-   "release": true
+   "release": true,
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice D)"
+    }
+   ]
   },
   {
    "id": "UWORLD_18549",
@@ -16632,6 +17550,21 @@
      "field": "explanation",
      "find": "(s12",
      "replace": "(≤12"
+    },
+    {
+     "field": "objective",
+     "find": "for short- term treatment",
+     "replace": "for short-term treatment"
+    },
+    {
+     "field": "explanation",
+     "find": "subsequently redu ced caloric",
+     "replace": "subsequently reduced caloric"
+    },
+    {
+     "field": "explanation",
+     "find": "for shortterm (≤12",
+     "replace": "for short-term (≤12"
     }
    ],
    "figures": [
@@ -17103,6 +18036,16 @@
      "field": "option:E",
      "find": "8-lymphocyte",
      "replace": "B-lymphocyte"
+    },
+    {
+     "field": "explanation",
+     "find": "for corticosteroidinduced atrophy",
+     "replace": "for corticosteroid-induced atrophy"
+    },
+    {
+     "field": "explanation",
+     "find": "a lymphocytespecific phosphatase,",
+     "replace": "a lymphocyte-specific phosphatase,"
     }
    ]
   },
@@ -17287,6 +18230,16 @@
      "field": "explanation",
      "find": "CO80186",
      "replace": "CD80/86"
+    },
+    {
+     "field": "objective",
+     "find": "the Tcell and",
+     "replace": "the T cell and"
+    },
+    {
+     "field": "explanation",
+     "find": "specific Tcell receptors",
+     "replace": "specific T cell receptors"
     }
    ]
   },
@@ -17457,6 +18410,11 @@
      "field": "objective",
      "find": "11,",
      "replace": "II,"
+    },
+    {
+     "field": "explanation",
+     "find": "enhances post- myocardial infarction",
+     "replace": "enhances post-myocardial infarction"
     }
    ]
   },
@@ -17923,6 +18881,11 @@
      "field": "explanation",
      "find": " HCO, ",
      "replace": " HCO₃⁻ "
+    },
+    {
+     "field": "explanation",
+     "find": "increased aldosteronemediated renal",
+     "replace": "increased aldosterone-mediated renal"
     }
    ]
   },
@@ -17936,6 +18899,21 @@
      "field": "question",
      "find": "37 .3 C (99.1) F,",
      "replace": "37.3 C (99.1 F),"
+    },
+    {
+     "field": "explanation",
+     "find": "increase O 2 -carrying capacity.",
+     "replace": "increase O₂-carrying capacity."
+    },
+    {
+     "field": "explanation",
+     "find": "reduced PaCO 2 and",
+     "replace": "reduced PaCO2 and"
+    },
+    {
+     "field": "explanation",
+     "find": "in PaCO 2 can",
+     "replace": "in PaCO2 can"
     }
    ],
    "figures": [
@@ -18120,6 +19098,11 @@
      "field": "explanation",
      "find": "Bartone/la",
      "replace": "Bartonella"
+    },
+    {
+     "field": "objective",
+     "find": "endocarditis. Cat- scratch disease",
+     "replace": "endocarditis. Cat-scratch disease"
     }
    ]
   },
@@ -18210,6 +19193,18 @@
      "field": "explanation",
      "find": "feed back",
      "replace": "feedback"
+    },
+    {
+     "field": "explanation",
+     "find": "eased production of inhibin and lead to increased FSH levels",
+     "replace": "eased production of inhibin and lead to increased FSH levels (Choice D), as well as infertility due to impaired sperm production. However, the Leydig cells are unaffected, so no changes in testosterone or LH levels would be expected."
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice D), as well as infertility due to impaired sperm production. However, the Leydig cells are unaffected, so no changes in testosterone or LH levels would be expected."
     }
    ]
   },
@@ -18713,6 +19708,11 @@
      "field": "explanation",
      "find": "inadequate 0 2 supply",
      "replace": "inadequate O₂ supply"
+    },
+    {
+     "field": "question",
+     "find": "an agerelated decline",
+     "replace": "an age-related decline"
     }
    ]
   },
@@ -18726,6 +19726,11 @@
      "field": "question",
      "find": "'If :{fWj ",
      "replace": ""
+    },
+    {
+     "field": "explanation",
+     "find": "malodorous, grayish- white vaginal",
+     "replace": "malodorous, grayish-white vaginal"
     }
    ]
   },
@@ -18852,6 +19857,11 @@
      "field": "explanation",
      "find": "V,",
      "replace": "V₁"
+    },
+    {
+     "field": "explanation",
+     "find": "duct V 2 receptors),",
+     "replace": "duct V2 receptors),"
     }
    ]
   },
@@ -18957,6 +19967,11 @@
      "field": "explanation",
      "find": "Uday).",
      "replace": "L/day)."
+    },
+    {
+     "field": "explanation",
+     "find": "not WDHAsyndrome.",
+     "replace": "not WDHA syndrome."
     }
    ]
   },
@@ -19277,6 +20292,16 @@
      "field": "question",
      "find": "11 2/min.",
      "replace": "112/min."
+    },
+    {
+     "field": "explanation",
+     "find": "(ie, highfrequency contractions),",
+     "replace": "(ie, high-frequency contractions),"
+    },
+    {
+     "field": "explanation",
+     "find": "abnormally highresistance spiral",
+     "replace": "abnormally high-resistance spiral"
     }
    ]
   },
@@ -19439,6 +20464,11 @@
      "field": "explanation",
      "find": "Ml,",
      "replace": "MI,"
+    },
+    {
+     "field": "explanation",
+     "find": "the highpressure left",
+     "replace": "the high-pressure left"
     }
    ],
    "figures": [
@@ -19681,6 +20711,11 @@
      "field": "question",
      "find": "40-packyear",
      "replace": "40-pack-year"
+    },
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
     }
    ]
   },
@@ -19859,6 +20894,11 @@
      "field": "explanation",
      "find": "2!1 00,000/mm³),",
      "replace": "≥100,000/mm³),"
+    },
+    {
+     "field": "explanation",
+     "find": "Immune complex- mediated complement",
+     "replace": "Immune complex-mediated complement"
     }
    ]
   },
@@ -20005,6 +21045,21 @@
      "field": "explanation",
      "find": "impaired humeral immunity",
      "replace": "impaired humoral immunity"
+    },
+    {
+     "field": "explanation",
+     "find": "herpangina, handfoot-and-mouth disease,",
+     "replace": "herpangina, hand-foot-and-mouth disease,"
+    },
+    {
+     "field": "explanation",
+     "find": "causes self-l imited disease,",
+     "replace": "causes self-limited disease,"
+    },
+    {
+     "field": "explanation",
+     "find": "pathway (C1 -C9). Complement",
+     "replace": "pathway (C1-C9). Complement"
     }
    ],
    "figures": [
@@ -20087,6 +21142,11 @@
      "field": "question",
      "find": "(101 .3",
      "replace": "(101.3"
+    },
+    {
+     "field": "explanation",
+     "find": "are fin dings consistent",
+     "replace": "are findings consistent"
     }
    ]
   },
@@ -20403,6 +21463,11 @@
      "field": "explanation",
      "find": "feed back",
      "replace": "feedback"
+    },
+    {
+     "field": "explanation",
+     "find": "TSH receptor- stimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
     }
    ]
   },
@@ -20424,6 +21489,23 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "maternal T 4.",
+     "replace": "maternal T4."
+    },
+    {
+     "field": "explanation",
+     "find": "neonatal T 4 begins",
+     "replace": "neonatal T4 begins"
+    },
+    {
+     "field": "explanation",
+     "find": "maternal T 4 and",
+     "replace": "maternal T4 and"
+    }
    ]
   },
   {
@@ -20443,6 +21525,23 @@
       675
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "transfer ofTSH receptor- stimulating antibodies",
+     "replace": "transfer of TSH receptor-stimulating antibodies"
+    },
+    {
+     "field": "explanation",
+     "find": "thyroxine (T 4). One",
+     "replace": "thyroxine (T4). One"
+    },
+    {
+     "field": "option:E",
+     "find": "TSH receptor- stimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
     }
    ]
   },
@@ -20487,6 +21586,11 @@
      "field": "explanation",
      "find": "8 12)",
      "replace": "B12)"
+    },
+    {
+     "field": "explanation",
+     "find": "other animalderived products",
+     "replace": "other animal-derived products"
     }
    ]
   },
@@ -20810,6 +21914,31 @@
      "field": "option:B",
      "find": "OiGeorge",
      "replace": "DiGeorge"
+    },
+    {
+     "field": "objective",
+     "find": "severe Tcell deficiency.",
+     "replace": "severe T cell deficiency."
+    },
+    {
+     "field": "objective",
+     "find": "and Bcell dysfunction.",
+     "replace": "and B cell dysfunction."
+    },
+    {
+     "field": "explanation",
+     "find": "by Band Tcell dysfunction",
+     "replace": "by B and T cell dysfunction"
+    },
+    {
+     "field": "explanation",
+     "find": "severe Tcell deficiency.",
+     "replace": "severe T cell deficiency."
+    },
+    {
+     "field": "explanation",
+     "find": "and Bcell development",
+     "replace": "and B cell development"
     }
    ],
    "figures": [
@@ -20908,6 +22037,71 @@
      "field": "question",
      "find": " Testosterone, serum (normal: 25-75 ng/dl) 17-hydroxyprogesterone (normal: <200 ng/dl) Which of the following enzyme reaction steps is most likely to be disrupted in this patient?",
      "replace": ""
+    },
+    {
+     "field": "objective",
+     "find": "increased 17- hydroxyprogesterone and",
+     "replace": "increased 17-hydroxyprogesterone and"
+    },
+    {
+     "field": "objective",
+     "find": "to 11 -deoxycorticosterone and",
+     "replace": "to 11-deoxycorticosterone and"
+    },
+    {
+     "field": "objective",
+     "find": "to 11 -deoxycortisol. In",
+     "replace": "to 11-deoxycortisol. In"
+    },
+    {
+     "field": "objective",
+     "find": "of 21 -hydroxylase, an",
+     "replace": "of 21-hydroxylase, an"
+    },
+    {
+     "field": "explanation",
+     "find": "17-hydroxyprogesterone (17-0 HP) to 11 -deoxycortisol. Enzyme",
+     "replace": "17-hydroxyprogesterone (17-OHP) to 11-deoxycortisol. Enzyme"
+    },
+    {
+     "field": "explanation",
+     "find": "increased 11 -deoxycorticosterone (a",
+     "replace": "increased 11-deoxycorticosterone (a"
+    },
+    {
+     "field": "explanation",
+     "find": "Because 21 -hydroxylase is",
+     "replace": "Because 21-hydroxylase is"
+    },
+    {
+     "field": "explanation",
+     "find": "and 11 -deoxycortisol to",
+     "replace": "and 11-deoxycortisol to"
+    },
+    {
+     "field": "explanation",
+     "find": "of 21 -hydroxylase can",
+     "replace": "of 21-hydroxylase can"
+    },
+    {
+     "field": "explanation",
+     "find": "elevated 17-0HP and",
+     "replace": "elevated 17-OHP and"
+    },
+    {
+     "field": "explanation",
+     "find": "of 17-0HP, which",
+     "replace": "of 17-OHP, which"
+    },
+    {
+     "field": "option:A",
+     "find": "11 -deoxycorticosterone conversion",
+     "replace": "11-deoxycorticosterone conversion"
+    },
+    {
+     "field": "option:B",
+     "find": "11 -deoxycortisol conversion",
+     "replace": "11-deoxycortisol conversion"
     }
    ],
    "paragraphs": [
@@ -21137,6 +22331,11 @@
      "field": "explanation",
      "find": "V,",
      "replace": "V₁"
+    },
+    {
+     "field": "explanation",
+     "find": "V receptormediated increase",
+     "replace": "V receptor-mediated increase"
     }
    ],
    "paragraphs": [
@@ -21199,6 +22398,18 @@
      "field": "explanation",
      "find": "K°",
      "replace": "K⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "d in this patient due to his increased plasma renin activity",
+     "replace": "d in this patient due to his increased plasma renin activity (Choice A). In secondary hyperaldosteronism, overproduction of aldosterone occurs secondary to increased renin synthesis, resulting in elevated renin and aldosterone levels. Causes of secondary hyperaldosteronism include renal artery stenosis (typically associated with fibromuscular dysplasia or atherosclerosis), diuretic use, malignant hypertension (which leads to microvascular damage and renal ischemia), and renin-secreting tumors. Renin-secreting tumors (reninomas) are rare, small, solitary, benign juxtaglomerular cell neoplasms. Reninomas should be strongly considered in patients with marked hyperreninemia and hypertension who clearly do not have renovascular disease."
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice A). In secondary hyperaldosteronism, overproduction of aldosterone occurs secondary to increased renin synthesis, resulting in elevated renin and aldosterone levels. Causes of secondary hyperaldosteronism include renal artery stenosis (typically associated with fibromuscular dysplasia or atherosclerosis), diuretic use, malignant hypertension (which leads to microvascular damage and renal ischemia), and renin-secreting tumors. Renin-secreting tumors (reninomas) are rare, small, solitary, benign juxtaglomerular cell neoplasms. Reninomas should be strongly considered in patients with marked hyperreninemia and hypertension who clearly do not have renovascular disease."
     }
    ]
   },
@@ -21254,6 +22465,18 @@
      "field": "question",
      "find": "4 7-year-old",
      "replace": "47-year-old"
+    },
+    {
+     "field": "explanation",
+     "find": "n) due to a prolactin-secreting lactotroph pituitary adenoma",
+     "replace": "n) due to a prolactin-secreting lactotroph pituitary adenoma (Choice E)"
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice E)"
     }
    ]
   },
@@ -21458,6 +22681,11 @@
      "field": "explanation",
      "find": "d issociates",
      "replace": "dissociates"
+    },
+    {
+     "field": "explanation",
+     "find": "thymine) d imers to",
+     "replace": "thymine) dimers to"
     }
    ],
    "paragraphs": [
@@ -21687,6 +22915,16 @@
      "field": "question",
      "find": "11 0/min.",
      "replace": "110/min."
+    },
+    {
+     "field": "objective",
+     "find": "(granulomatous, deQuervain) thyroiditis",
+     "replace": "(granulomatous, de Quervain) thyroiditis"
+    },
+    {
+     "field": "explanation",
+     "find": "(granulomatous, deQuervain) thyroiditis",
+     "replace": "(granulomatous, de Quervain) thyroiditis"
     }
    ]
   },
@@ -21705,6 +22943,11 @@
      "field": "explanation",
      "find": "B, 2",
      "replace": "B12"
+    },
+    {
+     "field": "explanation",
+     "find": "the T-cell- mediated reaction",
+     "replace": "the T-cell-mediated reaction"
     }
    ]
   },
@@ -22068,6 +23311,11 @@
      "field": "explanation",
      "find": "decisionmaking",
      "replace": "decision-making"
+    },
+    {
+     "field": "objective",
+     "find": "with decision- making capacity",
+     "replace": "with decision-making capacity"
     }
    ]
   },
@@ -22332,6 +23580,11 @@
      "field": "explanation",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "objective",
+     "find": "immune complex- mediated type",
+     "replace": "immune complex-mediated type"
     }
    ]
   },
@@ -22362,6 +23615,11 @@
      "field": "explanation",
      "find": "theV",
      "replace": "the V"
+    },
+    {
+     "field": "explanation",
+     "find": " The C wave then occurs due to right ventricular contraction",
+     "replace": " The C wave then occurs due to right ventricular contraction (Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in the V wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
     }
    ],
    "figures": [
@@ -22381,6 +23639,13 @@
       642.0,
       364.0
      ]
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in the V wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
     }
    ]
   },
@@ -22403,6 +23668,16 @@
      "field": "explanation",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "objective",
+     "find": "immune complex- mediated type",
+     "replace": "immune complex-mediated type"
+    },
+    {
+     "field": "explanation",
+     "find": "mast cellbound IgE",
+     "replace": "mast cell-bound IgE"
     }
    ]
   },
@@ -22426,6 +23701,11 @@
      "field": "explanation",
      "find": "COB-",
      "replace": "CD8⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "antibodies. Antigenspecific IgE",
+     "replace": "antibodies. Antigen-specific IgE"
     }
    ]
   },
@@ -22465,6 +23745,26 @@
      "field": "explanation",
      "find": "• H, receptor",
      "replace": "• H₁ receptor"
+    },
+    {
+     "field": "explanation",
+     "find": "however, acuteonset hypotension,",
+     "replace": "however, acute-onset hypotension,"
+    },
+    {
+     "field": "explanation",
+     "find": "ACE inhibitor- related), which",
+     "replace": "ACE inhibitor-related), which"
+    },
+    {
+     "field": "explanation",
+     "find": "• H 2 receptor",
+     "replace": "• H2 receptor"
+    },
+    {
+     "field": "option:D",
+     "find": "Mast cell- derived histamine",
+     "replace": "Mast cell-derived histamine"
     }
    ]
   },
@@ -22554,6 +23854,11 @@
      "field": "explanation",
      "find": "bradykininmediated",
      "replace": "bradykinin-mediated"
+    },
+    {
+     "field": "objective",
+     "find": "activated C1 .",
+     "replace": "activated C1."
     }
    ]
   },
@@ -22594,6 +23899,21 @@
      "field": "explanation",
      "find": "NAOPH",
      "replace": "NADPH"
+    },
+    {
+     "field": "objective",
+     "find": "defect inT cell",
+     "replace": "defect in T cell"
+    },
+    {
+     "field": "explanation",
+     "find": "isolated Bcell defects",
+     "replace": "isolated B cell defects"
+    },
+    {
+     "field": "explanation",
+     "find": "isolated Bcell defect",
+     "replace": "isolated B cell defect"
     }
    ]
   },
@@ -22611,6 +23931,31 @@
      "field": "explanation",
      "find": "8-cell",
      "replace": "B-cell"
+    },
+    {
+     "field": "explanation",
+     "find": "a c-ANCA- positive inflammatory",
+     "replace": "a c-ANCA-positive inflammatory"
+    },
+    {
+     "field": "explanation",
+     "find": "Fc receptor- mediated B-cell",
+     "replace": "Fc receptor-mediated B-cell"
+    },
+    {
+     "field": "explanation",
+     "find": "cytotoxic Tcell, which",
+     "replace": "cytotoxic T cell, which"
+    },
+    {
+     "field": "explanation",
+     "find": "The Tcell must",
+     "replace": "The T cell must"
+    },
+    {
+     "field": "explanation",
+     "find": "the Tcell must",
+     "replace": "the T cell must"
     }
    ]
   },
@@ -23137,6 +24482,11 @@
      "field": "explanation",
      "find": "mg/dl),",
      "replace": "mg/dL),"
+    },
+    {
+     "field": "objective",
+     "find": "the blood- brain barrier",
+     "replace": "the blood-brain barrier"
     }
    ],
    "figures": [
@@ -23176,6 +24526,16 @@
      "field": "option:A",
      "find": "CD8·",
      "replace": "CD8⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "CD8⁺ T-lymphocyte- mediated hepatocellular",
+     "replace": "CD8⁺ T-lymphocyte-mediated hepatocellular"
+    },
+    {
+     "field": "option:A",
+     "find": "CD8⁺ T-lymphocyte- mediated hepatocellular",
+     "replace": "CD8⁺ T-lymphocyte-mediated hepatocellular"
     }
    ]
   },
@@ -23431,6 +24791,11 @@
      "field": "explanation",
      "find": "Explanation",
      "replace": ""
+    },
+    {
+     "field": "explanation",
+     "find": "neural crest- derived cells),",
+     "replace": "neural crest-derived cells),"
     }
    ]
   },
@@ -23451,6 +24816,18 @@
       284
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "nervous system- mediated cardioinhibitory",
+     "replace": "nervous system-mediated cardioinhibitory"
+    },
+    {
+     "field": "objective",
+     "find": "warmth, light- headedness), and",
+     "replace": "warmth, light-headedness), and"
     }
    ]
   },
@@ -23718,6 +25095,16 @@
      "field": "explanation",
      "find": " (i ",
      "replace": " (↑ "
+    },
+    {
+     "field": "objective",
+     "find": "blood pressure- flow relationship",
+     "replace": "blood pressure-flow relationship"
+    },
+    {
+     "field": "explanation",
+     "find": "immune complex- mediated glomerulonephritis.",
+     "replace": "immune complex-mediated glomerulonephritis."
     }
    ]
   },
@@ -23747,6 +25134,16 @@
      "field": "explanation",
      "find": "gramnegative",
      "replace": "gram-negative"
+    },
+    {
+     "field": "question",
+     "find": "stimulates NF-kB- induced transcription",
+     "replace": "stimulates NF-kB-induced transcription"
+    },
+    {
+     "field": "explanation",
+     "find": "the Tcell receptor",
+     "replace": "the T cell receptor"
     }
    ]
   },
@@ -23893,6 +25290,13 @@
       390
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in lgEmediated mast",
+     "replace": "in IgE-mediated mast"
     }
    ]
   },
@@ -24157,6 +25561,11 @@
      "field": "explanation",
      "find": "pal/idum",
      "replace": "pallidum"
+    },
+    {
+     "field": "explanation",
+     "find": "placental vill i implant",
+     "replace": "placental villi implant"
     }
    ]
   },
@@ -24264,6 +25673,11 @@
      "field": "question",
      "find": "r3-hCG",
      "replace": "β-hCG"
+    },
+    {
+     "field": "explanation",
+     "find": "necrosis factor- alpha), increasing",
+     "replace": "necrosis factor-alpha), increasing"
     }
    ],
    "figures": [
@@ -24409,6 +25823,16 @@
      "field": "question",
      "find": " Calcium normal Phosphorus low 25-hydroxyvitamin D normal 1,25-dihydroxyvitamin D normal Parathyroid hormone normal Which of the following is the most likely cause of this patient's current condition?",
      "replace": ""
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin D- dependent rickets",
+     "replace": "vitamin D-dependent rickets"
+    },
+    {
+     "field": "explanation",
+     "find": "vitamin D- resistant rickets",
+     "replace": "vitamin D-resistant rickets"
     }
    ],
    "paragraphs": [
@@ -24586,6 +26010,13 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "contrast, highgrade neoplasms",
+     "replace": "contrast, high-grade neoplasms"
+    }
    ]
   },
   {
@@ -24598,6 +26029,11 @@
      "field": "explanation",
      "find": "enddiastolic",
      "replace": "end-diastolic"
+    },
+    {
+     "field": "explanation",
+     "find": "LV wallthickening with",
+     "replace": "LV wall thickening with"
     }
    ]
   },
@@ -24840,6 +26276,18 @@
       388.0
      ]
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in keratincontaining tissues",
+     "replace": "in keratin-containing tissues"
+    },
+    {
+     "field": "explanation",
+     "find": "include: 1.Polyenes (eg,",
+     "replace": "include: 1. Polyenes (eg,"
+    }
    ]
   },
   {
@@ -25060,6 +26508,11 @@
      "field": "explanation",
      "find": "narve",
      "replace": "naive"
+    },
+    {
+     "field": "explanation",
+     "find": "cells. Prolife rating Th1",
+     "replace": "cells. Proliferating Th1"
     }
    ]
   },
@@ -25104,6 +26557,11 @@
      "field": "explanation",
      "find": "peptide",
      "replace": "(Choice E) Pancreatic endocrine tumors may secrete gastrin (Zollinger-Ellison syndrome), insulin (hypoglycemia), glucagon (hyperglycemia, rash), somatostatin (diarrhea, cholelithiasis, hyperglycemia), or vasoactive intestinal peptide"
+    },
+    {
+     "field": "explanation",
+     "find": "binds H 2 receptors",
+     "replace": "binds H2 receptors"
     }
    ]
   },
@@ -25157,6 +26615,13 @@
       383
      ],
      "at": 1
+    }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "developing life- threatening aneurysms",
+     "replace": "developing life-threatening aneurysms"
     }
    ]
   },
@@ -25213,6 +26678,16 @@
      "field": "explanation",
      "find": ";;:2",
      "replace": "≥2"
+    },
+    {
+     "field": "explanation",
+     "find": "Trisomy 21 , the",
+     "replace": "Trisomy 21, the"
+    },
+    {
+     "field": "explanation",
+     "find": "and 21 .",
+     "replace": "and 21."
     }
    ],
    "figures": [
@@ -25344,6 +26819,16 @@
      "field": "explanation",
      "find": "Oysplasia",
      "replace": "Dysplasia"
+    },
+    {
+     "field": "explanation",
+     "find": "vitelline (omphalomesenteri c) duct,",
+     "replace": "vitelline (omphalomesenteric) duct,"
+    },
+    {
+     "field": "explanation",
+     "find": "but fu nctionally normal",
+     "replace": "but functionally normal"
     }
    ]
   },
@@ -25723,6 +27208,18 @@
      "field": "explanation",
      "find": "NAO·",
      "replace": "NAD⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "t catabolism and impaired lipoprotein assembly and secretion",
+     "replace": "t catabolism and impaired lipoprotein assembly and secretion (Choice C). On microscopic examination, fat accumulation appears as clear cytoplasmic vacuoles (lipids frequently dissolve during histologic processing) that often displace the hepatocyte nucleus. The lipids can also be highlighted by specialized staining with oil red Oor Sudan black."
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice C). On microscopic examination, fat accumulation appears as clear cytoplasmic vacuoles (lipids frequently dissolve during histologic processing) that often displace the hepatocyte nucleus. The lipids can also be highlighted by specialized staining with oil red Oor Sudan black."
     }
    ]
   },
@@ -25935,6 +27432,13 @@
       652,
       546
      ]
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a barshaped protein",
+     "replace": "a bar-shaped protein"
     }
    ]
   },
@@ -26430,6 +27934,16 @@
      "field": "explanation",
      "find": "middleaged",
      "replace": "middle-aged"
+    },
+    {
+     "field": "objective",
+     "find": "elevated gamma- glutamyl transferase,",
+     "replace": "elevated gamma-glutamyl transferase,"
+    },
+    {
+     "field": "explanation",
+     "find": "by T-cell- mediated destruction",
+     "replace": "by T-cell-mediated destruction"
     }
    ]
   },
@@ -26450,6 +27964,13 @@
       454
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "(eg, low- grade fever,",
+     "replace": "(eg, low-grade fever,"
     }
    ]
   },
@@ -26476,6 +27997,16 @@
      "field": "explanation",
      "find": "8 -lymphocytes",
      "replace": "B-lymphocytes"
+    },
+    {
+     "field": "explanation",
+     "find": "necrosis factor- alpha and",
+     "replace": "necrosis factor-alpha and"
+    },
+    {
+     "field": "option:A",
+     "find": "8 -lymphocytes",
+     "replace": "B lymphocytes"
     }
    ]
   },
@@ -26795,6 +28326,16 @@
      "field": "explanation",
      "find": "(Monckeberg",
      "replace": "(Mönckeberg"
+    },
+    {
+     "field": "explanation",
+     "find": "Medial band- like calcifications",
+     "replace": "Medial band-like calcifications"
+    },
+    {
+     "field": "option:D",
+     "find": "Medial band- like arterial",
+     "replace": "Medial band-like arterial"
     }
    ]
   },
@@ -26808,6 +28349,11 @@
      "field": "explanation",
      "find": "(fragmented",
      "replace": "[fragmented"
+    },
+    {
+     "field": "objective",
+     "find": "of end- organ damage.",
+     "replace": "of end-organ damage."
     }
    ]
   },
@@ -26949,6 +28495,11 @@
      "field": "explanation",
      "find": "typeB.",
      "replace": "type B."
+    },
+    {
+     "field": "question",
+     "find": "for STsegment changes.",
+     "replace": "for ST-segment changes."
     }
    ]
   },
@@ -27056,6 +28607,16 @@
      "field": "question",
      "find": "CD3 1.",
      "replace": "CD31."
+    },
+    {
+     "field": "explanation",
+     "find": "a wellcircumscribed proliferation",
+     "replace": "a well-circumscribed proliferation"
+    },
+    {
+     "field": "explanation",
+     "find": "express CO31 , patients",
+     "replace": "express CD31, patients"
     }
    ]
   },
@@ -27076,6 +28637,13 @@
       324
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "small doublestranded DNA",
+     "replace": "small double-stranded DNA"
     }
    ]
   },
@@ -27259,6 +28827,11 @@
      "field": "explanation",
      "find": "(TGF-13)",
      "replace": "(TGF-β)"
+    },
+    {
+     "field": "objective",
+     "find": "promote B- lymphocyte class",
+     "replace": "promote B-lymphocyte class"
     }
    ]
   },
@@ -27288,6 +28861,11 @@
      "field": "explanation",
      "find": "extra 0 2 to",
      "replace": "extra O₂ to"
+    },
+    {
+     "field": "objective",
+     "find": "of CO 2 is",
+     "replace": "of CO₂ is"
     }
    ]
   },
@@ -27400,6 +28978,11 @@
      "field": "explanation",
      "find": " FEV, ",
      "replace": " FEV₁ "
+    },
+    {
+     "field": "question",
+     "find": "posttransplant FEV 1 . Her",
+     "replace": "posttransplant FEV1. Her"
     }
    ]
   },
@@ -27420,6 +29003,26 @@
      "field": "explanation",
      "find": "OiGeorge",
      "replace": "DiGeorge"
+    },
+    {
+     "field": "objective",
+     "find": "Band Tcell deficiency.",
+     "replace": "Band T cell deficiency."
+    },
+    {
+     "field": "explanation",
+     "find": "Shiga toxin- producing Escherichia",
+     "replace": "Shiga toxin-producing Escherichia"
+    },
+    {
+     "field": "explanation",
+     "find": "have Tcell deficiency,",
+     "replace": "have T cell deficiency,"
+    },
+    {
+     "field": "explanation",
+     "find": "both Band T",
+     "replace": "both B and T"
     }
    ],
    "figures": [
@@ -27571,7 +29174,7 @@
     {
      "field": "question",
      "find": "2.2 mg/dl ,",
-     "replace": "2.2 mg/dL ,"
+     "replace": "2.2 mg/dL,"
     },
     {
      "field": "question",
@@ -27582,6 +29185,11 @@
      "field": "explanation",
      "find": "Humeral",
      "replace": "Humoral"
+    },
+    {
+     "field": "question",
+     "find": "2.2 mg/dL , an",
+     "replace": "2.2 mg/dL, an"
     }
    ],
    "figures": [
@@ -27732,6 +29340,11 @@
      "field": "explanation",
      "find": "disease. TNF-a may",
      "replace": "disease. TNF-α may"
+    },
+    {
+     "field": "objective",
+     "find": "promotes cross- linking of",
+     "replace": "promotes cross-linking of"
     }
    ]
   },
@@ -27774,6 +29387,16 @@
      "field": "explanation",
      "find": "in narve B-lymphocytes",
      "replace": "in naive B-lymphocytes"
+    },
+    {
+     "field": "question",
+     "find": "maturation, Tcell receptors",
+     "replace": "maturation, T cell receptors"
+    },
+    {
+     "field": "objective",
+     "find": "selection inT cell",
+     "replace": "selection in T cell"
     }
    ]
   },
@@ -27887,6 +29510,11 @@
      "field": "option:A",
      "find": "CD8-",
      "replace": "CD8⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "IV (delayedtype) hypersensitivity",
+     "replace": "IV (delayed-type) hypersensitivity"
     }
    ]
   },
@@ -27908,6 +29536,16 @@
      "field": "explanation",
      "find": "0egranulation",
      "replace": "Degranulation"
+    },
+    {
+     "field": "explanation",
+     "find": "an antibodymediated reaction",
+     "replace": "an antibody-mediated reaction"
+    },
+    {
+     "field": "option:D",
+     "find": "T lymphocyte- mediated vasculopathy",
+     "replace": "T lymphocyte-mediated vasculopathy"
     }
    ]
   },
@@ -28126,6 +29764,16 @@
      "field": "explanation",
      "find": "Ca 2•",
      "replace": "Ca²⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "peroxisome proliferator- activated receptor",
+     "replace": "peroxisome proliferator-activated receptor"
+    },
+    {
+     "field": "option:D",
+     "find": "adenylate cyclase- coupled receptors",
+     "replace": "adenylate cyclase-coupled receptors"
     }
    ]
   },
@@ -28155,6 +29803,11 @@
      "field": "explanation",
      "find": "8, 2 deficiency",
      "replace": "B2deficiency"
+    },
+    {
+     "field": "explanation",
+     "find": "upregulates AMPactivated protein",
+     "replace": "upregulates AMP-activated protein"
     }
    ]
   },
@@ -28175,6 +29828,18 @@
       391
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "of 11 -deoxycorticosterone (weak",
+     "replace": "of 11-deoxycorticosterone (weak"
+    },
+    {
+     "field": "explanation",
+     "find": "with 21 -hydroxylase deficiency",
+     "replace": "with 21-hydroxylase deficiency"
     }
    ]
   },
@@ -28264,6 +29929,11 @@
      "field": "question",
      "find": "7O-year-old",
      "replace": "70-year-old"
+    },
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
     }
    ]
   },
@@ -28381,6 +30051,16 @@
      "field": "explanation",
      "find": "methicilin-resistant",
      "replace": "methicillin-resistant"
+    },
+    {
+     "field": "objective",
+     "find": "including beta-lactamase- resistant antibiotics,",
+     "replace": "including beta-lactamase-resistant antibiotics,"
+    },
+    {
+     "field": "explanation",
+     "find": "a fifthgeneration cephalosporin),",
+     "replace": "a fifth-generation cephalosporin),"
     }
    ],
    "figures": [
@@ -28637,6 +30317,11 @@
      "field": "option:D",
      "find": "5-a-reductase",
      "replace": "5-α-reductase"
+    },
+    {
+     "field": "explanation",
+     "find": "suppressing androgendependent hair",
+     "replace": "suppressing androgen-dependent hair"
     }
    ]
   },
@@ -28874,6 +30559,11 @@
      "field": "question",
      "find": "Tho",
      "replace": "The"
+    },
+    {
+     "field": "explanation",
+     "find": "of T- lymphocytes. Although",
+     "replace": "of T-lymphocytes. Although"
     }
    ],
    "paragraphs": [
@@ -29136,6 +30826,11 @@
      "field": "option:C",
      "find": "Oiltiazem",
      "replace": "Diltiazem"
+    },
+    {
+     "field": "explanation",
+     "find": "inhibiting beta-2- mediated intracellular",
+     "replace": "inhibiting beta-2-mediated intracellular"
     }
    ],
    "figures": [
@@ -29186,6 +30881,16 @@
      "field": "question",
      "find": "IMajor",
      "replace": "Major"
+    },
+    {
+     "field": "explanation",
+     "find": "a norepinephrinedopamine reuptake",
+     "replace": "a norepinephrine-dopamine reuptake"
+    },
+    {
+     "field": "explanation",
+     "find": "patients. SSRIrelated sexual",
+     "replace": "patients. SSRI-related sexual"
     }
    ]
   },
@@ -29588,6 +31293,31 @@
      "field": "objective",
      "find": "mediated humeral immune",
      "replace": "mediated humoral immune"
+    },
+    {
+     "field": "question",
+     "find": "living facil ity after",
+     "replace": "living facility after"
+    },
+    {
+     "field": "objective",
+     "find": "robust T-cell- mediated humoral",
+     "replace": "robust T-cell-mediated humoral"
+    },
+    {
+     "field": "objective",
+     "find": "a T- cell- independent humoral",
+     "replace": "a T-cell-independent humoral"
+    },
+    {
+     "field": "explanation",
+     "find": "involves T-cell- mediated B-lymphocyte",
+     "replace": "involves T-cell-mediated B-lymphocyte"
+    },
+    {
+     "field": "explanation",
+     "find": "generates high- affinity IgG",
+     "replace": "generates high-affinity IgG"
     }
    ]
   },
@@ -29652,6 +31382,11 @@
      "field": "explanation",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "explanation",
+     "find": "serum sickness- like reaction",
+     "replace": "serum sickness-like reaction"
     }
    ],
    "figures": [
@@ -29699,6 +31434,18 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "membrane antibody- mediated, antineutrophilic cytoplasmic autoantibody- associated, or immune complex- mediated glomerulonephritis.",
+     "replace": "membrane antibody-mediated, antineutrophilic cytoplasmic autoantibody-associated, or immune complex-mediated glomerulonephritis."
+    },
+    {
+     "field": "explanation",
+     "find": "T cell- mediated process.",
+     "replace": "T cell-mediated process."
+    }
    ]
   },
   {
@@ -29724,6 +31471,21 @@
      "field": "explanation",
      "find": "8-cells",
      "replace": "B-cells"
+    },
+    {
+     "field": "explanation",
+     "find": "secrete antigen-specifi c immunoglobulins.",
+     "replace": "secrete antigen-specific immunoglobulins."
+    },
+    {
+     "field": "explanation",
+     "find": "cells) and/o r humoral (8 -cells) immune",
+     "replace": "cells) and/or humoral (B cells) immune"
+    },
+    {
+     "field": "explanation",
+     "find": "activate Tcells and 8 -cells.",
+     "replace": "activate T cells and B cells."
     }
    ]
   },
@@ -29758,6 +31520,11 @@
      "field": "option:B",
      "find": "132-microglobulin",
      "replace": "β2-microglobulin"
+    },
+    {
+     "field": "explanation",
+     "find": "associated f3 2 -microglobulin. Heavy",
+     "replace": "associated β2-microglobulin. Heavy"
     }
    ],
    "figures": [
@@ -29817,6 +31584,11 @@
      "field": "explanation",
      "find": " 11) ",
      "replace": " II) "
+    },
+    {
+     "field": "explanation",
+     "find": "affect Bcell chemotaxis.",
+     "replace": "affect B cell chemotaxis."
     }
    ]
   },
@@ -29946,6 +31718,11 @@
      "field": "explanation",
      "find": "fonm",
      "replace": "form"
+    },
+    {
+     "field": "explanation",
+     "find": "The lower-thanexpected serum",
+     "replace": "The lower-than-expected serum"
     }
    ]
   },
@@ -29988,6 +31765,11 @@
      "field": "explanation",
      "find": "11",
      "replace": "II"
+    },
+    {
+     "field": "explanation",
+     "find": "angiotensin II , a",
+     "replace": "angiotensin II, a"
     }
    ]
   },
@@ -30115,6 +31897,16 @@
      "field": "explanation",
      "find": "subpopulation. IL-1O also",
      "replace": "subpopulation. IL-10 also"
+    },
+    {
+     "field": "explanation",
+     "find": "induces Bcell proliferation",
+     "replace": "induces B cell proliferation"
+    },
+    {
+     "field": "explanation",
+     "find": "to Bcell differentiation",
+     "replace": "to B cell differentiation"
     }
    ]
   },
@@ -30247,6 +32039,11 @@
      "field": "explanation",
      "find": "fill ing",
      "replace": "filling"
+    },
+    {
+     "field": "explanation",
+     "find": "to S1 . An",
+     "replace": "to S1. An"
     }
    ]
   },
@@ -30288,6 +32085,16 @@
      "field": "explanation",
      "find": "without IFN-y supplementation.",
      "replace": "without IFN-γ supplementation."
+    },
+    {
+     "field": "explanation",
+     "find": "in Bcell differentiation",
+     "replace": "in B cell differentiation"
+    },
+    {
+     "field": "explanation",
+     "find": "activated Tcell then",
+     "replace": "activated T cell then"
     }
    ]
   },
@@ -30308,6 +32115,13 @@
       296
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
     }
    ]
   },
@@ -30378,6 +32192,13 @@
       920,
       539
      ]
+    }
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "IgAdeposition",
+     "replace": "IgA deposition"
     }
    ]
   },
@@ -30455,6 +32276,11 @@
      "field": "explanation",
      "find": "18",
      "replace": "IB"
+    },
+    {
+     "field": "explanation",
+     "find": "Diltiazem (nond ihydropyridine calcium",
+     "replace": "Diltiazem (nondihydropyridine calcium"
     }
    ]
   },
@@ -30541,6 +32367,13 @@
      "op": "remove",
      "role": "explanation",
      "text": "]Metastass]"
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "and longterm outcomes",
+     "replace": "and long-term outcomes"
     }
    ]
   },
@@ -30654,6 +32487,11 @@
      "field": "explanation",
      "find": " TNF-a ",
      "replace": " TNF-α "
+    },
+    {
+     "field": "objective",
+     "find": "of pro- inflammatory arachidonic",
+     "replace": "of pro-inflammatory arachidonic"
     }
    ]
   },
@@ -30691,6 +32529,13 @@
       445
      ],
      "at": 0
+    }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "by receptormediated uptake",
+     "replace": "by receptor-mediated uptake"
     }
    ]
   },
@@ -30856,6 +32701,11 @@
      "field": "option:C",
      "find": "CD22·",
      "replace": "CD22⁺"
+    },
+    {
+     "field": "objective",
+     "find": "release interferon- gamma and",
+     "replace": "release interferon-gamma and"
     }
    ]
   },
@@ -30900,6 +32750,11 @@
      "field": "option:C",
      "find": "interferon-y",
      "replace": "interferon-γ"
+    },
+    {
+     "field": "objective",
+     "find": "of Th1 -type CD4⁺",
+     "replace": "of Th1-type CD4⁺"
     }
    ]
   },
@@ -30969,6 +32824,11 @@
      "field": "question",
      "find": "kg/m.",
      "replace": "kg/m²."
+    },
+    {
+     "field": "option:A",
+     "find": "A.. Glomeru lar sclerosis",
+     "replace": "Glomerular sclerosis"
     }
    ]
   },
@@ -31113,6 +32973,11 @@
      "field": "option:D",
      "find": "Ca?°",
      "replace": "Ca²⁺"
+    },
+    {
+     "field": "explanation",
+     "find": "affecting excitation-contrac tion coupling.",
+     "replace": "affecting excitation-contraction coupling."
     }
    ]
   },
@@ -31215,6 +33080,11 @@
      "field": "explanation",
      "find": "Legionel/a,",
      "replace": "Legionella,"
+    },
+    {
+     "field": "explanation",
+     "find": "acute, flu -like, self-limited",
+     "replace": "acute, flu-like, self-limited"
     }
    ]
   },
@@ -31527,6 +33397,13 @@
       556.0
      ]
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "into doublestranded DNA",
+     "replace": "into double-stranded DNA"
+    }
    ]
   },
   {
@@ -31667,6 +33544,11 @@
      "field": "explanation",
      "find": "Ill",
      "replace": "III"
+    },
+    {
+     "field": "explanation",
+     "find": "more amatoxin- containing mushrooms",
+     "replace": "more amatoxin-containing mushrooms"
     }
    ]
   },
@@ -31684,6 +33566,11 @@
      "field": "question",
      "find": "mg/dl",
      "replace": "mg/dL"
+    },
+    {
+     "field": "explanation",
+     "find": "are non- beta cell",
+     "replace": "are non-beta cell"
     }
    ]
   },
@@ -31703,6 +33590,11 @@
      "field": "objective",
      "find": "22q 11 .2",
      "replace": "22q11.2"
+    },
+    {
+     "field": "objective",
+     "find": "halts 8 -cell maturation",
+     "replace": "halts B cell maturation"
     }
    ]
   },
@@ -32245,6 +34137,11 @@
      "field": "explanation",
      "find": "kg/m).",
      "replace": "kg/m²)."
+    },
+    {
+     "field": "explanation",
+     "find": "with irondeficiency anemia,",
+     "replace": "with iron deficiency anemia,"
     }
    ]
   },
@@ -32478,6 +34375,21 @@
      "field": "question",
      "find": "7 4",
      "replace": "74"
+    },
+    {
+     "field": "question",
+     "find": "peroxisome proliferator- activated receptor",
+     "replace": "peroxisome proliferator-activated receptor"
+    },
+    {
+     "field": "question",
+     "find": "for NASHrelated disease",
+     "replace": "for NASH-related disease"
+    },
+    {
+     "field": "objective",
+     "find": "peroxisome proliferator- activated receptor",
+     "replace": "peroxisome proliferator-activated receptor"
     }
    ]
   },
@@ -32900,13 +34812,23 @@
     },
     {
      "field": "explanation",
-     "find": " 5a-redu ",
-     "replace": " 5-α-redu "
+     "find": "5a-redu",
+     "replace": "5-α-redu"
     },
     {
      "field": "option:A",
      "find": "5a-reductase",
      "replace": "5-α-reductase"
+    },
+    {
+     "field": "explanation",
+     "find": "of 5-α-redu ctase type",
+     "replace": "of 5-α-reductase type"
+    },
+    {
+     "field": "option:E",
+     "find": "DH EAsulfatase",
+     "replace": "DHEA sulfatase"
     }
    ]
   },
@@ -33007,6 +34929,11 @@
      "field": "explanation",
      "find": "pneumophi/a)",
      "replace": "pneumophila)"
+    },
+    {
+     "field": "objective",
+     "find": "and water- based cooling",
+     "replace": "and water-based cooling"
     }
    ]
   },
@@ -33458,6 +35385,13 @@
      ],
      "at": 0
     }
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "diarrhea (Zollinger-Ell ison syndrome).",
+     "replace": "diarrhea (Zollinger-Ellison syndrome)."
+    }
    ]
   },
   {
@@ -33537,6 +35471,11 @@
      "field": "explanation",
      "find": "pneumophi/a",
      "replace": "pneumophila"
+    },
+    {
+     "field": "objective",
+     "find": "mucoid, blood- tinged sputum",
+     "replace": "mucoid, blood-tinged sputum"
     }
    ],
    "paragraphs": [
@@ -33591,6 +35530,11 @@
      "field": "question",
      "find": "g/dl.",
      "replace": "g/dL."
+    },
+    {
+     "field": "question",
+     "find": "to ribulose-5- phosphate. The",
+     "replace": "to ribulose-5-phosphate. The"
     }
    ]
   },
@@ -33613,6 +35557,11 @@
      "field": "option:A",
      "find": "a-glucosidase",
      "replace": "α-glucosidase"
+    },
+    {
+     "field": "explanation",
+     "find": "metabolize fructose-1- phosphate (a",
+     "replace": "metabolize fructose-1-phosphate (a"
     }
    ]
   },
@@ -33661,6 +35610,16 @@
      "field": "explanation",
      "find": "amylase",
      "replace": "amylose"
+    },
+    {
+     "field": "question",
+     "find": "and ill- appearing infant.",
+     "replace": "and ill-appearing infant."
+    },
+    {
+     "field": "objective",
+     "find": "metabolite fructose-1- phosphate. Patients",
+     "replace": "metabolite fructose-1-phosphate. Patients"
     }
    ]
   },
@@ -33683,6 +35642,11 @@
      "field": "explanation",
      "find": " . I. I",
      "replace": ""
+    },
+    {
+     "field": "explanation",
+     "find": "to galactose-1- phosphate by",
+     "replace": "to galactose-1-phosphate by"
     }
    ]
   },
@@ -33771,6 +35735,11 @@
      "field": "explanation",
      "find": "ce,11",
      "replace": "cell"
+    },
+    {
+     "field": "explanation",
+     "find": "of non- receptor-associated transcription",
+     "replace": "of non-receptor-associated transcription"
     }
    ]
   },
@@ -33915,6 +35884,11 @@
      "field": "explanation",
      "find": "hyporeftexia,",
      "replace": "hyporeflexia,"
+    },
+    {
+     "field": "explanation",
+     "find": "A high- protein diet",
+     "replace": "A high-protein diet"
     }
    ]
   },
@@ -33947,6 +35921,16 @@
      "field": "explanation",
      "find": "0",
      "replace": "D"
+    },
+    {
+     "field": "explanation",
+     "find": "regenerates a- ketoglutarate. Ammonia",
+     "replace": "regenerates α-ketoglutarate. Ammonia"
+    },
+    {
+     "field": "explanation",
+     "find": "C, D , and",
+     "replace": "C, D, and"
     }
    ]
   },
@@ -34016,6 +36000,11 @@
      "field": "explanation",
      "find": "Band",
      "replace": "B and"
+    },
+    {
+     "field": "explanation",
+     "find": "the second-to- last codon",
+     "replace": "the second-to-last codon"
     }
    ]
   },
@@ -34102,6 +36091,11 @@
      "field": "explanation",
      "find": "in the DNA",
      "replace": "in the DNA (Choice A)."
+    },
+    {
+     "field": "explanation",
+     "find": "primase (DNA- dependent RNA",
+     "replace": "primase (DNA-dependent RNA"
     }
    ],
    "paragraphs": [
@@ -34278,6 +36272,11 @@
      "field": "explanation",
      "find": "abnormalities).",
      "replace": "abnormalities). However, this patient developed progressive neurologic findings (eg, axial hypotonia) despite normalization of serum phenylalanine levels, which is suggestive of a less common cause of impaired phenylalanine metabolism such as impaired tetrahydrobiopterin (BH4) synthesis."
+    },
+    {
+     "field": "explanation",
+     "find": "a phenylalanine- restricted diet,",
+     "replace": "a phenylalanine-restricted diet,"
     }
    ],
    "paragraphs": [
@@ -34311,6 +36310,11 @@
      "field": "explanation",
      "find": "8)",
      "replace": "B)"
+    },
+    {
+     "field": "explanation",
+     "find": "In X- linked recessive inheritance: 1 . Affected",
+     "replace": "In X-linked recessive inheritance: 1. Affected"
     }
    ]
   },
@@ -34557,6 +36561,11 @@
      "field": "explanation",
      "find": "Band",
      "replace": "B and"
+    },
+    {
+     "field": "explanation",
+     "find": "of mRNAand then",
+     "replace": "of mRNA and then"
     }
    ]
   },
@@ -34580,6 +36589,13 @@
      "role": "explanation",
      "before": "(Choice A)",
      "text": "The regulation of ribosomal synthesis occurs in part by controlling the number of active rRNA genes. Generally, as cells become more differentiated, growth slows and the cells require fewer ribosomes for protein production. In contrast, malignant cells with high metabolic activity usually have a large number of active rRNA genes and prominent nucleoli."
+    }
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "a right- sided pleural",
+     "replace": "a right-sided pleural"
     }
    ]
   },
@@ -34630,6 +36646,11 @@
      "field": "explanation",
      "find": "s-ame",
      "replace": "same"
+    },
+    {
+     "field": "question",
+     "find": "chromosome 15q12- q13. Examination",
+     "replace": "chromosome 15q12-q13. Examination"
     }
    ]
   },
@@ -34720,6 +36741,11 @@
      "field": "question",
      "find": "4.5 kb 4.0 kb 3.5 kb 3.0 kb 2.0 kb ",
      "replace": ""
+    },
+    {
+     "field": "objective",
+     "find": "during post- transcriptional processing.",
+     "replace": "during post-transcriptional processing."
     }
    ],
    "paragraphs": [
@@ -34763,6 +36789,16 @@
      "field": "explanation",
      "find": "N-methyl-0-aspartate,",
      "replace": "N-methyl-D-aspartate,"
+    },
+    {
+     "field": "explanation",
+     "find": "ion channel- linked receptors",
+     "replace": "ion channel-linked receptors"
+    },
+    {
+     "field": "explanation",
+     "find": "with DNA- binding domains",
+     "replace": "with DNA-binding domains"
     }
    ]
   },
@@ -34794,6 +36830,11 @@
      "field": "explanation",
      "find": "Pun nett",
      "replace": "Punnett"
+    },
+    {
+     "field": "option:A",
+     "find": "Near0%",
+     "replace": "Near 0%"
     }
    ]
   },
@@ -34833,6 +36874,4207 @@
      "field": "explanation",
      "find": "autosornal",
      "replace": "autosomal"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1300",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "increased numbers of",
+     "replace": "increased number of"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19445",
+   "pages": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "result (TN+ false",
+     "replace": "result (TN + false"
+    },
+    {
+     "field": "explanation",
+     "find": "NPV =TN / (TN+ FN)",
+     "replace": "NPV = TN / (TN + FN)"
+    },
+    {
+     "field": "explanation",
+     "find": "result (TN+ false",
+     "replace": "result (TN + false"
+    },
+    {
+     "field": "explanation",
+     "find": "result (TN+ FN)",
+     "replace": "result (TN + FN)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19665",
+   "pages": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "nonsmokers (RRheavy vs",
+     "replace": "nonsmokers (RR heavy vs"
+    },
+    {
+     "field": "explanation",
+     "find": "smokers (RRheavy vs",
+     "replace": "smokers (RR heavy vs"
+    },
+    {
+     "field": "explanation",
+     "find": "(ie, RRheavy vs",
+     "replace": "(ie, RR heavy vs",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1282",
+   "pages": [
+    66,
+    67,
+    68,
+    69
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with smaller-than- expected magnitudes",
+     "replace": "with smaller-than-expected magnitudes"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19441",
+   "pages": [
+    70,
+    71,
+    72,
+    73
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": " risk of PPH by 20% (ie, 1 - 0.80 = 0.20) (Choices A and B).",
+     "replace": " risk of PPH by 20% (ie, 1 - 0.80 = 0.20) (Choices A and B). (Choice D)"
+    }
+   ],
+   "paragraphs": [
+    {
+     "op": "remove",
+     "role": "explanation",
+     "text": "(Choice D)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1188",
+   "pages": [
+    106,
+    107,
+    108,
+    109,
+    110
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "addresses. Dai ly alcohol",
+     "replace": "addresses. Daily alcohol"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19691",
+   "pages": [
+    111,
+    112,
+    113,
+    114
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "age-matched HCV- negative adults.",
+     "replace": "age-matched HCV-negative adults."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19447",
+   "pages": [
+    129,
+    130,
+    131,
+    132
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "on visua l examination",
+     "replace": "on visual examination"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19468",
+   "pages": [
+    164,
+    165,
+    166,
+    167,
+    168,
+    169
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "result (TN+ false",
+     "replace": "result (TN + false"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19632",
+   "pages": [
+    170,
+    171,
+    172,
+    173
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "(ie, p- value< significance",
+     "replace": "(ie, p-value< significance"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19431",
+   "pages": [
+    183,
+    184,
+    185,
+    186
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "/ (TN+ FP)",
+     "replace": "/ (TN + FP)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19848",
+   "pages": [
+    274,
+    275,
+    276,
+    277
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "/ (TN+ FP)",
+     "replace": "/ (TN + FP)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_568",
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "a cell- mediated process.",
+     "replace": "a cell-mediated process."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1622",
+   "pages": [
+    28,
+    29,
+    30,
+    31
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "ATP, CO 2 , and",
+     "replace": "ATP, CO₂, and"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_2099",
+   "pages": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "increased LVejection volumes.",
+     "replace": "increased LV ejection volumes."
+    },
+    {
+     "field": "explanation",
+     "find": "prolonged LVejection time",
+     "replace": "prolonged LV ejection time"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1699",
+   "pages": [
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "order): 1 . Skin",
+     "replace": "order): 1. Skin"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11745",
+   "pages": [
+    760,
+    761,
+    762,
+    763,
+    764
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "angiotensin IIinduced vasoconstriction,",
+     "replace": "angiotensin II-induced vasoconstriction,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_394",
+   "pages": [
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "reduced LVejection fraction.",
+     "replace": "reduced LV ejection fraction."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1118",
+   "pages": [
+    715,
+    716,
+    717,
+    718
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "downstream cGMPdependent protein",
+     "replace": "downstream cGMP-dependent protein"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_142",
+   "pages": [
+    739,
+    740,
+    741,
+    742
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "of rifam pin to",
+     "replace": "of rifampin to"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_156",
+   "pages": [
+    933,
+    934,
+    935,
+    936
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "finding. Life- threatening ventricular",
+     "replace": "finding. Life-threatening ventricular"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14989",
+   "pages": [
+    960,
+    961,
+    962,
+    963,
+    964
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "myocarditis. Toxininduced myocardial",
+     "replace": "myocarditis. Toxin-induced myocardial"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_22793",
+   "pages": [
+    972,
+    973,
+    974,
+    975
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "X-l inked dominant",
+     "replace": "X-linked dominant"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_233",
+   "pages": [
+    995,
+    996,
+    997,
+    998,
+    999
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "develop rightsided heart",
+     "replace": "develop right-sided heart"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_240",
+   "pages": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "for ARFrelated myocarditis.",
+     "replace": "for ARF-related myocarditis."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_202",
+   "pages": [
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with echocard iography with",
+     "replace": "with echocardiography with"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_246",
+   "pages": [
+    1093,
+    1094,
+    1095,
+    1096,
+    1097
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "precedes S 1. It",
+     "replace": "precedes S1. It"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_751",
+   "pages": [
+    1506,
+    1507,
+    1508,
+    1509,
+    1510,
+    1511
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "vitamin K- dependent factor",
+     "replace": "vitamin K-dependent factor"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_6811",
+   "pages": [
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "a reflex- mediated decrease",
+     "replace": "a reflex-mediated decrease"
+    },
+    {
+     "field": "explanation",
+     "find": "vasoconstrictive alpha-1- mediated effects,",
+     "replace": "vasoconstrictive alpha-1-mediated effects,"
+    },
+    {
+     "field": "explanation",
+     "find": "vasodilative beta-2- mediated effects",
+     "replace": "vasodilative beta-2-mediated effects"
+    },
+    {
+     "field": "explanation",
+     "find": "the reflex- mediated decrease",
+     "replace": "the reflex-mediated decrease"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20253",
+   "pages": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "turbid peri cardial effusion",
+     "replace": "turbid pericardial effusion"
+    },
+    {
+     "field": "explanation",
+     "find": "with endstage renal",
+     "replace": "with end-stage renal"
+    },
+    {
+     "field": "option:E",
+     "find": "Silver stain- positive motile",
+     "replace": "Silver stain-positive motile"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15250",
+   "pages": [
+    1754,
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "circulation. Needle- shaped cholesterol",
+     "replace": "circulation. Needle-shaped cholesterol"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11851",
+   "pages": [
+    1931,
+    1932,
+    1933,
+    1934,
+    1935,
+    1936
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "increased LVejection fraction",
+     "replace": "increased LV ejection fraction"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1780",
+   "pages": [
+    1937,
+    1938,
+    1939,
+    1940
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "exhibit age- related renal",
+     "replace": "exhibit age-related renal"
+    },
+    {
+     "field": "explanation",
+     "find": "an agerelated manner,",
+     "replace": "an age-related manner,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_96",
+   "pages": [
+    1941,
+    1942,
+    1943,
+    1944,
+    1945
+   ],
+   "text": [
+    {
+     "field": "option:B",
+     "find": "viral myocard itis",
+     "replace": "viral myocarditis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1782",
+   "pages": [
+    2216,
+    2217,
+    2218,
+    2219,
+    2220
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "prolonged LVejection time",
+     "replace": "prolonged LV ejection time"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19331",
+   "pages": [
+    2091,
+    2092,
+    2093,
+    2094,
+    2095,
+    2096,
+    2097,
+    2098,
+    2099
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "increase CO 2 exhalation",
+     "replace": "increase CO₂ exhalation"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_140",
+   "pages": [
+    2275,
+    2276,
+    2277
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "ventricular enddiastolic volume",
+     "replace": "ventricular end-diastolic volume"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14987",
+   "pages": [
+    2416,
+    2417,
+    2418,
+    2419,
+    2420,
+    2421,
+    2422
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "encoding fibrillin-1 , a",
+     "replace": "encoding fibrillin-1, a"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19337",
+   "pages": [
+    2504,
+    2505,
+    2506,
+    2507,
+    2508,
+    2509
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "a baroreceptor- mediated reflexive",
+     "replace": "a baroreceptor-mediated reflexive"
+    },
+    {
+     "field": "objective",
+     "find": "direct beta-1- mediated increase",
+     "replace": "direct beta-1-mediated increase"
+    },
+    {
+     "field": "explanation",
+     "find": "to baroreceptormediated feedback",
+     "replace": "to baroreceptor-mediated feedback"
+    },
+    {
+     "field": "explanation",
+     "find": "the alpha-1- mediated increase",
+     "replace": "the alpha-1-mediated increase"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_645",
+   "pages": [
+    2556,
+    2557,
+    2558,
+    2559
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "and coagulasenegative. The",
+     "replace": "and coagulase-negative. The"
+    },
+    {
+     "field": "objective",
+     "find": "a methicillin- susceptible isolate,",
+     "replace": "a methicillin-susceptible isolate,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11764",
+   "pages": [
+    1766,
+    1767,
+    1768,
+    1769
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "and gall bladder.",
+     "replace": "and gallbladder."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8904",
+   "pages": [
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "a well- circumscribed, hyperpigmented",
+     "replace": "a well-circumscribed, hyperpigmented"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_16852",
+   "pages": [
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with glutensensitive enteropathy",
+     "replace": "with gluten-sensitive enteropathy"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_680",
+   "pages": [
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "was wellappearing until",
+     "replace": "was well-appearing until"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14488",
+   "pages": [
+    877,
+    878,
+    879,
+    880,
+    881
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "activating toll- like receptors",
+     "replace": "activating toll-like receptors"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19000",
+   "pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "serum prostatespecific antigen",
+     "replace": "serum prostate-specific antigen"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_17236",
+   "pages": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "pale, emptyappearing nuclei (Orphan Annie- eye or",
+     "replace": "pale, empty-appearing nuclei (Orphan Annie-eye or"
+    },
+    {
+     "field": "explanation",
+     "find": "completely encapsulated . •",
+     "replace": "completely encapsulated. •"
+    },
+    {
+     "field": "option:C",
+     "find": "HUrthle cells",
+     "replace": "Hürthle cells"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19752",
+   "pages": [
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "maternal T 4 that",
+     "replace": "maternal T4 that"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_2080",
+   "pages": [
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "classic, non- salt-wasting form",
+     "replace": "classic, non-salt-wasting form"
+    },
+    {
+     "field": "objective",
+     "find": "of 21 -hydroxylase causes",
+     "replace": "of 21-hydroxylase causes"
+    },
+    {
+     "field": "explanation",
+     "find": "17-hydroxyprogesterone (17-0H P) to 11 -deoxycortisol. Excess 17-0 HP is",
+     "replace": "17-hydroxyprogesterone (17-OHP) to 11-deoxycortisol. Excess 17-OHP is"
+    },
+    {
+     "field": "explanation",
+     "find": "activity, 21 -hydroxylase deficiency",
+     "replace": "activity, 21-hydroxylase deficiency"
+    },
+    {
+     "field": "explanation",
+     "find": "of 21 -hydroxylase deficiency,",
+     "replace": "of 21-hydroxylase deficiency,"
+    },
+    {
+     "field": "explanation",
+     "find": "Because 21 -hydroxylase is",
+     "replace": "Because 21-hydroxylase is"
+    },
+    {
+     "field": "explanation",
+     "find": "increased 17-0HP levels.",
+     "replace": "increased 17-OHP levels."
+    },
+    {
+     "field": "explanation",
+     "find": "increased 17-0HP and",
+     "replace": "increased 17-OHP and"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_220",
+   "pages": [
+    168,
+    169,
+    170,
+    171,
+    172
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "thyroxine (T 4) to",
+     "replace": "thyroxine (T4) to"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_658",
+   "pages": [
+    199,
+    200,
+    201,
+    202,
+    203
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "hormone receptor- positive breast",
+     "replace": "hormone receptor-positive breast"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21761",
+   "pages": [
+    306,
+    307,
+    308,
+    309,
+    310
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "therefore prepubertal , warranting",
+     "replace": "therefore prepubertal, warranting"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15303",
+   "pages": [
+    352,
+    353,
+    354,
+    355,
+    356
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "no masseffect symptoms",
+     "replace": "no mass effect symptoms"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_208",
+   "pages": [
+    383,
+    384,
+    385,
+    386
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "dominant foll icle in",
+     "replace": "dominant follicle in"
+    },
+    {
+     "field": "explanation",
+     "find": "dominant foll icle on",
+     "replace": "dominant follicle on"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_768",
+   "pages": [
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "called deQuervain thyroiditis.",
+     "replace": "called de Quervain thyroiditis."
+    },
+    {
+     "field": "explanation",
+     "find": "hyperplastic foll icles with",
+     "replace": "hyperplastic follicles with"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19946",
+   "pages": [
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to interleukin- 1- induced uncoupling",
+     "replace": "to interleukin-1-induced uncoupling"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_601",
+   "pages": [
+    451,
+    452,
+    453
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the 14-aminoacid cyclic",
+     "replace": "the 14-amino acid cyclic"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_986",
+   "pages": [
+    478,
+    479,
+    480,
+    481,
+    482
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "and NF1 , these",
+     "replace": "and NF1, these"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1720",
+   "pages": [
+    554,
+    555,
+    556,
+    557,
+    558
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "triphosphate (IP 3) and",
+     "replace": "triphosphate (IP3) and"
+    },
+    {
+     "field": "explanation",
+     "find": "(DAG). IP 3 mobilizes",
+     "replace": "(DAG). IP3 mobilizes"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_849",
+   "pages": [
+    597,
+    598,
+    599,
+    600
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "by insulinsensitive tissues).",
+     "replace": "by insulin-sensitive tissues)."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_769",
+   "pages": [
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the foll icular lumen;",
+     "replace": "the follicular lumen;"
+    },
+    {
+     "field": "option:E",
+     "find": "inflammatory infil trates, giant",
+     "replace": "inflammatory infiltrates, giant"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20168",
+   "pages": [
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "thyroxine (T 4) below",
+     "replace": "thyroxine (T4) below"
+    },
+    {
+     "field": "explanation",
+     "find": "TSH receptorstimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
+    },
+    {
+     "field": "explanation",
+     "find": "and T 4 levels",
+     "replace": "and T4 levels"
+    },
+    {
+     "field": "explanation",
+     "find": "total T 4 but",
+     "replace": "total T4 but"
+    },
+    {
+     "field": "option:E",
+     "find": "TSH receptor- stimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19745",
+   "pages": [
+    686,
+    687,
+    688,
+    689,
+    690,
+    691
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "later, T 4 and",
+     "replace": "later, T4 and"
+    },
+    {
+     "field": "explanation",
+     "find": "of T 4, with",
+     "replace": "of T4, with"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14995",
+   "pages": [
+    692,
+    693,
+    694,
+    695,
+    696
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "thyroxine (T 4) levels.",
+     "replace": "thyroxine (T4) levels."
+    },
+    {
+     "field": "objective",
+     "find": "to hypothalamic- pituitary dysfunction.",
+     "replace": "to hypothalamic-pituitary dysfunction."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1325",
+   "pages": [
+    711,
+    712,
+    713,
+    714,
+    715
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "and calcium-calmodulinactivated protein",
+     "replace": "and calcium-calmodulin-activated protein"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_604",
+   "pages": [
+    767,
+    768,
+    769,
+    770
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "<30-45 ml/min/1 . 73 m2).",
+     "replace": "<30-45 ml/min/1.73 m2)."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_226",
+   "pages": [
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the renin -aldosterone axis",
+     "replace": "the renin-aldosterone axis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_6797",
+   "pages": [
+    884,
+    885,
+    886,
+    887
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "thyroxine (T 4) to",
+     "replace": "thyroxine (T4) to"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19747",
+   "pages": [
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "TSH receptor- stimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
+    },
+    {
+     "field": "explanation",
+     "find": "Thyroid hormone- binding globulin",
+     "replace": "Thyroid hormone-binding globulin"
+    },
+    {
+     "field": "explanation",
+     "find": "stimulate T 4 production.",
+     "replace": "stimulate T4 production."
+    },
+    {
+     "field": "explanation",
+     "find": "total T 4 but",
+     "replace": "total T4 but"
+    },
+    {
+     "field": "option:D",
+     "find": "Thyroid hormone- binding globulin",
+     "replace": "Thyroid hormone-binding globulin"
+    },
+    {
+     "field": "option:E",
+     "find": "TSH receptor- stimulating antibodies",
+     "replace": "TSH receptor-stimulating antibodies"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_585",
+   "pages": [
+    922,
+    923,
+    924,
+    925
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "from somatostatininduced inhibition",
+     "replace": "from somatostatin-induced inhibition"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14951",
+   "pages": [
+    957,
+    958,
+    959,
+    960,
+    961,
+    962
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "G protein- coupled receptor.",
+     "replace": "G protein-coupled receptor."
+    },
+    {
+     "field": "explanation",
+     "find": "thyroid foll icles, which",
+     "replace": "thyroid follicles, which"
+    },
+    {
+     "field": "explanation",
+     "find": "by Tcell activation",
+     "replace": "by T cell activation"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_17246",
+   "pages": [
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000
+   ],
+   "text": [
+    {
+     "field": "option:E",
+     "find": "with contra lateral adrenal",
+     "replace": "with contralateral adrenal"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_626",
+   "pages": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "thyroid hormone- mediated upregulation",
+     "replace": "thyroid hormone-mediated upregulation"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1845",
+   "pages": [
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in MEN1 . Gastrinoma",
+     "replace": "in MEN1. Gastrinoma"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_850",
+   "pages": [
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "hexamer d issociation compared",
+     "replace": "hexamer dissociation compared"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19746",
+   "pages": [
+    1129,
+    1130,
+    1131,
+    1132,
+    1133
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "low T 4, high",
+     "replace": "low T4, high"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20921",
+   "pages": [
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the LDL- lowering effect",
+     "replace": "the LDL-lowering effect"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_548",
+   "pages": [
+    1179,
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "apoptosis inT cells",
+     "replace": "apoptosis in T cells"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1373",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "single-stranded positive- sense RNA",
+     "replace": "single-stranded positive-sense RNA"
+    },
+    {
+     "field": "explanation",
+     "find": "and doublestranded (ds)",
+     "replace": "and double-stranded (ds)"
+    },
+    {
+     "field": "explanation",
+     "find": "be singlestranded (SS)",
+     "replace": "be single-stranded (SS)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_10463",
+   "pages": [
+    17,
+    18,
+    19
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the proced ure but",
+     "replace": "the procedure but"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21177",
+   "pages": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "reveals non- small cell",
+     "replace": "reveals non-small cell"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21176",
+   "pages": [
+    214,
+    215,
+    216,
+    217
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a pall iative care",
+     "replace": "a palliative care"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11549",
+   "pages": [
+    159,
+    160,
+    161,
+    162
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "saying \"yes\" . In",
+     "replace": "saying \"yes\". In"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21697",
+   "pages": [
+    329,
+    330,
+    331,
+    332
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "physical exami nation are",
+     "replace": "physical examination are"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_10545",
+   "pages": [
+    338,
+    339,
+    340,
+    341,
+    342
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a highrisk procedure.",
+     "replace": "a high-risk procedure."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_10534",
+   "pages": [
+    408,
+    409,
+    410,
+    411,
+    412
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the non- health care",
+     "replace": "the non-health care"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21717",
+   "pages": [
+    422,
+    423,
+    424
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "of non- small cell",
+     "replace": "of non-small cell"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1928",
+   "pages": [
+    70,
+    71,
+    72,
+    73,
+    74
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with rapid- onset virilization.",
+     "replace": "with rapid-onset virilization."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21642",
+   "pages": [
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the nipple- areolar complex.",
+     "replace": "the nipple-areolar complex."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_127",
+   "pages": [
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "are whorl- shaped accumulations",
+     "replace": "are whorl-shaped accumulations"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19970",
+   "pages": [
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "pelvic surgery , pelvic",
+     "replace": "pelvic surgery, pelvic"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_22178",
+   "pages": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "and darkcolored urine;",
+     "replace": "and dark-colored urine;"
+    },
+    {
+     "field": "explanation",
+     "find": "and non- small cell",
+     "replace": "and non-small cell"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_132",
+   "pages": [
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "apolipoprotein B- containing lipoproteins.",
+     "replace": "apolipoprotein B-containing lipoproteins."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8669",
+   "pages": [
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "the transversal is fascia.",
+     "replace": "the transversalis fascia."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20693",
+   "pages": [
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "cow's milk- based formula",
+     "replace": "cow's milk-based formula"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21465",
+   "pages": [
+    222,
+    223,
+    224,
+    225,
+    226,
+    227
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "to N-acetyl- p-benzoquinone imine",
+     "replace": "to N-acetyl-p-benzoquinone imine"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20400",
+   "pages": [
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252
+   ],
+   "text": [
+    {
+     "field": "option:C",
+     "find": "HLA -associated autoimmune",
+     "replace": "HLA-associated autoimmune"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_22149",
+   "pages": [
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "A life- threatening complication",
+     "replace": "A life-threatening complication"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1319",
+   "pages": [
+    308,
+    309,
+    310,
+    311,
+    312
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the gall bladder to",
+     "replace": "the gallbladder to"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14890",
+   "pages": [
+    313,
+    314,
+    315,
+    316
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "whereas alphaadrenergic agonists,",
+     "replace": "whereas alpha-adrenergic agonists,"
+    },
+    {
+     "field": "explanation",
+     "find": "Nitric oxide- producing neurons",
+     "replace": "Nitric oxide-producing neurons"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_10",
+   "pages": [
+    346,
+    347,
+    348,
+    349,
+    350
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "Food protein- induced allergic",
+     "replace": "Food protein-induced allergic"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_432",
+   "pages": [
+    457,
+    458,
+    459
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "liquid. Rightsided colon",
+     "replace": "liquid. Right-sided colon"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_368",
+   "pages": [
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "by fibrous- lined parenchymal",
+     "replace": "by fibrous-lined parenchymal"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_134",
+   "pages": [
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to glutencontaining wheat",
+     "replace": "to gluten-containing wheat"
+    },
+    {
+     "field": "option:A",
+     "find": "intestinal vill i",
+     "replace": "intestinal villi"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20079",
+   "pages": [
+    592,
+    593,
+    594,
+    595,
+    596,
+    597
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "often self-l imited, although",
+     "replace": "often self-limited, although"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15049",
+   "pages": [
+    598,
+    599,
+    600,
+    601
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to resourcelimited countries.",
+     "replace": "to resource-limited countries."
+    },
+    {
+     "field": "explanation",
+     "find": "diarrhea (particularl y in",
+     "replace": "diarrhea (particularly in"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14892",
+   "pages": [
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "stacked, ring- like indentations;",
+     "replace": "stacked, ring-like indentations;"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_253",
+   "pages": [
+    738,
+    739,
+    740
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "has refu sed to",
+     "replace": "has refused to"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20080",
+   "pages": [
+    808,
+    809,
+    810,
+    811,
+    812,
+    813
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "cause longterm dysfunction.",
+     "replace": "cause long-term dysfunction."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20390",
+   "pages": [
+    873,
+    874,
+    875,
+    876,
+    877
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "monoclonal Tcell expansion,",
+     "replace": "monoclonal T cell expansion,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_257",
+   "pages": [
+    904,
+    905,
+    906,
+    907
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "5-kg (11 -lb) weight",
+     "replace": "5-kg (11-lb) weight"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_438",
+   "pages": [
+    950,
+    951,
+    952,
+    953,
+    954,
+    955
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "distal (bil ious emesis,",
+     "replace": "distal (bilious emesis,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8290",
+   "pages": [
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "reveals red -violet maculopapular",
+     "replace": "reveals red-violet maculopapular"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_67",
+   "pages": [
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "the rate- limiting step",
+     "replace": "the rate-limiting step"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_439",
+   "pages": [
+    1214,
+    1215,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "activity). Elastasemediated destruction",
+     "replace": "activity). Elastase-mediated destruction"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_16900",
+   "pages": [
+    1296,
+    1297,
+    1298,
+    1299,
+    1300,
+    1301,
+    1302,
+    1303,
+    1304,
+    1305
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "D) Mal rotation, characterized",
+     "replace": "D) Malrotation, characterized"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_17003",
+   "pages": [
+    1325,
+    1326,
+    1327,
+    1328
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "tablets, aluminum- containing antacids,",
+     "replace": "tablets, aluminum-containing antacids,"
+    },
+    {
+     "field": "objective",
+     "find": "of non- dihydropyridine calcium",
+     "replace": "of non-dihydropyridine calcium"
+    },
+    {
+     "field": "explanation",
+     "find": "diphenhydramine, tricycl ic antidepressants,",
+     "replace": "diphenhydramine, tricyclic antidepressants,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11782",
+   "pages": [
+    1329,
+    1330,
+    1331,
+    1332,
+    1333
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the il iopsoas group",
+     "replace": "the iliopsoas group"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1927",
+   "pages": [
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372,
+    1373
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "portal tract- based lymphocytic",
+     "replace": "portal tract-based lymphocytic"
+    },
+    {
+     "field": "option:B",
+     "find": "Cytotoxic T-cell- mediated apoptosis",
+     "replace": "Cytotoxic T-cell-mediated apoptosis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19407",
+   "pages": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "disordered smallbowel and",
+     "replace": "disordered small-bowel and"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18693",
+   "pages": [
+    1538,
+    1539,
+    1540,
+    1541
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "Elevated anti- smooth muscle",
+     "replace": "Elevated anti-smooth muscle"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_16070",
+   "pages": [
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678,
+    1679,
+    1680,
+    1681,
+    1682,
+    1683,
+    1684
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a wellcircumscribed, red -brown, spongy",
+     "replace": "a well-circumscribed, red-brown, spongy"
+    },
+    {
+     "field": "explanation",
+     "find": "a wellcircumscribed, solitary",
+     "replace": "a well-circumscribed, solitary"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_713",
+   "pages": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "unremarkable. Fi ngerstick glucose",
+     "replace": "unremarkable. Fingerstick glucose"
+    },
+    {
+     "field": "objective",
+     "find": "Gastrointestinal (G I) mucosal",
+     "replace": "Gastrointestinal (GI) mucosal"
+    },
+    {
+     "field": "explanation",
+     "find": "distinct COX-1 -dependent mechanisms",
+     "replace": "distinct COX-1-dependent mechanisms"
+    },
+    {
+     "field": "explanation",
+     "find": "of prostaglandindependent GI",
+     "replace": "of prostaglandin-dependent GI"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1711",
+   "pages": [
+    127,
+    128,
+    129,
+    130
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "and 4-hydroxytamoxifen , the",
+     "replace": "and 4-hydroxytamoxifen, the"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20767",
+   "pages": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "text": [
+    {
+     "field": "option:A",
+     "find": "Chemical mediator- induced decreased",
+     "replace": "Chemical mediator-induced decreased"
+    },
+    {
+     "field": "option:B",
+     "find": "Chemical mediator- induced increased",
+     "replace": "Chemical mediator-induced increased"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20697",
+   "pages": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "emotional distressinduced cardioinhibitory",
+     "replace": "emotional distress-induced cardioinhibitory"
+    },
+    {
+     "field": "explanation",
+     "find": "from lgEmediated hypersensitivity",
+     "replace": "from IgE-mediated hypersensitivity"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_459",
+   "pages": [
+    63,
+    64,
+    65
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "progressive glomerulonephritis- producing a",
+     "replace": "progressive glomerulonephritis-producing a"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_534",
+   "pages": [
+    71,
+    72,
+    73,
+    74
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in FEV1 . Other",
+     "replace": "in FEV1. Other"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_17853",
+   "pages": [
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "PDGF- mediated vascular",
+     "replace": "PDGF-mediated vascular"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11667",
+   "pages": [
+    331,
+    332,
+    333,
+    334
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "prevents C1 -mediated cleavage",
+     "replace": "prevents C1-mediated cleavage"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20818",
+   "pages": [
+    385,
+    386,
+    387,
+    388,
+    389,
+    390
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to antigen-specifi c plasma",
+     "replace": "to antigen-specific plasma"
+    },
+    {
+     "field": "explanation",
+     "find": "prompt antigenspecific B",
+     "replace": "prompt antigen-specific B"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18613",
+   "pages": [
+    421,
+    422,
+    423,
+    424,
+    425
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "a CTLA4- lg fusion",
+     "replace": "a CTLA4-Ig fusion"
+    },
+    {
+     "field": "objective",
+     "find": "reduces Tcell costimulation",
+     "replace": "reduces T cell costimulation"
+    },
+    {
+     "field": "explanation",
+     "find": "cell-mediated Bcell activation,",
+     "replace": "cell-mediated B cell activation,"
+    },
+    {
+     "field": "explanation",
+     "find": "for Tcell costimulation,",
+     "replace": "for T cell costimulation,"
+    },
+    {
+     "field": "explanation",
+     "find": "increases Tcell anergy",
+     "replace": "increases T cell anergy"
+    },
+    {
+     "field": "explanation",
+     "find": "the Tcell surface",
+     "replace": "the T cell surface"
+    },
+    {
+     "field": "explanation",
+     "find": "bound Tcell must",
+     "replace": "bound T cell must"
+    },
+    {
+     "field": "explanation",
+     "find": "B) Tcell anergy",
+     "replace": "B) T cell anergy"
+    },
+    {
+     "field": "explanation",
+     "find": "the Tcell must",
+     "replace": "the T cell must"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8523",
+   "pages": [
+    505,
+    506,
+    507,
+    508
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "treat moderate-to- severe rheumatoid",
+     "replace": "treat moderate-to-severe rheumatoid"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21258",
+   "pages": [
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "Inhibition ofTh1 -type immune",
+     "replace": "Inhibition of Th1-type immune"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18550",
+   "pages": [
+    241,
+    242,
+    243,
+    244
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "with over-the- counter antacids",
+     "replace": "with over-the-counter antacids"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_106389",
+   "pages": [
+    276,
+    277,
+    278
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "suspected catheterrelated bloodstream",
+     "replace": "suspected catheter-related bloodstream"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18779",
+   "pages": [
+    428,
+    429,
+    430,
+    431
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "cough, rightsided chest",
+     "replace": "cough, right-sided chest"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20014",
+   "pages": [
+    544,
+    545,
+    546,
+    547,
+    548,
+    549
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "a gram- negative coccobacillus",
+     "replace": "a gram-negative coccobacillus"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_977",
+   "pages": [
+    691,
+    692,
+    693,
+    694
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "an oxidasepositive, gram-negative",
+     "replace": "an oxidase-positive, gram-negative"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8282",
+   "pages": [
+    752,
+    753,
+    754,
+    755
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "primarily coagulasenegative staphylococci",
+     "replace": "primarily coagulase-negative staphylococci"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1138",
+   "pages": [
+    851,
+    852,
+    853,
+    854,
+    855
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "patient's pulsetemperature dissociation,",
+     "replace": "patient's pulse-temperature dissociation,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_728",
+   "pages": [
+    952,
+    953,
+    954,
+    955
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "as coagulasenegative staphylococci",
+     "replace": "as coagulase-negative staphylococci"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11626",
+   "pages": [
+    977,
+    978,
+    979,
+    980
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "(including thirdand fourth-generation",
+     "replace": "(including third- and fourth-generation"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1007",
+   "pages": [
+    1215,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "as rhomboidshaped positively",
+     "replace": "as rhomboid-shaped positively"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11709",
+   "pages": [
+    1462,
+    1463,
+    1464,
+    1465
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "for DNAgyrase and",
+     "replace": "for DNA gyrase and"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8533",
+   "pages": [
+    1549,
+    1550,
+    1551,
+    1552,
+    1553
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "of well- known exotoxins",
+     "replace": "of well-known exotoxins"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14903",
+   "pages": [
+    1510,
+    1511,
+    1512,
+    1513,
+    1514
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the gl,poly wrists,",
+     "replace": "the wrists,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_12049",
+   "pages": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with KRASactivating mutations",
+     "replace": "with KRAS-activating mutations"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1160",
+   "pages": [
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "or Tcell markers",
+     "replace": "or T cell markers"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1575",
+   "pages": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "chromosome 21 , not",
+     "replace": "chromosome 21, not"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8330",
+   "pages": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "circulating T 3 and T 4 . However,",
+     "replace": "circulating T3 and T4. However,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11961",
+   "pages": [
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a food -borne pathogen",
+     "replace": "a food-borne pathogen"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19885",
+   "pages": [
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "contained, w hereas others",
+     "replace": "contained, whereas others"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_955",
+   "pages": [
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "genitalia, w hereas females",
+     "replace": "genitalia, whereas females"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15327",
+   "pages": [
+    69,
+    70,
+    71,
+    72
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "that redcolored clothing",
+     "replace": "that red-colored clothing"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_20474",
+   "pages": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "most secondgeneration antipsychotics.",
+     "replace": "most second-generation antipsychotics."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15349",
+   "pages": [
+    236,
+    237,
+    238,
+    239
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "worked parttime as",
+     "replace": "worked part-time as"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1443",
+   "pages": [
+    259,
+    260,
+    261,
+    262
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "of suddenonset palpitations,",
+     "replace": "of sudden-onset palpitations,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11743",
+   "pages": [
+    411,
+    412,
+    413,
+    414,
+    415
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in treatmentresistant schizophrenia.",
+     "replace": "in treatment-resistant schizophrenia."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11607",
+   "pages": [
+    737,
+    738,
+    739
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "experience newonset physical",
+     "replace": "experience new-onset physical"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14840",
+   "pages": [
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "is trimethoprim- sulfamethoxazole.",
+     "replace": "is trimethoprim-sulfamethoxazole."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19294",
+   "pages": [
+    146,
+    147,
+    148,
+    149,
+    150
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "with lowgrade fever,",
+     "replace": "with low-grade fever,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14926",
+   "pages": [
+    326,
+    327,
+    328
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "in rapidonset sepsis",
+     "replace": "in rapid-onset sepsis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_107526",
+   "pages": [
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "shows spindle- shaped endothelial",
+     "replace": "shows spindle-shaped endothelial"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19809",
+   "pages": [
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "cyanosis, dig ital clubbing,",
+     "replace": "cyanosis, digital clubbing,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1446",
+   "pages": [
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "or post- viral pneumonia",
+     "replace": "or post-viral pneumonia"
+    },
+    {
+     "field": "option:A",
+     "find": "Cell wall- deficient bacteria",
+     "replace": "Cell wall-deficient bacteria"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1584",
+   "pages": [
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "of 7.51 , PaCO",
+     "replace": "of 7.51, PaCO"
+    },
+    {
+     "field": "objective",
+     "find": "with sudden- onset shortness",
+     "replace": "with sudden-onset shortness"
+    },
+    {
+     "field": "explanation",
+     "find": "measured PaO 2 (indicative",
+     "replace": "measured PaO2 (indicative"
+    },
+    {
+     "field": "explanation",
+     "find": "decreased CO 2 excretion.",
+     "replace": "decreased CO₂ excretion."
+    },
+    {
+     "field": "explanation",
+     "find": "hinder CO 2 removal",
+     "replace": "hinder CO₂ removal"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_564",
+   "pages": [
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477
+   ],
+   "text": [
+    {
+     "field": "option:E",
+     "find": "Squamouscell lungcancer",
+     "replace": "Squamous cell lung cancer"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_170",
+   "pages": [
+    520,
+    521,
+    522,
+    523
+   ],
+   "text": [
+    {
+     "field": "option:E",
+     "find": "Theophyll ine",
+     "replace": "Theophylline"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1216",
+   "pages": [
+    587,
+    588,
+    589,
+    590
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "prevent macrophagemediated destruction",
+     "replace": "prevent macrophage-mediated destruction"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_19635",
+   "pages": [
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "autopsy fin dings are",
+     "replace": "autopsy findings are"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15335",
+   "pages": [
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "golden iron -containing material).",
+     "replace": "golden iron-containing material)."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_491",
+   "pages": [
+    701,
+    702,
+    703,
+    704,
+    705,
+    706
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "unchecked elastasemediated tissue",
+     "replace": "unchecked elastase-mediated tissue"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_105670",
+   "pages": [
+    723,
+    724,
+    725,
+    726,
+    727,
+    728
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "gradient (PAO 2 - P.O 2) is",
+     "replace": "gradient (PAO2 - PaO2) is"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1649",
+   "pages": [
+    774,
+    775,
+    776
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "CD4+ Th1 -type T",
+     "replace": "CD4+ Th1-type T"
+    },
+    {
+     "field": "option:D",
+     "find": "Antigen-nonspecifi c macrophage",
+     "replace": "Antigen-nonspecific macrophage"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14922",
+   "pages": [
+    833,
+    834,
+    835,
+    836,
+    837,
+    838
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "a 20-packyear history.",
+     "replace": "a 20-pack-year history."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_21124",
+   "pages": [
+    862,
+    863,
+    864,
+    865,
+    866
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "toward better- ventilated ones,",
+     "replace": "toward better-ventilated ones,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_12141",
+   "pages": [
+    1063,
+    1064,
+    1065,
+    1066,
+    1067
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "increased CO 2 retention",
+     "replace": "increased CO₂ retention"
+    },
+    {
+     "field": "explanation",
+     "find": "increased CO 2 retention (oxygeninduced hypercapnia),",
+     "replace": "increased CO₂ retention (oxygen-induced hypercapnia),"
+    },
+    {
+     "field": "explanation",
+     "find": "space. Provid ing highconcentration supplemental",
+     "replace": "space. Providing high-concentration supplemental"
+    },
+    {
+     "field": "explanation",
+     "find": "increased ventilationperfusion mismatch.",
+     "replace": "increased ventilation-perfusion mismatch."
+    },
+    {
+     "field": "explanation",
+     "find": "in CO 2 excretion.",
+     "replace": "in CO₂ excretion."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_731",
+   "pages": [
+    1117,
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "negative, alpha- hemolytic, optochin",
+     "replace": "negative, alpha-hemolytic, optochin"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1876",
+   "pages": [
+    1469,
+    1470,
+    1471
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "fat emboli- associated microvascular",
+     "replace": "fat emboli-associated microvascular"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1535",
+   "pages": [
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432
+   ],
+   "text": [
+    {
+     "field": "option:B",
+     "find": "I ntercostal",
+     "replace": "Intercostal"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_8260",
+   "pages": [
+    1588,
+    1589,
+    1590,
+    1591,
+    1592,
+    1593,
+    1594
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "obstructive pul monary disease)",
+     "replace": "obstructive pulmonary disease)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_886",
+   "pages": [
+    57,
+    58,
+    59,
+    60,
+    61
+   ],
+   "text": [
+    {
+     "field": "option:C",
+     "find": "IMetaboli c acidosis",
+     "replace": "Metabolic acidosis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18667",
+   "pages": [
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "no STsegment elevation",
+     "replace": "no ST-segment elevation"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1736",
+   "pages": [
+    522,
+    523,
+    524,
+    525
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "IMinor calyces",
+     "replace": "Minor calyces"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15217",
+   "pages": [
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "from immunemediated tubulointerstitial",
+     "replace": "from immune-mediated tubulointerstitial"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_14797",
+   "pages": [
+    850,
+    851,
+    852,
+    853,
+    854
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "prostate. Prostatespecific antigen",
+     "replace": "prostate. Prostate-specific antigen"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_887",
+   "pages": [
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155
+   ],
+   "text": [
+    {
+     "field": "option:D",
+     "find": "IMicrothrombosis of",
+     "replace": "Microthrombosis of"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_15247",
+   "pages": [
+    1308,
+    1309,
+    1310,
+    1311,
+    1312
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "lamina (string-of- beads appearance).",
+     "replace": "lamina (string-of-beads appearance)."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1049",
+   "pages": [
+    1404,
+    1405,
+    1406,
+    1407,
+    1408
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "musculoskeletal ,examinations reveal",
+     "replace": "musculoskeletal examinations reveal"
+    },
+    {
+     "field": "objective",
+     "find": "nonsteroidal anti- inflammatory drugs",
+     "replace": "nonsteroidal anti-inflammatory drugs"
+    },
+    {
+     "field": "option:D",
+     "find": "segmental glomeru lar sclerosis",
+     "replace": "segmental glomerular sclerosis"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18867",
+   "pages": [
+    1409,
+    1410,
+    1411,
+    1412,
+    1413
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "and dextrosecontaining intravenous",
+     "replace": "and dextrose-containing intravenous"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1697",
+   "pages": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "with rapid- onset hemarthrosis.",
+     "replace": "with rapid-onset hemarthrosis."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_743",
+   "pages": [
+    155,
+    156,
+    157,
+    158
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "an HLA-B27- associated arthropathy",
+     "replace": "an HLA-B27-associated arthropathy"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1732",
+   "pages": [
+    243,
+    244,
+    245,
+    246,
+    247
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "reveals rightsided weakness",
+     "replace": "reveals right-sided weakness"
+    },
+    {
+     "field": "explanation",
+     "find": "as suddenonset shoulder",
+     "replace": "as sudden-onset shoulder"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_340",
+   "pages": [
+    604,
+    605,
+    606,
+    607
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "of lowgrade fever,",
+     "replace": "of low-grade fever,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_11868",
+   "pages": [
+    854,
+    855,
+    856,
+    857
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "or coagulasenegative staphylococci)",
+     "replace": "or coagulase-negative staphylococci)"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_914",
+   "pages": [
+    810,
+    811,
+    812,
+    813,
+    814
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "mm Hgand pulse",
+     "replace": "mm Hg and pulse"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_718",
+   "pages": [
+    925,
+    926,
+    927,
+    928
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "medical hist ory includes",
+     "replace": "medical history includes"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_993",
+   "pages": [
+    929,
+    930,
+    931,
+    932,
+    933
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "blood pressurelowering benefits.",
+     "replace": "blood pressure-lowering benefits."
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1756",
+   "pages": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "extrinsic (receptor- initiated) pathway.",
+     "replace": "extrinsic (receptor-initiated) pathway."
+    },
+    {
+     "field": "explanation",
+     "find": "intrinsic, mitochondria- mediated pathway",
+     "replace": "intrinsic, mitochondria-mediated pathway"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1355",
+   "pages": [
+    32,
+    33,
+    34,
+    35,
+    36
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "typically clathrin- coated, vesicles.",
+     "replace": "typically clathrin-coated, vesicles."
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1032",
+   "pages": [
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "by glucose-6- phosphate dehydrogenase",
+     "replace": "by glucose-6-phosphate dehydrogenase"
+    },
+    {
+     "field": "explanation",
+     "find": "liberating glucose-1 -phosphate in",
+     "replace": "liberating glucose-1-phosphate in"
+    },
+    {
+     "field": "explanation",
+     "find": "to glucose-6- phosphate. Unlike",
+     "replace": "to glucose-6-phosphate. Unlike"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1034",
+   "pages": [
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "fructose 2,6- bisphosphate activate",
+     "replace": "fructose 2,6-bisphosphate activate"
+    },
+    {
+     "field": "explanation",
+     "find": "fructose 1,6- bisphosphatase and",
+     "replace": "fructose 1,6-bisphosphatase and"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1486",
+   "pages": [
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "to single- strand breaks,",
+     "replace": "to single-strand breaks,"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_11918",
+   "pages": [
+    407,
+    408,
+    409,
+    410
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "a high- carbohydrate, high-protein",
+     "replace": "a high-carbohydrate, high-protein"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_1071",
+   "pages": [
+    719,
+    720,
+    721,
+    722,
+    723,
+    724
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "{GALT). UDP- galactose is",
+     "replace": "{GALT). UDP-galactose is"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_2035",
+   "pages": [
+    643,
+    644,
+    645,
+    646
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "finalized mRNAmolecules can",
+     "replace": "finalized mRNA molecules can"
+    },
+    {
+     "field": "explanation",
+     "find": "by guanine-7- methyltransferase. Capping",
+     "replace": "by guanine-7-methyltransferase. Capping"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_supp_1019",
+   "pages": [
+    496,
+    497,
+    498,
+    499,
+    500
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "the TCAcycle by",
+     "replace": "the TCA cycle by"
+    }
+   ]
+  },
+  {
+   "id": "uw2024_biochem_supp_1382",
+   "pages": [
+    492,
+    493,
+    494,
+    495
+   ],
+   "text": [
+    {
+     "field": "objective",
+     "find": "under steady- state conditions.",
+     "replace": "under steady-state conditions."
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_13554",
+   "pages": [
+    193,
+    194,
+    195,
+    196,
+    197
+   ],
+   "text": [
+    {
+     "field": "question",
+     "find": "pressure. W hich of",
+     "replace": "pressure. Which of"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_18623",
+   "pages": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "a cholinesterase- reactivating agent",
+     "replace": "a cholinesterase-reactivating agent"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_841",
+   "pages": [
+    121,
+    122,
+    123,
+    124
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "or blue- colored skin,",
+     "replace": "or blue-colored skin,"
+    }
+   ]
+  },
+  {
+   "id": "UWORLD_1448",
+   "pages": [
+    130,
+    131,
+    132,
+    133
+   ],
+   "text": [
+    {
+     "field": "explanation",
+     "find": "vitamin K- dependent clotting",
+     "replace": "vitamin K-dependent clotting"
     }
    ]
   }

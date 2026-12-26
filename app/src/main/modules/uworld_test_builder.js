@@ -482,7 +482,7 @@
     }).join('') + `<button type="button" class="nk-uwt-preset${plan.maxCount > 0 && plan.count === plan.maxCount && !NK_UWT_PRESETS.includes(plan.maxCount) ? ' is-active' : ''}" data-uwt-preset="max" ${plan.maxCount ? '' : 'disabled'} onclick="window.QB.nkUwtSetCount(${Math.max(1, plan.maxCount)})">Max${plan.maxCount ? ` (${plan.maxCount})` : ''}</button>`;
 
     const body = `<div class="nk-app-v114 nk-uwt-page" role="region" aria-label="Create UWorld Test">
-      <button type="button" class="nk-back-link" onclick="window.QB.nav('uworld')">${nkUwtIcon('back', 18)} My UWorld</button>
+      <button type="button" class="nk-back-link" aria-label="Back to My UWorld" onclick="window.QB.nav('uworld')">${nkUwtIcon('back', 18)} My UWorld</button>
       <header class="nk-uwt-header">
         <h1>Create Test</h1>
         <span class="nk-uwt-header-pool" data-uwt-total>${fmtNum(plan.available)} available</span>
@@ -523,7 +523,7 @@
               </div>
               <div class="nk-uwt-stepper" aria-label="Question count stepper">
                 <button type="button" aria-label="Decrease question count" data-uwt-step="-1" ${plan.maxCount <= 0 ? 'disabled' : ''} onclick="window.QB.nkUwtStepCount(-1)">${nkUwtIcon('minus', 15)}</button>
-                <input type="number" inputmode="numeric" min="${plan.maxCount <= 0 ? 0 : 1}" max="${Math.max(0, plan.maxCount)}" value="${plan.count}" ${plan.maxCount <= 0 ? 'disabled' : ''} aria-label="Questions count" data-uwt-count-input oninput="window.QB.nkUwtSetCount(this.value,true)" onblur="window.QB.nkUwtSetCount(this.value,false)" />
+                <input type="number" inputmode="numeric" min="${plan.maxCount <= 0 ? 0 : 1}" max="${Math.max(0, plan.maxCount)}" value="${plan.count}" ${plan.maxCount <= 0 ? 'disabled' : ''} aria-label="Questions count" data-uwt-count-input oninput="window.QB.nkUwtSetCount(this.value,true)" onblur="window.QB.nkUwtSetCount(this.value,false)" onkeydown="if(event.key==='Enter')this.blur()" />
                 <button type="button" aria-label="Increase question count" data-uwt-step="1" ${plan.maxCount <= 0 ? 'disabled' : ''} onclick="window.QB.nkUwtStepCount(1)">${nkUwtIcon('plus', 15)}</button>
               </div>
             </div>
@@ -728,11 +728,12 @@
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     const { rows } = nkUwtEnsureDraft();
     const withItems = rows.filter(r => r.pools[pool].length > 0).map(r => r.subject);
-    if (nkUwtDraft.selected.every(s => !(rows.find(r => r.subject === s)?.pools[pool].length))) {
+    // An empty pool keeps the chosen subjects and count, so switching back restores them.
+    if (withItems.length && nkUwtDraft.selected.every(s => !(rows.find(r => r.subject === s)?.pools[pool].length))) {
       nkUwtDraft.selected = withItems;
     }
     const plan = nkUwtPlan(rows);
-    nkUwtDraft.count = plan.maxCount > 0 ? Math.min(Math.max(1, nkUwtDraft.count || 1), plan.maxCount) : 0;
+    if (plan.maxCount > 0) nkUwtDraft.count = Math.min(Math.max(1, nkUwtDraft.count || 1), plan.maxCount);
     nkUwtPatchCreate();
   }
 

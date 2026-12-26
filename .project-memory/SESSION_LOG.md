@@ -3243,3 +3243,11 @@ Moved from STATE.md at the pause:
 - Result: run `51920481444` (`ba7b76dc`) passed in 22 min (37 before), 69/69 browser entries. It drew all 633 PDF crops afresh; all 5,773 pictures shared with the earlier preview have identical hashes. Run `51919381570` was cancelled: hung 10 min in checkout, superseded.
 - Preview browser-checked: 7 repaired questions, 2,968 shown at 390/820/1440, no page errors. Not device-verified.
 - Slowest remaining part: moving the 2.4 GB PWA artifact between jobs (29-212 s each). The older, unmerged `perf/ci-speedup` (`d139c42a`, 20 min) leaves `marrow_visuals` out of the browser machines' copy; not adopted yet.
+
+## 2026-12-26 — Claude Code (parent agent): missing UWorld questions, testers' reports
+- Imported 61 biostatistics + 46 other missed questions; bank 2,968 -> 3,075. Three of the 46 (kidney 10, endocrine 13776, GI 107787) had been wrongly rejected by the first import. 11 questions have picture choices. Recordings missing from the source (2106, 2117) are described in the stem and tagged `reconstructed`; 20848's opening words are rebuilt.
+- 14 neighbours had swallowed a missing question's pages: pages returned, 11 wrong pictures (already hidden) deleted, so `excluded_ui_figures.json` is 457.
+- OCR leftovers reported by Grok/Antigravity on PR #186 were swept as a class over the whole bank: 453 questions (split and glued words, hyphen spaces, CO₂/T4/FEV1, B/T cells). These are spelling rules, not page-by-page reads. No key, option count or percentage changed.
+- App fixes from the reports: unsubmitted choices are no longer counted or scored as answered; a held Enter no longer rates or skips; Stay on the exit prompt no longer opens the Abandon sheet; Escape closes the calculator; one mark in timed blocks; Create Test keeps subjects across an empty pool; three-column tables fit a phone; `#insights` opens Insights; copy fixes.
+- Not reproduced: bookmark clearing an unsubmitted choice (now pinned by the workspace browser check). Intended: no recall buttons on wrong or "not studied" questions; Insights compares the same days of last week. Left: Home study time counts answering only, Insights also counts reading the explanation.
+- CI slim copy for the browser machines (run `51925120230`, 348cdc8d): green in 22 min 38 s, no real gain over 22 min.

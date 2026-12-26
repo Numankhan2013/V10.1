@@ -476,7 +476,8 @@
       if (seen > 0 || n === 1) {
         var tile = card.querySelector('.nk-home-streak-flame');
         anim(tile, { transform: ['scale(.6)', 'scale(1)'] }, { type: 'spring', stiffness: 380, damping: 14 });
-        if (numEl) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
+        /* Counting 0 to 1 only flashes a wrong number. */
+        if (numEl && n - seen > 1) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
         window.setTimeout(function () { haptic('success'); }, 120);
       }
     } else if (n < seen) lsSet('nkg.streak.seen', String(n));

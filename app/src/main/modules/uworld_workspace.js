@@ -98,7 +98,9 @@
     item.innerHTML=`<div class="nk-uw-item-line"><span>Item</span></div><small>Question ID ${esc(nkUwQuestionNumber(q))}</small>`;
     if(count){count.replaceWith(item);item.querySelector('.nk-uw-item-line').appendChild(count);}
     // A timed block marks questions for review; elsewhere the mark is the bookmark.
-    const review=card.querySelector('.nk-exam-review-row'),bookmark=review?null:actions?.querySelector('.bookmark-toggle');
+    const review=card.querySelector('.nk-exam-review-row'),star=actions?.querySelector('.bookmark-toggle'),bookmark=review?null:star;
+    // One mark per question, as in the real block: a second flag beside it only confuses.
+    if(review)star?.remove();
     if(bookmark){bookmark.classList.add('nk-uw-mark');bookmark.innerHTML=`<i class="nk-uw-check">${nkUwIcon('check')}</i>${nkUwIcon('flag')}<span>Mark question</span>`;}
     if(wide){
       const last=s.index>=s.questionIds.length-1,previous=footer.querySelector('.fixed-actions-inner > .ghost-btn')?.disabled;
@@ -215,7 +217,8 @@
     const rail=session.querySelector('.nk-uw-rail'),top=rail?.scrollTop||0,nextRail=next.querySelector('.nk-uw-rail');
     if(rail&&nextRail){rail.replaceWith(nextRail);nextRail.scrollTop=top;}
     nkMountQuestionNote();nkPolishOutcome();window.scrollTo(x,y);
-    if(keyboard)(document.querySelector('.nk-fsrs-pill.is-default,.nk-fsrs-pill')||document.querySelector('.nk-uw-nav button:last-child,.nk-session-footer .primary-btn'))?.focus({preventScroll:true});
+    // Focus moves once the key press is over, so the same press cannot also rate the question.
+    if(keyboard)setTimeout(()=>{if(!document.activeElement||document.activeElement===document.body)(document.querySelector('.nk-fsrs-pill.is-default,.nk-fsrs-pill')||document.querySelector('.nk-uw-nav button:last-child,.nk-session-footer .primary-btn'))?.focus({preventScroll:true});},0);
     const box=oldSlot.getBoundingClientRect(),floor=innerHeight-(document.querySelector('.nk-session-footer')?.offsetHeight||0);
     if(box.bottom>floor)oldSlot.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     nkPolishIdentity=nkQuestionIdentity();nkPolishRoute=route.page;nkPolishSubmitted=true;
@@ -245,7 +248,9 @@
   document.addEventListener('keydown',event=>{
     if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey||!nkUwCurrent()||!nkControlsLive()||nkControlsBlocked(event.target))return;
     const {s,q}=nkUwCurrent(),key=event.key;
-    if(key==='Escape'&&nkUwCloseTools()){event.preventDefault();return;}
+    if(key==='Escape'&&(nkUwCloseTools()||nkUwCloseCalc())){event.preventDefault();return;}
+    // A held Enter submits once; its repeats must not rate the question or skip past the result.
+    if(key==='Enter'&&event.repeat){event.preventDefault();event.stopImmediatePropagation();return;}
     if(event.target instanceof Element&&event.target.closest('.nk-uw-calc'))return;
     if(key==='Enter'&&!event.repeat&&nkUwCanSubmit(s,q)&&!(event.target instanceof Element&&event.target.closest('button:not(.option):not(.nk-uw-submit),a,summary'))){event.preventDefault();nkUwSubmit();return;}
     if(key.length!==1||event.repeat)return;
@@ -261,6 +266,7 @@
     const tools=document.querySelector('.nk-uw-tools.is-open');if(!tools)return false;
     tools.classList.remove('is-open');document.querySelector('.nk-uw-more')?.setAttribute('aria-expanded','false');return true;
   }
+  function nkUwCloseCalc(){const calc=document.getElementById('nk-uw-calc');if(!calc)return false;calc.remove();nkUwApplyPrefs();return true;}
   function nkUwApplyPrefs(){
     const root=document.documentElement;
     root.setAttribute('data-nk-uw-size',nkUwPref('size','1'));

@@ -302,7 +302,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   function parseHash() {
     const h = location.hash.replace(/^#/, '') || 'dashboard';
     const [page, id] = h.split('/');
-    return { page: page || 'dashboard', id: id || null };
+    return { page: page==='insights'?'analytics':page || 'dashboard', id: id || null };
   }
 
   function resetScrollPosition(){
@@ -2080,7 +2080,8 @@ function dashboard(){
     const s=state.activeSession;
     if(!s || s.mode!=='practice') return;
     savePracticeElapsed();
-    const qt={...(s.questionTimes||{})}, answers={...(s.answers||{})};
+    // A choice picked but never submitted is not an answer.
+    const qt={...(s.questionTimes||{})}, answers=Object.fromEntries(Object.entries(s.answers||{}).filter(([id])=>s.submitted?.[id]));
     let correct=0, incorrect=0, attempted=0;
     Object.entries(answers).forEach(([id,sel])=>{
       if(!sel) return;
@@ -2228,21 +2229,23 @@ function dashboard(){
     document.getElementById('nk-session-review')?.remove();
     const moduleSession=Boolean(s.studyModuleId);
     const total=s.questionIds.length;
-    const answered=s.questionIds.reduce((n,id)=>n+(s.answers[id]?1:0),0);
+    // Practice counts what was submitted; a choice still waiting for Submit is not an answer yet.
+    const done=id=>Boolean(s.answers[id])&&(s.mode==='exam'||Boolean(s.submitted?.[id]));
+    const answered=s.questionIds.reduce((n,id)=>n+(done(id)?1:0),0);
     const timeUp=s.questionIds.reduce((n,id)=>n+(!s.answers[id]&&nkStrictLocked(s,id)?1:0),0);
     const unanswered=total-answered-timeUp;
-    const heading=s.mode==='exam'?'Review before submitting':moduleSession?'Module progress':'Review before finishing';
+    const heading=s.mode==='exam'?'Review before submitting':moduleSession?'Module progress':'Review before submitting';
     const sub=s.mode==='exam'
       ? (s.timerMode==='per-question'?'Questions whose minute ran out are locked. You can still return to any open question.':'Check answered, skipped, and unanswered questions. You can jump back to any question before submitting the test.')
-      : moduleSession?'Your progress is saved after every answer. Continue later, or complete the module when you are ready.':'Check the questions you answered and jump back to any unanswered question before finishing the session.';
-    const actionLabel=s.mode==='exam'?'Submit Test':moduleSession?(unanswered?'Save & exit':'Complete module'):'Finish Session';
+      : moduleSession?'Your progress is saved after every answer. Continue later, or complete the module when you are ready.':'Check the questions you answered and jump back to any unanswered question before submitting.';
+    const actionLabel=s.mode==='exam'?'Submit Test':moduleSession?(unanswered?'Save & exit':'Complete module'):'Submit';
     const statusText=(unanswered?
       `${answered} answered · ${unanswered} unanswered`:
       `${answered} answered · all questions covered`)+(timeUp?` · ${timeUp} time up`:'');
     const cells=s.questionIds.map((id,i)=>{
-      const answeredQ=Boolean(s.answers[id]),locked=nkStrictLocked(s,id);
+      const answeredQ=done(id),picked=!answeredQ&&Boolean(s.answers[id]),locked=nkStrictLocked(s,id);
       if(locked)return `<button type="button" class="nk-session-review-q ${answeredQ?'answered':'expired'}" disabled aria-label="Question ${i+1}, locked, time up${answeredQ?', answered':''}"><span>${i+1}</span><small>Time up</small></button>`;
-      return `<button type="button" class="nk-session-review-q ${sessionReviewClass(answeredQ)} ${i===s.index?'active':''}" onclick="window.QB.__sessionReviewGo(${i})" aria-label="Question ${i+1}${answeredQ?' answered':' unanswered'}"><span>${i+1}</span><small>${answeredQ?'Answered':'Unanswered'}</small></button>`;
+      return `<button type="button" class="nk-session-review-q ${sessionReviewClass(answeredQ)} ${i===s.index?'active':''}" onclick="window.QB.__sessionReviewGo(${i})" aria-label="Question ${i+1}${answeredQ?' answered':picked?' selected, not submitted':' unanswered'}"><span>${i+1}</span><small>${answeredQ?'Answered':picked?'Not submitted':'Unanswered'}</small></button>`;
     }).join('');
     const unansweredBtn=unanswered
       ? `<button type="button" class="ghost-btn" onclick="window.QB.__sessionReviewFirstUnanswered()">Review unanswered</button>`
@@ -2266,7 +2269,7 @@ function dashboard(){
   }
   function closeSessionReview(){document.getElementById('nk-session-review')?.remove();}
   function sessionReviewGo(i){const s=state.activeSession;if(!s||i<0||i>=s.questionIds.length||nkStrictLocked(s,s.questionIds[i]))return;if(s.mode==='exam'&&s.timerMode==='per-question'){if(!nkStrictBeforeNavigation())return;}s.index=i;s.questionEnteredAt=Date.now();saveState();closeSessionReview();render();if(s.mode==='exam'&&s.timerMode==='per-question')nkStrictResetClock();}
-  function sessionReviewFirstUnanswered(){const s=state.activeSession;if(!s)return;const i=s.questionIds.findIndex(id=>!s.answers[id]&&!nkStrictLocked(s,id));if(i>=0)sessionReviewGo(i);}
+  function sessionReviewFirstUnanswered(){const s=state.activeSession;if(!s)return;const i=s.questionIds.findIndex(id=>!(s.answers[id]&&(s.mode==='exam'||s.submitted?.[id]))&&!nkStrictLocked(s,id));if(i>=0)sessionReviewGo(i);}
   function sessionReviewSubmit(){const s=state.activeSession;if(!s)return;closeSessionReview();if(s.mode==='exam')submitExam(false);else if(s.studyModuleId&&s.questionIds.some(id=>!s.submitted?.[id]))exitStudyModule();else endSession();}
   // Browser Back from Review Solutions returns to the result: drop the read-only review session on the way.
   window.addEventListener('hashchange',()=>{if(state.activeSession?.mode==='review'&&parseHash().page!=='review-test'){closeQuestionNavigator();state.activeSession=null;saveState();}});

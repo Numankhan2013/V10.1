@@ -111,20 +111,55 @@ def check(page, width, output):
     expect(calculator.locator('output')).to_have_text('36')
     calculator.get_by_role('button', name='Close calculator', exact=True).click()
     expect(calculator).to_have_count(0)
+    # Escape closes it even when focus is elsewhere.
+    page.evaluate("QB.nkUwTool('calc')")
+    expect(calculator).to_have_count(1)
+    page.evaluate('document.activeElement?.blur()')
+    page.keyboard.press('Escape')
+    expect(calculator).to_have_count(0)
 
     # Keyboard: a letter chooses, Shift + letter crosses out, Enter submits and then moves on.
     page.keyboard.press('b')
     page.keyboard.press('Shift+C')
     expect(options.nth(2)).to_have_class(re.compile('nk-uw-struck'))
     assert page.evaluate(NOW)['answer'] == 2 and not page.evaluate(NOW)['submitted']
-    page.keyboard.press('Enter')
+    # Marking a question keeps its unsubmitted choice.
+    mark.click()
+    mark.click()
+    assert page.evaluate(NOW)['answer'] == 2 and not page.evaluate(NOW)['submitted']
+    expect(submit(page)).to_be_enabled()
+    page.evaluate('document.activeElement?.blur()')
+    # A held Enter submits once: it neither rates the question nor skips the result.
+    for _ in range(4):
+        page.keyboard.down('Enter')
+    page.keyboard.up('Enter')
     expect(page.locator('.nk-uw-verdict')).to_be_visible()
-    assert page.evaluate(NOW)['index'] == 1 and page.evaluate(NOW)['submitted']
+    page.wait_for_timeout(150)
+    now = page.evaluate(NOW)
+    assert now['index'] == 1 and now['submitted'] and now['attempts'] == 1, now
+    assert page.locator('.nk-fsrs-pill[aria-pressed="true"]').count() == 0, 'The Enter that submitted also rated the question'
 
     # An unsubmitted choice survives Pause and Continue, still unsubmitted.
     page.get_by_role('button', name='Next', exact=True).click()
     options.nth(0).click()
     held = page.evaluate(NOW)
+    # A choice still waiting for Submit is not counted as answered.
+    page.evaluate('QB.openSessionReview()')
+    review = page.locator('#nk-session-review')
+    expect(review.locator('.nk-session-review-summary strong')).to_contain_text('2 answered')
+    expect(review.locator('.nk-session-review-q').nth(2)).to_contain_text('Not submitted')
+    page.evaluate('QB.__sessionReviewClose()')
+    # Leaving by address asks once; Stay keeps the question and raises nothing else.
+    asked = []
+    def stay(dialog):
+        asked.append(dialog.message)
+        dialog.dismiss()
+    page.once('dialog', stay)
+    page.evaluate('location.hash="#uworld"')
+    page.wait_for_timeout(300)
+    assert len(asked) == 1 and 'will be saved' in asked[0], asked
+    assert page.locator('#nk-abandon-confirm').count() == 0, 'Stay opened the Abandon sheet'
+    assert page.evaluate('location.hash') == '#practice' and page.evaluate(NOW)['id'] == held['id']
     page.evaluate('QB.nkPausePractice()')
     page.locator('.nk-home-focus-action').click()
     page.locator('.nk-uw-session').wait_for()
@@ -145,6 +180,7 @@ def check(page, width, output):
     page.wait_for_function('QB.getState().activeSession?.mode==="exam"')
     options.first.wait_for()
     assert submit(page).count() == 0
+    assert page.locator('.nk-uw-session .bookmark-toggle').count() == 0, 'A timed block shows two marks'
     expect(page.locator('#exam-timer')).to_have_count(1)
     expect(page.locator('#exam-timer')).to_be_visible()
     page.wait_for_function('''() => [...document.querySelectorAll('img[data-uworld-essential="true"]')].every(i=>i.complete&&i.naturalWidth>0)''')
@@ -173,6 +209,20 @@ def check(page, width, output):
     expect(page.locator('.nk-uw-verdict')).to_contain_text('Omitted')
     page.screenshot(path=str(output / f'review-{width}.png'))
     page.evaluate('QB.endReview()')
+
+    # Choices that are pictures show every picture, and a three-column table fits a phone.
+    page.evaluate('QB.practiceOne("UWORLD_209")')
+    page.locator('.nk-uw-session').wait_for()
+    pictures = page.locator('.nk-uw-session .option-list img')
+    expect(pictures).to_have_count(5)
+    for i in range(5):
+        pictures.nth(i).scroll_into_view_if_needed()
+    page.wait_for_function('''() => [...document.querySelectorAll('.nk-uw-session .option-list img')].every(i=>i.complete&&i.naturalWidth>200)''')
+    page.screenshot(path=str(output / f'pictures-{width}.png'))
+    page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();QB.practiceOne("UWORLD_19550")}')
+    page.locator('.nk-uw-session .nk-uworld-table-scroll').first.wait_for()
+    assert page.locator('.nk-uw-session .nk-uworld-table-scroll').first.evaluate('b=>b.scrollWidth<=b.clientWidth+1'), 'The table is cut off'
+    page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();}')
 
     # Other banks keep their own screen and answer on tap.
     page.evaluate('QB.practiceOne("physiology-1-1")')
