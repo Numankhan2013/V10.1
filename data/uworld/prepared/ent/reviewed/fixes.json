@@ -579,6 +579,17 @@
     "explanation": [
       {
         "type": "figure",
+        "page": 231,
+        "bbox": [
+          44,
+          48,
+          788,
+          422
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
         "page": 234,
         "bbox": [
           339,
@@ -636,7 +647,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_21127": {
     "question": "A 2-hour-old girl is evaluated in the nursery. She was born to a 28-year-old primigravida via spontaneous vaginal delivery. The pregnancy was unremarkable, but family history reveals that the patient's maternal grandmother had an isolated cleft palate. Both parents have no known medical conditions. Examination of the patient shows a cleft palate. The remainder of the examination is unremarkable. The parents inquire about the cause for this anomaly. This patient's clinical findings are most likely a result of which of the following?",
@@ -1242,11 +1254,26 @@
           555
         ],
         "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is most likely abnormal in this patient?"
       }
     ]
   },
   "UWORLD_18141": {
     "explanation": [
+      {
+        "type": "figure",
+        "page": 177,
+        "bbox": [
+          97,
+          55,
+          734,
+          371
+        ],
+        "role": "explanation"
+      },
       {
         "type": "figure",
         "page": 180,
@@ -1304,7 +1331,42 @@
         "type": "paragraph",
         "text": "(Choice E) Staphylococcus aureus is typically found as a colonizer of the skin rather than the respiratory tract. Therefore, it is more often implicated in skin and soft tissue infections, including otitis externa."
       }
-    ]
+    ],
+    "question": "A 3-year-old boy is brought to the clinic due to left ear pain over the past 3 days. Last week, the patient developed a runny nose and cough, which resolved 2 days prior to the development of ear pain. He has no chronic medical conditions. Temperature is 38.4 C(101.1 F) There is purulent drainage from the left ear. Otoscopic examination of the left ear reveals a normal-appearing external canal and an erythematous tympanic membrane with purulent fluid pooling within the distal external canal. Which of the following organisms is the most likely cause of this patient's diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Klebsiefla pneumoniae",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Moraxella catarrhalis",
+        "selection_percent": 11
+      },
+      {
+        "letter": "C",
+        "text": "Proteus mirabilis",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Pseudomonas aeruginosa",
+        "selection_percent": 17
+      },
+      {
+        "letter": "E",
+        "text": "Staphylococcus aureus",
+        "selection_percent": 7
+      },
+      {
+        "letter": "F",
+        "text": "Streptococcus pneumoniae",
+        "selection_percent": 61
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Acute otitis media usually occurs after a viral upper respiratory infection causes obstruction of the eustachian tube. This obstruction leads to the accumulation of secretions, which encourages bacterial growth. The most common bacterial causes are respiratory colonizers, including Streptococcus pneumoniae, Haemophilus influenzae, and Moraxella catarrhalis."
   },
   "UWORLD_1373": {
     "explanation": [
@@ -1380,7 +1442,54 @@
         "text": "Requires factors V and X for growth",
         "selection_percent": 22
       }
-    ]
+    ],
+    "question": "A 73-year-old woman comes to the physician complaining of progressive, severe pain and discharge from her left ear for the past 2 days. She has had type 2 diabetes for many years and has been noncompliant with her medications and follow-up appointments. On examination, moving or touching the pinna produces extreme pain. Otoscopic examination shows granulation tissue in the left ear canal with a scant amount of discharge. The tympanic membrane is clear, and there is no middle ear effusion. Initial cultures from the ear show a Gramnegative rod. Which of the following microbiological characteristics best describes the infecting organism?",
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 30,
+        "bbox": [
+          101,
+          48,
+          729,
+          506
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 32,
+        "bbox": [
+          399,
+          121,
+          865,
+          579
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's presentation is consistent with malignant otitis externa (MOE), a severe infection most commonly seen in elderly diabetic patients. It is most frequently caused by Pseudomonas aeruginosa, a nonlactosefermenting, oxidase-positive, motile Gram-negative rod. Patients typically present with exquisite ear pain and drainage. The granulation tissue seen within the ear canal is an important characteristic finding of MOE, and the tympanic membrane is usually intact. Progression of this infection can lead to osteomyelitis of the skull base and cranial nerve damage. Treatment consists of systemic antibiotics such as ciprofloxacin that are effective against P aeruginosa."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Vibrio cho/erae is an oxidase-positive, Gram-negative, comma-shaped rod that can grow on an alkaline medium that kills most organisms. V cho/erae causes a toxin-mediated (stimulates adenylyl cyclase) watery diarrhea."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Gram-negative rods that are fast lactose fermenters include Klebsief/a and Escherichia coli. They commonly cause urinary tract infections."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Shigel/a is a Gram-negative, nonlactose-fermenting, nonmotile, rod-shaped bacterium. It causes shigellosis, a hemorrhagic diarrheal disease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Haemophilus influenza is Gram-negative, rod-shaped bacterium that requires factor X (hematin) and factor V (NAD+) for growth. Nontypable (unencapsulated) H influenzae is a frequent cause of acute otitis media in children and adults. Acute otitis media is associated with an inflamed, erythematous, bulging, immobile tympanic membrane due to the presence of infected fluid in the middle ear."
+      }
+    ],
+    "educational_objective": "Pseudomonas aeruginosa is a nonlactose-fermenting, oxidase-positive, motile, Gram-negative rod. It is the most common cause of malignant otitis externa (MOE), a serious infection of the ear seen in elderly diabetic patients. MOE presents with exquisite ear pain and drainage, and granulation tissue is often seen within the ear canal."
   },
   "UWORLD_18584": {
     "options": [
@@ -1491,7 +1600,76 @@
         "text": "T-cell dysfunction",
         "selection_percent": 64
       }
-    ]
+    ],
+    "question": "A 28-year-old primigravida at 20 weeks gestation comes to the clinic for follow-up. It is discovered that the fetus has a genetic change that results in developmental disruption of the third pharyngeal pouch. Which of the following would most likely be observed in the child after birth?",
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 70,
+        "bbox": [
+          44,
+          46,
+          788,
+          580
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 73,
+        "bbox": [
+          345,
+          133,
+          919,
+          536
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 74,
+        "bbox": [
+          341,
+          155,
+          911,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 75,
+        "bbox": [
+          439,
+          114,
+          809,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "The structures of the head and neck are derived from components of the pharyngeal apparatus, an early embryologic structure consisting of pharyngeal arches, pouches, and clefts. The developing embryo forms 6 pairs of pharyngeal arches, each contributing to various musculoskeletal and vascular structures. Evaginations between consecutive arches are referred to as pharyngeal clefts externally and pharyngeal pouches internally. This fetus has a genetic defect that disrupted development of the third pharyngeal pouch, the derivates of which include the inferior parathyroid glands and thymus. Because the thymus is the site of T-cell maturation, patients with abnormal development of the third pharyngeal pouch often develop recurrent viral and fungal infections due to T-cell dysfunction. The most common cause of pharyngeal pouch pathology is DiGeorge syndrome, which results from a chromosome 22q11 microdeletion. This condition affects both the third and the fourth pharyngeal pouches, causing variable immunodeficiency, depending on the degree of thymic hypoplasia (eg, recurrent sinopulmonary infections vs severe combined immunodeficiency). Patients also have hypocalcemia from parathyroid gland hypoplasia, as well as other anomalies (eg, conotruncal cardiac defects, craniofacial abnormalities)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) A branchial cleft cyst is a lateral neck mass anterior to the sternocleidomastoid muscle. It results from incomplete involution of the second pharyngeal cleft; it is not a pharyngeal pouch malformation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) The thyroid gland descends in utero from the base of the tongue to its anatomic position in the neck, and abnormal migration can result in ectopic thyroid tissue along this path. The thyroid gland develops independently of the third pharyngeal pouch."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Impaired auditory conduction can occur with disrupted development of the first pharyngeal arch (gives rise to incus/malleus) and second pharyngeal arch (gives rise to stapes), as well as the first pouch and cleft, which contribute to middle and outer ear structures. The third pharyngeal pouch does not give rise to any structures of the ear."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Mandibular hypoplasia (micrognathia) is related to disrupted development of the first pharyngeal arch, which gives rise to the mandible."
+      }
+    ],
+    "educational_objective": "Derivatives of the third pharyngeal pouch include the thymus and inferior parathyroid glands. Disrupted development of the third pharyngeal pouch (eg, DiGeorge syndrome) leads to thymic hypoplasia/aplasia with impaired T-cell development and immunodeficiency."
   },
   "UWORLD_1740": {
     "options": [
@@ -1687,5 +1865,459 @@
   },
   "UWORLD_1864": {
     "question": "A 33-year-old man comes to the office due to trouble swallowing and a chronic sore throat. He has no chronic medical conditions and does not use tobacco or alcohol. Physical examination shows an enlarged, ulcerated right tonsil. Biopsy of the ulcerated lesion reveals infiltrating nests of moderately differentiated squamous cells. Immunohistochemistry is positive for p16, suggesting that the tumor is likely due to human papilloma virus. Further imaging studies for cancer staging are planned. This patient's tumor is most likely to spread first to which of the following locations?"
+  },
+  "UWORLD_1345": {
+    "question": "A 35-year-old man comes to the physician because of a 2-week history of nasal congestion. He has used a topical decongestant every few hours since his symptoms began. He experienced relief for almost 1 week, but then his nasal congestion returned. The patient has a history of allergic rhinitis and has had episodes of rhinorrhea in the past, but none of them lasted longer than a few days. He denies fever, throat pain, headaches, cough, and lymph node enlargement. Aside from his allergic rhinitis, the patient has no other medical problems. Physical examination shows nasal mucosa that appears edematous and red with a few areas of punctate bleeding. The remainder of the examination reveals no abnormalities. Which of the following is the most appropriate next step in the management of this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Stop the decongestant",
+        "selection_percent": 67
+      },
+      {
+        "letter": "B",
+        "text": "Switch to ephedrine",
+        "selection_percent": 8
+      },
+      {
+        "letter": "C",
+        "text": "Add oral corticosteroids",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "Add antihistamines",
+        "selection_percent": 15
+      },
+      {
+        "letter": "E",
+        "text": "Start antibiotics",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "Vasoconstriction by α-adrenergic agonists is prominent in the vessels of the nasal mucosa, making these medications effective decongestants. Phenylephrine, xylometazoline, and oxymetazoline are used as topical preparations for the treatment of allergic rhinitis and common cold associated congestion and rhinitis. These medications, however, are characterized by rapidly declining effect after a few days of use. This phenomenon is called tachyphylaxis. It occurs because of decreased production of endogenous norepinephrine from the nerve terminals due to a negative feedback mechanism, resulting in relative vasodilation (ie, removal of normal vasoconstrictive tone) and subsequent edema and congestion. This leads to exacerbation of the nasal congestion symptoms. Rebound rhinorrhea (ie, rhinitis medicamentosa) is described as nasal congestion without cough, sneezing, or postnasal drip. Rhinorrhea may or may not be present (note the paradox in naming). Rebound rhinorrhea is associated with the use of topical decongestants for> 3 days. The use of adrenergic agonists should be stopped to allow the restoration of normal norepinephrine feedback pathways. Another medication associated with the phenomenon of tachyphylaxis is nitroglycerine. The decrease in its effect is explained by the diminished release of NO from the target cells. Drug-free intervals of 8--10 hours should be maintained during the use of nitroglycerine to prevent tachyphylaxis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Ephedrine is an indirect-acting adrenergic agonist used as a decongestant. Like the other adrenergic medications, it causes tachyphylaxis after a few days of treatment. A switch to ephedrine would not improve this patient's rebound rhinorrhea."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) This patient has been excessively using a decongestant; if he discontinues it and experiences excessive withdrawal symptoms, a short-term course of topical corticosteroids can be considered for symptom control. However, oral corticosteroids would not be indicated."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Antihistamines are used for the treatment of allergic rhinitis, but they are not effective in treating rebound rhinorrhea."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Antibiotics are effective in the treatment of certain bacterial infections. They are not used in the treatment of rebound rhinorrhea."
+      }
+    ],
+    "educational_objective": "Topical preparations of α-adrenergic agonists cause vasoconstriction of the nasal mucosa vessels and are used as decongestants. Overuse of these drugs causes negative feedback, resulting in decreased norepinephrine synthesis and release from nerve endings, which diminishes their effect (ie, tachyphylaxis)."
+  },
+  "UWORLD_20706": {
+    "question": "A 21-year-old man comes to the office due to nasal congestion and rhinorrhea that occurs intermittently and is often accompanied by sneezing and itchy, watery eyes. His symptoms began 2 years ago and have worsened in severity. He has no other medical problems. The patient works as a marketing analyst and travels out of state a few times a year. On examination, the nasal turbinates are edematous with clear rhinorrhea. There is bilateral conjunctival injection. Which of the following additional questions would be the most helpful for determining the underlying cause of this patient's condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "\"Do you consume soy-based food products?\"",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "\"Do your symptoms improve when you leave town?\"",
+        "selection_percent": 78
+      },
+      {
+        "letter": "C",
+        "text": "\"Do your symptoms worsen on exposure to cold air?\"",
+        "selection_percent": 10
+      },
+      {
+        "letter": "D",
+        "text": "\"Do you use cigarettes or smokeless tobacco?\"",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "\"Have you been taking any new medications?\"",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 144,
+        "bbox": [
+          439,
+          118,
+          818,
+          551
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has nasal congestion, sneezing, and rhinorrhea accompanied by conjunctivitis. This is consistent with allergic rhinoconjunctivitis, a type 1 hypersensitivity that occurs via the binding of a previously recognized antigen to IgE antibodies on mast cells. Because exposure to allergens results in a rapid allergic response and avoidance of allergens improves symptoms, patients can often distinguish patterns to their reactions. Typical patterns include the following: • Seasonal variation: The variation is often related to specific pollinators at particular times of the year. • Geographical variation: Symptoms improve when patients are not exposed to the typical allergens of the region (eg, work travel, vacation). • Animal exposure: Symptoms occur when visiting a house with pets or begin shortly after animal acquisition. • Indoor versus outdoor: Patients with predominantly indoor symptoms may have an allergy to dust mites; outdoor symptoms suggest pollinators."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) An allergic reaction to soy products can cause nasal and ocular symptoms. However, it also typically includes a rash, swelling or itching of the mouth and lips, and/or gastrointestinal symptoms. In addition, it most commonly presents in early childhood when soy is introduced into the diet."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Rhinitis symptoms caused by exposure to cold air are classically associated with nonallergic or vasomotor rhinitis. Nonallergic rhinitis typically does not cause conjunctivitis symptoms."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Tobacco smoke is a respiratory irritant that can worsen symptoms of allergic rhinitis; however, tobacco allergy is rare, and depending on route of intake, would likely produce significant oral (eg, mouth itching/swelling) and pulmonary (eg, asthma) symptoms."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Like allergic rhinitis, medication allergies can be type 1 hypersensitivity reactions. However, these allergies typically present with an urticarial rash shortly after ingestion of the medication; eye symptoms are uncommon."
+      }
+    ],
+    "educational_objective": "Allergic rhinitis often causes nasal congestion, sneezing, rhinorrhea, and conjunctivitis due to an IgE-mediated hypersensitivity response. Patients can often distinguish patterns that suggest reactions to specific allergens."
+  },
+  "UWORLD_20705": {
+    "question": "A 10-year-old girl is brought to the office due to sneezing, rhinorrhea, and nasal congestion and itching. The symptoms began 2 days ago after she arrived at a family farm for a summer vacation. The patient has spent a few days visiting the farm during previous summer seasons. She had no symptoms at her first visit 2 years ago but recalls having similar symptoms last year. She has had no respiratory symptoms while residing in another state the rest of the year. The patient has no prior medical conditions and takes no medications. On physical examination, the nasal turbinates are enlarged and bluish; clear rhinorrhea is present. Allergic response to a farm allergen is suspected. Which of the following processes most likely occurred during the first farm visit 2 years ago?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antibody receptor aggregation",
+        "selection_percent": 24
+      },
+      {
+        "letter": "B",
+        "text": "Complement activation",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Mast cell degranulation",
+        "selection_percent": 13
+      },
+      {
+        "letter": "D",
+        "text": "Release of interferon gamma",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "T-lymphocyte induction",
+        "selection_percent": 53
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 171,
+        "bbox": [
+          440,
+          118,
+          817,
+          550
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 174,
+        "bbox": [
+          341,
+          154,
+          906,
+          519
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with allergic rhinitis (eg, location-based sneezing and rhinorrhea; bluish, congested nasal turbinates) likely became sensitized to farm allergens during her first visit. Allergic rhinitis is a form of type I hypersensitivity, a process that involves sensitization and elicitation phases. Sensitization occurs when inhaled antigens penetrate the nasal epithelium and are presented on major histocompatibility complex (MHC) class II molecules, causing activation of naive T-helper (Th) cells. The release of cytokines (eg, IL-25, IL-33) from the nasal epithelium causes Th cells to differentiate into Th2 cells that secrete IL-4, IL-13, and other lymphokines that stimulate B cell maturation and production of IgE antibodies. Antigenspecific IgE antibodies then bind to the high-affinity IgE receptor on mast cells, priming the patient for an allergic response. Repeat exposure to the inhaled antigens (eg, on subsequent visits to the farm) cross-links IgE antibodies on the surface of the mast cell, leading to IgE receptor aggregation, which causes mast cell degranulation (Choices A and C). This releases histamine and other vasoactive mediators that lead to nasal inflammation, producing the allergic response. Subsequent exposure to the same antigen can lead to further allergen priming, worsening symptoms over time."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Complement activation occurs in type III hypersensitivity reactions, in which immune complexes deposit in the basement membrane of small blood vessels in the skin, kidneys, or joints, resulting in vasculitis. Complement does not play a significant role in type I hypersensitivity."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Interferon gamma is secreted by Th1 cells, which activates macrophages and, along with IL-2, stimulates CD8⁺ cytotoxic cells. It inhibits, rather than enhances, the Th2 cell activity that drives type I hypersensitivity reactions (eg, allergic rhinitis)."
+      }
+    ],
+    "educational_objective": "Sensitization to aeroallergens occurs when inhaled antigens induce T-helper (Th) cells to differentiate into Th2 cells. Th2 cells then promote B-cell maturation and isotype class switching to IgE."
+  },
+  "UWORLD_1686": {
+    "question": "A 44-year-old man comes to the office for evaluation of a neck lump. The patient first noticed the lump 6 months ago while he was shaving and says that it seems to be growing in size. He has no pain, shortness of breath, cough, hoarseness, or difficulty swallowing. The patient had Hodgkin lymphoma 20 years ago, which was successfully treated with radiation therapy to his chest and neck. Physical examination shows a firm mass in the left thyroid lobe. There is no lymphadenopathy. Serum TSH level is normal. Fine-needle aspiration biopsy reveals papillary thyroid cancer. A total thyroidectomy is performed. During an attempt to ligate the inferior thyroid artery, a nervous structure in close proximity is inadvertently damaged. Which of the following was most likely injured during the surgery?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Accessory nerve",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Ansa cervicalis",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Hypoglossal nerve",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Phrenic nerve",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Recurrent laryngeal nerve",
+        "selection_percent": 81
+      },
+      {
+        "letter": "F",
+        "text": "Superior cervical ganglion",
+        "selection_percent": 0
+      },
+      {
+        "letter": "G",
+        "text": "Superior laryngeal nerve",
+        "selection_percent": 13
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 203,
+        "bbox": [
+          400,
+          120,
+          860,
+          550
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "The inferior thyroid artery arises from the thyrocervical trunk, a branch of the subclavian artery. Along with the superior thyroid arteries (branches of the external carotid arteries), the inferior thyroid arteries provide blood to the thyroid gland and other structures of the anterior neck. From the thyrocervical trunk, the inferior thyroid artery courses deep to the internal jugular vein, vagus nerve, and common carotid artery before turning toward the thyroid. As it approaches the thyroid, the artery comes in close proximity to the recurrent laryngeal nerve. The recurrent laryngeal nerve is a branch of the vagus nerve that loops below the aortic arch on the left and below the subclavian artery on the right to provide motor innervation to the intrinsic muscles of the larynx (except the cricothyroid). During thyroid surgery, this nerve may be damaged due to its proximity to the inferior thyroid artery. Unilateral nerve injury often causes hoarseness, whereas bilateral injury may cause inspiratory stridor and respiratory distress due to complete vocal cord paralysis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The spinal accessory nerve (CN XI) exits the jugular foramen and courses on top of the levator scapulae muscle to innervate the sternocleidomastoid and trapezius muscles on either side."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) The ansa cervicalis is a loop of the cervical plexus that receives contributions from C1-C3. It courses deep to the sternocleidomastoid muscle and loops around the internal jugular vein. Branches from the ansa cervicalis innervate the sternohyoid, sternothyroid, and omohyoid muscles."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) The hypoglossal nerve (CN XII) exits the cranium through the hypoglossal canal and innervates all the muscles of the tongue except the palatoglossus."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) The phrenic nerve arises from the C3-C5 cervical nerves and innervates the diaphragm. The most common cause of iatrogenic phrenic nerve injury is cardiothoracic surgery, in which the nerve can be damaged where it passes between the pericardium and mediastinal pleura. Manifestations include diaphragmatic paralysis (inspiratory weakness)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) The superior cervical ganglion is part of the sympathetic nervous system. It can be injured by an expanding lung cancer at the superior pulmonary sulcus (Pancoast tumor), leading to Horner syndrome (ie, ipsilateral ptosis, miosis, and anhydrosis)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) The superior laryngeal nerve branches off the vagus nerve high in the neck and divides into an external branch, which supplies the cricothyroid muscle, and an internal branch, which provides sensation over the supraglottic area. The external branch of this nerve may be misligated during thyroid surgery due to its proximity to the superior thyroid artery."
+      }
+    ],
+    "educational_objective": "The recurrent laryngeal nerve travels in close proximity to the inferior thyroid artery and can be injured during thyroid surgery, resulting in vocal cord paralysis (eg, hoarseness)."
+  },
+  "UWORLD_21438": {
+    "question": "A 3-month-old boy is brought to the office for follow-up due to a unilateral cleft lip and palate. The patient has been doing well feeding with specialized bottle nipples and is gaining weight. As part of his multidisciplinary care, the parents are told that he will need to be monitored for ear infections and hearing loss. This is because the patient most likely has dysfunction of which of the following muscles?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lateral pterygoid",
+        "selection_percent": 5
+      },
+      {
+        "letter": "B",
+        "text": "Levator veli palatini",
+        "selection_percent": 43
+      },
+      {
+        "letter": "C",
+        "text": "Orbicularis oris",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Stapedius",
+        "selection_percent": 44
+      },
+      {
+        "letter": "E",
+        "text": "Superior pharyngeal constrictor",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 208,
+        "bbox": [
+          361,
+          118,
+          888,
+          550
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 211,
+        "bbox": [
+          354,
+          136,
+          918,
+          541
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 212,
+        "bbox": [
+          395,
+          126,
+          860,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 213,
+        "bbox": [
+          391,
+          118,
+          854,
+          550
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has a cleft lip and palate, which can lead to problems with feeding, speech, and orthognathic (ie, jaw) development. Children with cleft palate often have recurrent otitis media due to eustachian tube dysfunction. The muscles primarily responsible for opening the eustachian tube include the tensor veli palatini and the levator veli palatini. The levator veli palatini arises from the petrous portion of the temporal bone and medial part of the eustachian tube. Its fibers insert into the superior portion of the palatine aponeurosis (soft palate) and interdigitate in the midline with the contralateral muscle fibers. It elevates the soft palate during swallowing to prevent food from refluxing into the nasopharynx; contraction also opens the eustachian tube. With cleft palate, levator veli palatini insertion is no longer stable, so contraction does not lead to force on the eustachian tube."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The lateral pterygoid muscles depress the mandible (ie, open the jaw). They are not impacted in cleft lip or palate."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) The orbicularis oris encircles the mouth, acting as a sphincter to close the mouth and pucker the lips. In cleft lip, it does not form a complete circle, but inserts into the base of the nose on either side of the cleft; however, it does not impact the function of the eustachian tube."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) The stapedius muscle is innervated by the facial nerve (CN VII). It arises from the wall of the tympanic cavity and inserts on the neck of the stapes bone. It functions to stabilize the stapes. Contraction causes dampening of sound transmission in response to loud noises. It does not open the eustachian tube."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) The superior pharyngeal constrictor forms portions of the posterior and lateral oropharyngeal walls. Contraction propels food and liquid inferiorly into the esophagus during swallowing. Together with the levator veli palatini, it elevates the palate to seal the nasal cavity during swallowing. Although both functions are impaired in cleft palate, the superior pharyngeal constrictor does not play a direct role in opening the eustachian tube."
+      }
+    ],
+    "educational_objective": "Patients with cleft palate are at increased risk of chronic or recurrent acute otitis media, partly because of dysfunction of the muscles (eg, levator veli palatini) that contract against the soft palate to open the eustachian tube."
+  },
+  "UWORLD_1195": {
+    "question": "A 6-year-old asthmatic has the finding shown in the image below on routine examination. Which of the following is the most appropriate pharmacotherapy for the lesions on this patient's oral mucosa?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acyclovir",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Amphotericin-B",
+        "selection_percent": 12
+      },
+      {
+        "letter": "C",
+        "text": "Griseofulvin",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Nystatin",
+        "selection_percent": 77
+      },
+      {
+        "letter": "E",
+        "text": "Penicillin",
+        "selection_percent": 0
+      },
+      {
+        "letter": "F",
+        "text": "Terbinafine",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 58,
+        "bbox": [
+          365,
+          107,
+          893,
+          551
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 57,
+        "bbox": [
+          96,
+          86,
+          696,
+          598
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "The thick white patches seen on this patient's tongue are indicative of oral thrush (oropharyngeal candidiasis). Thrush is a common variant of localized infection with Candida fungi. Oral thrush is common in young infants due to immaturity of the newborn immune system. In older children and adults, it is associated with immunosuppression and frequently occurs in patients with HIV infection, diabetes mellitus, and cancer. Asthma patients who take oral or inhaled steroids are also at risk for candidiasis. Systemic antibiotic therapy and dentures are other predisposing factors. In immunocompetent patients, localized candidiasis is treated with topical antifungal medications. Nystatin is a polyene antifungal with a mechanism of action similar to amphotericin B. It binds to ergosterol molecules in the fungal cell membrane, causing pores and leakage of fungal cell contents. Nystatin is not absorbed from the gastrointestinal tract. It is administered as an oral agent (\"swish and swallow\") for oropharyngeal candidiasis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Acyclovir is an antiviral drug effective against herpes simplex virus (1 and 2) and varicella zoster virus. It is a nucleoside analog that is converted into acyclo-GTP in infected cells, which inhibits viral DNA polymerase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Amphotericin B is a polyene antifungal similar to nystatin used for systemic mycoses. It is administered intravenously and never used for simple mucocutaneous infections due to many toxic side effects."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Griseofulvin inhibits fungal cell mitosis at metaphase. It is indicated for the treatment of dermatophytoses, not candidiasis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Penicillins are β-lactam antibiotics that inhibit the formation of peptidoglycan cross-links in bacterial cell walls."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Terbinafine is an allylamine antifungal that accumulates in the skin, nails, and adipose tissue. It is used to treat dermatophytosis (onychomycoses), not candidiasis."
+      }
+    ],
+    "educational_objective": "Nystatin is a polyene antifungal and the drug of choice for oropharyngeal candidiasis in patients without advanced immunodeficiency. It acts by binding to ergosterol in the fungal cell membrane, causing the formation of pores and leakage of fungal cell contents. Nystatin is not absorbed from the gastrointestinal tract and is administered as an oral \"swish and swallow\" agent."
   }
 }

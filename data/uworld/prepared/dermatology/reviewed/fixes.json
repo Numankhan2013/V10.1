@@ -1311,17 +1311,6 @@
       },
       {
         "type": "figure",
-        "page": 732,
-        "bbox": [
-          465,
-          111,
-          794,
-          591
-        ],
-        "role": "explanation"
-      },
-      {
-        "type": "figure",
         "page": 733,
         "bbox": [
           26,
@@ -1373,7 +1362,31 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 718,
+        "bbox": [
+          309,
+          111,
+          952,
+          591
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 717,
+        "bbox": [
+          120,
+          181,
+          720,
+          637
+        ],
+        "role": "question"
+      }
+    ]
   },
   "UWORLD_15408": {
     "question": "A 35-year-old man comes to the office for evaluation of a rash on his elbows. The patient has had the rash intermittently for several months, but lately, it has become more persistent and bothersome. He also describes mild associated itching but no pain, and use of topical moisturizing lotion does not provide relief. The patient installs tile floors for a residential construction company. He has no chronic medical conditions and takes no regular medications. The patient does not use tobacco, alcohol, or recreational drugs. Vital signs are within normal limits. The rash on his elbow is shown in the image below, and a similar rash is present on the other elbow. Which of the following histologic changes are most likely to be found in this patient's skin lesions?",
@@ -2142,7 +2155,69 @@
     ]
   },
   "UWORLD_1314": {
-    "question": "A 48-year-old man who recently immigrated to the United States comes to the physician with multiple skin lesions. Physical examination shows a few well-defined, hypopigmented lesions on the skin of his lower extremities that have diminished sensation. After confirming the diagnosis of leprosy, the patient undergoes further testing to help classify the severity of his disease. Intradermal injection of heat-killed Mycobactenum /eprae causes the development of a large indurated nodule. The patient is most likely to demonstrate which of the following additional findings?"
+    "question": "A 48-year-old man who recently immigrated to the United States comes to the physician with multiple skin lesions. Physical examination shows a few well-defined, hypopigmented lesions on the skin of his lower extremities that have diminished sensation. After confirming the diagnosis of leprosy, the patient undergoes further testing to help classify the severity of his disease. Intradermal injection of heat-killed Mycobactenum /eprae causes the development of a large indurated nodule. The patient is most likely to demonstrate which of the following additional findings?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Blood smears positive for mycobacteria",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "High serum level of protective antimycobacterial antibodies",
+        "selection_percent": 12
+      },
+      {
+        "letter": "C",
+        "text": "Inactivated macrophages",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Increased interleukin-2 and interferon-yin skin lesions",
+        "selection_percent": 59
+      },
+      {
+        "letter": "E",
+        "text": "Numerous acid-fast bacteria in skin lesions",
+        "selection_percent": 18
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 175,
+        "bbox": [
+          375,
+          124,
+          866,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Leprosy is a chronic, slowly progressive, communicable disease caused by Mycobactenum /eprae that typically involves the skin and peripheral nerves. Clinical manifestations are widely variable depending on the strength of the T,1 cell-mediated immune response to the organism. Disease is classified along a spectrum between tuberculoid (mild) to lepromatous (severe) forms. Patients with tuberculoid leprosy develop a strong T,1-mediated response (interleukin [IL]-2, IFN-γ, and IL-12) in affected tissues, leading to the activation of macrophages that kill M leprae organisms, thereby limiting disease extent. However, this localized inflammation damages the skin and cutaneous nerves, leading to the development of a small number of hypopigmented, well-demarcated plaques with decreased sensation. Lepromatous leprosy is a more disseminated form of the disease characterized by an innate inability to recognize and mount a cellular immune response against M leprae antigens. Affected tissues show extensive accumulation of acid-fast bacilli within macrophages and often a T,2 cytokine profile (IL-4, IL-5, and IL-10). Patients with lepromatous leprosy develop more numerous, poorly demarcated plaques that are widespread across the body. Over time, the bacterial load increases and the nodular lesions coalesce, causing the development of leonine fades and degeneration and loss of the nose and digits. The lepromin skin test (in which M leprae antigens are injected intradermally) can be used to distinguish between tuberculoid and lepromatous leprosy. Patients with tuberculoid leprosy will develop an indurated nodule at the site of the injection (much like a positive PPD test forM tuberculosis). In contrast, the test is usually nonreactive in patients with lepromatous leprosy due to their weak T,1 cell-mediated immune response."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Patients with lepromatous leprosy have a high bacterial load with widespread involvement throughout the peripheral (cooler) tissues of the body. As a result, intermittent bacteremia often occurs in the later stages of the disease. However, this patient's few lesions and positive lepromin skin test are more indicative of tuberculoid leprosy, which has a very low bacterial load with limited tissue involvement."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) High serum antimycobacterial antibody levels are more frequently seen in lepromatous leprosy than tuberculous leprosy. Because M leprae resides mostly within macrophages, circulating immunoglobulins have little access to the organism and are unable to bind, opsonize, or fix complement. Humoral immunity does not influence the positivity of the lepromin skin test."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) In lepromatous leprosy, macrophages remain inactivated due to the inabilty of T1 cells to recognize M /eprae antigens. This form of leprosy is characterized by a poor cell-mediated response and diffuse spread of the organism. This patient is presenting with the tuberculoid form, in which activated macrophages actively kill M leprae organisms."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Acid-fast bacteria typically do not accumulate in the skin lesions of tuberculoid leprosy due to the strong cell-mediated response that is effective at eradicating M /eprae. In some instances, this immune response is so effective that tuberculoid leprosy can be self-limited and heal completely without treatment."
+      }
+    ],
+    "educational_objective": "The lepromin skin test will be positive in patients with tuberculoid leprosy as they exhibit a strong CD4+ T,1 cell- mediated immune response to Mycabactenum /eprae. Patients with lepromatous leprosy will test negative due to their weak T,1 cell-mediated immune response."
   },
   "UWORLD_15364": {
     "explanation": [
@@ -2267,7 +2342,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice F) Condyloma lata is a manifestation of secondary syphilis, caused by Treponema pa/lidum. Although it may present as verruciform lesions, it is often associated with fever and lymphadenopathy and is most common on the oral mucosa or genital area near the site of primary infection."
+        "text": "(Choice F) Condyloma lata is a manifestation of secondary syphilis, caused by Treponema pallidum. Although it may present as verruciform lesions, it is often associated with fever and lymphadenopathy and is most common on the oral mucosa or genital area near the site of primary infection."
       }
     ],
     "options": [
@@ -2298,10 +2373,25 @@
       },
       {
         "letter": "F",
-        "text": "Treponema pa/fidum",
+        "text": "Treponema pallidum",
         "selection_percent": 4
       }
-    ]
+    ],
+    "question": "A 22-year-old man comes to the office due to progressive skin lesions. The patient noticed a nonpainful, nonpruritic skin bump on his right knee 3 months ago, which progressively increased in size and number. He has no prior health issues and takes no medications. The patient is outdoors frequently for work and recreational activities. He is sexually active. Physical examination findings are shown in the exhibit. Which of the following microbial organisms is most likely responsible for this patient's current condition?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 179,
+        "bbox": [
+          456,
+          158,
+          806,
+          539
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Cutaneous warts are caused by human papillomavirus (HPV) and typically present as skin-colored papules with a dry, whitish surface. HPV is usually transmitted by direct contact."
   },
   "UWORLD_15579": {
     "explanation": [
@@ -2482,7 +2572,22 @@
         "text": "Obstruction of folliculopilosebaceous units",
         "selection_percent": 36
       }
-    ]
+    ],
+    "question": "A 45-year-old man comes to the office due to recurrent, painful skin lesions in the right axilla for the past 6 months. The patient has no other medical history and takes no medication. He smokes a pack of cigarettes every day and works as a roofer. Vital signs are normal. Examination reveals tender, subcutaneous nodules in the right axilla and other findings as shown in the exhibit. The remainder of the examination is normal. Which of the following is the most likely cause of the condition?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 240,
+        "bbox": [
+          393,
+          111,
+          874,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Hidradenitis suppurativa results from the occlusion of folliculopilosebaceous units. Subsequent follicular rupture and inflammation form painful nodules and abscesses, which may progress to sinus tracts, scars, and comedones with chronic, recurrent disease."
   },
   "UWORLD_22599": {
     "explanation": [
@@ -2565,11 +2670,11 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient has numerous cutaneous neurofibromas (fleshy skin nodules) and café-au-lait macules (flat, uniformly pigmented lesions), likely due to neurofibromatosis type 1, an autosomal dominant disorder (eg, her biological family members are also affected) associated with a mutation in the neurofibromin gene (NF1). Cutaneous neurofibromas are benign nerve sheath tumors composed of diverse cells and are often found within the dermis. The dermis, the connective tissue layer between the epidermis and subcutaneous tissue (ie, hypodermis), is composed of collagen, elastic fibers, and ground substance and contains extracellular components including nerves, vasculature, hair follicles, and glands. Neurofibromas are composed of a mixture of cells normally found in peripheral nerves, including neoplastic Schwann cells, as well as non-neoplastic fibroblasts, perineural cells, and mast cells. Cutaneous neurofibromas most commonly appear around puberty and increase in size and number with age. CafE!-au-lait macules represent localized areas of increased melanogenesis rather than pathologic cellular proliferation."
+        "text": "This patient has numerous cutaneous neurofibromas (fleshy skin nodules) and café-au-lait macules (flat, uniformly pigmented lesions), likely due to neurofibromatosis type 1, an autosomal dominant disorder (eg, her biological family members are also affected) associated with a mutation in the neurofibromin gene (NF1). Cutaneous neurofibromas are benign nerve sheath tumors composed of diverse cells and are often found within the dermis. The dermis, the connective tissue layer between the epidermis and subcutaneous tissue (ie, hypodermis), is composed of collagen, elastic fibers, and ground substance and contains extracellular components including nerves, vasculature, hair follicles, and glands. Neurofibromas are composed of a mixture of cells normally found in peripheral nerves, including neoplastic Schwann cells, as well as non-neoplastic fibroblasts, perineural cells, and mast cells. Cutaneous neurofibromas most commonly appear around puberty and increase in size and number with age. Café-au-lait macules represent localized areas of increased melanogenesis rather than pathologic cellular proliferation."
       },
       {
         "type": "paragraph",
-        "text": "(Choice A) Numerous cutaneous tumors, both benign and malignant, can arise from the adnexal structures of the skin: hair follicles (eg, pilomatricomas), sebaceous glands (eg, sebaceous adenomas). and sweat glands (eg, poromas). Some cutaneous adnexal tumors present as skin-colored papules or nodules; however, they are typically not as diffuse as this patient's skin lesions and are not associated with numerous café-au-lait macules."
+        "text": "(Choice A) Numerous cutaneous tumors, both benign and malignant, can arise from the adnexal structures of the skin: hair follicles (eg, pilomatricomas), sebaceous glands (eg, sebaceous adenomas), and sweat glands (eg, poromas). Some cutaneous adnexal tumors present as skin-colored papules or nodules; however, they are typically not as diffuse as this patient's skin lesions and are not associated with numerous café-au-lait macules."
       },
       {
         "type": "paragraph",
@@ -2583,7 +2688,49 @@
         "type": "paragraph",
         "text": "(Choice E) Most skeletal muscle neoplasms are malignant. Rhabdomyosarcomas are aggressive tumors that arise from primitive mesenchymal cells with skeletal muscle differentiation rather than from mature, terminally differentiated muscle cells. They often appear during childhood or adolescence and involve locations that do not contain much skeletal muscle, most commonly the sinuses and genitourinary tract."
       }
-    ]
+    ],
+    "question": "A 25-year-old woman comes to the office for a routine skin exam. She has had an increasing number of skin-colored papules and nodules over her body since adolescence. Several members of her family have similar skin lesions. Physical examination findings are shown in the exhibit. Abnormal proliferation of cells from which of the following is the most likely cause of this patient's skin lesions?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Adnexa",
+        "selection_percent": 7
+      },
+      {
+        "letter": "B",
+        "text": "Dermis",
+        "selection_percent": 45
+      },
+      {
+        "letter": "C",
+        "text": "Epidermis",
+        "selection_percent": 40
+      },
+      {
+        "letter": "D",
+        "text": "Fascia",
+        "selection_percent": 4
+      },
+      {
+        "letter": "E",
+        "text": "Muscle",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 262,
+        "bbox": [
+          412,
+          111,
+          849,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Neurofibromas are benign nerve sheath tumors composed of cells normally found in peripheral nerves, including neoplastic Schwann cells, as well as non-neoplastic fibroblasts, perineural cells, and mast cells. Cutaneous neurofibromas often arise from small nerves in the dermis."
   },
   "UWORLD_15411": {
     "explanation": [
@@ -2716,12 +2863,12 @@
       },
       {
         "letter": "C",
-        "text": "Histop/asma capsulatum",
+        "text": "Histoplasma capsulatum",
         "selection_percent": 1
       },
       {
         "letter": "D",
-        "text": "Ma/assezia g/obosa",
+        "text": "Malassezia g/obosa",
         "selection_percent": 75
       },
       {
@@ -2739,7 +2886,125 @@
         "text": "Sporothrix schenckii",
         "selection_percent": 2
       }
-    ]
+    ],
+    "question": "A 36-year-old man comes to the office to discuss a skin rash on his shoulders and upper chest. The patient first noticed the rash 2 months ago while vacationing at a beach resort. The rash has worsened progressively and is associated with mild pruritus, but he has no other associated symptoms. The patient is a road construction worker, and often works in hot, humid areas. Past medical history is notable for seasonal allergies and childhood asthma. He does not use tobacco or alcohol. Skin examination findings are shown in the image below. Which of the following is the most likely cause of this patient's condition?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 280,
+        "bbox": [
+          432,
+          158,
+          831,
+          542
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 279,
+        "bbox": [
+          216,
+          181,
+          624,
+          573
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 286,
+        "bbox": [
+          345,
+          158,
+          915,
+          539
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 287,
+        "bbox": [
+          375,
+          154,
+          892,
+          543
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 288,
+        "bbox": [
+          447,
+          111,
+          813,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 289,
+        "bbox": [
+          471,
+          111,
+          795,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 290,
+        "bbox": [
+          381,
+          202,
+          886,
+          495
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 283,
+        "bbox": [
+          196,
+          97,
+          640,
+          415
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pityriasis versicolor (also called tinea versicolor) is characterized by hypopigmented. hyperpigmented, or erythematous macules or patches on the upper body. It is caused by Malassezia species yeasts, and the infection is confined to the stratum corneum of the skin. It is common in areas with hot and humid climates and is often most visible after extensive sun exposure due to tanning of the adjacent skin. Most cases of pityriasis versicolor occur in healthy individuals with no underlying immunologic deficiencies. The diagnosis of pityriasis versicolor is made by potassium hydroxide (KOH) preparation of skin scrapings. Malassezia forms spores and hyphae, producing the characteristic \"spaghetti and meatballs\" appearance on light microscopy. The hyphae have a short, \"cigar-butt\" appearance. This condition is treated with topical antifungal agents or selenium-containing shampoo."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and C) Blastomycosis is characterized by progressive pulmonary infection. Skin involvement is uncommon but can manifest as papular or pustular lesions in exposed areas. Histoplasmosis also most commonly causes pulmonary disease, though it may become disseminated in immunodeficient patients."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Intertrigo is characterized by well-defined erythematous plaques with satellite vesicles or pustules in warm, moist skin areas (eg, axillae, groin, skin folds). The infection is usually due to Candida species, and it is most common following antibiotic use or in immunocompromised states (eg, uncontrolled diabetes)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Microsporum species are a frequent cause of tinea capitis and tinea corporis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Rhizopus is a major cause of mucormycosis, which is characterized by invasive, necrotic upper and lower respiratory infections in immunocompromised patients."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Sporothrix molds are found in decaying horticultural matter and are acquired through breaks in the skin. They cause nodular and ulcerating subcutaneous lesions."
+      }
+    ],
+    "educational_objective": "Pityriasis versicolor (tinea versicolor) is a superficial skin infection caused by Malassezia species. It causes erythematous, hyper- or hypopigmented macules and patches. Malassezia forms spores and hyphae, producing the characteristic \"spaghetti and meatballs\" appearance on KOH preparation light microscopy."
   },
   "UWORLD_21262": {
     "options": [
@@ -2768,7 +3033,187 @@
         "text": "Neutrophilic microabscesses and epidermal hyperplasia",
         "selection_percent": 3
       }
-    ]
+    ],
+    "question": "A 30-year-old man comes to the office with a rash on his left wrist for the past 3 weeks. The rash is associated with an itching and burning sensation. The patient has not used any new skin care products but has been wearing a watch he bought during a recent vacation. Medical history is unremarkable, and he takes no medications. The patient does not use recreational drugs. Temperature is 36.9 C (98.4 F), blood pressure is 118/76 mm Hg, pulse is 64/min, and respirations are 12/min. Skin examination findings are shown in the image below: There are no other skin lesions or lymphadenopathy. Histologic examination would most likely reveal which of the following?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 383,
+        "bbox": [
+          489,
+          220,
+          772,
+          477
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 382,
+        "bbox": [
+          272,
+          181,
+          568,
+          453
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 390,
+        "bbox": [
+          344,
+          206,
+          915,
+          502
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 391,
+        "bbox": [
+          348,
+          171,
+          921,
+          537
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 392,
+        "bbox": [
+          387,
+          160,
+          873,
+          549
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 393,
+        "bbox": [
+          376,
+          160,
+          883,
+          548
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 394,
+        "bbox": [
+          371,
+          121,
+          892,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 395,
+        "bbox": [
+          396,
+          118,
+          863,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 396,
+        "bbox": [
+          390,
+          119,
+          872,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 397,
+        "bbox": [
+          374,
+          121,
+          891,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 398,
+        "bbox": [
+          415,
+          183,
+          846,
+          525
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 399,
+        "bbox": [
+          347,
+          123,
+          915,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 400,
+        "bbox": [
+          342,
+          140,
+          917,
+          568
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 386,
+        "bbox": [
+          111,
+          97,
+          725,
+          390
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has chronic allergic contact dermatitis (ACD), presenting with localized itching and lichenification (ie, skin thickening). Nickel is a common trigger and typically causes symptoms at the wrists (eg, watches), earlobes (eg, earrings), or umbilicus (eg, belt buckles). Corrosion of metal alloys by electrolytes in sweat releases soluble metal ions that trigger a hypersensitivity reaction. ACD is a type IV (delayed-type) hypersensitivity reaction occurring in 2 phases: 1. Sensitization: Cutaneous Langerhans cells take up haptens (ie, allergens) and present them to naive CD4⁺ and CD8⁺ T cells in regional lymph nodes, resulting in clonal expansion of hapten-sensitive T cells. This phase takes 10-14 days and does not result in cutaneous lesions. 2. Elicitation: On reexposure, sensitized T cells are recruited to the dermis. There, they release cytokines (eg, interferon gamma) that recruit additional inflammatory cells (eg, macrophages, mast cells, eosinophils), resulting in erythema and pruritus. Dermal edema, caused by leaky dermal vessels, seeps into the epidermal intercellular spaces (spongiosis), pulling apart intercellular attachments and sometimes resulting in intraepidermal vesicles. With persistent exposure, the lesions become thickened and less vesicular; histopathology shows epidermal hyperplasia (ie, acanthosis)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Extravasated erythrocytes, siderophages, and perivascular lymphocytes are characteristic of venous stasis dermatitis, which typically occurs at the lower extremities and presents with brown discoloration (hemosiderin deposition)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Hyperkeratosis and sawtoothed rete ridges are characteristic of lichen planus, which presents as small pruritic, purplish, polygonal papules or plaques. It frequently occurs at the volar wrist but is typically multifocal; a large, localized plaque is atypical."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) In pemphigus vulgaris, autoantibodies against desmosomes lead to loss of intercellular adhesion (ie, acantholysis) and intraepithelial cleavages that manifest as flaccid bullae. Unlike ACD, pemphigus vulgaris may show a sparse inflammatory infiltrate; loss of intercellular adhesion is caused by autoantibodies, not edema."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Neutrophilic microabscesses and epidermal hyperplasia (ie, acanthosis) are characteristic of psoriasis, which presents as erythematous plaques with thick scales typically on the extensor, not flexor, surfaces of the extremities. Although epidermal hyperplasia is seen in chronic ACD, neutrophilic microabscesses are not expected."
+      }
+    ],
+    "educational_objective": "Allergic contact dermatitis (eg, nickel allergy) is a type IV hypersensitivity reaction characterized by epidermal intercellular edema (ie, spongiosis) and an inflammatory infiltrate (eg, lymphocytes, eosinophils). Clinical findings can include vesicles, erythema, and pruritus for acute lesions and lichenification for chronic lesions."
   },
   "UWORLD_16865": {
     "explanation": [
@@ -2798,10 +3243,10 @@
         "type": "figure",
         "page": 427,
         "bbox": [
-          153,
+          349,
           123,
-          1165,
-          702
+          920,
+          591
         ],
         "role": "explanation"
       },
@@ -2847,7 +3292,37 @@
         "type": "paragraph",
         "text": "(Choice E) Squamous cell carcinoma is most common on the head and neck but can also occasionally arise on the trunk. It generally appears as a hyperkeratotic nodule, papule, or plaque. Because it is derived from epithelial cells (not melanocytes), multiple melanin markers would not be positive."
       }
-    ]
+    ],
+    "question": "A 79-year-old woman comes to the office due to bleeding from an ulcerative lesion on her right nipple that she first noticed several months ago. The lesion is itchy and is slowly increasing in size. Examination shows a crusty, thickened, erythematous, and ulcerated nodule with evidence of hyperpigmentation. Changes extend to the surrounding areola. Excisional biopsy reveals relatively well-circumscribed aggregates of large, polygonal, pleomorphic cells with abundant mitotic activity and surrounding necrosis. S-100 and HMB-45 stains are diffusely positive. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal cell carcinoma",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Melanoma",
+        "selection_percent": 59
+      },
+      {
+        "letter": "C",
+        "text": "Paget disease of the breast",
+        "selection_percent": 30
+      },
+      {
+        "letter": "D",
+        "text": "Seborrheic keratosis",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Squamous cell skin cancer",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Melanoma is often diagnosed when immunostaining of biopsy samples reveals multiple melanocyte markers (eg, S-100, HMB-45, MART-1)."
   },
   "UWORLD_1214": {
     "explanation": [
@@ -3020,6 +3495,18 @@
       },
       {
         "type": "paragraph",
+        "text": "• Thickened stratum corneum (hyperkeratosis)"
+      },
+      {
+        "type": "paragraph",
+        "text": "• Papilloma formation"
+      },
+      {
+        "type": "paragraph",
+        "text": "• Perinuclear cytoplasmic vacuolization (koilocytosis)"
+      },
+      {
+        "type": "paragraph",
         "text": "(Choice A) Intraepidermal fracturing (acantholysis) and formation of multinucleated cells are seen in herpes simplex labialis. Although this condition is often found on the lips and perioral skin, it presents with acute/recurrent blisters and ulcers."
       },
       {
@@ -3030,7 +3517,44 @@
         "type": "paragraph",
         "text": "(Choice D) Bullous pemphigoid is an autoimmune disorder associated with antibodies against hemidesmosomes, leading to subepidermal complement activation and cleavage. It is most common at age >60 and typically presents with pruritic plaques, erosions, and tense bullae."
       }
-    ]
+    ],
+    "question": "A 17-year-old boy comes to the office due to a facial lesion. The patient noticed a small area of rough skin on his lower lip several weeks ago, which has progressively enlarged. He reports no pain or itching. The patient had eczema during early childhood but has had no other chronic medical conditions. Vital signs are within normal limits. Physical examination findings are shown in the exhibit. There are no other skin rashes, oral lesions, or enlarged lymph nodes. Which of the following histopathological findings are most likely present in this patient's skin lesion?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acantholysis and multinucleated giant epithelial cells",
+        "selection_percent": 29
+      },
+      {
+        "letter": "B",
+        "text": "Epidermal hyperplasia and cytoplasmic vacuolization",
+        "selection_percent": 59
+      },
+      {
+        "letter": "C",
+        "text": "Subcorneal bacterial collection and neutrophilic infiltration",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "Subepidermal linear complement deposits and separation",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 449,
+        "bbox": [
+          351,
+          111,
+          915,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Cutaneous warts (ie, verruca vulgaris) are caused by human papillomavirus and typically present as rough, skin- colored papules. If necessary, biopsy can confirm the diagnosis and shows epidermal hyperplasia, thickened stratum corneum, papilloma formation, and cytoplasmic vacuolization."
   },
   "UWORLD_1111": {
     "explanation": [
@@ -3251,7 +3775,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Prostaglandin E, (which is produced by cyclooxygenase-2) is involved in mediating the tumorigenic effects of ultraviolet light in the skin, promoting the formation of actinic keratosis (AK) and squamous cell carcinoma. Topical diclofenac, a nonsteroidal anti-inflammatory drug that inhibits cyclooxygenase, can be used to treat AK."
+        "text": "(Choice D) Prostaglandin E2 (which is produced by cyclooxygenase-2) is involved in mediating the tumorigenic effects of ultraviolet light in the skin, promoting the formation of actinic keratosis (AK) and squamous cell carcinoma. Topical diclofenac, a nonsteroidal anti-inflammatory drug that inhibits cyclooxygenase, can be used to treat AK."
       }
     ],
     "question_blocks": [
@@ -3267,7 +3791,35 @@
         "role": "question"
       }
     ],
-    "educational_objective": "First-line treatment options for localized psoriasis include high-potency topical corticosteroids and vitamin D analogs. Vitamin D analogs inhibit T-cell and keratinocyte proliferation and stimulate keratinocyte differentiation. Corticosteroids also have anti-inflammatory and antiproliferative properties; their mechanism of action is complementary to the vitamin D analogs."
+    "educational_objective": "First-line treatment options for localized psoriasis include high-potency topical corticosteroids and vitamin D analogs. Vitamin D analogs inhibit T-cell and keratinocyte proliferation and stimulate keratinocyte differentiation. Corticosteroids also have anti-inflammatory and antiproliferative properties; their mechanism of action is complementary to the vitamin D analogs.",
+    "question": "A 27-year-old man comes to the office for evaluation of a rash on both knees. The patient first noticed the rash 2 months ago. He has no other medical conditions and takes no medications. The patient smokes a half pack of cigarettes daily. Vital signs are normal. His knee is shown in the image below: Removal of the scale results in small bleeding points. As part of the treatment regimen, a topical vitamin D analog is prescribed. This medication is most likely to improve this patient's condition via which of the following mechanisms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased activity of tyrosinase enzyme",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Decreased levels of irritating fatty acids",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Increased production of dermal cytokines",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Inhibition of dermal cyclooxygenase",
+        "selection_percent": 4
+      },
+      {
+        "letter": "E",
+        "text": "Inhibition of keratinocyte proliferation",
+        "selection_percent": 84
+      }
+    ]
   },
   "UWORLD_11502": {
     "explanation": [
@@ -3383,11 +3935,11 @@
       },
       {
         "type": "paragraph",
-        "text": "Melanocytic nevi are benign neoplasms composed of round, uniform melanocytes (nevus cells) that are mitotically quiescent. They are typically <6 mm in diameter and have a regular outline with a symmetric, sharply demarcated border and a homogeneous surface. Melanocytic nevi are progressive lesions that typically mature through the following phases: 1. Junctional nevi are characterized by aggregates of nevus cells limited to the dermoepidermal junction (Choice C). They typically appear as flat, black to brown macules with darker color in the center than in the periphery and preserved skin markings. 2. Compound nevi form as the aggregates of nevus cells extend into the dermis. They are raised papules with uniform brown to tan pigmentation. This patient's lesion is a compound nevus because it has both dermal and epidermal involvement. 3. Intradermal nevi are older lesions in which the epidermal nests of nevus cells have been lost. The remaining dermal nevus cells lose tyrosinase activity and produce little to no pigment. Intradermal nevi are often skincolored, dome-shaped, and sometimes pedunculated."
+        "text": "Melanocytic nevi are benign neoplasms composed of round, uniform melanocytes (nevus cells) that are mitotically quiescent. They are typically <6 mm in diameter and have a regular outline with a symmetric, sharply demarcated border and a homogeneous surface. Melanocytic nevi are progressive lesions that typically mature through the following phases: 1. Junctional nevi are characterized by aggregates of nevus cells limited to the dermoepidermal junction (Choice C). They typically appear as flat, black to brown macules with darker color in the center than in the periphery and preserved skin markings. 2. Compound nevi form as the aggregates of nevus cells extend into the dermis. They are raised papules with uniform brown to tan pigmentation. This patient's lesion is a compound nevus because it has both dermal and epidermal involvement. 3. Intradermal nevi are older lesions in which the epidermal nests of nevus cells have been lost. The remaining dermal nevus cells lose tyrosinase activity and produce little to no pigment. Intradermal nevi are often skin-colored, dome-shaped, and sometimes pedunculated."
       },
       {
         "type": "paragraph",
-        "text": "(Choices A and D) Malignant melanoma is characterized by irregular and asymmetric borders with variable coloration, diameter 26 mm, and evolution over time. Melanomas typically expand superficially at first but may extend vertically into the dermis and subcutaneous tissues, portending a poor prognosis. Compared to nevus cells, melanoma cells are larger, contain irregular nuclei with prominent nucleoli, and have greater mitotic activity. Atypical (dysplastic) nevi can resemble melanoma clinically but typically have less extreme features. The melanocytes commonly show cellular atypia and form nests in the epidermis that fuse with nests in adjacent rete ridges."
+        "text": "(Choices A and D) Malignant melanoma is characterized by irregular and asymmetric borders with variable coloration, diameter ≥6 mm, and evolution over time. Melanomas typically expand superficially at first but may extend vertically into the dermis and subcutaneous tissues, portending a poor prognosis. Compared to nevus cells, melanoma cells are larger, contain irregular nuclei with prominent nucleoli, and have greater mitotic activity. Atypical (dysplastic) nevi can resemble melanoma clinically but typically have less extreme features. The melanocytes commonly show cellular atypia and form nests in the epidermis that fuse with nests in adjacent rete ridges."
       },
       {
         "type": "paragraph",
@@ -3397,7 +3949,54 @@
         "type": "paragraph",
         "text": "(Choice F) Seborrheic keratosis forms a hyperpigmented lesion with well-circumscribed borders, a dull surface, and a \"stuck-on\" appearance. On microscopic examination, the lesions are composed of small cells resembling basal cells, with variable pigmentation, hyperkeratosis, and keratin-containing cysts."
       }
-    ]
+    ],
+    "question": "A 28-year-old, previously healthy woman comes to the office for evaluation of a raised pigmented skin lesion on her leg. The patient has had no itching or pain and cannot remember how long she has had the lesion. She has used tanning machines a few times but denies excessive sun exposure. The patient is particularly concerned about the risk for malignancy because her father was recently diagnosed with skin cancer. The skin lesion is shown in the image below: Biopsy of the lesion reveals nests of round, uniform cells at the basal portion of the epidermis that extend into the underlying dermis. The cells contain inconspicuous nucleoli and show no mitotic activity. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Atypical nevus",
+        "selection_percent": 8
+      },
+      {
+        "letter": "B",
+        "text": "Compound nevus",
+        "selection_percent": 41
+      },
+      {
+        "letter": "C",
+        "text": "Junctional nevus",
+        "selection_percent": 37
+      },
+      {
+        "letter": "D",
+        "text": "Malignant melanoma",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Pigmented basal cell carcinoma",
+        "selection_percent": 7
+      },
+      {
+        "letter": "F",
+        "text": "Seborrheic keratosis",
+        "selection_percent": 3
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 586,
+        "bbox": [
+          381,
+          111,
+          886,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Compound nevi are benign proliferations of melanocytes that involve both the dermis and the epidermis. The lesions appear as slightly raised papules with uniform pigmentation and symmetric sharp borders."
   },
   "UWORLD_1116": {
     "explanation": [
@@ -3648,7 +4247,48 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Allergic contact dermatitis is a type IV (T-cell--mediated) hypersensitivity reaction triggered by a variety of allergens (eg, poison ivy, natural rubber). It typically presents acutely within 2-4 days of exposure with a localized, pruritic, erythematous rash with vesicles and small bullae."
+        "text": "(Choice E) Allergic contact dermatitis is a type IV (T-cell–mediated) hypersensitivity reaction triggered by a variety of allergens (eg, poison ivy, natural rubber). It typically presents acutely within 2-4 days of exposure with a localized, pruritic, erythematous rash with vesicles and small bullae."
+      }
+    ],
+    "question": "A 26-year-old woman comes to the office due to a skin condition. The patient has had dry, flaky skin since childhood, but it has worsened in recent years. Symptoms are typically worse in the winter but improve as the weather warms in the spring. The patient has a family history of asthma; both parents also have chronically dry skin. Examination shows diffuse scaling of the skin that is most notable on the extremities, as shown in the exhibit. Which of the following is most likely contributing to this patient's condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Androgen-induced increase in sebum production",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Autoantibodies against desmogleins 1 and 3",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Defective keratinocyte desquamation",
+        "selection_percent": 70
+      },
+      {
+        "letter": "D",
+        "text": "Excessive deposition of collagen",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "T-cell-mediated inflammatory reaction",
+        "selection_percent": 19
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 846,
+        "bbox": [
+          464,
+          111,
+          801,
+          591
+        ],
+        "role": "question"
       }
     ]
   },
@@ -3734,7 +4374,7 @@
       },
       {
         "letter": "B",
-        "text": "Ma/assezia species",
+        "text": "Malassezia species",
         "selection_percent": 8
       },
       {
@@ -3757,7 +4397,22 @@
         "text": "Trichophyton tonsurans",
         "selection_percent": 5
       }
-    ]
+    ],
+    "question": "A 62-year-old man is brought to the emergency department from a homeless shelter due to alcohol intoxication. The patient has no other symptoms or history of significant medical conditions. Examination of the scalp reveals the findings shown in the exhibit. Which of the following organisms is most likely responsible for this patient's condition?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 872,
+        "bbox": [
+          401,
+          135,
+          862,
+          566
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Pediculus humanus capitis (ie, head lice) infestation is common in school children and adults who come into close contact with infested individuals. Transmission is usually by direct contact. The eggs (nits) are attached to the hair shaft and can be identified on inspection. First-line treatment includes topical pediculicides (eg, permethrin, ivermectin)."
   },
   "UWORLD_1115": {
     "explanation": [
@@ -3883,7 +4538,7 @@
       },
       {
         "type": "paragraph",
-        "text": "During the healing process, fibroblast migration and proliferation are controlled by multiple growth factors including platelet-derived growth factor (PDGF) and transforming growth factor- (TGF-3). TGF-3 is also critical for stimulating connective tissue synthesis and remodeling of the extracellular matrix. TGF-3 typically decreases during the maturation phase of wound healing to limit the amount of collagenous scar tissue. Hypertrophic or disfiguring scars can be caused by persistently elevated TGF-3, which leads to increased fibroblast proliferation and activity. In addition, the fibroblasts in hypertrophic scars often have altered TGF-3 signaling due to increased TGF- receptor expression."
+        "text": "During the healing process, fibroblast migration and proliferation are controlled by multiple growth factors including platelet-derived growth factor (PDGF) and transforming growth factor-β (TGF-β). TGF-β is also critical for stimulating connective tissue synthesis and remodeling of the extracellular matrix. TGF-β typically decreases during the maturation phase of wound healing to limit the amount of collagenous scar tissue. Hypertrophic or disfiguring scars can be caused by persistently elevated TGF-β, which leads to increased fibroblast proliferation and activity. In addition, the fibroblasts in hypertrophic scars often have altered TGF-β signaling due to increased TGF-β receptor expression."
       },
       {
         "type": "paragraph",
@@ -3891,7 +4546,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) Interleukin-17 (IL-17) is produced by T,17 cells and recruits neutrophils in addition to stimulating production of antimicrobial peptides. IL-17 improves host defense against fungi and bacteria at epithelial and mucosal surfaces. Oysregulation has been implicated in many autoimmune conditions."
+        "text": "(Choice B) Interleukin-17 (IL-17) is produced by T,17 cells and recruits neutrophils in addition to stimulating production of antimicrobial peptides. IL-17 improves host defense against fungi and bacteria at epithelial and mucosal surfaces. Dysregulation has been implicated in many autoimmune conditions."
       },
       {
         "type": "paragraph",
@@ -3899,13 +4554,13 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Tumor necrosis factor-a (TNF-a) is a cytokine secreted by activated macrophages and T cells that promotes leukocyte recruitment, induces the systemic inflammatory response (eg, fever, acute-phase proteins), and regulates apoptosis."
+        "text": "(Choice E) Tumor necrosis factor-α (TNF-α) is a cytokine secreted by activated macrophages and T cells that promotes leukocyte recruitment, induces the systemic inflammatory response (eg, fever, acute-phase proteins), and regulates apoptosis."
       }
     ],
     "options": [
       {
         "letter": "A",
-        "text": "Interferon-3",
+        "text": "Interferon-β",
         "selection_percent": 1
       },
       {
@@ -3920,15 +4575,41 @@
       },
       {
         "letter": "D",
-        "text": "Transforming growth factor-3",
+        "text": "Transforming growth factor-β",
         "selection_percent": 83
       },
       {
         "letter": "E",
-        "text": "Tumor necrosis factor-a",
+        "text": "Tumor necrosis factor-α",
         "selection_percent": 5
       }
-    ]
+    ],
+    "question": "A 27-year-old woman comes to the emergency department with a scalp laceration after a fall. She reports a tendency to develop big scars even with small injuries. Physical examination reveals an old, healed laceration as shown in the image below. Histochemical analysis of her tissue reveals fibroblasts that overexpress a cytokine essential for normal wound healing. Which of the following substances is most likely involved?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 913,
+        "bbox": [
+          345,
+          106,
+          921,
+          552
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 912,
+        "bbox": [
+          120,
+          133,
+          720,
+          605
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Transforming growth factor-β (TGF-β) is critical for fibroblast migration, proliferation, and connective tissue synthesis. Increased TGF-β activity is responsible for the hypertrophic/keloid scarring and fibrosis of the lung, liver, and kidney that occur with chronic inflammation."
   },
   "UWORLD_1113": {
     "explanation": [
@@ -3982,7 +4663,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) A dense lymphocytic infiltration of the tumor suggests a robust immune response and is thought to Improve prognosis."
+        "text": "(Choice C) A dense lymphocytic infiltration of the tumor suggests a robust immune response and is thought to improve prognosis."
       },
       {
         "type": "paragraph",
@@ -3992,10 +4673,63 @@
         "type": "paragraph",
         "text": "(Choice E) Prominent cellular atypia is a classic finding of malignant melanoma, but it is not considered the most important risk factor for metastatic disease."
       }
-    ]
+    ],
+    "question": "A 56-year-old woman comes to the office due to a pigmented lesion on her back. She first noted the lesion a year ago and says it has enlarged. Past medical history is unremarkable. The patient has worked as a forest service ranger for the last 30 years and has spent much of her time outdoors. On examination, there is a large irregular pigmented lesion on the upper back, as shown in the exhibit, as well as scattered patches of erythema and telangiectasias. Excisional biopsy of the lesion shows malignant melanoma. Which of the following is associated with the highest risk of metastasis for this patient's lesion?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Active horizontal growth",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Active vertical growth",
+        "selection_percent": 92
+      },
+      {
+        "letter": "C",
+        "text": "Dense lymphocyte infiltration",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Multinucleated giant melanocytes",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Prominent cellular atypia",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 562,
+        "bbox": [
+          401,
+          117,
+          862,
+          579
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Melanoma often has an early horizontal growth phase with low metastatic potential followed by a nodular, vertical growth phase with a significantly increased risk of metastasis. Depth of invasion (Breslow thickness) is the most important prognostic indicator in malignant melanoma."
   },
   "UWORLD_22608": {
     "explanation": [
+      {
+        "type": "figure",
+        "page": 124,
+        "bbox": [
+          46,
+          49,
+          790,
+          333
+        ],
+        "role": "explanation"
+      },
       {
         "type": "figure",
         "page": 127,
@@ -4119,13 +4853,65 @@
         "type": "paragraph",
         "text": "(Choice E) Verruca vulgaris (ie, common wart) due to human papillomavirus often presents as a nodule or plaque with a rough, hyperkeratotic surface. However, histologic examination typically reveals acanthosis (thickened epidermis), hyperkeratosis, and koilocytosis (keratinocytes with cytoplasmic vacuolization); dysplastic keratinocytes invading the dermis are not seen."
       }
-    ]
+    ],
+    "question": "A 59-year-old man comes to the office for evaluation of a sore on his ear. The lesion has been present for the past 4 months and has shown little change. Physical examination reveals a 1-cm firm, scaly, pink nodule over the right pinna. Biopsy of the lesion shows numerous dysplastic eosinophilic keratinocytes spanning the full thickness of the epidermis and dermis. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Actinic keratosis",
+        "selection_percent": 27
+      },
+      {
+        "letter": "B",
+        "text": "Basal cell carcinoma",
+        "selection_percent": 25
+      },
+      {
+        "letter": "C",
+        "text": "Seborrheic keratosis",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "Squamous cell carcinoma",
+        "selection_percent": 37
+      },
+      {
+        "letter": "E",
+        "text": "Verruca vulgaris",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Cutaneous squamous cell carcinoma (SCC) classically presents as a rough or scaly (keratinized) nodule. Diagnosis is made with biopsy, which typically reveals nests of dysplastic keratinocytes with eosinophilic cytoplasm (due to keratin filaments). Dermal involvement signifies invasive SCC."
   },
   "UWORLD_1960": {
     "explanation": [
       {
+        "type": "figure",
+        "page": 213,
+        "bbox": [
+          132,
+          53,
+          703,
+          634
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 214,
+        "bbox": [
+          132,
+          409,
+          703,
+          610
+        ],
+        "role": "explanation"
+      },
+      {
         "type": "paragraph",
-        "text": "This patient with a family history of skin cancer has a skin lesion with features characteristic of melanoma (eg, asymmetry, color variability, diameter 26 mm). In addition, her recent onset of right upper extremity weakness and generalized tonic-clonic seizure are concerning for spread to the central nervous system, a common site of melanoma metastases. Melanoma is a malignancy of melanocytes, which are derivatives of neural crest cells. Neural crest cells are multipotent, migratory cells that originate in the ectoderm and gives rise to a diverse cell lineage. In addition to melanocytes, neural ganglia are also derived from neural crest cells and include dorsal root ganglia and sympathetic and parasympathetic ganglia. Other important structures that arise from neural crest cells are the adrenal medulla and the bones and cartilage of the face and neck (ie, branchial arch derivatives)."
+        "text": "This patient with a family history of skin cancer has a skin lesion with features characteristic of melanoma (eg, asymmetry, color variability, diameter ≥6 mm). In addition, her recent onset of right upper extremity weakness and generalized tonic-clonic seizure are concerning for spread to the central nervous system, a common site of melanoma metastases. Melanoma is a malignancy of melanocytes, which are derivatives of neural crest cells. Neural crest cells are multipotent, migratory cells that originate in the ectoderm and gives rise to a diverse cell lineage. In addition to melanocytes, neural ganglia are also derived from neural crest cells and include dorsal root ganglia and sympathetic and parasympathetic ganglia. Other important structures that arise from neural crest cells are the adrenal medulla and the bones and cartilage of the face and neck (ie, branchial arch derivatives)."
       },
       {
         "type": "paragraph",
@@ -4139,7 +4925,60 @@
         "type": "paragraph",
         "text": "(Choice D) The endoderm gives rise to structures derived from the inner lining of the primitive gut tube. These include the gastrointestinal tract, liver and biliary tree, and pancreas."
       }
-    ]
+    ],
+    "question": "A 45-year-old woman is brought to the emergency department after a generalized tonic-clonic seizure. She reports no prior history of seizures, but she has noticed right arm weakness over the last week. Her family history is significant for skin cancer in her mother. Physical examination shows a skin lesion measuring 13 mm on her back, as shown in the image below. The cells responsible for this patient's lesion most likely share a common embryologic origin with which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Adrenal cortex",
+        "selection_percent": 20
+      },
+      {
+        "letter": "B",
+        "text": "Anterior pituitary",
+        "selection_percent": 15
+      },
+      {
+        "letter": "C",
+        "text": "Dorsal root ganglia",
+        "selection_percent": 49
+      },
+      {
+        "letter": "D",
+        "text": "Pancreas",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Sweat glands",
+        "selection_percent": 11
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 210,
+        "bbox": [
+          292,
+          106,
+          967,
+          552
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 209,
+        "bbox": [
+          120,
+          157,
+          720,
+          565
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Melanoma is a malignancy of melanocytes, which are embryologically derived from neural crest cells. Neural crest cells originate from the ectoderm and give rise to a diverse cell lineage, including neural ganglia (eg, dorsal root ganglia, sympathetic/parasympathetic ganglia) and the adrenal medulla."
   },
   "UWORLD_1553": {
     "options": [
@@ -4218,7 +5057,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This immunosuppressed patient has febrile neutropenia (absolute neutrophil count [ANC] of 0.60 480/mm³) and additional findings concerning for sepsis (eg, hypotension, tachycardia). With neutropenia (typically ANC <500/mm³), there is increased susceptibility to bacterial infections. The dermatologic lesions in this patient are consistent with ecthyma gangrenosum (EG), which is strongly associated with Pseudomonas aeruginosa bacteremia. Perivascular bacterial invasion of arteries and veins in the dermis and subcutaneous tissue, with subsequent release of exotoxins destructive to human tissue, leads to characteristic skin patches exhibiting necrosis and ulceration as a result of insufficient blood flow. P aeruginosa virulence factors that may contribute to EG include"
+        "text": "This immunosuppressed patient has febrile neutropenia (ANC of 0.60 × 800 = 480/mm³) and additional findings concerning for sepsis (eg, hypotension, tachycardia). With neutropenia (typically ANC <500/mm³), there is increased susceptibility to bacterial infections. The dermatologic lesions in this patient are consistent with ecthyma gangrenosum (EG), which is strongly associated with Pseudomonas aeruginosa bacteremia. Perivascular bacterial invasion of arteries and veins in the dermis and subcutaneous tissue, with subsequent release of exotoxins destructive to human tissue, leads to characteristic skin patches exhibiting necrosis and ulceration as a result of insufficient blood flow. P aeruginosa include exotoxin A (protein synthesis inhibition), elastase (degrades elastin - important for blood vessel destruction), phospholipase C (degrades cellular membranes), and pyocyanin (generates reactive oxygen species)."
       },
       {
         "type": "paragraph",
@@ -4234,13 +5073,109 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Klebsiel/a pneumoniae infection is most commonly associated with necrotizing pneumonia in elderly or immunocompromised patients."
+        "text": "(Choice C) Klebsiella pneumoniae infection is most commonly associated with necrotizing pneumonia in elderly or immunocompromised patients."
       },
       {
         "type": "paragraph",
         "text": "(Choice F) Streptococcus pyogenes (Group A Streptococcus) frequently causes cutaneous infections (eg, impetigo, erysipelas) and necrotizing fasciitis, a rapidly progressive deep tissue infection that spreads contiguously along the muscle fascia. Necrotizing fasciitis initially appears as a single site of infection with erythema, edema, warmth, and pain out of proportion to physical findings. This progresses to purpuric discoloration, bullae formation, and sensory loss due to tissue necrosis."
       }
-    ]
+    ],
+    "question": "A 55-year-old woman comes to the emergency department with fever and chills. She has a history of acute myeloid leukemia for which she is receiving chemotherapy. Her temperature is 38.3 C(101 F), blood pressure is 90/50 mm Hg, pulse is 124/min, and respirations are 22/min. Physical examination is notable for multiple skin patches with necrotic centers and occasional ulcerations, as shown in the image below.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Escherichia coli",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Haemophilus influenzae",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Klebsiella pneumoniae",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Pseudomonas aeruginosa",
+        "selection_percent": 55
+      },
+      {
+        "letter": "E",
+        "text": "Streptococcus pneumoniae",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Streptococcus pyogenes",
+        "selection_percent": 34
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 626,
+        "bbox": [
+          128,
+          157,
+          704,
+          613
+        ],
+        "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "Laboratory results are as follows:"
+      },
+      {
+        "type": "table",
+        "caption": "Laboratory results",
+        "columns": [
+          "Group",
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Complete blood count",
+            "Platelets",
+            "240,000/mm³"
+          ],
+          [
+            "Complete blood count",
+            "Leukocytes",
+            "800/mm³"
+          ],
+          [
+            "Complete blood count",
+            "Neutrophils",
+            "60%"
+          ],
+          [
+            "Serum chemistry",
+            "Creatinine",
+            "0.9 mg/dL"
+          ],
+          [
+            "Coagulation studies",
+            "Prothrombin time",
+            "12 sec"
+          ],
+          [
+            "Coagulation studies",
+            "Activated partial thromboplastin time",
+            "33 sec"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Blood cultures are drawn. Which of the following organisms is most likely responsible for this patient's symptoms?"
+      }
+    ],
+    "educational_objective": "Ecthyma gangrenosum is a cutaneous necrotic disease with a strong association with Pseudomonas aeruginosa bacteremia. It occurs from perivascular invasion and release of tissue-destructive exotoxins, causing vascular destruction and insufficient blood flow to patches of skin that become edematous and subsequently necrose. Pseudomonas infections are common in patients who are neutropenic, are hospitalized, have burns, or have indwelling catheters."
   },
   "UWORLD_467": {
     "options": [
@@ -4308,7 +5243,47 @@
         "text": "Staphylococcus epidermidis",
         "selection_percent": 20
       }
-    ]
+    ],
+    "question": "A 64-year-old man comes to the emergency department due to worsening left lower extremity pain, swelling, and redness over the past 3 days. The patient has had no trauma but reports feeling feverish. Medical history is significant for hypertension and obesity. Temperature is 38 C (100.4 F), blood pressure is 130/86 mm Hg, pulse is 92/min, and respirations are 18/min. BMI is 35 kg/m². Physical examination shows diffuse erythema extending up to the left midcalf with indistinct border. There is increased warmth, tenderness, and edema of the left leg. No areas of fluctuation or purulent exudate are present, but the interdigital skin of the feet is macerated and fissured. Laboratory testing shows neutrophilic leukocytosis, and Doppler ultrasonography is negative for deep venous thrombosis. Infection with which of the following organisms is most likely responsible for this patient's current symptoms?",
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 26,
+        "bbox": [
+          417,
+          118,
+          842,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cellulitis is an acute bacterial infection of the skin and subcutaneous tissues characterized by progressive skin erythema, warmth, and tenderness. Many patients also have associated fever, leukocytosis, and localized lymphadenopathy. Most cases are driven by disruptions to the skin barrier due to minor trauma, lymphedema, or dermatophytic infection, which allow a portal of entry for bacteria. Cases of cellulitis are generally divided as follows: • Nonpurulent cellulitis is characterized by skin warmth, edema, and erythema with no fluctuant nodules. It is most often caused by beta-hemolytic streptococci (groups A, 8, C, G, and F); group A streptococcus (Streptococcus pyogenes) accounts for the majority of cases. • Purulent cellulitis is characterized by a painful, fluctuant nodule in the dermis or subcutaneous tissue with or without surrounding erythema. The most common cause is Staphylococcus aureus; strains that express the virulence factor Panton-Valentine leukocidin are particularly likely to cause skin abscess."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Candida albicans is a skin commensal that can cause inflammatory, moist, weeping, erythematous lesions in skin folds. It is not a common cause of acute, spreading cellulitis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Clostridium perfringens causes gas gangrene after traumatic injury (eg, knife wound, surgery) to the skin and soft tissue. It is usually characterized by sudden-onset severe pain, bullous skin lesions, and signs of systemic toxicity/sepsis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Mycobacterium marinum skin infection is usually associated with saltwater exposure and is generally characterized by solitary papules that ulcerate and scar."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Pseudomonas aeruginosa skin infections are most common in those who have had exposure to a hot tub (\"hot tub folliculitis\") or in patients with diabetes mellitus (eg, diabetic foot infection). It is a much less common cause of cellulitis than beta-hemolytic streptococci."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Staphylococcus epidermidis is a low-virulence skin commensal that rarely causes cellulitis. However, it may occasionally cause bacteremia in patients with intravenous catheters."
+      }
+    ],
+    "educational_objective": "The most common cause of non purulent cellulitis is beta-hemolytic streptococci, particularly group A streptococcus. The most common cause of purulent cellulitis is Staphylococcus aureus."
   },
   "UWORLD_1860": {
     "options": [
@@ -4337,7 +5312,31 @@
         "text": "Praline hydroxylation",
         "selection_percent": 5
       }
-    ]
+    ],
+    "question": "A 63-year-old woman comes to the office for a routine preventive examination. She has no significant medical problems and takes no medications. The patient consumes a balanced diet; gets regular exercise; and does not use tobacco, alcohol, or illicit drugs. She is up to date on breast, colon, cervical, and lipid screenings. Her physical examination findings are unremarkable. The patient expresses concern about wrinkles around her eyes that make her \"look old.\" A decrease in which of the following is most likely responsible for this patient's complaint?",
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 92,
+        "bbox": [
+          16,
+          357,
+          328,
+          453
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Multiple environmental factors, especially exposure to ultraviolet (UV) light, contribute to aging of the skin. UVB wavelengths are predominantly absorbed in the upper dermis and contribute to sunburn and increased risk of malignancy. UVA wavelengths penetrate deeper into skin and cause photoaging. UVA produces reactive oxygen species, which activate multiple inflammatory cell-surface receptors and nuclear transcription factors. This leads to decreased collagen fibril production, along with upregulation of matrix metalloproteinases (including collagenases) that subsequently degrade type I and III collagen and elastin (Choices C and D). Photoaging may be visible by age 30-35. Gradual thinning of the epidermis is seen, with reduction in subcutaneous fat, blood vessels, hair follicles, sweat ducts, and sebaceous glands. Rete ridges at the dermoepidermal junction become flattened. This loss of subcutaneous tissue causes the skin to become atrophic and more vulnerable to damage. In addition, there is increased crosslinking of collagen (Choice A), with deposition of collagen breakdown products. The atrophic dermis and increased collagen crosslinking, along with desiccation of the stratum corneum, produce the characteristic wrinkling of photoaged skin."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Post-translational hydroxylation of praline residues contributes to the stability of the collagen triple helix. This reaction requires ascorbic acid (vitamin C); deficiency of vitamin C leads to scurvy, which is characterized by impaired production and reduced tensile strength of collagen."
+      }
+    ],
+    "educational_objective": "Photoaging is a product of excess exposure to ultraviolet A wavelengths and is characterized by epidermal atrophy with flattening of rete ridges. In addition, there is decreased collagen fibril production and increased degradation of collagen and elastin in the dermis."
   },
   "UWORLD_1874": {
     "options": [
@@ -4366,7 +5365,61 @@
         "text": "Vascular endothelial growth factor",
         "selection_percent": 17
       }
-    ]
+    ],
+    "question": "A 43-year-old man comes to the clinic for evaluation of a healed forehead laceration. Six weeks prior, the patient sustained the laceration when he slipped on an icy sidewalk and struck his forehead against a mailbox. The laceration was promptly irrigated and repaired in the emergency department and has since healed without complication. The patient is concerned about the appearance of the scar; he feels it \"stands out\" when he gives public presentations for his job. On examination, the scar is pink, firm, and mildly raised, without surrounding erythema or edema; it does not extend beyond the initial wound borders. The patient is reassured that the scar should flatten over the following months. The process by which this occurs relies mostly on enhanced cellular production of which of the following?",
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 195,
+        "bbox": [
+          355,
+          123,
+          910,
+          585
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 198,
+        "bbox": [
+          352,
+          184,
+          910,
+          528
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 199,
+        "bbox": [
+          408,
+          115,
+          857,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Acute wounds, such as this patient's repaired laceration, transition through an organized wound-healing process to restore tissue continuity and tensile strength. This occurs in 4 phases: hemostasis, inflammation, proliferation, and remodeling. Six weeks after primary repair, this patient's intact, healed wound is most likely undergoing remodeling (also called maturation), the final phase of wound healing that occurs between approximately 3 weeks and 2 years. Matrix metalloproteinases (MMPs) play a pivotal role in the wound-remodeling phase. Secreted by several different cell types (eg, fibroblasts, macrophages, neutrophils, some epithelial cells), MMPs facilitate the degradation of collagen and other proteins in the extracellular matrix in a highly regulated fashion. This occurs so that type III collagen laid down in a rapid, disorganized manner during the proliferation phase can be replaced by type I collagen, now arranged in well-organized, parallel bundles with extensive cross-linking. The result is both increased tensile strength and decreased thickness (ie, flattening) of the scar."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Plasminogen activators (eg, tissue plasminogen activator released by damaged endothelium) catalyze the activation of plasmin, an important enzyme in the fibrinolytic pathway. Fibrinolysis occurs concomitantly with activation of the coagulation cascade to help control clot propagation; however, this happens immediately after tissue injury during the hemostasis phase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices C and D) Reactive oxygen species are part of the oxidative burst by which phagocytic cells such as neutrophils destroy engulfed pathogens during the inflammation phase of wound healing. During this phase, neutrophils, as well as macrophages, produce tissue necrosis factor-alpha, a proinflammatory cytokine that leads to increased vascular permeability and further immune cell recruitment. There is often moderate edema, redness, and/or warmth of the wound during this phase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Vascular endothelial growth factor stimulates endothelial cell proliferation, migration, and differentiation, leading to the formation of new capillaries (ie, angiogenesis). Angiogenesis occurs predominantly during the proliferative phase of wound healing; the resulting increased blood flow often causes the healing wound to be pink and slightly warm."
+      }
+    ],
+    "educational_objective": "During the remodeling phase of wound healing, matrix metalloproteinases facilitate the degradation of collagen and other proteins in the extracellular matrix, causing the replacement of type III, disorganized collagen with type I, well-organized, and cross-linked collagen This leads to both increased tensile strength and flattening of the scar"
   },
   "UWORLD_874": {
     "options": [
@@ -4455,10 +5508,113 @@
       },
       {
         "letter": "E",
-        "text": "Treponema pa/lidum",
+        "text": "Treponema pallidum",
         "selection_percent": 2
       }
-    ]
+    ],
+    "question": "A 35-year-old man comes to the office due to a rash and weight loss. He uses intravenous heroin. Examination shows tender anterior and posterior cervical lymphadenopathy. White plaques are present over the buccal mucosa and soft palate. Skin examination demonstrates a widespread rash consisting of lesions similar to that shown in the image below. Which of the following is the most likely cause of this patient's skin findings?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 358,
+        "bbox": [
+          345,
+          112,
+          913,
+          585
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 357,
+        "bbox": [
+          128,
+          157,
+          704,
+          645
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 364,
+        "bbox": [
+          369,
+          122,
+          898,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 365,
+        "bbox": [
+          374,
+          121,
+          886,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 366,
+        "bbox": [
+          470,
+          227,
+          788,
+          483
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 367,
+        "bbox": [
+          462,
+          118,
+          796,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 361,
+        "bbox": [
+          171,
+          65,
+          666,
+          546
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Oral thrush (eg, white buccal and palatal plaques) and bilateral tender lymphadenopathy in a patient with a history of intravenous drug use are highly suggestive of HIV infection. HIV is further supported by the presence of Kaposi sarcoma (KS), a vascular tumor common in HIV-positive individuals and an AIDS-defining malignancy. KS is strongly associated with human herpesvirus type 8 (HHV-8), as well as an impaired T-cell response (eg, HIV infection). HHV-8 infects vascular and lymphatic endothelial cells, causing their differentiation into a mixed phenotype thought to increase oncogenic potential. The viral genome also contains several oncogenes that cause endothelial proliferation (eg, inhibit cell cycle regulation and apoptosis), thus promoting tumorigenesis. In addition, HHV-8 induces production of angiogenic and inflammatory cytokines, creating a favorable environment for cell growth. AIDS-related KS most commonly involves the skin, presenting as multiple red, purple, or brown papules or plaques that appear on the lower extremities. Lesions can also develop on the mucosal membranes of the face and genitals, and frequently spread internally to involve the lungs and gastrointestinal tract (eg, bleeding/hemoptysis). Histopathology typically shows a proliferation of spindle-shaped endothelial cells with slitlike vascular spaces, red blood cell extravasation, and inflammation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Epstein-Barr virus is associated with Burkitt lymphoma, particularly in patients who are HIV positive. Burkitt lymphoma can involve the lymph nodes and may present with lymphadenopathy and constitutional symptoms (eg, weight loss). However, red-purple, papular skin lesions would not be expected."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Hepatitis C virus can cause cryoglobulinemia, which often presents with palpable purpura (eg, nonblanching, hemorrhagic papules) on the lower extremities due to the deposition of immune complexes in small vessels. These lesions are typically associated with arthralgia and weakness."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Herpes simplex virus type 1 can cause herpetic whitlow, a cutaneous finger infection characterized by clusters of vesicles (not red-purple papules) that may ulcerate and crust, often accompanied by burning and tingling."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Treponema pallidum, which causes syphilis, can have variable cutaneous manifestations, depending on the stage of infection. Common skin lesions include chancres (eg, painless anogenital ulcers with indurated borders), diffuse erythematous macules, condylomata lata (eg, gray, wart-like growths), and gummata (eg, ulcerated nodules)."
+      }
+    ],
+    "educational_objective": "Kaposi sarcoma is a vascular tumor strongly associated with human herpesvirus type 8. It typically presents as red, purple, or brown papules and plaques on the extremities of patients who are HIV positive."
   },
   "UWORLD_15425": {
     "options": [
@@ -4487,7 +5643,59 @@
         "text": "Increased expression of MHC class I on abnormal cells",
         "selection_percent": 8
       }
-    ]
+    ],
+    "question": "A 42-year-old woman comes to the clinic due to a lesion on the left side of her chest. The lesion first appeared several months ago and is slowly enlarging and occasionally oozing blood. The patient underwent a living-donor kidney transplant 5 years ago for end-stage renal disease due to IgA nephropathy. She also has hypothyroidism due to Hashimoto thyroiditis. Medications include tacrolimus, mycophenolate, low-dose prednisone, and levothyroxine. Vital signs are normal. On physical examination, a 1 × 2 cm crusted lesion is noted over the midsternal area. Biopsy of the lesion is performed; histopathology findings are shown in the exhibit. Which of the following most likely contributed to the development of this patient's skin lesion?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 602,
+        "bbox": [
+          345,
+          189,
+          916,
+          507
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 606,
+        "bbox": [
+          343,
+          178,
+          916,
+          533
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Microscopy of this patient's enlarging, crusted skin lesion reveals invasive nests of atypical cells surrounding keratin pearls, which is consistent with cutaneous squamous cell carcinoma (SCC). Although risk of cutaneous SCC is increased by solar damage, chronic inflammation, and ionizing radiation, the primary driver of malignancy in this patient is likely the use of immunosuppressive medications (eg, tacrolimus, mycophenolate, prednisone). The innate and adaptive immune responses play a crucial role in the control of neoplasms, as follows: • Natural killer cells, a component of the innate immune system, destroy host cells with surface markers signaling damage or distress and cells deficient in self markers such as class I major histocompatibility complexes (MHC). • Cytotoxic T-cells identify tumor neoantigens on the surface of cancer cells and destroy the cell with cytotoxic granules. • Helper T-cells identify tumor neoantigens on the surface of antigen-presenting cells and secrete effector cytokines (eg, interferon gamma, tumor necrosis factor alpha) that promote anti-tumor immune activity."
+      },
+      {
+        "type": "paragraph",
+        "text": "Patients who are immunosuppressed from medications or infections (eg, HIV) are at increased risk for malignancy due to reduced immunosurveillance by natural killer cells and the cell-mediated immune response. Reduced immunosurveillance allows malignant cells to avoid immunologic identification with fewer evasive adaptations; it also allows oncogenic viruses to replicate in an unchecked fashion, which can trigger malignancy."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Peripheral T-cell tolerance (anergy) occurs when a T-cell binds to its complementary antigen on surface MHC molecules but does not undergo costimulation. Cancer cells often overexpress molecules (eg, CTLA-4) that bind up surface proteins (CD80/86) required for T-cell costimulation, which increases (not decreases) peripheral T-cell tolerance."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Telomeres are repetitive DNA sequences at the end of chromosomes that shorten progressively with cellular division, leading to chromosomal instability. Most tumors increase (not decrease) the activity of telomerase, an enzyme that adds nucleotides to the telomere in order to counteract shortening."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Tumors produce cytokines that impede the differentiation of monocytes to macrophages in the tumor microenvironment, which helps prevent phagocytosis and destruction of tumor cells."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Tumor cells typically decrease (not increase) expression of class I MHC in order to reduce display of neoantigens on their surface; this limits the ability of cytotoxic T-cells to identify tumor antigens on the cell surface."
+      }
+    ],
+    "educational_objective": "Natural killer cells and the cell mediated immune response play a major role in cancer cell detection and destruction. Therefore, patients who are immunocompromised from medication or infection are at much higher risk for cancer."
   },
   "UWORLD_15026": {
     "options": [
@@ -4519,6 +5727,17 @@
     ],
     "educational_objective": "Bullous pemphigoid is an autoimmune blistering disease that typically occurs in patients >60. It presents with tense bullae with rare mucosal involvement. Autoantibodies against hemidesmosomes create subepidermal cleavage. Immunofluorescence shows linear deposition of IgG and/or C3 along the basement membrane.",
     "explanation": [
+      {
+        "type": "figure",
+        "page": 618,
+        "bbox": [
+          47,
+          49,
+          790,
+          324
+        ],
+        "role": "explanation"
+      },
       {
         "type": "figure",
         "page": 620,
@@ -4604,6 +5823,20 @@
       {
         "type": "paragraph",
         "text": "(Choice E) Increased vascular permeability due to gaps between endothelial cells is characteristic of blisters associated with partial-thickness burn wounds or localized inflammation (eg, poison ivy)."
+      }
+    ],
+    "question": "An 80-year-old woman is evaluated for blisters that have developed on both feet over the past week. The patient lives in a nursing home due to dementia but has no other chronic medical conditions and takes no medication. Vital signs are within normal limits. There are no oral lesions. Examination findings are shown in the exhibit. Which of the following is most likely involved in the pathogenesis of this patient's condition?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 616,
+        "bbox": [
+          447,
+          111,
+          813,
+          591
+        ],
+        "role": "question"
       }
     ]
   },
@@ -4726,7 +5959,99 @@
         "text": "VEGF-induced tissue proliferation",
         "selection_percent": 51
       }
-    ]
+    ],
+    "question": "A 72-year-old man is evaluated due to a scaly lesion behind his right ear. A diagnosis of squamous cell carcinoma is confirmed on biopsy, and the patient undergoes excision of the lesion with clear margins. The wound is left to heal by secondary intention. Three weeks later, the patient returns to the office with a 2.5-cm raised, soft, granular lesion at the excision site. Biopsy of a representative lesion is shown in the image below: Which of the following is most likely responsible for this patient's postoperative changes?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 485,
+        "bbox": [
+          349,
+          134,
+          916,
+          566
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 484,
+        "bbox": [
+          128,
+          157,
+          704,
+          597
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 488,
+        "bbox": [
+          354,
+          124,
+          910,
+          595
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 491,
+        "bbox": [
+          407,
+          142,
+          854,
+          572
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 492,
+        "bbox": [
+          377,
+          146,
+          886,
+          566
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 493,
+        "bbox": [
+          350,
+          123,
+          915,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has a lesion with abundant capillaries and fibroblasts, which is characteristic of granulation tissue. Raising of the lesion above the surrounding skin (tissue overgrowth) is further consistent with excessive proliferation of granulation tissue (ie, hypergranulation tissue) at the site of wound healing. Granulation tissue is an essential component of the proliferative phase of normal wound healing, providing the nutrients and structure needed for a wound to fill and reepithelialize. Platelets and macrophages in and around a healing wound produce vascular endothelial growth factor (VEGF), which induces the vascular and fibroblast proliferation of granulation tissue. However, if VEGF-induced tissue proliferation continues unchecked, the resulting hypergranulation tissue prevents wound epithelialization and remodeling. These lesions most often occur at the site of nasogastric tubes or wounds left to heal by secondary intention (ie, the wound is purposely left open)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Cutaneous amyloidosis is caused by the deposition of insoluble fibers derived from precursor proteins (eg, immunoglobulin light chains) into the superficial dermis. It can have a varied gross appearance (eg, macular, nodular, lichenous) but would be characterized histologically by homogenous, eosinophilic dermal deposits."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) During the remodeling phase of wound healing, fibroblasts and type III collagen in granulation tissue are gradually (ie, over weeks to years) replaced with myofibroblasts and type I collagen, forming a scar. Abnormalities in this process result in unchecked production of collagen fibers, forming a hypertrophic scar or keloid months after the initial wound."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Individuals with a resected squamous cell carcinoma lesion are at risk of developing a secondary lesion at the same site. However, these recurrences typically develop years postresection, and histology would typically show acanthosis, keratinization, and evidence of keratinocyte dysplasia (eg, keratinocytes with pleomorphic nuclei and abundant cytoplasm)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Neutrophils are essential to the normal inflammatory response in wound healing; they prevent infection and release cytokines and growth factors that allow wound healing to progress. However, protracted inflammation and excessive release of reactive oxygen species by neutrophils in a wound can cause tissue damage that delays wound healing, resulting in a chronic, nonhealing wound."
+      }
+    ],
+    "educational_objective": "Fibroblast and vascular proliferation (ie, granulation tissue) induced by vascular endothelial growth factor (VEGF) is essential to normal wound healing. However, if this tissue proliferation becomes excessive (eg, in wounds left to heal by secondary intention), the resulting hypergranulation tissue can impair wound reepithelization and remodeling."
   },
   "UWORLD_15374": {
     "options": [
@@ -4789,7 +6114,95 @@
         "text": "Remain stable in size",
         "selection_percent": 3
       }
-    ]
+    ],
+    "question": "A 2-week-old boy has an elevated lesion over the genital area as seen in the image below: Which of the following is the most likely natural course of this lesion?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 709,
+        "bbox": [
+          339,
+          153,
+          923,
+          544
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 708,
+        "bbox": [
+          32,
+          85,
+          632,
+          485
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 714,
+        "bbox": [
+          435,
+          183,
+          828,
+          529
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 715,
+        "bbox": [
+          354,
+          129,
+          915,
+          574
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 716,
+        "bbox": [
+          372,
+          123,
+          892,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 712,
+        "bbox": [
+          90,
+          60,
+          746,
+          320
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This child has an infantile hemangioma, a common, benign vascular tumor composed of closely packed capillaries. Infantile hemangiomas are not usually apparent at birth and typically present in the first few days to weeks of life as bright red, raised, and sharply demarcated plaques. They can arise anywhere in the body and usually occur as a single lesion on the skin and subcutaneous tissue. Less commonly, multiple cutaneous hemangiomas may be present, increasing the risk for visceral (eg, hepatic) lesions. The natural progression of hemangiomas begins with proliferation in infancy due to growth of blood vessels within the hemangioma. Following the proliferative phase, an involution phase occurs, in which the lesion spontaneously regresses (Choice B). During involution, the hemangioma dulls in color and softens, eventually resulting in complete resolution in early childhood in most cases."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Port-wine stain, or nevus flammeus, is a capillary malformation that begins as a flat, unilateral pink patch that grows proportionally with the child and may evolve into a deep purple, thickened, nodular lesion. Port-wine stains do not regress in size."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Nevus simplex is a flat, pink, blanching vascular lesion that commonly occurs on the eyelids, forehead, and nape of the neck. These lesions are benign and typically regress in early childhood."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) A cherry angioma is a vascular lesion characterized by a proliferation of capillaries that remain stable in size. However, this lesion is typically small (<0.5 cm) and develops in older adults, not infants."
+      }
+    ],
+    "educational_objective": "Infantile hemangioma is a common, benign vascular tumor that presents soon after birth as a bright red, raised, sharply demarcated plaque. The natural course of hemangiomas is proliferation in infancy followed by regression in early childhood."
   },
   "UWORLD_8334": {
     "options": [
@@ -4921,7 +6334,65 @@
         "type": "paragraph",
         "text": "(Choice F) Strawberry (also known as infantile or capillary) hemangiomas appear during the first weeks of life. They initially grow rapidly and then frequently regress spontaneously by late childhood. They are bright red when near the epidermis and more violaceous when deeper."
       }
-    ]
+    ],
+    "question": "A 35-year-old man comes to the office for evaluation of red skin lesions under his nipple that were first noticed by his wife. The lesions are not itchy or painful, and no other family members have skin lesions. He has not used any new soaps, lotions, or detergents. The patient has no known medical problems and takes no medications. He drinks 4-6 beers every night. He does not use tobacco or illicit drugs. Body mass index is 32kg/m2, and vital signs are normal. Skin findings are shown below. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acrochordon",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Cavernous hemangioma",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Cherry hemangioma",
+        "selection_percent": 77
+      },
+      {
+        "letter": "D",
+        "text": "Cystic hygroma",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Spider angioma",
+        "selection_percent": 2
+      },
+      {
+        "letter": "F",
+        "text": "Strawberry hemangioma",
+        "selection_percent": 14
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 475,
+        "bbox": [
+          339,
+          167,
+          927,
+          488
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 474,
+        "bbox": [
+          120,
+          181,
+          720,
+          517
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Cherry hemangiomas are small, red, cutaneous papules common in aging adults. They do not regress spontaneously and typically increase in number with age. Light microscopy of these lesions shows proliferation of capillaries and post-capillary venules in the papillary dermis."
   },
   "UWORLD_2065": {
     "explanation": [
@@ -5027,7 +6498,7 @@
       },
       {
         "letter": "E",
-        "text": "Regulatory T cells and interleukin-1 O",
+        "text": "Regulatory T cells and interleukin-10",
         "selection_percent": 6
       }
     ],
@@ -5067,11 +6538,11 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient developed erythema and pruritus on the scalp, face, and neck 2 days after reexposure to hair dye. Hair products, including dye, frequently contain allergenic molecules (eg, p-phenylenediamine) that can cause allergic contact dermatitis (ACD). ACD is a type IV hypersensitivity (delayed-type) reaction that occurs in 2 phases: 1. Sensitization: Cutaneous Langerhans cells take up haptens (small molecules that bind to proteins and alter their immune appearance) and present hapten-peptide complexes to naive CD4- and CDS-T cells in regional lymph nodes, resulting in clonal expansion of hapten-sensitive T cells. This phase takes 10-14 days and does not result in cutaneous lesions. 2. Elicitation: On reexposure to the hapten, sensitized T cells are recruited to skin for activation by haptenprotein conjugates displayed on cutaneous antigen-presenting cells. Activated COB· T cells, the main effector cells in ACD, release cytotoxins (eg, perforin, granzymes) and express Fas ligand to induce keratinocyte apoptosis. They also amplify the inflammatory response by releasing cytokines (eg, interferon gamma) and recruiting additional inflammatory cells (eg, macrophages). This phase occurs 2-3 days following reexposure to the hapten and results in erythema, pruritus, and vesicles."
+        "text": "This patient developed erythema and pruritus on the scalp, face, and neck 2 days after reexposure to hair dye. Hair products, including dye, frequently contain allergenic molecules (eg, p-phenylenediamine) that can cause allergic contact dermatitis (ACD). ACD is a type IV hypersensitivity (delayed-type) reaction that occurs in 2 phases: 1. Sensitization: Cutaneous Langerhans cells take up haptens (small molecules that bind to proteins and alter their immune appearance) and present hapten-peptide complexes to naive CD4⁺ and CD8⁺ T cells in regional lymph nodes, resulting in clonal expansion of hapten-sensitive T cells. This phase takes 10-14 days and does not result in cutaneous lesions. 2. Elicitation: On reexposure to the hapten, sensitized T cells are recruited to skin for activation by hapten-protein conjugates displayed on cutaneous antigen-presenting cells. Activated CD8⁺ T cells, the main effector cells in ACD, release cytotoxins (eg, perforin, granzymes) and express Fas ligand to induce keratinocyte apoptosis. They also amplify the inflammatory response by releasing cytokines (eg, interferon gamma) and recruiting additional inflammatory cells (eg, macrophages). This phase occurs 2-3 days following reexposure to the hapten and results in erythema, pruritus, and vesicles."
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) Mast cells are primarily responsible for immediate (type I) hypersensitivity reactions. On reexposure, allergens bind to allergen-specific lgEs on mast cells, causing immediate degranulation and release of vasoactive peptides (eg, histamine), resulting in urticaria and, when severe, anaphylaxis. Onset is rapid (minutes), unlike this patient's delayed (48-hr) response. Furthermore, individual wheals of urticaria resolve within 24 hours, rather than days."
+        "text": "(Choice B) Mast cells are primarily responsible for immediate (type I) hypersensitivity reactions. On reexposure, allergens bind to allergen-specific IgEs on mast cells, causing immediate degranulation and release of vasoactive peptides (eg, histamine), resulting in urticaria and, when severe, anaphylaxis. Onset is rapid (minutes), unlike this patient's delayed (48-hr) response. Furthermore, individual wheals of urticaria resolve within 24 hours, rather than days."
       },
       {
         "type": "paragraph",
@@ -5079,11 +6550,25 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Immunoglobulins produced by plasma cells are responsible for type II and Ill hypersensitivity reactions. ACD does not involve plasma cells or antibodies."
+        "text": "(Choice D) Immunoglobulins produced by plasma cells are responsible for type II and III hypersensitivity reactions. ACD does not involve plasma cells or antibodies."
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Regulatory T cells are CD4· lymphocytes that play an inhibitory role in the immune response. They secrete cytokines (eg, interleukin-10) that inhibit macrophage function and antagonize proinflammatory cytokines (eg, interferon gamma). This anti-inflammatory effect is important in suppressing autoimmune diseases."
+        "text": "(Choice E) Regulatory T cells are CD4⁺ lymphocytes that play an inhibitory role in the immune response. They secrete cytokines (eg, interleukin-10) that inhibit macrophage function and antagonize proinflammatory cytokines (eg, interferon gamma). This anti-inflammatory effect is important in suppressing autoimmune diseases."
+      }
+    ],
+    "question": "A 62-year-old man comes to the office due to an intensely pruritic facial rash for the past 3 days. The patient uses no facial cosmetic products but has frequently dyed his hair during the past year; he last dyed his hair 5 days ago and also recalls developing a similar rash the previous time he used hair dye. The patient has a history of asthma, hypertension, and diabetes mellitus. He does not use tobacco, alcohol, or illicit drugs. Vital signs are within normal limits. Physical examination findings are shown in the exhibit. Which of the following are primarily involved in the pathogenesis of this patient's rash?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 201,
+        "bbox": [
+          448,
+          111,
+          814,
+          591
+        ],
+        "role": "question"
       }
     ]
   },
@@ -5139,11 +6624,11 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient developed localized erythema and vesicles 2 days after reexposure to a chemical on patch testing, which identified the allergen responsible for allergic contact dermatitis (ACD). ACD is a type IV (delayed-type) hypersensitivity reaction that occurs in 2 phases: • In the sensitization phase, cutaneous Langerhans cells take up haptens (ie, allergens) and present them to naive CD4· and CD8+ T cells in the regional lymph nodes, resulting in clonal expansion of hapten-sensitive T cells. This phase takes 10-14 days and does not result in cutaneous lesions. • On reexposure to the hapten, cutaneous antigen-presenting cells present the hapten to sensitized T cells recruited to the skin. When activated, these T cells mediate tissue damage that manifests as pruritic erythema, vesicles, and/or bullae. This elicitation phase occurs 2-3 days following reexposure to the hapten."
+        "text": "This patient developed localized erythema and vesicles 2 days after reexposure to a chemical on patch testing, which identified the allergen responsible for allergic contact dermatitis (ACD). ACD is a type IV (delayed-type) hypersensitivity reaction that occurs in 2 phases: • In the sensitization phase, cutaneous Langerhans cells take up haptens (ie, allergens) and present them to naive CD4⁺ and CD8+ T cells in the regional lymph nodes, resulting in clonal expansion of hapten-sensitive T cells. This phase takes 10-14 days and does not result in cutaneous lesions. • On reexposure to the hapten, cutaneous antigen-presenting cells present the hapten to sensitized T cells recruited to the skin. When activated, these T cells mediate tissue damage that manifests as pruritic erythema, vesicles, and/or bullae. This elicitation phase occurs 2-3 days following reexposure to the hapten."
       },
       {
         "type": "paragraph",
-        "text": "(Choices A and E) In type I (immediate) hypersensitivity reactions, initial allergen exposure leads to Th2 cellinduced, B-cell heavy-chain isotype switching and production of IgE, which subsequently binds to mast cells. This is accomplished in part by the binding of C040 on B cells to C040 ligand on T cells. On reexposure, allergens bind to IgE on mast cells and trigger immediate release of vasoactive peptides, resulting in urticaria (and anaphylaxis if severe). This inflammatory response is rapid (ie, minutes), unlike this patient's delayed (48-hr) response."
+        "text": "(Choices A and E) In type I (immediate) hypersensitivity reactions, initial allergen exposure leads to Th2 cell–induced, B-cell heavy-chain isotype switching and production of IgE, which subsequently binds to mast cells. This is accomplished in part by the binding of CD40 on B cells to CD40 ligand on T cells. On reexposure, allergens bind to IgE on mast cells and trigger immediate release of vasoactive peptides, resulting in urticaria (and anaphylaxis if severe). This inflammatory response is rapid (ie, minutes), unlike this patient's delayed (48-hr) response."
       },
       {
         "type": "paragraph",
@@ -5151,9 +6636,39 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Immune complex deposition in small cutaneous vessels causes cutaneous small vessel vasculitis (CSW). Medications that function as haptens (eg, phenytoin, sulfonamides) can cause the condition. Because of the extravasation of red blood cells due to vessel wall inflammation, CSW presents with nonblanchable purpura and petechiae, not vesicles."
+        "text": "(Choice C) Immune complex deposition in small cutaneous vessels causes cutaneous small vessel vasculitis (CSVV). Medications that function as haptens (eg, phenytoin, sulfonamides) can cause the condition. Because of the extravasation of red blood cells due to vessel wall inflammation, CSVV presents with nonblanchable purpura and petechiae, not vesicles."
       }
-    ]
+    ],
+    "question": "A 32-year-old woman comes to the allergy clinic due to a recurrent skin rash. The patient has had several episodes of itchy, erythematous, vesicular eruptions on her hands over the past several months. She works at a hair salon and is often exposed to hair dye and other beauty products. The patient has no other medical conditions and takes no medications. She undergoes patch testing, during which several allergens found in common cosmetic products are mounted on nonocclusive tape strips applied to her upper back. Skin findings developed after 2 days of application and are shown in the exhibit. Which of the following processes most likely occurred in this patient to enable the development of the observed skin reaction?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "B-cell binding with helper T cells via CD40 and CD40 ligand",
+        "selection_percent": 26
+      },
+      {
+        "letter": "B",
+        "text": "Formation of autoantibodies against keratinocyte cell surface antigens",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Immune complex formation and deposition in the small cutaneous vessels",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Migration of hapten-activated Langerhans cells to regional lymph nodes",
+        "selection_percent": 33
+      },
+      {
+        "letter": "E",
+        "text": "Release of vasoactive peptides from IgE-bound mast cells",
+        "selection_percent": 28
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Allergic contact dermatitis is a delayed-type hypersensitivity reaction. Initially, Langerhans cells travel to regional lymph nodes and present haptens to naive T cells, leading to clonal expansion. On reexposure to the hapten, sensitized T cells cause tissue destruction that manifests as pruritic erythema, vesicles, and/or bullae 2-3 days after exposure."
   },
   "UWORLD_18927": {
     "status": "blocked",
@@ -5297,7 +6812,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Bullous pemphigoid (BP) is an autoimmune blistering disease characterized by serous fluid-filled, tense bullae on normal or erythematous skin. The most common sites of involvement include the inner thighs and flexor aspects of the forearms, axillae, groin, and lower abdomen. Elderly individuals are most commonly affected. BP is caused by antibodies against hemidesmosomes along the basement membrane of the dermal-epidermal junction. These autoantibodies result in a destructive inflammatory cascade that causes the entire epidermis to separate from the dermis, forming subepidermal, nonacanthotytic blisters. Immunofluorescence shows IgG and/or C3 deposits in a linear pattern along the basement membrane."
+        "text": "Bullous pemphigoid (BP) is an autoimmune blistering disease characterized by serous fluid-filled, tense bullae on normal or erythematous skin. The most common sites of involvement include the inner thighs and flexor aspects of the forearms, axillae, groin, and lower abdomen. Elderly individuals are most commonly affected. BP is caused by antibodies against hemidesmosomes along the basement membrane of the dermal-epidermal junction. These autoantibodies result in a destructive inflammatory cascade that causes the entire epidermis to separate from the dermis, forming subepidermal, nonacantholytic blisters. Immunofluorescence shows IgG and/or C3 deposits in a linear pattern along the basement membrane."
       },
       {
         "type": "paragraph",
@@ -5315,6 +6830,1286 @@
         "type": "paragraph",
         "text": "(Choice E) Pemphigus vulgaris is due to autoantibodies directed against desmosomal proteins. Biopsy of an active pemphigus lesion shows intraepithelial cleavage with detached keratinocytes (acantholysis), retained keratinocytes along the basement membrane, and an eosinophilic inflammatory infiltrate."
       }
-    ]
+    ],
+    "question": "A 64-year-old man comes to the office due to blisters on his trunk and groin. Itching has occurred for the past several weeks, and blisters developed a week ago. He has a history of hypertension and osteoarthritis. The patient received the zoster vaccine at age 60. Examination shows numerous 0.5- to 3-cm fluid-filled blisters. A skin biopsy is performed, and microscopic findings are shown in the image below: Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bullous pemphigoid",
+        "selection_percent": 76
+      },
+      {
+        "letter": "B",
+        "text": "Contact dermatitis",
+        "selection_percent": 1
+      },
+      {
+        "letter": "C",
+        "text": "Dermatitis herpetiformis",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Lichen planus",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Pemphigus vulgaris",
+        "selection_percent": 16
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 545,
+        "bbox": [
+          347,
+          147,
+          916,
+          550
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 544,
+        "bbox": [
+          128,
+          165,
+          712,
+          573
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Bullous pemphigoid is caused by autoantibodies against hemidesmosomes along the basement membrane of the dermal-epidermal junction. This causes the entire epidermis to separate from the dermis and form tense, subepidermal blisters."
+  },
+  "UWORLD_21107": {
+    "question": "A 4-month-old girl is brought to the clinic by her parents for a well-child check. She was evaluated 2 weeks ago for a rash in the diaper area. At that visit, the patient was found to have erythematous papules in the diaper area that spared the skin folds. Her symptoms improved with use of a petrolatum barrier ointment with every diaper change. Today, vital signs and physical examination are normal. Which of the following most likely contributed to this patient's prior skin findings?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Abnormal keratin expression",
+        "selection_percent": 10
+      },
+      {
+        "letter": "B",
+        "text": "Altered local skin pH",
+        "selection_percent": 42
+      },
+      {
+        "letter": "C",
+        "text": "Increased hapten sensitization",
+        "selection_percent": 32
+      },
+      {
+        "letter": "D",
+        "text": "Local bacterial colonization",
+        "selection_percent": 11
+      },
+      {
+        "letter": "E",
+        "text": "Mite infestation",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 65,
+        "bbox": [
+          355,
+          130,
+          911,
+          566
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 68,
+        "bbox": [
+          355,
+          129,
+          911,
+          566
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's rash that resolved with use of a barrier ointment was likely irritant contact diaper dermatitis, the most common diaper rash in infants. Characteristic features include erythematous papules confined within the diaper area. In contrast to candidal diaper dermatitis, another common diaper rash caused by a secondary yeast infection, irritant contact diaper dermatitis does not have skinfold involvement or satellite lesions (ie, discrete lesions beyond the borders of the main rash). Irritant contact diaper dermatitis is predominantly caused by skin barrier breakdown from exposure to urine and stool trapped within the diaper. Patients with frequent stooling (eg, diarrhea) are at increased risk because urease produced by fecal bacteria causes an increase in local skin pH, which allows for activation of proteolytic enzymes that disrupt the stratum corneum. Areas of macerated skin are then prone to frictional damage from the diaper, which further exacerbates the rash. The treatment for irritant contact diaper dermatitis is a thick barrier ointment (eg, petrolatum) or paste (eg, zinc oxide), which provides the skin an adherent layer of protection from contact with the stool and urine. Other measures to reduce irritant exposure include frequent diaper changes and diaper-free periods."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Abnormal keratin expression describes the pathogenesis of psoriasis, which manifests as erythematous, scaly plaques. Psoriasis rarely presents in the diaper area and is usually chronic and persistent without topical corticosteroid treatment."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Increased hapten sensitization describes allergic contact dermatitis, which is uncommon in the diaper area but can occur with an allergy to a component (eg, dye, fragrance) in diapers or wipes. The rash is unlikely to resolve without complete removal of the offending antigen (eg, changing diaper brand), and topical corticosteroids are also required in many cases."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Local bacterial colonization with Staphylococcus or Streptococcus leads to impetigo in the diaper area. Honey-crusted pustules are classic, and topical antibiotics are the first-line treatment."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Scabies is a mite infestation that causes itchy, erythematous papules. The rash can involve the diaper area, but lesions would also be expected elsewhere (eg, axillae, hands, feet). Treatment is with permethrin, and resolution would not be expected with petrolatum alone."
+      }
+    ],
+    "educational_objective": "Irritant contact diaper dermatitis is the most common diaper rash and is characterized by skin barrier breakdown as a result of exposure to fecal bacteria that causes increased local skin pH. Treatment is with a barrier ointment that prevents skin contact with urine and stool."
+  },
+  "UWORLD_21462": {
+    "question": "A 4-month-old girl is brought to the office due to a rash on her cheeks for the past 2 weeks. The rash has not spread, and the patient is often seen scratching her face. There have been no changes in bath soaps and detergents; no animals or plants are in the house. Vaccinations are up to date. The patient is exclusively breastfed, with height and weight tracking along the 50th percentiles. Vital signs are normal. Skin examination is shown in the exhibit. The remainder of the examination is unremarkable. Which of the following conditions is this patient at increased risk for developing?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Coronary artery aneurysm",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Disabling arthritis",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Food allergy",
+        "selection_percent": 59
+      },
+      {
+        "letter": "D",
+        "text": "Proximal muscle weakness",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Transient anemia",
+        "selection_percent": 27
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 70,
+        "bbox": [
+          339,
+          176,
+          923,
+          521
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 75,
+        "bbox": [
+          391,
+          124,
+          869,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 76,
+        "bbox": [
+          423,
+          118,
+          827,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 77,
+        "bbox": [
+          343,
+          140,
+          917,
+          569
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 78,
+        "bbox": [
+          477,
+          195,
+          783,
+          501
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 79,
+        "bbox": [
+          379,
+          118,
+          881,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 72,
+        "bbox": [
+          47,
+          68,
+          790,
+          469
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This infant with erythematous and pruritic patches on her cheeks has atopic dermatitis (eczema), a common childhood condition that typically begins in infancy or early childhood. The pathogenesis of atopic dermatitis is multifactorial and includes genetically mediated skin barrier dysfunction (eg, filaggrin mutation) resulting in loss of epidermal water content, increased permeability to environmental allergens/irritants, and skin inflammation. In addition, immune dysfunction, characterized by an underlying Th2 skewed response, promotes IL-4 and IL-13 release, which stimulates IgE production by plasma cells. Patients with atopic dermatitis and elevated IgE levels are at increased risk for other atopic diseases, such as allergic rhinitis, asthma, and food allergies. A compromised skin barrier facilitates allergen penetration (eg, from food) and subsequent sensitization, facilitating the development of food-induced urticaria and anaphylaxis. An earlier onset of atopic dermatitis (eg, infancy) is associated with a higher risk for developing these associated conditions."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Kawasaki disease, a medium-sized vessel vasculitis, is associated with coronary artery aneurysms. Patients have a polymorphous rash, in addition to fever, mucocutaneous inflammation, cervical lymphadenopathy, and extremity changes (eg, edema), none of which are seen in this case."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Disabling arthritis can be associated with plaque psoriasis, which classically presents with thick, silvery scales involving the knees, elbows, scalp, and lower back, features not seen in this patient."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Proximal muscle weakness is characteristic of juvenile dermatomyositis, which can cause facial erythema but classically presents with a heliotrope rash on the upper eyelids. In addition, the onset typically occurs in school-aged children, not infants."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Parvovirus B19 can cause transient anemia due to viral destruction of erythrocyte progenitor cells, typically in patients with red blood cell disorders (eg, sickle cell anemia). Initial symptoms include a nonspecific prodrome (eg, fever, coryza), followed by a nonpruritic, malar rash (ie, slapped cheeks) in school-aged children. This patient's age, lack of prodromal symptoms, and pruritus make this diagnosis unlikely."
+      }
+    ],
+    "educational_objective": "Atopic dermatitis increases the risk for allergic rhinitis, asthma, and food allergies, likely because of an immune response that favors IgE production. In addition, skin barrier dysfunction facilitates food allergen penetration and sensitization, increasing the risk for food allergies."
+  },
+  "UWORLD_16862": {
+    "question": "A 50-year-old woman comes to the office for evaluation of a mole on her back. The mole has been present for several years, but her daughter is concerned that it might have grown larger lately. The patient has no other medical conditions but had frequent sunburns during childhood. Dermoscopic examination of the lesion is shown in the image below. The lesion has multiple color variations, including dark brown, pink, red, and whitish areas. Excisional biopsy of the lesion is performed. The whitish areas (arrows) seen on histologic examination most likely represent which of the following underlying processes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Intense inflammation",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Melanocyte regression",
+        "selection_percent": 43
+      },
+      {
+        "letter": "C",
+        "text": "Proliferating, neoplastic melanocytes",
+        "selection_percent": 31
+      },
+      {
+        "letter": "D",
+        "text": "Proliferating, nonneoplastic melanocytes",
+        "selection_percent": 9
+      },
+      {
+        "letter": "E",
+        "text": "Vessel ectasia",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 148,
+        "bbox": [
+          432,
+          200,
+          828,
+          501
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 147,
+        "bbox": [
+          216,
+          157,
+          624,
+          469
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient who had multiple sunburns as a child has a skin lesion with several classic features of melanoma, including Asymmetry, Border irregularity, Color variegation, Diameter ≥6 mm (hash marks), and Evolution over time. Color variegation is a common feature of melanoma; the different colors represent different areas of activity within the tumor: • Red areas are due to vessel ectasia (dilation) and local inflammation (Choices A and E). • Brown or black, flared areas along the border are due to advancing, neoplastic melanocytes (Choice C). • White and gray areas appear when cytotoxic T lymphocytes recognize tumor antigens (eg, melan-A) and induce apoptosis, leading to malignant melanocyte regression (cleared patches)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Melanocyte regression is also a hallmark of treatment response to melanoma immunotherapies, such as the programmed cell death receptor-1 (PD-1) inhibitor pembrolizumab."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) This patient's skin findings are characteristic of malignant melanoma. Proliferating nonneoplastic melanocytes do not generally play a role in the development or progression of melanoma."
+      }
+    ],
+    "educational_objective": "Melanoma lesions often have multiple color variations. The different colors represent different activities within the tumor. Whitish/gray areas occur when cytotoxic T cells recognize tumor antigens and destroy malignant cells, leading to melanocyte regression. Red areas arise due to vessel ectasia and local inflammation, whereas brown or black areas are generally due to advancing malignant melanocytes."
+  },
+  "UWORLD_11852": {
+    "question": "A 28-year-old woman is brought to the emergency department by her family due to acute left flank pain. The pain radiates to her groin and is associated with pink hematuria and urinary urgency. Past medical history is unremarkable, and the patient has never experienced similar symptoms. CT scan of the urinary system confirms the presence of a stone at the ureterovesical junction. The patient is given intravenous morphine for pain relief. Fifteen minutes later, she develops diffuse itching involving the arms, legs, and back. Which of the following is the most likely mechanism of this patient's adverse drug reaction?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IgE-dependent mast cell degranulation",
+        "selection_percent": 50
+      },
+      {
+        "letter": "B",
+        "text": "IgE-independent mast cell degranulation",
+        "selection_percent": 43
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of prostaglandin synthesis",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Precipitation of immune complexes",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "T cell release of inflammatory cytokines",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 324,
+        "bbox": [
+          363,
+          166,
+          922,
+          543
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 325,
+        "bbox": [
+          375,
+          121,
+          884,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 326,
+        "bbox": [
+          343,
+          132,
+          913,
+          580
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 327,
+        "bbox": [
+          390,
+          119,
+          868,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 328,
+        "bbox": [
+          343,
+          130,
+          916,
+          579
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with acute pruritus following administration of morphine most likely has medication-induced lgEindependent mast cell activation, a pseudoallergic response. A number of medications, including opioids, radiocontrast agents, and some antibiotics (eg, vancomycin), can induce mast cell degranulation by activation of protein kinase A and Pl3 kinase. This results in release of several mediators, including histamine, bradykinin, heparin, and a number of enzymes and chemotactic factors. Common symptoms include diffuse itching and pain, bronchospasm, and localized swelling (urticaria)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) IgE-mediated degranulation is typically associated with environmental exposures such as foods or vespid stings or with medications such as beta-lactam and sulfonamide antibiotics. Opioids rarely cause lgEdependent degranulation; IgE-independent reactions are more common."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Inhibition of cyclooxygenase 1 by aspirin and nonsteroidal anti-inflammatory drugs can trigger urticaria in patients with chronic idiopathic urticaria. These medications shunt arachidonic acid metabolites toward formation of leukotrienes, which increase vascular permeability."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Serum sickness is a type III hypersensitivity reaction caused by precipitation of circulating immune complexes. Typical symptoms include fever, pruritic rash, and arthralgias starting 7-14 days after antigen exposure. Common triggers include beta-lactam and sulfonamide antibiotics."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Acute allergic contact dermatitis is caused by aT cell-mediated type IV (delayed) hypersensitivity reaction to an antigen on the skin surface. Gross findings include erythematous, papulovesicular, weeping lesions."
+      }
+    ],
+    "educational_objective": "A number of medications, including opioids, radiocontrast agents, and some antibiotics (eg, vancomycin), can trigger IgE-independent mast cell degranulation. Common symptoms include diffuse itching and pain, bronchospasm, and localized swelling (urticaria)."
+  },
+  "UWORLD_20374": {
+    "question": "A 2-month-old girl is brought to the office for a follow-up examination. The parents are concerned about a red bump that first appeared on her scalp at age 3 weeks. The lesion has since grown significantly in size. The child's growth and development are appropriate for age. A photograph of the lesion is shown in the exhibit. Examination shows no other abnormalities. This child's lesion is most likely primarily composed of which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chondrocytes",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Endothelial cells",
+        "selection_percent": 77
+      },
+      {
+        "letter": "C",
+        "text": "Neuroendocrine cells",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Smooth muscle cells",
+        "selection_percent": 6
+      },
+      {
+        "letter": "E",
+        "text": "Squamous epithelial cells",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 406,
+        "bbox": [
+          400,
+          111,
+          868,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 408,
+        "bbox": [
+          89,
+          56,
+          747,
+          316
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 411,
+        "bbox": [
+          345,
+          122,
+          916,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 412,
+        "bbox": [
+          497,
+          119,
+          765,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's rapidly growing lesion is consistent with an infantile hemangioma, a common, benign vascular tumor characterized by neoplastic proliferation of endothelial cells. Infantile hemangiomas occur most often on the head or neck. They present within weeks of birth as a solitary red papule or nodule. The lesion shows characteristic rapid growth for several months followed by spontaneous, gradual regression over several years. Growth of infantile hemangiomas is thought to be related to the de novo production of a vascular network (ie, vasculogenesis) and/or the sprouting of new blood vessels from existing ones (ie, angiogenesis). Microscopic examination during the growth phase shows multiple lobules of densely packed capillaries lined by plump endothelium. As the lesion regresses, the endothelial cells undergo apoptosis, and the capillaries are replaced by fibrofatty tissue."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Enchondroma and chondrosarcoma are examples of cartilage-forming neoplasms. Enchondromas are benign and commonly involve the bones of the hands and feet. Chondrosarcomas are malignant lesions that usually involve the axial skeleton of older adults."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Merkel cell carcinoma is a rare, cutaneous tumor of neuroendocrine cell origin that presents as a rapidly expanding, firm, pink nodule. This condition is nearly exclusive to older adults."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Leiomyoma (benign) and leiomyosarcoma (malignant) are smooth muscle neoplasms most commonly found in the genitourinary (eg, uterus) or gastrointestinal tract. Lesions can involve the skin but present as small, painful nodules. In addition, these tumors are exceedingly rare in young children and do not grow rapidly."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Squamous epithelial cells may give rise to squamous cell carcinoma, which, in contrast to this case, appears as an ulcerated or hyperkeratotic plaque in adults with sun-damaged skin."
+      }
+    ],
+    "educational_objective": "Infantile hemangiomas are benign vascular tumors composed of proliferating endothelial cells that most frequently affect the head or neck region. Natural history of these lesions involves rapid growth of a red, cutaneous plaque followed by spontaneous regression."
+  },
+  "UWORLD_18707": {
+    "question": "A 6-year-old girl is brought to the clinic due to an itchy rash on her face. The patient's mother says the rash began approximately 3 weeks ago as dry skin on both of her cheeks. Over the past few days, it has progressed with areas of weeping and increased redness, and the patient has had to wear mittens to limit irritation from constant scratching. The patient has a history of similar rashes involving the flexural areas of her elbows and knees that resolved following treatment with topical corticosteroids. Vital signs are normal. Physical examination shows erythema of the bilateral cheeks and chin with crusting and oozing. The patient is prescribed a course of topical tacrolimus. Which of the following is the most likely mechanism of action of this drug?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inhibition of histamine granule release",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Inhibition of T-lymphocyte signaling",
+        "selection_percent": 83
+      },
+      {
+        "letter": "C",
+        "text": "Prevention of IgE binding to mast cells",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Selective blockade of the IL-4 receptor",
+        "selection_percent": 7
+      },
+      {
+        "letter": "E",
+        "text": "Stimulation of B-lymphocyte apoptosis",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 579,
+        "bbox": [
+          345,
+          136,
+          922,
+          572
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 582,
+        "bbox": [
+          387,
+          122,
+          874,
+          585
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 583,
+        "bbox": [
+          448,
+          111,
+          815,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 584,
+        "bbox": [
+          427,
+          118,
+          837,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient most likely has atopic dermatitis (eczema), an inflammatory condition that begins in infancy or early childhood. Pathogenesis involves genetically mediated skin barrier dysfunction (eg, filaggrin mutation) and a dysregulated immune response that favors IgE production, mast cell and eosinophil activation, and overproduction of Th2 cytokines. Loss of epidermal water content, increased permeability to allergens/irritants, and inflammation result in dry skin, intense pruritus, erythema, and, sometimes, weeping and crusting (as seen in this patient). Distribution typically includes the face and the flexural areas of the elbows and knees in children. First-line treatment of atopic dermatitis is topical corticosteroids. However, due to concerns for corticosteroidinduced atrophy in areas with thin skin (eg, face, neck, axilla, groin), second-line therapy with calcineurin inhibitors (eg, tacrolimus, pimecrolimus) can be used instead. Through the inhibition of calcineurin, a lymphocytespecific phosphatase, these medications inhibit T-cell signaling that would normally lead to transcription of the proinflammatory cytokine IL-2. Reduced IL-2 leads to decreased T-cell activation and proliferation, and, in turn, inflammation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and C) Cromolyn is a mast cell stabilizer that inhibits histamine granule release from mast cells and can be used to treat allergic rhinitis or systemic mastocytosis. Omalizumab, a monoclonal anti-IgE antibody, prevents binding of IgE to mast cells and basophils and is most commonly used to treat persistent, severe asthma."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) IL-4 stimulates IgE production and the differentiation of naïve CD4 T cells to Th2 cells, which exacerbate the inflammatory response in atopic dermatitis. Dupilumab is a human monoclonal antibody that inhibits IL-4 action by antagonizing the IL-4 receptor. It can be considered for severe atopic dermatitis refractory to topical therapies."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Rituximab is a monoclonal antibody against the CD20 antigen on B lymphocytes. Once bound, rituximab initiates complement and cell-mediated B-cell cytotoxicity. It is used to treat hematologic malignancies (eg, chronic lymphocytic leukemia) and rheumatologic diseases (eg, rheumatoid arthritis)."
+      }
+    ],
+    "educational_objective": "Atopic dermatitis is an inflammatory condition that can be treated with calcineurin inhibitors (eg, pimecrolimus, tacrolimus) as second-line therapy after topical corticosteroids. Calcineurin inhibitors work by inhibiting T-cell signaling needed to transcribe the proinflammatory cytokine IL-2, thereby decreasing inflammation."
+  },
+  "UWORLD_11662": {
+    "question": "A 27-year-old woman comes to the emergency department because of a new skin rash for the last day. She also has a history of recurrent genital lesions, which begin with small vesicules with subsequent ulceration, crusting, and eventual healing. The patient has no other medical conditions and takes no medications. On physical examination, she appears comfortable. Temperature is 37 C (98.6 F). She has small linear erosions in the oral mucosa. Skin findings are shown in the image below. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Disseminated herpes simplex infection",
+        "selection_percent": 27
+      },
+      {
+        "letter": "B",
+        "text": "Erythema multiforme",
+        "selection_percent": 65
+      },
+      {
+        "letter": "C",
+        "text": "Primary HIV infection",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Stevens-Johnson syndrome",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Varicella",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 431,
+        "bbox": [
+          390,
+          111,
+          874,
+          591
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 434,
+        "bbox": [
+          411,
+          120,
+          849,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 437,
+        "bbox": [
+          420,
+          118,
+          839,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 438,
+        "bbox": [
+          435,
+          117,
+          823,
+          585
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's rash is consistent with erythema multiforme (EM), an acute inflammatory disorder that can involve the skin of the extremities, face, trunk, and neck. Severe cases (EM major) can also affect oral mucous membranes (eg, erosions) and the tongue. The appearance of EM can vary, but patients typically develop erythematous, round papules that evolve into target lesions with a dusky central area, a dark red inflammatory zone surrounded by a pale ring, and an erythematous halo in the lesion's periphery. EM represents a cell-mediated immune process, with an inflammatory infiltrate predominated by cytotoxic CD8⁺ lymphocytes. EM is most frequently associated with infections (especially herpes simplex virus and mycoplasma) and may be due to an immune response against antigens deposited in the skin. EM can also be seen in association with certain medications (eg, sulfonamides), malignancy, and collagen vascular diseases."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Disseminated herpes simplex infection is seen primarily in immunocompromised patients and presents with diffuse vesicles (eg, involving multiple skin regions or organs simultaneously) on an erythematous base. This patient's target-shaped lesions are more consistent with EM. EM does not represent disseminated infection but is a systemic immune response to a localized infection."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Primary HIV infection can present with a macular or maculopapular rash associated with fever. The rash is usually well circumscribed and involves the trunk, face, and palms and soles. However, this patient's rash appears more typical of EM."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Stevens-Johnson syndrome is characterized by rapid onset of erythematous macules with necrosis and skin sloughing. Systemic signs (eg, fever, hypotension) are common. Stevens-Johnson syndrome may also cause target lesions, but it is usually associated with medications (eg, sulfonamides, allopurinol, phenytoin)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Varicella typically presents with fever and a vesicular eruption that can affect multiple areas, including the face, trunk, abdomen, and extremities. This patient's rash does not have the typical vesicular pattern seen in varicella."
+      }
+    ],
+    "educational_objective": "Erythema multiforme is a cell-mediated inflammatory disorder of the skin characterized by erythematous papules that evolve into target lesions. It is most commonly associated with herpes simplex virus."
+  },
+  "UWORLD_15431": {
+    "question": "A 28-year-old man comes to the office due to a rash on the lower extremity. The patient noticed a pruritic papule on the dorsum of his right foot just prior to returning from a south Florida beach 2 days ago. He walked barefoot on the beach but does not recall any trauma. Since his return home, the rash and itching have progressively worsened. The patient has no other medical problems and takes no medications. Physical examination findings are shown below. Which of the following is the most likely cause of this patient's current condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Brown recluse spider bite",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Hookworm infection",
+        "selection_percent": 72
+      },
+      {
+        "letter": "C",
+        "text": "Mycobacterium marinum infection",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Sporothrix schenckii infection",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Staphylococcus aureus infection",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Vibrio vulnificus infection",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 745,
+        "bbox": [
+          363,
+          147,
+          898,
+          550
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 744,
+        "bbox": [
+          144,
+          181,
+          688,
+          597
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 750,
+        "bbox": [
+          392,
+          118,
+          867,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient, who developed a serpiginous, pruritic rash shortly after walking barefoot on a beach, likely has hookworm infection. Hookworms spread when egg-containing feces are deposited into shady, warm, moist sand or soil. Eggs hatch into larvae and are transmitted when they come into direct contact with human skin (eg, when walking barefoot). Dermal penetration is usually marked by a pruritic maculopapular lesion (\"ground itch\") at the site of larval entry (eg, foot, toe webs). Spread of larvae through the adjacent dermal tissue can lead to the formation of migrating, reddish-brown, serpiginous tracks. Deeper spread may occur, depending on the species of infecting hookworm, as follows: • Human hookworms (eg, Necator americanus, A duodenale) penetrate the basement membrane and spread from the dermis to the bloodstream. They rupture into the alveoli and are coughed up and swallowed into the small intestine. There, larvae mature into adult hookworms that feed on blood from the duodenal mucosa (often causing iron deficiency anemia) and shed up to 10,000 eggs/day, thereby spreading the infection to others. • Cat and dog hookworms (eg, Ancylostoma braziliense, A caninum) cause a dermal eruption in humans but are unable to penetrate the cutaneous basement membrane and spread to deeper tissues. Therefore, larvae do not mature into adult hookworms or spread from human-to-human (humans are incidental hosts)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) A brown recluse spider bite usually appears as a red plaque or papule with central pallor; it may develop a dark central eschar that ulcerates due to necrosis. Pain is often severe."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Mycobacterium marinum lesions usually form a few weeks after exposure to contaminated fresh/salt water (eg, swimming pool, fish tank). Lesions begin as solitary papules or nodules that eventually ulcerate and scar. Serpiginous tracts would be uncommon."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Sporothrix schenckii, a dimorphic fungus, is usually transmitted when contaminated organic material (eg, moss, soil) is inoculated into the skin or subcutaneous tissue. A papule forms at the inoculation site and usually ulcerates; additional lesions form along the proximal route of lymphatic drainage."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Staphylococcus aureus is the most common cause of purulent cellulitis. Lesions tend to develop over days and are characterized by painful areas of fluctuance with surrounding erythema."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Vibrio vulnificus is a free-living bacterium that grows in brackish water and marine environments. It can contaminate wounds and cause mild cellulitis. More severe manifestations (eg, myositis, necrotizing fasciitis, sepsis) can develop in patients with certain underlying comorbidities (eg, liver disease, hemochromatosis)."
+      }
+    ],
+    "educational_objective": "Hookworm infections are transmitted via direct contact between human skin and contaminated soil/sand (eg, walking barefoot). Dermal penetration is often characterized by an intensely pruritic papule that may form serpiginous tracks due to the subcutaneous migration of hookworm larvae."
+  },
+  "UWORLD_22603": {
+    "question": "A 40-year-old man comes to the office due to lesions over his thigh that he first noticed 2 weeks ago. The lesions are neither painful nor itchy. The patient has a history of HIV infection. He has not been compliant with HIV therapy. On physical examination, the patient appears mildly cachectic. Vital signs are normal. There are 2 elliptical, raised, nontender, violaceous lesions on his right thigh. No other skin or mucous membrane lesions are present. There is no lymphadenopathy. CD4 count is 100/mm³. The patient's skin condition most likely originated from which of the following cells?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal keratinocytes",
+        "selection_percent": 27
+      },
+      {
+        "letter": "B",
+        "text": "Endothelial cells",
+        "selection_percent": 60
+      },
+      {
+        "letter": "C",
+        "text": "Mast cells",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Neutrophils",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Nevus cells",
+        "selection_percent": 6
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 755,
+        "bbox": [
+          401,
+          138,
+          858,
+          573
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 756,
+        "bbox": [
+          363,
+          119,
+          893,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 757,
+        "bbox": [
+          465,
+          119,
+          793,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 758,
+        "bbox": [
+          464,
+          119,
+          801,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 759,
+        "bbox": [
+          351,
+          123,
+          907,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with a history of HIV infection and a current CD4 count of 100/mm³ now has 2 lesions on the right thigh that are violaceous, raised, and nontender. This presentation is classic for Kaposi sarcoma (KS), the most common tumor in HIV-positive individuals, which usually presents as multiple red, purple, or brown papules or plaques and appears first on the lower extremities before spreading proximally. KS is a vascular tumor that is strongly associated with both HIV and human herpesvirus type 8 (HHV-8). HHV-8 infects vascular and lymphatic endothelial cells, causing them to differentiate into a mixed phenotype thought to increase oncogenic potential. The HHV-8 genome contains several viral oncogenes that inhibit cell cycle regulation and apoptosis, thereby promoting endothelial cell growth and tumorigenesis. Biopsy of cutaneous KS typically reveals a dermal proliferation of spindle-shaped endothelial cells with slit-like vascular spaces, red blood cell extravasation, and inflammation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Basal cell carcinomas arise from basal keratinocytes, typically due to ultraviolet radiation-induced mutations. Lesions are commonly pink or skin-colored (vs violaceous), pearly or translucent, and located in sunexposed areas such as the face (vs the thigh)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Cutaneous mastocytosis is caused by the pathologic accumulation of mast cells within the skin, which, in adults, is often associated with systemic mast cell proliferation (ie, systemic mastocytosis). Skin involvement typically manifests as monomorphic, reddish-brown macules that gradually proliferate and spread over months to years; because of histamine release, the lesions characteristically develop erythema or urticaria when scratched."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Sweet syndrome (ie, acute febrile neutrophilic dermatosis) is a rare inflammatory disorder associated with pathologic neutrophilic infiltration into the skin. Because of their inflammatory nature, lesions are typically erythematous, edematous, and tender; ulceration like that of pyoderma gangrenosum (another neutrophilic disease of the skin) may occur. Lesions are classically accompanied by frequent fever."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Melanocytic nevi are caused by the benign proliferation of nevus cells, a type of melanocyte that forms clusters instead of single units evenly dispersed throughout the skin. Acquired melanocytic nevi may be elliptical, raised, and nontender; however, they are not typically violaceous, and most appear in childhood or adolescence (vs adulthood)."
+      }
+    ],
+    "educational_objective": "Kaposi sarcoma often presents as multiple red, purple, or brown lesions on the lower extremities in patients with HIV infection. It is a vascular tumor caused by human herpesvirus type 8 infection of endothelial cells."
+  },
+  "UWORLD_15695": {
+    "question": "A 12-year-old boy is brought to the office due to a week of nonproductive cough and rash. He has also had low-grade fevers, malaise, and headaches. The patient has no prior medical conditions and is up to date with immunizations. Lung examination reveals bilateral crackles and wheezes. There is a diffuse rash on his torso and extremities as shown in the exhibit. Which of the following is the most likely cause of this patient's skin lesions?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cytotoxic T-cell--mediated epithelial injury",
+        "selection_percent": 52
+      },
+      {
+        "letter": "B",
+        "text": "Inflammatory reaction in subcutaneous fat",
+        "selection_percent": 9
+      },
+      {
+        "letter": "C",
+        "text": "Keratinocyte hyperproliferation and parakeratosis",
+        "selection_percent": 2
+      },
+      {
+        "letter": "D",
+        "text": "Subepidermal immunoglobulin A deposition",
+        "selection_percent": 12
+      },
+      {
+        "letter": "E",
+        "text": "Vasoactive mediator release from mast cells",
+        "selection_percent": 23
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 761,
+        "bbox": [
+          339,
+          120,
+          924,
+          578
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 765,
+        "bbox": [
+          368,
+          136,
+          890,
+          574
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 766,
+        "bbox": [
+          388,
+          119,
+          871,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 767,
+        "bbox": [
+          375,
+          121,
+          884,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 768,
+        "bbox": [
+          378,
+          118,
+          880,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 769,
+        "bbox": [
+          343,
+          171,
+          916,
+          537
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's target-shaped skin lesions likely indicate erythema multiforme (EM), an acute, inflammatory skin disorder that usually develops in the setting of an ongoing infection. Although herpes simplex virus is the most common trigger, respiratory tract infections due to Mycoplasma pneumoniae (eg, low-grade fever, headache, fatigue, cough, wheezes) frequently cause EM in children. EM develops when circulating pathogens are phagocytosed by peripheral mononuclear cells and are brought to the epidermis, where DNA fragments are transferred to keratinocytes via direct cell-to-cell spread (facilitated by upregulation of adhesion molecules). Pathogen-specific cytotoxic T-cells then recognize foreign antigens produced by keratinocytes and initiate an inflammatory cascade that results in epithelial damage. Manifestations of EM include target-shaped lesions on the extremities and trunk that have a central dusky area, a surrounding pale ring of edema, and a peripheral halo of erythema. Mucosal lesions also sometimes occur."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Erythema nodosum is a delayed-type hypersensitivity reaction that causes inflammatory nodules in the subcutaneous fat. Although it can be triggered by infection, patients generally have tender, erythematous nodules on the bilateral shins (not target-shaped lesions)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Psoriasis is an immune-mediated inflammatory disease associated with cytokine-driven keratinocyte hyperproliferation and parakeratosis. It usually causes erythematous, chronic skin plaques with silvery scales on the extensor elbows, scalp, and/or knees."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Dermatitis herpetiformis, a manifestation of gluten sensitivity, is caused by the subepidermal deposition of IgA. It is associated with pruritic papules and vesicles on the forearms, knees, and/or scalp (not target-shaped lesions)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Urticaria is caused by the release of inflammatory and vasoactive mediators from mast cells in the superficial dermis. Infections (eg, parasites) can cause urticaria, but patients generally have well-circumscribed, raised, pruritic, erythematous plaques. Sometimes the lesions have central pallor, but they are not target-shaped."
+      }
+    ],
+    "educational_objective": "Erythema multiforme is a target-shaped, inflammatory skin lesion that typically arises in the setting of infection, particularly with herpes simplex virus or Mycoplasma pneumoniae. It is caused by the deposition of infectious antigens in keratinocytes, leading to a strong cell-mediated (eg, cytotoxic T-cell) immune response."
+  },
+  "UWORLD_20885": {
+    "question": "A 48-year-old woman comes to the office 10 days after undergoing breast reduction surgery. She feels well overall and is taking acetaminophen as needed for pain control. Vital signs are normal. Examination of the breasts reveals intact surgical incisions without drainage; the incisions are pink, shiny, and slightly warm. The surrounding skin has mild edema but no erythema. Which of the following wound healing processes is most likely occurring at this time?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oegranulation of mast cells",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Extensive crosslinking of collagen",
+        "selection_percent": 22
+      },
+      {
+        "letter": "C",
+        "text": "Infiltration of polymorphonuclear leukocytes",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Proliferation of vascular endothelial cells",
+        "selection_percent": 60
+      },
+      {
+        "letter": "E",
+        "text": "Synthesis of type II collagen",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 856,
+        "bbox": [
+          351,
+          123,
+          910,
+          590
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 859,
+        "bbox": [
+          391,
+          114,
+          872,
+          308
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ten days after surgery, this patient's intact, healing surgical incisions are most likely undergoing a type of neovascularization called angiogenesis, the process by which new blood vessels sprout and grow into the wound from surrounding, uninjured vessels. Angiogenesis primarily occurs during the proliferation phase of wound healing, which begins around day 3 (overlapping with the end of the inflammatory phase) and lasts approximately 5 weeks. During the proliferation phase, fibroblasts multiply and synthesize ground substance and type III collagen, which form an amorphous gel into which new capillaries can grow. In addition, fibroblasts secrete fibroblast growth factor and vascular endothelial growth factor, which stimulate endothelial cell proliferation, migration, and differentiation-leading to the formation of new capillaries. By increasing the number of capillaries within the healing surgical incision, angiogenesis increases blood flow to the area, causing the pink and slightly warm characteristics of the wound at this stage. The incision's newly formed epithelium (ie, reepithelialization) typically has a shiny appearance as well."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and C) Oegranulation of mast cells and infiltration of polymorphonuclear leukocytes occur during the inflammation phase, which starts within hours of the injury and lasts approximately 5 days. During this phase, there is often moderate edema, redness, and/or warmth of the wound and nearby soft tissues due to high levels of inflammatory mediators (eg, IL-1, TNF-alpha). In contrast, this patient's wound is 10 days out from surgery and most likely in the proliferation phase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Extensive collagen crosslinking, which increases the tensile strength of the wound, occurs during the final phase of wound healing, maturation. Maturation typically occurs between 3 weeks and 1-2 years (not 10 days post-surgery)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Collagen synthesis begins during the proliferation phase, along with angiogenesis. However, fibroblasts predominantly synthesize type III collagen; type III collagen is then replaced with type I collagen during the maturation phase. Type II collagen is primarily found in articular and hyaline cartilage rather than the skin."
+      }
+    ],
+    "educational_objective": "Angiogenesis is the process by which new blood vessels are formed. It primarily occurs during the proliferation phase of wound healing and is stimulated by growth factors such as fibroblast growth factor and vascular endothelial growth factor."
+  },
+  "UWORLD_15361": {
+    "question": "An 8-year-old boy is brought to the office due to a lower extremity skin rash for the past 3 days. The rash began as tender papules that quickly progressed to form vesicles and flaccid bullae that rupture easily. The patient has no mucosal lesions and has never had similar symptoms before. He is up to date with recommended vaccinations and takes no medications. Physical examination of the affected limb is shown below. The skin overlying the rest of his body appears normal. Which of the following is the most likely cause of this patient's current presentation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autoantibodies targeted against hemidesmosomes",
+        "selection_percent": 15
+      },
+      {
+        "letter": "B",
+        "text": "Autoantibody-mediated epidermal cell separation",
+        "selection_percent": 19
+      },
+      {
+        "letter": "C",
+        "text": "Bacterial toxin-induced desmoglein 1 cleavage",
+        "selection_percent": 48
+      },
+      {
+        "letter": "D",
+        "text": "Defective epidermal barrier and T-cell dysregulation",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Inflammatory response to viral lytic infection",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 771,
+        "bbox": [
+          345,
+          134,
+          915,
+          566
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 770,
+        "bbox": [
+          128,
+          157,
+          712,
+          597
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 774,
+        "bbox": [
+          293,
+          112,
+          974,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 777,
+        "bbox": [
+          346,
+          123,
+          916,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 778,
+        "bbox": [
+          257,
+          114,
+          1005,
+          416
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 779,
+        "bbox": [
+          343,
+          144,
+          916,
+          567
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 780,
+        "bbox": [
+          381,
+          123,
+          880,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 781,
+        "bbox": [
+          482,
+          118,
+          780,
+          591
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 782,
+        "bbox": [
+          346,
+          123,
+          914,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This child has a blistering skin rash with tan- to honey-colored crusts, consistent with bullous impetigo (Bl). Bl is a superficial infection by Staphylococcus aureus that is most common in young children. It is spread by direct contact, with the greatest incidence in warm, humid, crowded environments. Nonbullous impetigo is a similar syndrome with pustules and crusting but without significant blistering. Either form may occur in healthy skin (primary impetigo) or broken/inflamed skin (secondary impetigo). The blistering in Bl is caused by production of exfoliative toxin A, a serine protease that targets desmoglein 1 in the superficial epidermis, by certain strains of S aureus. Desmoglein is a cadherin component of desmosomes in epidermal cellular junctions; disruption by exfoliative toxin A causes a loss of cell adhesion and leads to formation of flaccid bullae. Exfoliative toxin A is also responsible for staphylococcal scalded skin syndrome, which presents with generalized erythema and flaccid bullae in flexural areas."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and B) Bullous pemphigoid is an autoimmune disorder associated with antibodies against hemidesmosomes and is characterized by tense, subepidermal blisters. Pemphigus vulgaris is characterized by intraepithelial cleavage and is due to autoantibodies against desmosomes (desmogleins 1 and 3); it presents with flaccid bullae, desquamation, and oral ulcerations. However, both disorders cause scattered or widespread (rather than localized) lesions and are uncommon in children."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Atopic dermatitis is associated with mutations in epidermal barrier proteins, leading to increased exposure to environmental antigens and immune hypersensitivity. It typically presents in infants and young children with erythematous papules and plaques involving the head, trunk, and extensor surfaces, and in older children and adults with lichenification in a flexural distribution (eg, neck, wrists, antecubital and popliteal fossae)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Herpes simplex virus infection is characterized by recurrent clusters of mucocutaneous papules and vesicles that evolve into ulcerated and crusted lesions. It typically causes localized perioral or genital lesions rather than involving large regions on the extremities."
+      }
+    ],
+    "educational_objective": "Bullous impetigo is a superficial infection by Staphylococcus aureus that is most common in young children. It is characterized by a blistering skin rash with tan- to honey-colored crusts. The blistering in bullous impetigo is caused by exfoliative toxin A, which targets desmoglein 1 in epidermal cellular junctions and causes a loss of cell adhesion."
   }
 }

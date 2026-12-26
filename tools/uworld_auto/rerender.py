@@ -2,7 +2,7 @@
 """Re-render a collection's committed crops cleanly from source PDFs (no GAN upscaling).
 
 Usage:
-  rerender.py <slug> [--scale 2.0] [--quality 92] [--only-upscaled] [--ids UWORLD_12299,...] [--dry-run]
+  rerender.py <slug> [--scale 2.0] [--quality 92] [--only-upscaled] [--ids UWORLD_12299,...] [--only-missing] [--dry-run]
 
 Replaces Real-ESRGAN-upscaled crops with crisp native-PDF rasters (default 2.0x = 144 dpi,
 WebP q92) and records restored crops in upscaled.json as 'native-pdf-<scale>x: WxH'.
@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--scale', type=float, default=2.0)
     ap.add_argument('--quality', type=int, default=92)
     ap.add_argument('--only-upscaled', action='store_true', help='Re-render only figures previously upscaled by Real-ESRGAN')
+    ap.add_argument('--only-missing', action='store_true', help='Render only crops that are not on disk; delete nothing')
     ap.add_argument('--ids', help='Comma-separated UWORLD_<id> filter')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
@@ -56,6 +57,8 @@ def main():
                     continue
                 if args.only_upscaled and name in excluded:
                     continue
+                if args.only_missing and (src / 'figures' / name).exists():
+                    continue
                 if args.dry_run:
                     rendered += 1
                     continue
@@ -65,7 +68,7 @@ def main():
                 up[name] = f'native-pdf-{args.scale:g}x: {im.width}x{im.height}'
                 rendered += 1
 
-    if not args.dry_run and not args.only_upscaled and not id_filter:
+    if not args.dry_run and not args.only_upscaled and not args.only_missing and not id_filter:
         for f in (src / 'figures').glob('*'):
             if f.name not in want:
                 f.unlink()

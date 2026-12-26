@@ -653,6 +653,17 @@
     "correct_label": "E",
     "explanation": [
       {
+        "type": "figure",
+        "page": 119,
+        "bbox": [
+          407,
+          184,
+          859,
+          508
+        ],
+        "role": "explanation"
+      },
+      {
         "type": "paragraph",
         "text": "This patient with sclerotic bony metastases most likely has prostate cancer. Imaging of bone metastases assists in cancer diagnosis, as it allows the lesions to be characterized as:"
       },
@@ -703,19 +714,7 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": [
-      {
-        "type": "figure",
-        "page": 119,
-        "bbox": [
-          407,
-          184,
-          859,
-          508
-        ],
-        "role": "question"
-      }
-    ]
+    "question_blocks": []
   },
   "UWORLD_15645": {
     "question": "An 18-year-old man is evaluated due to 3 months of lower extremity pain. The pain is persistent and present both day and night. He has no fever, chills, or history of leg trauma. Imaging shows an expansile lesion of the distal femur. Surgical resection is performed, and the specimen is shown below. Mutations involving which of the following genes are most likely present in this patient?",
@@ -781,7 +780,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Hydrolyzed oligopeptides The cellular immune response to a viral pathogen (eg, influenza) requires the presentation of viral antigens to effector immune cells (eg, CD8: lymphocytes). The ubiquitin proteasome pathway (UPP) is essential to this process because of its role in breaking down native and foreign intracellular proteins. Ubiquitin ligase initiates the UPP by recognizing specific protein substrates and catalyzing the attachment of ubiquitin. The proteins tagged with ubiquitin are then broken down by a proteasome to peptide fragments which can be recycled into amino acids. The peptide fragments produced during this process can also be coupled to major histocompatibility complex (MHC) class I molecules in the endoplasmic reticulum and then presented on the cell surface. Cytotoxic CD8· lymphocytes recognize nonnative (eg, viral) proteins on infected cells and trigger apoptosis of the cell by activating the caspase cascade through the release of perforin and granzyme (Choice B)."
+        "text": "Hydrolyzed oligopeptides The cellular immune response to a viral pathogen (eg, influenza) requires the presentation of viral antigens to effector immune cells (eg, CD8: lymphocytes). The ubiquitin proteasome pathway (UPP) is essential to this process because of its role in breaking down native and foreign intracellular proteins. Ubiquitin ligase initiates the UPP by recognizing specific protein substrates and catalyzing the attachment of ubiquitin. The proteins tagged with ubiquitin are then broken down by a proteasome to peptide fragments which can be recycled into amino acids. The peptide fragments produced during this process can also be coupled to major histocompatibility complex (MHC) class I molecules in the endoplasmic reticulum and then presented on the cell surface. Cytotoxic CD8⁺ lymphocytes recognize nonnative (eg, viral) proteins on infected cells and trigger apoptosis of the cell by activating the caspase cascade through the release of perforin and granzyme (Choice B)."
       },
       {
         "type": "paragraph",
@@ -795,7 +794,37 @@
         "type": "paragraph",
         "text": "(Choice D) Myeloperoxidase is a key component of the respiratory burst of neutrophils and is released into the phagocytic vacuole and extracellular space as part of the immune response to bacteria and other pathogens."
       }
-    ]
+    ],
+    "question": "A 26-year-old man comes to the office due to myalgia, nasal congestion, and cough. Temperature is 38.3 C (100.9 F). Examination shows nasal and pharyngeal hyperemia. Rapid influenza antigen testing of nasopharyngeal secretions is positive. Within the infected cells of the patient's respiratory tract, viral proteins are degraded and attached to major histocompatibility complex class I molecules, which are then expressed on the cell surface for presentation to cytotoxic CD8⁺ lymphocytes. Which of the following enzymes is most essential to initiating this immune process?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acid phosphatase",
+        "selection_percent": null
+      },
+      {
+        "letter": "B",
+        "text": "Caspase",
+        "selection_percent": null
+      },
+      {
+        "letter": "C",
+        "text": "Guanylate cyclase",
+        "selection_percent": null
+      },
+      {
+        "letter": "D",
+        "text": "Myeloperoxidase",
+        "selection_percent": null
+      },
+      {
+        "letter": "E",
+        "text": "Ubiquitin ligase",
+        "selection_percent": null
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "An essential step in the activation of the cellular immune response to a virus is the breakdown of intracellular viral proteins by the ubiquitin proteasome pathway. This pathway is initiated by ubiquitin ligases, which recognize specific protein substrates and attach a ubiquitin tag. The target proteins are then degraded by a proteasome into peptide fragments, which are coupled with major histocompatibility complex class I proteins and presented on the cell surface for surveillance by cytotoxic CD8⁺ lymphocytes."
   },
   "UWORLD_18628": {
     "explanation": [
@@ -934,7 +963,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choices A and E) Granulocyte colony-stimulating factor (G-CSF) is the principal protein that stimulates the production and release of neutrophils from the bone marrow. Tumor necrosis factor-a (TNF-a) plays a major role in the response to infection by increasing neutrophil chemotaxis and stimulating macrophage phagocytosis. Although NF-KB upregulates transcription of G-CSF and TNF-a, IKB degradation is not directly involved in the activation of these factors."
+        "text": "(Choices A and E) Granulocyte colony-stimulating factor (G-CSF) is the principal protein that stimulates the production and release of neutrophils from the bone marrow. Tumor necrosis factor-α (TNF-α) plays a major role in the response to infection by increasing neutrophil chemotaxis and stimulating macrophage phagocytosis. Although NF-KB upregulates transcription of G-CSF and TNF-α, IKB degradation is not directly involved in the activation of these factors."
       },
       {
         "type": "paragraph",
@@ -942,9 +971,39 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Although transforming growth factor- (TGF-3) also has a role in the immune response and is triggered by inflammatory pathways, it is complexed to TGF-g binding protein and latency-associated peptide, not lKB."
+        "text": "(Choice D) Although transforming growth factor-β (TGF-β) also has a role in the immune response and is triggered by inflammatory pathways, it is complexed to TGF-g binding protein and latency-associated peptide, not lKB."
       }
-    ]
+    ],
+    "question": "A 61-year-old man comes to the emergency department due to fever, chills, and a productive cough with thick, blood-tinged sputum for the past several days. His temperature is 38.8 C (102 F), blood pressure is 90/60 mm Hg, and pulse is 110/min. On examination, the patient is lethargic and ill appearing. Bronchial breath sounds and crackles are present in the right lung. Blood and sputum cultures grow Klebsiella pneumoniae. It is determined that the bacteria express a lipopolysaccharide on their outer membrane surface that stimulates toll-like receptors in the inflammatory cells. This in turn leads to degradation of the IKB inhibitor protein, which normally binds to a latent transcription factor found in the cytoplasm. Which of the following factors is most likely to be directly activated by the removal of this inhibitor protein?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Granulocyte colony-stimulating factor",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Janus kinase 2",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Nuclear factor-kappa B",
+        "selection_percent": 67
+      },
+      {
+        "letter": "D",
+        "text": "Transforming growth factor-β",
+        "selection_percent": 4
+      },
+      {
+        "letter": "E",
+        "text": "Tumor necrosis factor-α",
+        "selection_percent": 18
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Nuclear factor-kappa B (NF-KB) is a transcription factor with a critical role in the immune response to infection. NF- KB is normally present in the cytoplasm in a latent, inactive state bound to its inhibitor protein, IKB. Extracellular substances such as lipopolysaccharide can initiate a signal cascade that results in the destruction of IKB and translocation of free NF-B to the nucleus."
   },
   "UWORLD_1611": {
     "explanation": [
@@ -1161,7 +1220,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Succinate dehydrogenase is a mitochondrial enzyme in the electron transport chain that acts by oxidizing succinate into fumarate and reducing FAD to FADH,. This enzyme is not involved in apoptosis."
+        "text": "(Choice D) Succinate dehydrogenase is a mitochondrial enzyme in the electron transport chain that acts by oxidizing succinate into fumarate and reducing FAD to FADH₂. This enzyme is not involved in apoptosis."
       },
       {
         "type": "paragraph",
@@ -1171,7 +1230,42 @@
         "type": "paragraph",
         "text": "(Choice F) Lipoxygenase plays a key role in the synthesis of leukotrienes, a class of inflammatory mediators."
       }
-    ]
+    ],
+    "question": "A 46-year-old man presents to your office with a slowly growing neck mass. The mass is stony hard on palpation and seems to be fixed to the adjacent tissues. After initial evaluation, combination chemotherapy is prescribed to the patient. Several weeks later the mass significantly decreases in size, and biopsy demonstrates many shrunken eosinophilic cells within the tumor. Which of the following substances released from mitochondria most likely triggered the observed cellular changes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hemosiderin",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Fas (CD95)",
+        "selection_percent": 11
+      },
+      {
+        "letter": "C",
+        "text": "Cytochrome c",
+        "selection_percent": 68
+      },
+      {
+        "letter": "D",
+        "text": "Succinate dehydrogenase",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Superoxide dismutase",
+        "selection_percent": 11
+      },
+      {
+        "letter": "F",
+        "text": "Lipoxygenase",
+        "selection_percent": 3
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Cytochrome c is a mitochondrial enzyme that activates caspases and indirectly brings about cell death through intrinsic pathway apoptosis."
   },
   "UWORLD_18929": {
     "explanation": [
@@ -1208,6 +1302,883 @@
     "status": "blocked",
     "issues": [
       "P0 wave-2 hold: stem refers to a histopathology exhibit below that is missing from question_blocks. Repair from source PDF before re-enabling."
-    ]
+    ],
+    "question": "A 21-year-old woman is hospitalized for elective subtotal colectomy with ileo-rectal anastomosis due to abnormal colonoscopic findings. She underwent screening colonoscopy because of family history of colon cancer. Her maternal grandfather died of metastatic colon cancer, and her mother was also recently diagnosed with colon cancer. The patient has no other medical problems, takes no medications, and does not use tobacco, alcohol, or illicit drugs. The surgery is performed with no operative complications. Numerous lesions are present throughout the resected colon, some of which are shown in the histopathology exhibit below. Genetic testing is most likely to reveal a germline mutation resulting in which of the following effects?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Abnormality of RAS signaling protein",
+        "selection_percent": 5
+      },
+      {
+        "letter": "B",
+        "text": "Absence of regulatory TP53 protein",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Defective repair of DNA mismatches",
+        "selection_percent": 13
+      },
+      {
+        "letter": "D",
+        "text": "Increase in cellular telomerase activity",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Loss of functional APC protein",
+        "selection_percent": 73
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 176,
+        "bbox": [
+          376,
+          145,
+          903,
+          523
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 179,
+        "bbox": [
+          374,
+          191,
+          901,
+          488
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This young patient has evidence of multiple adenomas on histopathologic examination of the colon, raising strong suspicion for the autosomal dominant disorder familial adenomatous polyposis (FAP). Patients with FAP usually develop innumerable colonic polyps in the second or third decade of life. The lifetime risk that ≥1 of these polyps will transform to invasive colon cancer is nearly 100%. Therefore, prophylactic colectomy is usually advised. FAP is caused by a germline mutation in the tumor suppressor gene adenomatous polyposis coli (APC). Although it is an autosomal dominant disorder, a spontaneous mutation to the other (wild-type) APC gene is required for expression (which usually occurs in the patient's teens or twenties). APC encodes for a protein that degrades beta-catenin. Loss of function of the APC protein increases cellular concentrations of beta-catenin, which activates transcriptional proteins that lead to intestinal crypt hyperproliferation; accumulation of subsequent mutations leads to development of polyps. APC plays a crucial role in generation of both hereditary and spontaneous forms of colon cancer. Nearly 80% of spontaneous colon cancer has spontaneous mutations to both sets of APC genes; the remainder typically has activating mutations to downstream products of the APC pathway."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) RAS oncogene mutations lead to constitutively active growth signal transduction. RAS mutations (particularly KRAS) are present in approximately 50% of sporadic colon cancers. However, FAP is not caused by an initial mutation in RAS."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) TP53 acts as a transcriptional activator of genes that inhibit cellular growth. TP53 mutations are the most common genetic abnormality seen in all cancers, and they are present in approximately 75% of colorectal cancers. Germline mutation to TP53 is associated with Li Fraumeni syndrome; these patients have increased risk of many tumor types but, for unclear reasons, are not at particularly increased risk for colorectal cancer."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Lynch syndrome is associated with hereditary nonpolyposis colorectal cancer due to germline mutation to one of the DNA mismatch repair genes (eg, MSH2/6, MLH1). These patients do not have extensive polyposis in the colon but are very likely to develop colon cancer (from dysplasia in flat colonic mucosa)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Telomerase prevents the shortening of telomeres during cellular division, which extends the life of the cell. Telomerase activity is increased in many cancer types but is not especially linked to colorectal cancer."
+      }
+    ],
+    "educational_objective": "Familial adenomatous polyposis is an autosomal-dominant hereditary disorder that results in the formation of innumerable colonic polyps and a nearly 100% risk of colorectal cancer. It arises due to germline mutation in the adenomatous polyposis coli tumor suppressor gene."
+  },
+  "UWORLD_20932": {
+    "question": "Which of the following is the most likely cause of this patient's presentation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aspergillus fumigatus",
+        "selection_percent": 5
+      },
+      {
+        "letter": "B",
+        "text": "Bartonella henselae",
+        "selection_percent": 12
+      },
+      {
+        "letter": "C",
+        "text": "Cryptococcus neoformans",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Epstein-Barr virus",
+        "selection_percent": 70
+      },
+      {
+        "letter": "E",
+        "text": "Parvovirus B19",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 6,
+        "bbox": [
+          378,
+          147,
+          903,
+          589
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 7,
+        "bbox": [
+          376,
+          152,
+          899,
+          583
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 8,
+        "bbox": [
+          370,
+          159,
+          905,
+          565
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 4,
+        "bbox": [
+          42,
+          92,
+          716,
+          297
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient underwent solid organ transplantation and is on high-dose immunosuppressive medications due to acute graft rejection. He subsequently developed mononucleosis-like symptoms (eg, fever, night sweats, lymphadenopathy, hepatosplenomegaly, leukopenia) with biopsy showing large, atypical B cells completely effacing the lymph node architecture. This constellation of findings likely indicates posttransplantation lymphoproliferative disorder (PTLD). PTLD is a plasmocytic or lymphoid proliferation that occurs in the weeks or months following solid-organ or hematopoietic stem cell transplantation. It is generally caused by proliferation of Epstein-Barr virus (EBV) in donor or host cells due to reduced cytotoxic T-cell immunosurveillance from high dose immunosuppressive therapy. EBV replication promotes B-cell proliferation due to the expression of viral membrane proteins (latent membrane protein 1/2A) that mimic B-cell antigen stimulation signals; it also promotes B-cell survival due to the expression of viral nuclear transcription factors (EBNA-2/LP) that activate host survival genes. These virus-mediated changes generate immortalized plasmocytic or lymphoid cells that proliferate widely in the reticuloendothelial system, leading to lymphadenopathy, hepatosplenomegaly, and B-symptoms (eg, fever, night sweats)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Invasive aspergillosis is common in those with profound neutropenia following transplantation. However, it primarily affects the lung (not lymph nodes) and is marked by fungi with septate hyaline hyphae and acute angle branching. Tissue necrosis, hemorrhage, and invasion of tissue planes are prominent."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Bartonella henselae infection causes cat-scratch disease, which is associated with regional lymphadenopathy. Histopathology demonstrates necrotizing granulomatous adenitis with multinucleated giant cells, stellate granulomas, and microabscesses. Specialized stains can reveal the bacterium."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Patients with severe immunocompromisation from AIDS or immunosuppressive medications can develop Cryptococcus neoformans infection, which usually presents with meningoencephalitis (eg, headache, vomiting, confusion) or pneumonitis. Disseminated infection is less common and primarily affects the skin and skeletal system. In addition, histopathology will show budding, encapsulated yeasts."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Chronic or reactivated parvovirus infection can occur in severely immunosuppressed individuals. Although this frequently causes fever, fatigue, and (sometimes) leukopenia, most cases are marked by severe anemia due to red cell aplasia. In addition, generalized lymphadenopathy would be atypical."
+      }
+    ],
+    "educational_objective": "Posttransplantation lymphoproliferative disorder occurs in patients who have undergone solid-organ or stem cell transplantation and are taking high-dose immunosuppressive medications. Most cases are caused by the reactivation of Epstein-Barr virus, which generates viral proteins that stimulate B-cell proliferation and survival. Patients usually have mononucleosis-like symptoms."
+  },
+  "UWORLD_1660": {
+    "question": "A 45-year-old previously healthy man comes to the office for evaluation of a neck lump. The patient first noticed the swelling a month ago while shaving, and it has progressively enlarged. He has had no fever, neck pain, hoarseness, or difficulty breathing or swallowing. The patient does not use tobacco, alcohol, or illicit drugs. Temperature is 36.7 C (98 F), blood pressure is 110/70 mm Hg, and pulse is 78/min. On physical examination, there is a nontender, firm nodule in the upper portion of the left thyroid lobe. Laboratory studies reveal a normal serum TSH and elevated serum calcitonin levels. Neck ultrasonography shows a 2-cm hypoechoic thyroid nodule with microcalcifications. Fine-needle aspiration of the nodule reveals spindle-shaped cells in an amorphous background. Which of the following gene alterations most likely contributed to this patient's current condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Activation of ALK",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Activation of RET",
+        "selection_percent": 76
+      },
+      {
+        "letter": "C",
+        "text": "Inactivation of MEN1",
+        "selection_percent": 16
+      },
+      {
+        "letter": "D",
+        "text": "Inactivation of p53",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Overexpression of BCL2",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Overexpression of JAK2",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 54,
+        "bbox": [
+          147,
+          70,
+          611,
+          564
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 56,
+        "bbox": [
+          436,
+          206,
+          845,
+          518
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 57,
+        "bbox": [
+          23,
+          198,
+          248,
+          388
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has medullary thyroid cancer (MTC) presenting with a palpable nodule and elevated serum calcitonin. MTC is a neuroendocrine tumor that arises from calcitonin-secreting C (parafollicular) cells. Microscopy shows nests or sheets of polygonal or spindle-shaped cells, often with extracellular amyloid deposition (consisting of full-length calcitonin). MTC is often seen in the context of multiple endocrine neoplasia type 2 (A and B), although the majority of cases are sporadic. Paraneoplastic symptoms (eg, diarrhea, flushing) can occur due to elevated calcitonin levels; however, calcium is usually normal, possibly due to the downregulation of calcitonin receptors. MTC is associated with activating mutations in the RET proto-oncogene; mutations are commonly found in sporadic MTC, and germline mutations are present in more than 95% of patients with familial MTC. The RET proto-oncogene codes for a membrane-bound tyrosine kinase receptor involved in cell cycle regulation. In patients with MTC, constitutive activation of the receptor leads to unregulated cellular proliferation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The anaplastic lymphoma kinase (ALK) oncogene codes for a transmembrane receptor tyrosine kinase. Mutations are common in anaplastic large cell lymphoma and non-small cell lung cancer."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) The MEN1 gene codes for a tumor suppressor protein. Mutations are associated with multiple endocrine neoplasia type 1 (pituitary adenomas, primary hyperparathyroidism, pancreatic neuroendocrine tumors) but not type 2."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) p53 is a tumor suppressor protein involved in DNA repair, apoptosis, and cell cycle control. Inactivating mutations or deletions are present in a large percentage of human tumors, including anaplastic thyroid cancer, but not typically in early-stage MTC."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) BCL2 (B-cell lymphoma 2) is an antiapoptotic gene that enhances cell survival. Its expression is upregulated in many cancer cells. BCL2 mutations are common in many follicular lymphomas."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Mutations in AK2 (Janus kinase 2) are seen in a variety of myeloproliferative disorders such as primary polycythemia and essential thrombocythemia."
+      }
+    ],
+    "educational_objective": "Medullary thyroid cancer is a neuroendocrine tumor that arises from calcitonin-secreting C (parafollicular) cells. It is often seen in the context of multiple endocrine neoplasia type 2 (A and B), although the majority of cases are sporadic. Both sporadic and familial medullary thyroid cancers are associated with mutations in the RET proto- oncogene."
+  },
+  "UWORLD_429": {
+    "question": "A 38-year-old man is evaluated for bloody stools, weight loss, and anemia. The patient's past medical history is unremarkable, and he does not take any medications. He uses tobacco and drinks alcohol \"socially.\" The patient's father died of colon cancer at age 40. His younger sister suffers from endometrial cancer. Examination is remarkable for minimal right-sided abdominal tenderness without guarding to deep palpation. Stool is positive for occult blood. Colonoscopy shows a right-sided ulcerative colon mass. No polyps are noted. Biopsy of the mass reveals adenocarcinoma. A mutation in which of the following genes is most likely responsible for this patient's condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "APC",
+        "selection_percent": 41
+      },
+      {
+        "letter": "B",
+        "text": "BRCA1",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "MEN1",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "MSH2",
+        "selection_percent": 47
+      },
+      {
+        "letter": "E",
+        "text": "VHL",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 85,
+        "bbox": [
+          40,
+          94,
+          716,
+          680
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 86,
+        "bbox": [
+          40,
+          530,
+          716,
+          616
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Common hereditary cancer syndromes Syndrome Pathogenesis"
+      },
+      {
+        "type": "paragraph",
+        "text": "Lynch syndrome"
+      },
+      {
+        "type": "paragraph",
+        "text": "This case is typical of hereditary nonpolyposis colon cancer (HNPCC), or Lynch syndrome, an autosomal dominant genetic predisposition to colon cancer. In patients with HNPCC, colon cancer occurs at a young age (age <50). Family history reveals a high incidence of colon cancer and, occasionally, extraintestinal (eg, endometrial) cancers in first-degree relatives. With HNPCC, there is an inherited mutation in one of the genes responsible for DNA mismatch repair (eg, MSH2, MLH1). The products of these genes proofread DNA during replication. Patients with HNPCC inherit a mutation in an allele, and mutation of the second allele occurs during adult life. When 2 dysfunctional copies are present, malignancies will develop readily."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The APC gene is responsible for intercellular attachment. Its mutation leads to the formation of adenomatous polyps from normal mucosa. APC mutation is detected in most sporadic colon cancers and in all familial polyposis syndromes but not in HNPCC."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Mutations in the tumor suppressor gene BRCA are classically associated with breast and ovarian cancers."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) MEN1 mutations are associated with multiple endocrine neoplasia type 1 syndrome (parathyroid, pituitary, and pancreatic adenomas)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Mutations in the tumor suppressor gene VHL are classically associated with von Hippe!-Lindau syndrome (hemangioblastoma, clear cell renal carcinoma, pheochromocytoma)."
+      }
+    ],
+    "educational_objective": "Hereditary nonpolyposis colon cancer (HNPCC), or Lynch syndrome, leads to occurrence of colonic adenocarcinomas at a young age (age <50) along with a predisposition for extraintestinal malignancies. Mutations of DNA mismatch repair genes are responsible for HNPCC."
+  },
+  "UWORLD_1083": {
+    "question": "A 28-year-old woman comes to the office after finding a lump in her right breast. Her mother died from ovarian cancer at age 34 and her maternal aunt died from breast cancer at age 32. After an appropriate workup, the patient is diagnosed with breast cancer. This patient most likely inherited a mutation in a gene normally responsible for which of the following processes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Angiogenesis",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Apoptosis suppression",
+        "selection_percent": 15
+      },
+      {
+        "letter": "C",
+        "text": "DNA repair",
+        "selection_percent": 61
+      },
+      {
+        "letter": "D",
+        "text": "Intercellular adhesion",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Signal transduction",
+        "selection_percent": 18
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 94,
+        "bbox": [
+          192,
+          186,
+          531,
+          662
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Proto-oncogenes & tumor suppressor genes Proto-oncogenes Tumor suppressor genes 1-hit GAIN of function 2-hit LOSS of function"
+      },
+      {
+        "type": "paragraph",
+        "text": "RAS • Breast & ovarian cancer (GTP binding protein)"
+      },
+      {
+        "type": "paragraph",
+        "text": "• Colon, gastric & MYC pancreatic cancer (Transcription factor) • Familial adenomatous polyposis ERBB1 (EGFR) • Most cancers (Receptor tyrosine • Li-Fraumeni syndrome kinase) ERBB2 (HER2) • Retinoblastoma (Receptor tyrosine • Osteosarcoma kinase) ABL (Nonreceptor tyrosine • Wilms tumor kinase) BRAF • Renal cell carcinoma (Ras signal • Von Hippel-Lindau transduction) syndrome"
+      },
+      {
+        "type": "paragraph",
+        "text": "Most breast cancer cases occur sporadically in women age >50. Hereditary breast cancer should be suspected in patients diagnosed at a young age, patients with ≥2 primary breast and/or ovarian cancers, and individuals with multiple family members affected by early-onset breast or ovarian cancer. Most cases of hereditary breast and ovarian cancer are associated with mutations in the tumor suppressor genes BRCA1 and BRCA2. Tumor suppressor genes are involved in multiple processes, including: • DNA repair • Cellular differentiation • Checkpoint control of the cell cycle • Transcription factor regulation"
+      },
+      {
+        "type": "paragraph",
+        "text": "BRCA1 and BRCA2 are involved in repair of double-stranded DNA breaks. Mutations in BRCA1 and BRCA2 result in genetic instability, predisposing cells to an increased risk of malignant transformation. Both BRCA mutations are inherited in an autosomal dominant manner with variable penetrance. Affected women have a 70%-80% lifetime risk for developing breast cancer. Moreover, their lifetime risk of developing ovarian cancer is also increased by up to 40%, although the BRCA2 gene is less likely to lead to ovarian cancer."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Angiogenesis is an essential factor in the growth of tumors due to their rapid rate of division and high metabolic demands. Although they stimulate angiogenesis by increasing production of substances such as vascular endothelial growth factor, tumors frequently outgrow their blood supply and become necrotic in the center."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Apoptosis refers to programmed cell death in response to irreparably damaged DNA or misfolded proteins. Malignant cells in chronic lymphocytic lymphoma upregulate the protooncogene BCL2, which stabilizes the mitochondrial membrane, thereby preventing cytochrome C leakage, caspase activation, and apoptotic death."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Intercellular adhesion is impaired in the majority of malignant tumors, which allows portions of the tumor to break off and metastasize. Adhesion molecules such as E-cadherin are also responsible for transduction of growth signals important for normal tissue growth and regeneration; disruption of intercellular adhesion signaling can promote unchecked cellular proliferation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) A large number of malignancies are associated with aberrant signal transduction. For example, overexpression of HER2 (a receptor tyrosine kinase involved in growth signal transduction) causes the development of certain types of aggressive breast cancer. Unlike BRCA1 and BRCA2, HER2 mutations are acquired, not inherited."
+      }
+    ],
+    "educational_objective": "Hereditary breast cancer is most commonly associated with mutations in BRCA1 and BRCA2. These tumor suppressor genes are involved in DNA repair, and their mutations increase the risk of developing breast and ovarian cancer."
+  },
+  "UWORLD_1873": {
+    "question": "A 34-year-old woman comes to the office due to vague abdominal pain over the past several months. She has no significant past medical history. The patient does not use tobacco or alcohol. Temperature is 36.7 C (98.1F). On physical examination, right upper quadrant fullness is present. Abdominal imaging reveals a dense liver mass. Angiography shows a well-demarcated, highly vascularized tumor surrounded by normal liver parenchyma. Which of the following substances most likely contributed the most to blood vessel development in this patient's tumor?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Epidermal growth factor",
+        "selection_percent": 34
+      },
+      {
+        "letter": "B",
+        "text": "Fibroblast growth factor",
+        "selection_percent": 53
+      },
+      {
+        "letter": "C",
+        "text": "Insulin-like growth factor 1",
+        "selection_percent": 9
+      },
+      {
+        "letter": "D",
+        "text": "Interferon-γ",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Interleukin-1",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 117,
+        "bbox": [
+          23,
+          266,
+          481,
+          456
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 117,
+        "bbox": [
+          16,
+          440,
+          488,
+          504
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient has a highly vascularized liver tumor, possibly a benign hepatic hemangioma. Many cases are discovered incidentally. Angiogenesis (blood vessel formation) is predominantly driven by the following 2 substances: • Vascular endothelial growth factor (VEGF): VEGF stimulates angiogenesis in a variety of tissues (normal, chronically inflamed, healing, or neoplastic). As VEGF increases endothelial cell motility and proliferation, new capillaries begin to sprout. • Fibroblast growth factor (FGF): FGF-2 is produced by a wide range of cells and is involved in endothelial cell proliferation, migration, and differentiation. FGF-2 also appears to play an important role in embryogenesis by stimulating angioblast production. As a group, FGFs not only contribute to angiogenesis, but also to embryonic development, hematopoiesis, and wound repair (by recruiting macrophages, fibroblasts, and endothelial cells to damaged tissues)."
+      },
+      {
+        "type": "paragraph",
+        "text": "However, the laminin in basement membranes may pose a physical barrier to the sprouting of new blood vessels."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Epidermal growth factor (EGF), not to be confused with VEGF, has a mitogenic influence on epithelial cells, hepatocytes, and fibroblasts. EGF does not appear to play as important a role in angiogenesis as VEGF or FGF-2."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Insulin-like growth factor 1 (IGF-1), or somatomedin C, is synthesized predominantly by growth hormone-influenced hepatocytes and serves to stimulate cell growth and multiplication. IGF-1 does not appear to directly stimulate angiogenesis, but it can indirectly promote it by encouraging cell growth."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices D and E) Although the proinflammatory nature of interleukin-1 (IL-1) can induce the release of other proinflammatory cytokines that trigger cellular VEGF expression, IL-1 does not appear to directly stimulate angiogenesis. Similarly, although interferon-γ can indirectly promote neovascularization through activation of macrophages (can release VEGF), it does not appear to directly stimulate angiogenesis."
+      }
+    ],
+    "educational_objective": "The key growth factors that promote angiogenesis in neoplastic and granulation tissue are vascular endothelial growth factor (VEGF) and fibroblast growth factor. Proinflammatory cytokines (eg, interleukin-1, interferon-γ) can indirectly promote angiogenesis through increased VEGF expression. The laminin in basement membranes may pose a physical barrier to the sprouting of new blood vessels."
+  },
+  "UWORLD_345": {
+    "question": "A 32-year-old woman comes to the office for evaluation of a breast lump. She noticed the lump a few months ago but thinks it might be getting larger. The patient has a history of right lower limb amputation at age 17 due to osteosarcoma. The patient's mother died of an adrenal tumor, and her younger sister died of leukemia. Examination of the left breast shows a 5-cm, firm immobile mass with irregular borders. Which of the following gene mutations is the most likely etiology for this patient's condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "APC",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "BRCA1",
+        "selection_percent": 20
+      },
+      {
+        "letter": "C",
+        "text": "NF2",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "TP53",
+        "selection_percent": 58
+      },
+      {
+        "letter": "E",
+        "text": "RB1",
+        "selection_percent": 16
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 132,
+        "bbox": [
+          40,
+          123,
+          716,
+          637
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 133,
+        "bbox": [
+          40,
+          411,
+          716,
+          573
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 136,
+        "bbox": [
+          398,
+          141,
+          905,
+          547
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 137,
+        "bbox": [
+          376,
+          167,
+          896,
+          524
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 138,
+        "bbox": [
+          385,
+          195,
+          889,
+          494
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A history of sarcoma, leukemia, adrenal, and breast cancer is suggestive of Li-Fraumeni syndrome. Cancers of the brain are also common. The syndrome is the result of an autosomal dominant mutation in TP53, a gene that codes for the tumor suppressor protein p53. Patients with this disorder are genetically predisposed to cancer development at a young age. Patients with Li-Fraumeni syndrome inherit one mutated allele of TP53, but somatic mutation of the second allele is needed for tumor development (2-hit hypothesis). p53 plays an essential role in maintaining the integrity of the human genome by causing cells with mutant DNA to arrest in the G1/S stage of the cell cycle until the damage is repaired. Normally, cells with irreversible DNA damage are not allowed to divide and proceed to apoptosis. Without a functioning p53 protein, the defective cells divide unchecked and become cancerous."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) The adenomatous polyposis coli (APC) gene mutation is found in patients with familial polyposis syndromes, sporadic colon cancer, and melanomas. APC is responsible for maintaining low levels of β-catenin (oncogenic protein) and for intercellular adhesion."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Mutation of the BRCA1 tumor suppressor gene increases the risk for breast and ovarian cancers, and it is the most common hereditary breast cancer. This mutation is not associated with sarcomas, leukemia, or brain tumors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) NF2 is a tumor suppressor gene. Mutation of NF2 increases the risk for developing neurofibromatosis type 2. Patients present with bilateral acoustic neuromas (schwannomas of the cerebellopontine angle). Symptoms include bilateral hearing loss, vertigo, and tinnitus."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) RB1 is a tumor suppressor gene that codes for the Rb protein, which regulates the G1-S checkpoint of the cell cycle. Mutation of RB1 predisposes to the development of retinoblastomas and osteosarcomas, but not breast cancer or leukemia. The 2-hit hypothesis has been proposed to account for hereditary retinoblastoma."
+      }
+    ],
+    "educational_objective": "Li-Fraumeni syndrome is caused by an autosomal dominant mutation in the tumor suppressor gene TP53. Leukemia, sarcomas, and tumors of the breast, brain, and adrenal cortex are most common."
+  },
+  "UWORLD_1718": {
+    "question": "A researcher studying the cell cycle observes a sudden increase in the activity of several enzymes, including dihydrofolate reductase and DNA polymerase. Which of the following processes most immediately precedes the observed increase in enzyme activity?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Caspase enzyme cleavage",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "GDP binding to Ras protein",
+        "selection_percent": 15
+      },
+      {
+        "letter": "C",
+        "text": "p27 protein upregulation",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Protein kinase A phosphorylation",
+        "selection_percent": 16
+      },
+      {
+        "letter": "E",
+        "text": "Retinoblastoma protein phosphorylation",
+        "selection_percent": 57
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 207,
+        "bbox": [
+          376,
+          143,
+          896,
+          500
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "An increase in the activity of enzymes responsible for DNA synthesis (eg, dihydrofolate reductase, DNA polymerase) signifies that the cell is in the S phase of the cell cycle. Immediately prior to the S phase is the G1/S checkpoint, in which the cell ensures DNA integrity. Cells with damaged DNA are not allowed to enter the S phase to limit propagation of mutations. Retinoblastoma (Rb) protein is a regulator of the G1/S phase transition. The Rb protein has two forms, active (dephosphorylated) or inactive (phosphorylated). When the cell is stimulated by growth factors, activation of cyclin D, cyclin E, and the corresponding cyclin kinases (CDK 4 and 2) occurs and the Rb protein is phosphorylated (rendering it inactive). Phosphorylated Rb releases the E2F transcription factor, which allows progression through the G1/S checkpoint. After the cell divides, Rb protein is dephosphorylated (active) and remains so until the cell is ready to enterS phase again. In terminally differentiated cells, the Rb protein stays in the dephosphorylated (active) state bound to E2F transcription factors, resulting in inhibited transcription of genes necessary for G1 /S transition. Therefore, active Rb protein stops the cell from dividing and allows the cell to enter a quiescent (G0) phase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Caspases are cysteine proteases, enzymes essential for apoptosis. Caspases are not associated with the G 1 /S transition in the cell cycle."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Ras protein is a component of the MAP-kinase signal transduction system. It transmits growth signals from cell surface receptors into the nucleus, leading to the transcription of cyclin D complexes. Although involved in cell cycle progression, Ras protein signaling would occur before phosphorylation of RB protein and would not immediately precede the S phase."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) The p27 protein is a cell cycle inhibitor. It acts during the G1 phase by inhibiting cyclin-dependent kinases. Normal tissues (composed primarily of differentiated cells) contain high levels of p27, and malignant tissues contain very low levels of p27. Upregulation of p27 would stop the cell cycle."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Protein kinase A is a component of the cAMP signaling system. It is not associated with the G1/S transition in the cell cycle."
+      }
+    ],
+    "educational_objective": "Dihydrofolate reductase and DNA polymerase are enzymes involved in DNA synthesis, which occurs during the S phase of the cell cycle. The Rb protein, in its active (dephosphorylated) form, regulates cell cycle progression by preventing the transition from the G1 phase to the S phase. Phosphorylation of the Rb protein inactivates it, allowing cells to progress through the G1/S checkpoint and proliferate."
+  },
+  "UWORLD_22637": {
+    "question": "A 65-year-old man comes to the office for evaluation of a 2.5-cm nodular skin lesion on the right lower forearm. The mass has been present for 3 months and recently became painful. Vital signs are normal. Examination demonstrates no regional lymphadenopathy. Biopsy of the mass shows atypical keratinocytes within the epidermis that are seen extending into the dermis. The atypical keratinocytes have enlarged nuclei with scant amounts of cytoplasm; keratinization is absent. The neoplastic cells touch the local neural tissue. PET/CT scans show no evidence of bone, pulmonary, or hepatic metastases. These findings are most consistent with which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "High-grade, high-stage neoplasm",
+        "selection_percent": 9
+      },
+      {
+        "letter": "B",
+        "text": "High-grade, low-stage neoplasm",
+        "selection_percent": 73
+      },
+      {
+        "letter": "C",
+        "text": "Low-grade, high-stage neoplasm",
+        "selection_percent": 8
+      },
+      {
+        "letter": "D",
+        "text": "Low-grade, low-stage neoplasm",
+        "selection_percent": 8
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 218,
+        "bbox": [
+          52,
+          38,
+          705,
+          450
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 220,
+        "bbox": [
+          382,
+          153,
+          893,
+          554
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 221,
+        "bbox": [
+          376,
+          139,
+          903,
+          571
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Biopsy of this patient's painful skin nodule shows atypical keratinocytes within both the epidermis and dermis. Extension into the dermis represents invasion past the basement membrane, classifying this patient's lesion as an invasive skin cancer arising from the epidermis (eg, squamous cell carcinoma [SCC]). Further histopathologic examination can determine the tumor grade, which describes the degree to which the neoplastic cells still resemble normal cells (ie, degree of differentiation), thereby estimating their likely aggressiveness. Low-grade neoplasms typically contain well-differentiated cells that maintain characteristics of normal, mature cells of their type (eg, presence of keratinization or intercellular bridges in SCC). In contrast, highgrade neoplasms contain cells that are poorly differentiated (ie, anaplastic), appearing distinctly abnormal under the microscope (eg, pleomorphic cells with enlarged nuclei, scant cytoplasm, prominent nucleoli, and lack of keratinization). In other tumor types, architectural features (eg, gland formation in adenocarcinoma) or the number of mitotic figures may be part of the grading criteria. Tumor stage is a marker of degree of spread. Low stage is seen when the tumor remains confined to the site of origin (eg, forearm skin); a higher stage is seen when there is regional (eg, lymph node) or distant (eg, lung) spread. In this case, the absence of regional lymphadenopathy on examination and distant metastases (eg, bone, lung, liver) on PET/CT indicates a low stage of disease. Perineural invasion (ie, tumor invasion into the space surrounding a nerve), which is likely present in this patient, is considered a high-risk feature for metastasis but is not, by itself, considered metastatic disease."
+      }
+    ],
+    "educational_objective": "Tumor grade describes how much a tumor's cells resemble normal, mature cells of their type and estimates the cells' likely aggressiveness. Tumor stage is a marker of a tumor's degree of spread; regional lymph node involvement or distant metastases indicate a higher stage of disease."
+  },
+  "UWORLD_177": {
+    "question": "A 73-year-old man comes to the emergency department due to right-sided weakness and difficulty speaking. The patient woke up with the symptoms an hour before arriving but felt well when he went to bed last night. He has a history of paroxysmal atrial fibrillation but is not adherent with medical therapy. Temperature is 98.6 F (37 C), blood pressure is 130/70 mm Hg, and pulse is 110/min and irregularly irregular. Physical examination shows right-sided hemiplegia, hemisensory loss, and aphasia. Despite appropriate treatment, the patient's symptoms fail to improve. Over the next week, which of the following processes is most likely to occur in the affected brain region?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Accumulation of fibrin-like material in vessel walls",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Formation of a necrotic focus surrounded by epithelioid macrophages",
+        "selection_percent": 16
+      },
+      {
+        "letter": "C",
+        "text": "Deposition of fatty acid and calcium complexes",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Hydrolytic enzyme-induced tissue digestion",
+        "selection_percent": 70
+      },
+      {
+        "letter": "E",
+        "text": "Tissue necrosis with preservation of cellular architecture",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 224,
+        "bbox": [
+          40,
+          47,
+          716,
+          680
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 225,
+        "bbox": [
+          40,
+          604,
+          716,
+          622
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 228,
+        "bbox": [
+          424,
+          116,
+          854,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 229,
+        "bbox": [
+          377,
+          150,
+          899,
+          538
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 230,
+        "bbox": [
+          398,
+          116,
+          876,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 224,
+        "bbox": [
+          157,
+          79,
+          402,
+          667
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Patterns of tissue necrosis Type Morphology • Necrotic tissue is digested by hydrolytic enzymes into a viscous fluid: Liquefactive Infected abscess fluid is creamy yellow due necrosis"
+      },
+      {
+        "type": "paragraph",
+        "text": "• Damaged vessels leak fibrin/immune Fibrinoid complexes necrosis • Eosinophilic layer of proteinaceous material in vessel walls • Free fatty acids released by active enzymes (eg, lipases) or mechanical damage Fat necrosis • Fatty acids combine with calcium, forming chalky-white deposits (saponification) • Friable, cheeselike material composed of cell Caseous fragments & amorphous proteinaceous debris necrosis • Surrounded by epithelioid macrophages & giant cells (granuloma) • Tissue architecture is preserved due to denaturation of lytic enzymes: Coagulative Cells are anucleate with eosinophilic necrosis cytoplasm Leukocytes eventually infiltrate & digest"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's symptoms are consistent with an ischemic stroke involving the left middle cerebral artery territory. An embolism is the most likely cause given his history of atrial fibrillation in the absence of anticoagulation therapy. The resulting irreversible neural cell injury initiates immune cell migration and hydrolytic enzyme release, leading to necrosis of damaged neural tissue. Although ischemic cell death in most organs results in coagulative necrosis, in the brain such injury causes liquefactive necrosis within 10 days of the infarction due to the brain's lack of supporting architecture. The infarcted CNS tissue is then digested by microglia and replaced with a cystic space surrounded by a dense astroglial scar (gliosis) over the ensuing months to years."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Fibrinoid necrosis is a pattern of injury that results in accumulation of fibrin-like material in the walls of blood vessels affected by vasculitis syndromes (eg, polyarteritis nodosa) or malignant hypertension. Although fibrinoid necrosis in cerebral arteries can predispose a patient to hemorrhagic stroke, this change would not be an expected complication of acute ischemic stroke."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Focal tuberculous infection can occur in the CNS and cause granulomas with caseous necrosis (epithelioid macrophages around a necrotic focus) within the affected parenchyma. However, the onset of neurologic symptoms in patients with tuberculous brain abscesses tends to be more chronic and progressive than this patient's acute presentation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Breakdown of adipose tissue (ie, fat necrosis) due to mechanical trauma or pancreatic enzyme release (eg, acute pancreatitis) is characterized by infiltrating foamy macrophages containing engulfed lipid debris and release of free fatty acids that combine with calcium to form basophilic deposits."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Coagulative necrosis occurs following hypoxic cell death in all tissues except the CNS. It results in the acute denaturation of structural and enzymatic cellular proteins. Cell nuclei disappear, but the basic architecture of the affected tissue is preserved because intracellular proteolytic enzymes are inactivated during the injury process."
+      }
+    ],
+    "educational_objective": "Irreversible ischemic injury to brain tissue causes tissue digestion by hydrolytic enzymes (liquefactive necrosis). The infarcted CNS tissue is eventually replaced with a cystic astroglial scar. In other organs, lethal ischemic injury results in coagulative necrosis."
   }
 }

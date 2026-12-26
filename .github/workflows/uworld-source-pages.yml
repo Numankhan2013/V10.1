@@ -1,7 +1,5 @@
-name: Render UWorld source pages
-# One pass over the UWorld source PDFs, so questions can be compared with the
-# printed page without PyMuPDF or LFS downloads outside CI. Runs only when this
-# file changes on its branch.
+name: Render missing UWorld crops
+# Temporary: renders crops the reviewed questions name but the repository lacks.
 on:
   push:
     branches: ['claude/affectionate-noether-4p223d']
@@ -9,78 +7,38 @@ on:
 permissions:
   contents: read
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      pdfs: ${{ steps.list.outputs.pdfs }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          lfs: false
-          sparse-checkout: data/uworld/Source_pdfs
-      - id: list
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, re
-          from pathlib import Path
-          rows = []
-          ONLY = r','  # empty string renders every PDF; this pass covers the names the comma bug skipped
-          for p in sorted(Path('data/uworld/Source_pdfs').rglob('*.pdf')):
-              oid = re.search(r'oid sha256:([0-9a-f]{64})', p.read_text(errors='replace')[:400])
-              if oid and re.search(ONLY, str(p)):
-                  rows.append({'path': str(p), 'sha': oid.group(1), 'name': re.sub(r'\W+', '-', p.parent.name).strip('-').lower()})
-          assert len({r['name'] for r in rows}) == len(rows)
-          print('pdfs=' + json.dumps(rows))
-          PY
   render:
-    needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
-        pdf: ${{ fromJSON(needs.plan.outputs.pdfs) }}
+        slug: [ent, rheumatology_orthopedics_sports, renal_urinary_electrolytes, immunology, pregnancy_childbirth_puerperium, ethics_legal_professional, general_pharmacology, gastrointestinal_nutrition, endocrine_diabetes_metabolism, dermatology, pulmonary_critical_care, cardiovascular_system, pathology_general_principles, psychiatric_behavioral_substance_use, microbiology]
+    env:
+      SLUG: ${{ matrix.slug }}
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: false
-          sparse-checkout: data/uworld/Source_pdfs
-      - run: python3 -m pip install --disable-pip-version-check PyMuPDF Pillow
-      - env:
-          PDF: ${{ matrix.pdf.path }}
-          SHA: ${{ matrix.pdf.sha }}
-        run: |
-          # LFS reads a comma as a separator, so match it with a wildcard instead
+          sparse-checkout: |
+            tools
+            data/uworld
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python3 -m pip install --disable-pip-version-check Pillow numpy
+      - run: |
+          PDF=$(python3 -c "import json,os;print(json.load(open('data/uworld/prepared/'+os.environ['SLUG']+'/manifest.json'))['source_pdf'])")
           git lfs pull --include="${PDF//,/?}" --exclude=""
-          cat > render.py <<'PY'
-          import hashlib, io, json, os
-          from multiprocessing import Pool
-          import fitz
-          from PIL import Image
-          PDF, SHA = os.environ['PDF'], os.environ['SHA']
-          def render(i):
-              page = fitz.open(PDF)[i]
-              scale = min(2.0, 1500 / page.rect.width)
-              pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
-              im = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
-              im.save(f'pages/{i+1:04d}.jpg', quality=78, optimize=True)
-              return {'page': i + 1, 'width': page.rect.width, 'height': page.rect.height, 'scale': scale, 'text': page.get_text()}
-          if __name__ == '__main__':
-              h = hashlib.sha256()
-              with open(PDF, 'rb') as f:
-                  for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
-              assert h.hexdigest() == SHA, 'source PDF does not match its pointer'
-              os.makedirs('pages', exist_ok=True)
-              with Pool(4) as p: rows = p.map(render, range(len(fitz.open(PDF))), 8)
-              json.dump({'pdf': PDF, 'sha256': SHA, 'pages': rows}, open('pages/index.json', 'w'))
-              print('RENDERED', len(rows))
-          PY
-          python3 render.py
+          # the renderer reads the LFS object store through the pointer, or the file itself
+          python3 tools/uworld_auto/rerender.py "$SLUG" --only-missing
+          mkdir -p out/figures
+          git ls-files --others --exclude-standard "data/uworld/prepared/$SLUG/figures" | xargs -r -d '\n' cp -t out/figures
+          cp "data/uworld/prepared/$SLUG/upscaled.json" out/ 2>/dev/null || true
+          ls out/figures | wc -l
       - uses: actions/upload-artifact@v4
         with:
-          name: uworld-pages-${{ matrix.pdf.name }}
-          path: pages/
+          name: crops-${{ matrix.slug }}
+          path: out/
           retention-days: 3
-          compression-level: 0
           if-no-files-found: error
