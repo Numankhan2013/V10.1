@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 from uworld_poisoning_browser_cases import verify_poisoning
 from uworld_ophthalmology_browser_cases import verify_ophthalmology
 from uworld_imported_browser_cases import verify_imported_collections
-from app_page import built_page
+from app_page import built_page, with_uworld_hold
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = '''window.__uworldTest={wrong:()=>nkRevisionDeskData().wrong.map(q=>q.id),questions:()=>nkAllStudyQuestions(),current:()=>nkCurrentQuestion(),presentation:id=>nkQuestionPresentationFor(BY_ID[id]),records:()=>Object.values(BANKS_BY_SUBJECT).flat().map(r=>({subject:r.subject,bank:r.bank,questions:r.questions.length,topics:(r.topics||r.chapters||[]).length}))};\n'''
@@ -29,7 +29,7 @@ def main():
     assert 'NK_UWORLD_BIOCHEMISTRY_V1_START' in html
     anchor = '  window.QB={'
     assert html.count(anchor) == 1
-    diagnostic = html.replace(anchor, PROBE + anchor, 1).encode()
+    diagnostic = with_uworld_hold(html.replace(anchor, PROBE + anchor, 1)).encode()
 
     class Handler(SimpleHTTPRequestHandler):
         def do_GET(self):
@@ -109,7 +109,7 @@ def main():
                 assert len(qs) == len({q['id'] for q in qs}) == 132
                 assert all(q['subject'] == 'UWorld · Biochemistry' for q in qs)
                 eligible=page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&q.collection==="Biochemistry"&&__uworldTest.presentation(q.id).valid).length')
-                assert eligible==130, 'Only the absent-exhibit question and the held 1790 (missing pedigree) should be unscored'
+                assert eligible==132, 'Every Biochemistry question should be scored'
 
                 def reset_practice():
                     page.evaluate('''() => {const s=QB.getState();s.activeSession=null;s.normalPracticeCheckpoints=[];s.normalPracticeCheckpoint=null;QB.saveState();}''')
@@ -216,9 +216,10 @@ def main():
                 page.evaluate('(id)=>QB.toggleBookmark(id)', first['id'])
                 assert page.evaluate('(id)=>!!QB.getState().bookmarks[id]', first['id'])
 
-                # Diagram-dependent records open as unscored references, with
+                # Held records open as unscored references, with
                 # explanations behind a deliberate disclosure and no session mutation.
                 for qid in ('uw2024_biochem_1244',):
+                    assert page.evaluate('id=>__uworldHold(id,true)',qid) is False
                     before=page.evaluate('JSON.stringify(QB.getState())')
                     page.evaluate('id=>QB.practiceOne(id)',qid)
                     reference=page.locator('.nk-uworld-reference')
@@ -231,6 +232,7 @@ def main():
                     if qid=='uw2024_biochem_1244':page.screenshot(path=str(output/f'diagram-reference-{width}.png'))
                     reference.get_by_role('button',name='Close',exact=True).click()
                     expect(reference).to_have_count(0)
+                    assert page.evaluate('id=>__uworldHold(id,false)',qid) is True
                 # Recovered diagram questions and diagram options use native study engines.
                 for qid in ('uw2024_biochem_1036','uw2024_biochem_11914','uw2024_biochem_8328','uw2024_biochem_12263'):
                     open_question(qid)
