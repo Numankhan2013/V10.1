@@ -183,8 +183,8 @@ def main() -> None:
                     return
                 page.locator(".option-list button").nth(option_index).click()
                 page.wait_for_function(
-                    "() => Boolean(document.querySelector('.nk-study-support'))",
-                    timeout=5000,
+                    "() => Boolean(document.querySelector('.nk-study-support:not([data-nk-details-pending])'))",
+                    timeout=30000,
                 )
                 visible = "\n".join(
                     (

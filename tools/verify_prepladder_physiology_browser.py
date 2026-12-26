@@ -52,7 +52,7 @@ def open_practice(page, question_id: str) -> None:
 
 def answer(page) -> None:
     page.locator(".option-list button").first.click()
-    page.wait_for_selector(".nk-study-support", timeout=8000)
+    page.wait_for_selector(".nk-study-support:not([data-nk-details-pending])", timeout=30000)
 
 
 def main() -> None:

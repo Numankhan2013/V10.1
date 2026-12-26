@@ -126,7 +126,7 @@ def main():
                             require(page.locator('.nk-question-unavailable').is_visible() and page.locator('.option-list button').count() == 0, f'{qid}: source gate bypassed')
                         else:
                             page.locator('.option-list button').nth(int(sources[qid]['correctOption']) - 1).click()
-                            support = page.locator('.nk-study-support')
+                            support = page.locator('.nk-study-support:not([data-nk-details-pending])')
                             support.wait_for(state='visible')
                             text = support.inner_text()
                             require('[object Object]' not in text and 'undefined' not in text, f'{qid}: broken explanation')

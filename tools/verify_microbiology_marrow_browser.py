@@ -54,7 +54,8 @@ def open_topic(page, title_part: str) -> None:
 
 
 def check_stats(page, peer: int, polls: list[str]) -> None:
-    page.wait_for_timeout(200)
+    # The explanation downloads on demand; read it once it has arrived.
+    page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
     chip = page.locator(".nk-study-support > .nk-uworld-cohort")
     if chip.count() != 1:
         fail("'% got this right' chip missing")
@@ -180,7 +181,8 @@ def main() -> None:
             page.locator(".option-list button").nth(2).click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
             check_stats(page, 61, ["4%", "18%", "61%", "17%"])
-            page.wait_for_timeout(300)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             support = page.locator(".nk-study-support").inner_text()
             if "Key takeaway".lower() not in support.lower():
                 fail("Key takeaway missing")
@@ -271,7 +273,8 @@ def main() -> None:
             page.wait_for_function("() => (document.querySelector('.question-text')?.innerText||'').length > 20", timeout=8000)
             page.locator(".option-list button").nth(0).click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
-            page.wait_for_timeout(250)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             chip = page.locator(".nk-study-support > .nk-uworld-cohort")
             if chip.count() != 1 or "%" not in chip.inner_text():
                 fail("part-07 question shows no peer chip")
