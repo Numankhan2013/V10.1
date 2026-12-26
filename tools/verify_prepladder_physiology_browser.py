@@ -98,6 +98,7 @@ def main() -> None:
             if "Structured text" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             text = page.locator(".nk-marrow-ordered").inner_text()
+            # No key takeaway is shown here, so the opening line must stay in the explanation.
             if not text.lstrip().startswith("Tactile discrimination, which refers to"):
                 fail(f"explanation opening wrong: {text[:120]!r}")
             for junk in ("**", "Correct Answer", "Correct Option", "[object Object]", "data-", ""):

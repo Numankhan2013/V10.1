@@ -357,6 +357,8 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     const forward=nkForwardNav;nkForwardNav=false;
     // The quick-test sheet lives on the body, outside the routed screen.
     if(typeof nkQuickTestClose==='function')nkQuickTestClose();
+    // Leaving a session by Back or a link skips navigate(): save the answer still waiting for its rating.
+    if(parseHash().page!=='practice'&&typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();
     route = parseHash();
     render();
     const y=forward?0:nkScrollByHash.get(location.hash);
@@ -1752,7 +1754,7 @@ function dashboard(){
     const blocks=(Array.isArray(data.blocks)?data.blocks:[]).filter(b=>b&&typeof b==='object');
     // The source opens by restating the answer, which the Key takeaway already shows
     // (kept when only references would follow).
-    const start=blocks[0]?.type==='paragraph'&&blocks.slice(1).some(b=>b.type!=='references')&&nkMarrowOrderedSame(blocks[0].text,nkMarrowTakeaway(q))?1:0;
+    const start=blocks[0]?.type==='paragraph'&&blocks.slice(1).some(b=>b.type!=='references')&&nkMarrowOrderedSame(blocks[0].text,nkShownTakeaway(q))?1:0;
     const item=it=>`<li>${nkMarrowRich(it?.text||'')}${Array.isArray(it?.items)&&it.items.length?`<ul>${it.items.map(c=>`<li>${nkMarrowRich(c?.text||'')}</li>`).join('')}</ul>`:''}</li>`;
     let pearlTitle='';
     // Heading levels from position: a heading that opens straight onto another
@@ -1893,7 +1895,7 @@ function dashboard(){
     });
     if(blocks.length>1){
       const first=blocks[0].replace(/\s+/g,' ').trim();
-      const takeaway=nkMarrowTakeaway(q);
+      const takeaway=nkShownTakeaway(q);
       if(first.length<=280&&takeaway&&nkGoldOverlap(first,takeaway)>=0.72)blocks.shift();
     }
     return blocks.join('\n\n');
@@ -1965,9 +1967,12 @@ function dashboard(){
     return answer?('Correct answer: '+answer+'.'):'';
   }
 
+  // The takeaway the page shows; an explanation leaves out its opening line only when this repeats it.
+  function nkShownTakeaway(q){return q.bank==='Marrow'?nkMarrowTakeaway(q):nkSourceTakeaway(q);}
+
   function nkStudySupport(q,timeMs,unattempted=false,renderedSource='') {
     if(!nkDetailsReady(q))return nkDetailsPending(q);
-    const takeaway=q.bank==='Marrow'?nkMarrowTakeaway(q):nkSourceTakeaway(q);
+    const takeaway=nkShownTakeaway(q);
     const time=unattempted
       ? `<div class="nk-answer-time is-empty">${navIcon('clock',19)}<span>Not answered in this test</span></div>`
       : `<div class="nk-answer-time">${navIcon('clock',19)}<span>Answered in <strong>${esc(nkFormatQuestionTime(timeMs||0))}</strong></span></div>`;
