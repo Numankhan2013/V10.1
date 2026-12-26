@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var doc = document.documentElement;
-  if (doc.getAttribute('data-nk-ui') !== 'geist') return;
+  if (doc.getAttribute('data-nk-ui') !== 'geist' || window.NKFeel) return;
 
   var M = window.Motion || null;
   var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -1983,4 +1983,5 @@
   /* Outcome haptics for app code that confirms a decision outside a render
      (e.g. Abandon session): the same native bridge / vibration / iOS switch path. */
   window.NKFeel = { render: render, haptic: haptic, haptics: function (kind) { Haptics.play(kind); }, toast: toastShow };
+  if (window.NKQ_UI && window.NKQ_UI.refresh) window.NKQ_UI.refresh();
 })();

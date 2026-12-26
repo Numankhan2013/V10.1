@@ -9,6 +9,52 @@
 <title>NK QBank</title>
 <!-- Progress lives in IndexedDB; this must run before any script reads saved state. -->
 <script src="nk-store.js"></script>
+<script id="nk-file-rescue">
+/* One failed or stuck download must not cost the learner anything until the app is reopened.
+   Interface and picture files are asked for again; a failed question file reloads the page once.
+   Picture lists merge in any order. */
+(()=>{'use strict';
+  const lists={},ran=new Set(),file=node=>node.src.split('?')[0],retryable=/\/redesign\/|_visual_(?:metadata|renderer)\.js$/;
+  Object.defineProperty(window,'MARROW_VISUALS',{configurable:true,get:()=>lists,set:value=>{if(value&&value!==lists)Object.assign(lists,value);window.nkMountFigures?.();}});
+  let round=0,timer=0,dataFailed=false;
+  const late=()=>[...new Set([...document.querySelectorAll('script[src]')].map(file))].filter(src=>retryable.test(src)&&!ran.has(src));
+  const plan=ms=>{clearTimeout(timer);timer=setTimeout(rescue,ms);};
+  /* Script events do not reach window, so listen on document. */
+  document.addEventListener('load',event=>{
+    const node=event.target;if(node?.tagName!=='SCRIPT'||!node.src)return;
+    ran.add(file(node));
+    if(!late().some(src=>src.includes('_visual_')))document.querySelector('.nk-picture-retry')?.remove();
+  },true);
+  document.addEventListener('error',event=>{
+    const node=event.target;if(node?.tagName==='SCRIPT'&&/\/data\/|\/uworld_data\/|qbank_data\.js$/.test(file(node)))dataFailed=true;
+  },true);
+  function rescue(){
+    const missing=late();if(!missing.length)return;
+    if(round>2&&missing.some(src=>src.includes('_visual_'))&&!document.querySelector('.nk-picture-retry')){
+      const again=document.createElement('button');again.type='button';again.className='nk-picture-retry';
+      again.textContent='Pictures did not load. Tap to retry';again.onclick=()=>{again.remove();round=0;rescue();};
+      document.body.append(again);
+    }
+    round++;
+    missing.forEach(src=>{const node=document.createElement('script');node.async=false;node.src=src+'?again='+round;document.head.append(node);});
+    if(round<6)plan(4000*round);
+  }
+  const ready=()=>{
+    if(!window.QB?.getState&&!dataFailed)return setTimeout(ready,300);
+    const key='nk-file-reload';
+    try{
+      if(dataFailed&&navigator.onLine!==false&&!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');location.reload();return;}
+      if(!dataFailed)sessionStorage.removeItem(key);
+    }catch{/* storage blocked: no automatic reload */}
+    /* Normally the page has started by itself long before this. */
+    setTimeout(()=>window.NKQ_UI?.start?.(),1500);
+    plan(document.readyState==='complete'?500:3000);
+  };
+  setTimeout(ready,300);
+  window.addEventListener('load',()=>{if(window.QB?.getState)plan(300);});
+  window.addEventListener('online',()=>{round=0;rescue();});
+})();
+</script>
 <!-- NK_GEIST_REDESIGN_V1: presentation-only layer (assets/redesign/). Gated on html[data-nk-ui="geist"]. -->
 <link rel="preload" href="redesign/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
@@ -68,32 +114,6 @@
 <script src="vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js"></script>
 
 <!-- NK_MARROW_IMAGES_V1 -->
-<script id="nk-picture-rescue">
-/* Pictures load beside the app, so a slow or failed file never holds it up;
-   files that have not run are fetched again. Lists merge in any order. */
-(()=>{'use strict';
-  const lists={},ran=new Set(),file=src=>src.split('?')[0];
-  Object.defineProperty(window,'MARROW_VISUALS',{configurable:true,get:()=>lists,set:value=>{if(value&&value!==lists)Object.assign(lists,value);window.nkMountFigures?.();}});
-  window.addEventListener('load',event=>{const node=event.target;if(node?.tagName==='SCRIPT'&&node.src){ran.add(file(node.src));if(/visual/.test(node.src))window.nkMountFigures?.();}},true);
-  let round=0;
-  const rescue=()=>{
-    const late=[...new Set([...document.querySelectorAll('script[src*="_visual_metadata.js"],script[src*="_visual_renderer.js"]')].map(node=>file(node.src)))].filter(src=>!ran.has(src));
-    document.querySelector('.nk-picture-retry')?.remove();
-    if(!late.length)return;
-    if(round>2){
-      const again=document.createElement('button');again.type='button';again.className='nk-picture-retry';
-      again.textContent='Pictures did not load. Tap to retry';again.onclick=()=>{round=0;rescue();};
-      document.body.append(again);
-    }
-    round++;
-    late.forEach(src=>{const node=document.createElement('script');node.src=src+'?again='+round;document.head.append(node);});
-    if(round<6)setTimeout(rescue,4000*round);
-  };
-  const wait=()=>window.QB?.getState?setTimeout(rescue,4000):setTimeout(wait,500);
-  wait();
-  window.addEventListener('online',()=>{round=0;rescue();});
-})();
-</script>
 <script async src="marrow_visual_metadata.js"></script>
 <script async src="microbiology_visual_metadata.js"></script>
 <script async src="prepladder_microbiology_visual_metadata.js"></script>

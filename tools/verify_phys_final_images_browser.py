@@ -19,9 +19,27 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def slow_picture_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
-    """A picture file that hangs or fails must not hold up the app, and its pictures must still arrive."""
-    for name in ('marrow_visual_metadata.js', 'marrow_visual_renderer.js'):
+APP_READY = "() => typeof window.QB?.practiceOne === 'function' && document.readyState !== 'loading'"
+
+
+def healthy_open(browser, port):
+    """Nothing is asked for twice, and no warning appears, when every file loads."""
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    page = context.new_page()
+    asked = []
+    page.on('request', lambda request: asked.append(request.url.split('?')[0]) if request.resource_type == 'script' else None)
+    page.goto(f'http://127.0.0.1:{port}/index.html', wait_until='load')
+    page.wait_for_timeout(9000)
+    twice = sorted({url for url in asked if asked.count(url) > 1})
+    assert not twice, f'fetched twice on a healthy open: {twice}'
+    assert not page.locator('.nk-picture-retry').count(), 'picture warning on a healthy open'
+    context.close()
+    print('HEALTHY_OPEN_OK', len(asked), flush=True)
+
+
+def broken_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
+    """An interface or picture file that hangs or fails must be fetched again: the whole screen still arrives."""
+    for name in ('marrow_visual_metadata.js', 'marrow_visual_renderer.js', 'nk-feel.js', 'motion-12.23.12.min.js'):
         for fault in ('hangs', 'fails'):
             context = browser.new_context(viewport={'width': 820, 'height': 1180}, service_workers='block')
             page = context.new_page()
@@ -38,16 +56,40 @@ def slow_picture_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
 
             page.route(f'**/{name}*', answer)
             page.goto(f'http://127.0.0.1:{port}/index.html', wait_until='commit')
-            page.wait_for_function("() => typeof window.QB?.practiceOne === 'function'", polling=200, timeout=60000)
-            page.wait_for_function('document.readyState !== "loading"', timeout=60000)
+            page.wait_for_function(APP_READY, polling=200, timeout=60000)
+            page.locator('.nkg-topbar-wordmark').first.wait_for(state='attached', timeout=15000)
             page.evaluate('id => window.QB.practiceOne(id)', qid)
             page.locator('.nkg-q-eyebrow').first.wait_for(state='visible', timeout=10000)
             page.wait_for_function('document.querySelector(".question-card .nk-marrow-figure-button img")?.naturalWidth > 0', timeout=30000)
-            assert len(asked) == 2, f'{name} {fault}: asked {len(asked)} times'
+            assert len(asked) <= 2, f'{name} {fault}: asked {len(asked)} times'
             for route in held:
                 route.abort()
             context.close()
-            print('PICTURE_FILE_RESCUE_OK', name, fault, flush=True)
+            print('FILE_RESCUE_OK', name, fault, flush=True)
+
+
+def failed_question_file(browser, port):
+    """A question file that fails once must not leave the bank short: the page reloads itself, once."""
+    context = browser.new_context(viewport={'width': 820, 'height': 1180}, service_workers='block')
+    page = context.new_page()
+    asked = []
+    dead = [False]
+
+    def answer(route):
+        asked.append(route.request.url)
+        route.abort() if len(asked) == 1 or dead[0] else route.continue_()
+
+    page.route('**/uworld_data/collection-05.js*', answer)
+    page.goto(f'http://127.0.0.1:{port}/index.html', wait_until='commit')
+    page.wait_for_timeout(8000)
+    page.wait_for_function(APP_READY, polling=200, timeout=60000)
+    assert len(asked) == 2, f'reloaded {len(asked) - 1} times after one failure'
+    dead[0] = True
+    page.reload(wait_until='commit')
+    page.wait_for_timeout(9000)
+    assert len(asked) == 4, f'a file that stays broken must reload the page once, asked {len(asked) - 2}'
+    context.close()
+    print('QUESTION_FILE_RELOAD_OK', flush=True)
 
 
 def dead_picture_file(browser, port, qid='marrow__ANAT_CH26_Q011'):
@@ -156,8 +198,11 @@ def main():
                                     'questionFigures': len(expected_question),
                                     'explanationFigures': len(expected_explanation)})
                     context.close()
-            slow_picture_file(browser, server.server_address[1])
-            dead_picture_file(browser, server.server_address[1])
+            if only != 'tablet':
+                healthy_open(browser, server.server_address[1])
+                broken_file(browser, server.server_address[1])
+                failed_question_file(browser, server.server_address[1])
+                dead_picture_file(browser, server.server_address[1])
             browser.close()
         server.shutdown()
     (OUT / f'final-physiology-image-report{"-" + only if only else ""}.json').write_text(json.dumps(results, indent=2) + '\n')

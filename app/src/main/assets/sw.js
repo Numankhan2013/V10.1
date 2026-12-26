@@ -123,7 +123,7 @@ self.addEventListener('fetch',event=>{
   }
   if(url.origin!==self.location.origin)return;
   if(event.request.headers.has('range')){event.respondWith(rangeResponse(event.request));return;}
-  event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url),image=!media&&isOnDemandImage(url),target=media?MEDIA_CACHE:image?IMAGE_CACHE:RUNTIME_CACHE;caches.open(target).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media&&!image)trimRuntime();});}return response;})));
+  event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).catch(()=>new Promise(resolve=>setTimeout(resolve,400)).then(()=>fetch(event.request))).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url),image=!media&&isOnDemandImage(url),target=media?MEDIA_CACHE:image?IMAGE_CACHE:RUNTIME_CACHE;caches.open(target).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media&&!image)trimRuntime();});}return response;})));
 });
 self.addEventListener('message',event=>{
   if(event.data==='SKIP_WAITING')self.skipWaiting();
