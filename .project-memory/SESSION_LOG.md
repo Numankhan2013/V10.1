@@ -3294,3 +3294,4 @@ Moved from STATE.md at the pause:
 - Fixed: a database connection dropped by iOS was never reopened, so later saves reached only the small mirror. It is reopened and the save retried; with no mirror the learner is told.
 - Fixed: a batch with a refused record held back the uploads behind it.
 - `tools/verify_cloud_sync_browser.py` covers all of it against a fake cloud (old code fails it). Known and left: two devices with the same unfinished session exchange two small records per pull.
+- Build `51964494463` (66ccd67f) failed in one suite: on phones the choice text widened into the room of the crossing-out mark after answering, so lines moved. The percentage now sits in that room after the last word; the width check is back as it was. Not rebuilt yet.

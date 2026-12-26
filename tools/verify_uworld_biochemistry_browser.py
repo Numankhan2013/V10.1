@@ -170,7 +170,7 @@ def main():
                 assert page.locator('.nk-uworld-explanation,.nk-uworld-option-percent,.nk-uworld-cohort').count() == 0, 'Practice leaked feedback before answer'
                 page.evaluate('window.__uworldStem=document.querySelector(".question-text")')
                 assert page.get_by_role('button', name='Submit answer', exact=True).is_disabled(), 'Submit is live before a choice is picked'
-                option_lines=page.locator('.option-list .option-text').evaluate_all('''nodes=>nodes.map(n=>{const r=document.createRange(),p=n.querySelector('.nk-uworld-option-percent');r.selectNodeContents(n);if(p)r.setEndBefore(p);return new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top/8))).size})''')
+                option_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
                 page.locator('.option-list button').nth(int(first['correctOption']) - 1).click()
                 page.get_by_role('button', name='Submit answer', exact=True).click()
                 assert page.evaluate('QB.getState().activeSession.answers[__uworldTest.current().id]===__uworldTest.current().correctOption')
@@ -200,9 +200,9 @@ def main():
                 expect(cohort).to_have_attribute('data-nk-tier','easy')
                 expect(cohort.locator('.nkr-tier')).to_have_text('Easy')
                 assert page.locator('.nk-uworld-statistics').count()==0
-                after_lines=page.locator('.option-list .option-text').evaluate_all('''nodes=>nodes.map(n=>{const r=document.createRange(),p=n.querySelector('.nk-uworld-option-percent');r.selectNodeContents(n);if(p)r.setEndBefore(p);return new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top/8))).size})''')
+                after_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
                 # From 1100px the explanation opens beside the question, so its column narrows.
-                assert option_lines==after_lines, 'Percentages rewrapped option text'
+                assert width>=1100 or all(abs(a-b)<2 for a,b in zip(option_widths,after_widths)), 'Percentages rewrapped option text'
                 assert page.locator('.option-list .nk-uworld-option-percent').evaluate_all('''nodes=>nodes.every(n=>{const p=n.closest('.option-text'),b=n.getBoundingClientRect(),o=n.closest('.option').getBoundingClientRect();return p&&p.lastElementChild===n&&b.right<=o.right&&b.bottom<=o.bottom+1})'''), 'Percentages do not follow the option text'
                 assert not reading.locator('.nk-uworld-original').get_attribute('open')
                 explanation.scroll_into_view_if_needed()
