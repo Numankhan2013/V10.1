@@ -307,7 +307,7 @@
         "text": "(Choices C, D, and E) Loading doses are larger than maintenance doses and can be used during treatment initiation to shorten the time needed to reach target steady-state plasma concentrations. They are most useful when an immediate therapeutic response is needed (eg, life-saving antibiotics) or when using drugs with large volumes of distribution (eg, amiodarone). Total body weight influences the volume of distribution and is often used when calculating the loading dose. However, these parameters are not needed when calculating the maintenance dose because the amount of drug lost per unit of time depends only on the steady-state plasma concentration and drug clearance."
       }
     ],
-    "educational_objective": "Clearance (CL) determines the dose rate required to maintain a given steady-state plasma concentration (Css): Maintenance dose = Css × CL × dosing interval",
+    "educational_objective": "Clearance (CL) determines the dose rate required to maintain a given steady-state plasma concentration (Css): Maintenance dose = Css × CL × dosing interval.",
     "statistics": {
       "answered_correctly_percent": 63,
       "selection_percent": {
@@ -319,7 +319,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_21437": {
     "question": "A 16-year-old girl is brought to the emergency department because of progressively increasing nausea, vomiting and right upper quadrant pain. She was initially seen in the emergency department 24 hours ago for nausea and vomiting but was discharged when her examination and laboratory studies were unremarkable. At today's visit, the patient reveals, \"I am so upset. My boyfriend broke up with me and I have been taking a lot of pain medication to relieve my pain.\" Temperature is 37.1 C (98.8 F), blood pressure is 108/70 mm Hg, pulse is 102/min, and respirations are 16/min. Pulse oximetry is 98% on room air. On examination, scleral icterus and marked right upper quadrant tenderness are present. Pupils are normal in size and reactive to light. Neurologic examination shows no abnormalities. Laboratory results are as follows:",
@@ -1393,11 +1394,11 @@
       },
       {
         "type": "paragraph",
-        "text": "In the intestine, apical P-gp transporters pump digoxin molecules back into the intestinal lumen, reducing total absorption and bioavailability; inhibition of these transporters increases digoxin absorption and bioavailability."
+        "text": "• In the intestine, apical P-gp transporters pump digoxin molecules back into the intestinal lumen, reducing total absorption and bioavailability; inhibition of these transporters increases digoxin absorption and bioavailability."
       },
       {
         "type": "paragraph",
-        "text": "In the renal tubules, apical P-gp transporters pump digoxin molecules into the urine to facilitate digoxin excretion; inhibition of these transporters decreases digoxin excretion."
+        "text": "• In the renal tubules, apical P-gp transporters pump digoxin molecules into the urine to facilitate digoxin excretion; inhibition of these transporters decreases digoxin excretion."
       },
       {
         "type": "paragraph",
@@ -1432,7 +1433,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_1707": {
     "question": "Three alpha-agonist drugs are tested as potential vasoconstrictors. The degree of vasoconstriction is determined by measuring the cross-sectional area of an isolated vessel after application of the drug. The following curves are obtained: Which of the following is the best statement concerning the effects of these drugs?",
@@ -2164,7 +2166,7 @@
     "educational_objective": "Hemorrhagic cystitis during therapy with cyclophosphamide or ifosfamide is caused by the urinary excretion of the toxic metabolite acrolein. It can be prevented by aggressive hydration, bladder irrigation, and administration of mesna, a sulfhydryl compound that binds acrolein in the urine."
   },
   "UWORLD_1714": {
-    "educational_objective": "Half-life (t½) is a measure of how quickly a drug with first-order kinetics is eliminated from the body. A drug is almost completely eliminated after 5 half-life intervals. The half-life can be calculated from the drug's volume of distribution (Vd) and clearance rate (CL) using the following equation:",
+    "educational_objective": "Half-life (t½) is a measure of how quickly a drug with first-order kinetics is eliminated from the body. A drug is almost completely eliminated after 5 half-life intervals. The half-life can be calculated from the drug's volume of distribution (Vd) and clearance rate (CL) using the following equation: t½ = (0.7 × Vd) / CL.",
     "explanation": [
       {
         "type": "figure",
@@ -3054,5 +3056,62 @@
       }
     ],
     "educational_objective": "Cytochrome P450 enzymes found in the liver are responsible for the majority of drug metabolism. Polymorphisms occurring in the genes coding for these enzymes result in various phenotypes that differ in their rates of metabolism; individual differences in phenotype alter treatment efficacy and drug toxicity."
+  },
+  "UWORLD_1713": {
+    "question": "A group of investigators is conducting a phase I clinical trial for a newly developed synthetic opioid. After several volunteers ingest a fixed oral dose, the plasma concentrations of the active drug and its inactive metabolites are measured. The plasma concentration of the drug is determined to be subtherapeutic. After rectal administration of the same dose of the drug, the peak drug plasma concentration is almost double the level measured after oral administration. Which of the following best accounts for the observed difference in the concentration of the active drug?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased drug delivery to the liver",
+        "selection_percent": 70
+      },
+      {
+        "letter": "B",
+        "text": "Greater blood flow to the rectum",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Increased rectal absorption rate",
+        "selection_percent": 20
+      },
+      {
+        "letter": "D",
+        "text": "Larger rectal surface area",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Reduced renal blood flow",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 141,
+        "bbox": [
+          333,
+          111,
+          928,
+          588
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bioavailability is the fraction of an administered drug that reaches the systemic circulation unchanged. Oral bioavailability depends on the drug's intrinsic ability to be absorbed by the gastrointestinal mucosa (eg, poor with vancomycin) and its propensity for metabolization by intestinal and hepatic enzymes (first-pass metabolism). When a drug has high first-pass metabolism, large amounts of its metabolites (rather than the drug itself) enter the systemic circulation. Drugs that are largely inactivated by first-pass metabolism (ie, low oral bioavailability) are often administered by a route that bypasses the portal circulation (eg, intravenous, sublingual). Rectal administration (via suppository) allows a drug to partially escape first-pass metabolism. Venous drainage of the anorectum above the dentate line is to the portal venous system via the superior rectal veins (which drain to the inferior mesenteric vein). However, the region below the dentate line drains into the systemic circulation via the middle and inferior rectal veins (which drain to the internal iliac and internal pudendal veins, respectively). For a drug that is inactivated by first-pass metabolism, the rectal route allows a higher proportion of the drug to bypass portal circulation, increasing bioavailability."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B, C, and D) For orally administered drugs, the small intestine is a major site of absorption owing to its large surface area and high blood flow rates. In contrast, the rectum has a much smaller surface area, lower blood flow rates, and often contains absorptive stool. Therefore, rectally administered drugs are typically absorbed more slowly and erratically compared to orally administered drugs."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Reduced renal blood flow causes a decrease in the glomerular filtration rate (GFR), which in turn slows elimination of renally excreted drugs (ie, increases bioavailability). Patients with reduced GFR may require a lower dose to prevent adverse effects. However, the route of administration does not impact drug clearance."
+      }
+    ],
+    "educational_objective": "Drugs administered orally must pass through the portal circulation and are subject to first-pass metabolism by intestinal and hepatic enzymes. Rectal administration is capable of partially bypassing first-pass metabolism due to the portion of venous outflow that goes directly to the systemic circulation; drugs with extensive first-pass metabolism have increased bioavailability when administered rectally."
   }
 }

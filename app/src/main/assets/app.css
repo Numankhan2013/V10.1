@@ -2934,7 +2934,7 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-li-subjects > div > .nk-li-delt
 
 /* Review forecast (09) — Insights + Revision share one interactive chart. */
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) {
-  display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 4px !important; align-items: end !important;
+  display: grid !important; grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: minmax(0, 1fr) !important; gap: 4px !important; align-items: end !important;
   height: auto !important; padding: 0 !important; margin: 8px 0 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important; position: relative;
 }
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span {
@@ -8000,6 +8000,7 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-uwt-cta,.nk-uwt-quick-pill,
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--nkg-border); }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-exhibits > h3 { margin: 0 0 10px; font: 600 13px/18px var(--nkg-font-sans); letter-spacing: .01em; color: var(--nkg-fg-2); }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list { margin: 10px 0 14px; padding-left: 20px; list-style: disc; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list ul { margin: 4px 0 0; padding-left: 18px; list-style: circle; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-list li { margin: 4px 0; font: 400 16px/1.65 var(--nkg-font-sans); color: var(--nkg-fg); }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-figure > button:has(> img[data-uworld-failed]) { background: var(--nkg-surface-2) !important; cursor: default; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uworld-figure > button:has(> img[data-uworld-failed]) > span:not(.nk-uworld-figure-missing) { display: none !important; }
@@ -8146,9 +8147,22 @@ html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uwor
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-exhibits > h3 { margin:22px 0 8px !important; color:var(--uw-ink) !important; font:650 var(--uw-size)/1.4 var(--uw-font) !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure { max-width:660px; margin:14px 0 20px !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure > button { width:fit-content !important; max-width:100%; border:1px solid var(--uw-line) !important; border-radius:3px !important; }
-html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card :is(.question-text, .nk-study-support) .nk-uworld-figure > button > span:not(.nk-uworld-figure-missing) { display:grid !important; place-items:center; width:30px; height:30px; min-height:0 !important; padding:0 !important; border-radius:6px; font-size:0 !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card .nk-uworld-figure > button > span:not(.nk-uworld-figure-missing) svg { margin:0 !important; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure > button img { width:auto !important; max-width:100% !important; max-height:70vh; }
+/* The control sits under the picture, never over its labels. */
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card :is(.question-text, .nk-study-support) .nk-uworld-figure > button > span:not(.nk-uworld-figure-missing) { position:static; display:flex !important; align-items:center; justify-content:center; gap:6px; width:auto; height:28px; border-top:1px solid var(--uw-line); border-radius:0; background:#f4f6f8 !important; color:#3b4a5a !important; font:500 12px/1 var(--uw-font) !important; backdrop-filter:none; -webkit-backdrop-filter:none; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card .nk-uworld-figure > button > span:not(.nk-uworld-figure-missing) svg { width:13px; height:13px; color:inherit !important; }
+/* While it loads, the picture keeps its place and shows the shared shimmer. */
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure > button img.nkg-img-wait { width:100% !important; min-width:260px; }
+/* A figure in the question must leave the choices in reach. */
+@media (min-width:768px) { html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure.is-question > button img { max-height:min(38vh, 400px); } }
+/* Two halves of one long table: no gap, no line and one Enlarge strip between them. */
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure.is-joined > button { width:100% !important; border-radius:0 !important; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure.is-joined > button img { width:100% !important; max-height:none; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure.is-joined > button:first-of-type { border-bottom:0 !important; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-figure.is-joined > button:last-of-type { border-top:0 !important; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .question-card :is(.question-text, .nk-study-support) .nk-uworld-figure.is-joined > button:first-of-type > span:not(.nk-uworld-figure-missing) { display:none !important; }
+html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-list ul { margin:.35em 0 0; padding-left:1.4em; list-style:circle; }
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uw-session .nk-uworld-table-scroll { border-radius:0 !important; border-color:var(--uw-line) !important; }
 /* Result lists print like the source: borderless, compact, indented under their group. */
 html[data-nk-ui="geist"][data-nk-uw] :is(body,#nkg-root) .nk-uworld-labs .nk-uworld-table-scroll { border:0 !important; background:none !important; }

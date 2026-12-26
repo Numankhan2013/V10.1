@@ -275,7 +275,7 @@ def main() -> None:
     assert "route.page==='uworld-create'" in page, "uworld-create route must be registered"
     assert "nkUworldCreatePage" in page, "nkUworldCreatePage must be referenced"
     assert "uworld:'My UWorld'" in page, "resultPage Back label must map uworld to My UWorld"
-    assert "origin==='uworld'?'My UWorld':origin" in page, "refined_analysis backLabel must map uworld to My UWorld"
+    assert "({uworld:'My UWorld','question-search':'search'" in page, "refined_analysis backLabel must map uworld to My UWorld"
     assert "totalSec%60?" in page, "examPage subtitle must format non-whole minutes accurately"
 
     css = CSS.read_text(encoding="utf-8")

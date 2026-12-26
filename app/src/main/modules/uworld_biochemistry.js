@@ -57,15 +57,18 @@
   // Presentation adapter only. The incumbent engine owns answer commits and FSRS.
   function nkUworldAssetUrl(asset){const s=String(asset||'');return /^https:\/\//.test(s)?s:(location.hostname==='qbank.local'?'/app/':'./')+s.replace(/^\/+/,'');}
   function nkUworldFigureMarkup(node,q,option=false){
-    const caption=node.caption||'Source figure';
-    const essential=Boolean(option||node.role==='question');
-    const img=`<img src="${esc(nkUworldAssetUrl(node.asset))}" alt="${esc(caption)}" loading="eager" decoding="async" data-uworld-asset="${esc(node.asset)}" data-uworld-essential="${essential?'true':'false'}" data-uworld-qid="${esc(q.id)}" onerror="this.setAttribute('data-uworld-failed','true')"><span class="nk-uworld-figure-missing">Figure unavailable</span>`;
+    const essential=Boolean(option||node.role==='question'),caption=node.caption||(option?'Answer option figure':essential?'Question figure':'Explanation figure');
+    // The crop's own shape holds its place while the picture loads, so nothing below it moves.
+    const box=Array.isArray(node.bbox)?node.bbox.map(Number):[],shape=box.length===4&&box[2]>box[0]&&box[3]>box[1]?` style="aspect-ratio:${Math.round(box[2]-box[0])}/${Math.round(box[3]-box[1])}"`:'';
+    const img=`<img src="${esc(nkUworldAssetUrl(node.asset))}" alt="${esc(caption)}" loading="eager" decoding="async"${shape} data-uworld-asset="${esc(node.asset)}" data-uworld-essential="${essential?'true':'false'}" data-uworld-qid="${esc(q.id)}" onerror="this.setAttribute('data-uworld-failed','true')"><span class="nk-uworld-figure-missing">Figure unavailable</span>`;
     if(option)return `<span class="nk-uworld-option-figure">${img}</span>`;
-    return `<figure class="nk-uworld-figure"><button type="button" aria-label="Enlarge source figure" onclick="window.QB.uworldFigure(${esc(JSON.stringify(String(node.asset)))})">${img}<span>${navIcon('search',16)} Enlarge</span></button>${node.caption||node.source_note?`<figcaption>${nkScientificMarkup(node.caption||'')}${node.source_note?`<span class="nk-uworld-source-note">${nkScientificMarkup(node.source_note)}</span>`:''}</figcaption>`:''}</figure>`;
+    if(node.rest)return `<figure class="nk-uworld-figure is-joined">${[{...node,rest:null},node.rest].map(part=>nkUworldFigureMarkup(part,q).replace(/^<figure[^>]*>|<\/figure>$/g,'').replace(' Enlarge</span>',' Tap either part to enlarge</span>')).join('')}</figure>`;
+    return `<figure class="nk-uworld-figure${essential?' is-question':''}"><button type="button" aria-label="Enlarge ${esc(caption)}" onclick="window.QB.uworldFigure(${esc(JSON.stringify(String(node.asset)))})">${img}<span>${navIcon('search',16)} Enlarge</span></button>${node.caption||node.source_note?`<figcaption>${nkScientificMarkup(node.caption||'')}${node.source_note?`<span class="nk-uworld-source-note">${nkScientificMarkup(node.source_note)}</span>`:''}</figcaption>`:''}</figure>`;
   }
   function nkUworldFigure(asset){
-    const known=NK_UWORLD_COLLECTIONS.some(r=>(r.questions||[]).some(q=>[...(q.uworldDocument?.question_blocks||[]),...(q.uworldDocument?.explanation||[]),...(q.options||[]).map(o=>o.figure)].some(n=>n?.asset===asset)));
-    if(known)window.NKSourceVisualViewer?.({type:'asset',source:asset},'UWorld source figure');
+    let known=null;
+    NK_UWORLD_COLLECTIONS.some(r=>(r.questions||[]).some(q=>known=[...(q.uworldDocument?.question_blocks||[]),...(q.uworldDocument?.explanation||[]),...(q.options||[]).map(o=>o.figure)].find(n=>n?.asset===asset)));
+    if(known)window.NKSourceVisualViewer?.({type:'asset',source:asset},known.caption||(known.role==='explanation'?'Explanation figure':'Question figure'));
   }
   function nkUworldOptionMarkup(q,o){const text=String(o.text).trim()===o.letter?'Label '+o.letter:o.text;return nkScientificMarkup(text)+(o.figure?nkUworldFigureMarkup(o.figure,q,true):'');}
   function nkUworldCleanProse(raw){
@@ -79,31 +82,28 @@
     const parts=String(text||'').split(/\n+/);
     return parts.map(p=>nkScientificMarkup(p.trim())).filter(Boolean).join('<br>');
   }
+  // "Intro: • item • item" becomes a list, even for one item; "◦" marks an item under the one before it.
+  function nkUworldList(text){
+    const item=raw=>{
+      const m=raw.match(/^([A-Za-z0-9][^:]{1,42}:)\s+([\s\S]+)$/);
+      return m?`<strong>${nkScientificMarkup(m[1])}</strong> ${nkUworldLineMarkup(m[2])}`:nkUworldLineMarkup(raw);
+    };
+    const split=(raw,mark)=>raw.split(mark).map(part=>part.trim()).filter(Boolean);
+    const items=split(text,/(?:^|\s+)•\s+/).map(raw=>{
+      const own=/^◦\s/.test(raw)?'':raw.split(/\s◦\s/)[0].trim(),under=split(raw.slice(own.length),/(?:^|\s+)◦\s+/);
+      const nested=under.length?`<ul>${under.map(sub=>`<li>${item(sub)}</li>`).join('')}</ul>`:'';
+      return `<li>${own?item(own):''}${nested}</li>`;
+    });
+    return `<ul class="nk-uworld-list">${items.join('')}</ul>`;
+  }
   function nkUworldParagraph(text){
-    const cleaned=nkUworldCleanProse(text);
-    if(!cleaned)return '';
-    // Keep trailing summary paragraphs separated by blank lines outside the bullet list.
-    const sections=cleaned.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
-    if(sections.length>1&&sections.some(s=>(s.match(/(?:^|\s)•\s+/g)||[]).length>=2)){
-      return sections.map(s=>nkUworldParagraph(s)).join('');
-    }
-    // Split flattened inline "Intro: • item 1 • item 2" bullets into semantic <ul> lists.
-    const bulletCount=(cleaned.match(/(?:^|\s)•\s+/g)||[]).length;
-    if(bulletCount>=2){
-      const idx=cleaned.indexOf('•');
-      const lead=cleaned.slice(0,idx).trim();
-      const rest=cleaned.slice(idx).split(/\s*•\s+/).map(s=>s.trim()).filter(Boolean);
-      if(rest.length>=2){
-        const leadHtml=lead?`<p>${nkUworldLineMarkup(lead)}</p>`:'';
-        const itemsHtml=rest.map(item=>{
-          const m=item.match(/^([A-Za-z0-9][^:]{1,42}:)\s+([\s\S]+)$/);
-          return m?`<li><strong>${nkScientificMarkup(m[1])}</strong> ${nkUworldLineMarkup(m[2])}</li>`:`<li>${nkUworldLineMarkup(item)}</li>`;
-        }).join('');
-        return `${leadHtml}<ul class="nk-uworld-list">${itemsHtml}</ul>`;
-      }
-    }
-    const label=cleaned.match(/^(\(Choices?[^)]*\)|[1-9]\.\s+[A-Z][a-z]+:)(\s*)([\s\S]*)$/);
-    return label?`<p><strong>${nkScientificMarkup(label[1])}</strong> ${nkUworldLineMarkup(label[3])}</p>`:`<p>${nkUworldLineMarkup(cleaned)}</p>`;
+    // A blank line ends a list: what follows is prose again.
+    return nkUworldCleanProse(text).split(/\n{2,}/).map(section=>section.trim()).filter(Boolean).map(section=>{
+      const at=section.search(/(?:^|\s)[•◦]\s/),lead=at<0?section:section.slice(0,at).trim(),list=at<0?'':nkUworldList(section.slice(at).trim());
+      if(!lead)return list;
+      const label=lead.match(/^(\(Choices?[^)]*\)|[1-9]\.\s+[A-Z][a-z]+:)(\s*)([\s\S]*)$/);
+      return (label?`<p><strong>${nkScientificMarkup(label[1])}</strong> ${nkUworldLineMarkup(label[3])}</p>`:`<p>${nkUworldLineMarkup(lead)}</p>`)+list;
+    }).join('');
   }
   // A plain result list prints like the source: no grid, no header, group names above their rows.
   const NK_UWORLD_LABS=/^(?:Group\|)?(?:Test|Urinalysis|Measurement|Measure|Finding|Ion|Location|Arterial blood gas)\|(?:Result|Value|Equilibrium potential|Conduction velocity)(?:\|(?:Normal|Reference) range)?$/;
@@ -120,6 +120,16 @@
   function nkUworldTable(node){
     if(NK_UWORLD_LABS.test(node.columns.join('|')))return nkUworldLabs(node);
     return `<figure class="nk-uworld-table">${node.caption?`<figcaption>${nkScientificMarkup(node.caption)}</figcaption>`:''}<div class="nk-uworld-table-scroll" role="region" aria-label="${esc(node.caption||'Source table')}" tabindex="0"><table><thead><tr>${node.columns.map(c=>`<th scope="col">${nkScientificMarkup(c)}</th>`).join('')}</tr></thead><tbody>${node.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${nkScientificMarkup(cell)}</td>`:`<th scope="row">${nkScientificMarkup(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
+  }
+  // A table longer than the source screen was captured in two halves; they read as one figure.
+  function nkUworldJoinHalves(blocks){
+    const out=[];
+    blocks.forEach(n=>{
+      const a=out[out.length-1],near=i=>Math.abs(a.bbox[i]-n.bbox[i])<=3;
+      if(a?.type==='figure'&&n?.type==='figure'&&!a.rest&&!a.caption&&a.bbox?.[3]>=636&&n.bbox&&near(0)&&near(2)&&n.page>a.page&&n.page-a.page<=2)out[out.length-1]={...a,rest:n};
+      else out.push(n);
+    });
+    return out;
   }
   function nkUworldNodes(nodes,q,opts){
     let discussion=false,heading=false;
@@ -141,29 +151,35 @@
       }
       splitChoice.lastIndex=0;
     }
-    // Older auto-extracted collections prepend all uncaptioned figures at index 0 before sentence 1.
-    // Move that leading run directly after the main explanation prose (before choice discussions)
-    // so learners read the clinical reasoning first, matching real UWorld.
+    blocks=nkUworldJoinHalves(blocks);
+    // As in real UWorld, the reasoning comes first, then its figures and tables, then the other choices.
+    // Collections that store uncaptioned figures ahead of the first sentence, or any after the choices, are put in that order.
     let trailingFigs=[];
     if(opts?.proseFirst&&blocks.length>=2){
+      const visual=n=>n?.type==='figure'||n?.type==='table',isChoice=n=>n?.type==='paragraph'&&/^\(Choices?\s+/i.test(n.text);
+      const first=blocks.findIndex(isChoice),late=[];
+      if(first>=0){
+        const kept=[];
+        blocks.forEach((n,i)=>{
+          // A table's abbreviation key travels with it.
+          if(i>first&&(visual(n)||(late.length&&late[late.length-1]===blocks[i-1]&&n?.type==='paragraph'&&/^\W{0,2}[^\s=]{1,12}(?: [^\s=]{1,12})? = /.test(n.text))))late.push(n);
+          else kept.push(n);
+        });
+        blocks=kept;
+      }
       let leadCount=0;
       while(leadCount<blocks.length&&blocks[leadCount]?.type==='figure'&&!String(blocks[leadCount]?.caption||'').trim())leadCount++;
-      if(leadCount>0&&leadCount<blocks.length){
-        const rest=blocks.slice(leadCount);
-        const hasLaterFig=rest.some(n=>n?.type==='figure');
-        if(!hasLaterFig&&rest.some(n=>n?.type==='paragraph')){
-          trailingFigs=blocks.slice(0,leadCount);
-          blocks=rest;
-        }
+      const rest=blocks.slice(leadCount);
+      if(leadCount>0&&!rest.some(n=>n?.type==='figure')&&rest.some(n=>n?.type==='paragraph'&&!isChoice(n))){
+        trailingFigs=blocks.slice(0,leadCount);
+        blocks=rest;
       }
+      trailingFigs=trailingFigs.concat(late);
     }
     const emitTrailing=()=>{
       if(!trailingFigs.length)return;
-      if(trailingFigs.length>=2){
-        out.push(`<section class="nk-uworld-exhibits"><h3>Exhibits &amp; summary tables (${trailingFigs.length})</h3>${trailingFigs.map(n=>nkUworldFigureMarkup(n,q)).join('')}</section>`);
-      }else{
-        out.push(`<section class="nk-uworld-exhibits">${nkUworldFigureMarkup(trailingFigs[0],q)}</section>`);
-      }
+      const visuals=trailingFigs.filter(n=>n.type!=='paragraph').length;
+      out.push(`<section class="nk-uworld-exhibits">${visuals>1?`<h3>Exhibits &amp; summary tables (${visuals})</h3>`:''}${trailingFigs.map(n=>n.type==='table'?nkUworldTable(n):n.type==='figure'?nkUworldFigureMarkup(n,q):nkUworldParagraph(n.text)).join('')}</section>`);
       trailingFigs=[];
     };
     for(let index=0;index<blocks.length;index++){
@@ -187,7 +203,7 @@
           out.push(`<section class="nk-uworld-choices">${heading?'':'<h3>Understanding the other choices</h3>'}`);
           discussion=true;heading=true;
         }
-        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-L])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4><p>${nkUworldLineMarkup(nkUworldCleanProse(choice[2]))}</p></article>`);
+        out.push(`<article class="nk-uworld-choice-discussion"><h4>${nkScientificMarkup('Choice'+(/^(?:[A-L])$/.test(choice[1])?'':'s')+' '+choice[1])}</h4>${nkUworldParagraph(choice[2])}</article>`);
       }else{
         if(discussion){out.push('</section>');discussion=false;}
         out.push(node.type==='table'?nkUworldTable(node):node.type==='figure'?nkUworldFigureMarkup(node,q):nkUworldParagraph(node.text));
@@ -195,7 +211,8 @@
     }
     if(discussion)out.push('</section>');
     emitTrailing();
-    return out.join('');
+    // Items the source kept as separate paragraphs still read as one list.
+    return out.join('').replaceAll('</ul><ul class="nk-uworld-list">','');
   }
   function nkUworldOptionPercentage(q,o,revealed=true){
     const values=q.uworldDocument?(q.uworldDocument.statistics?.selection_percent||{}):Object.fromEntries((q.uworldSource?.options||[]).map(item=>[item.label,item.selection_percent]));
@@ -258,6 +275,7 @@
       return (key===asset||key.endsWith(asset))&&img.complete&&img.naturalWidth>0;
     }));
   }
+  let nkUworldWaitingSince=0;
   function nkUworldRefreshMedia(){
     const q=typeof nkCurrentQuestion==='function'?nkCurrentQuestion():null;if(q?.bank!=='UWorld'||!nkUworldRequiredAssets(q).length)return;
     const ready=nkUworldMediaReady(q),s=state.activeSession,answered=Boolean(s?.submitted?.[q.id]),review=s?.mode==='review';
@@ -267,9 +285,14 @@
     });
     const stem=document.querySelector('.nk-uworld-stem');if(!stem)return;
     let status=stem.querySelector('.nk-uworld-media-status');
-    if(ready){status?.remove();return;}
-    if(!status){status=document.createElement('span');status.className='nk-uworld-media-status';status.setAttribute('role','status');stem.append(status);}
+    if(ready){nkUworldWaitingSince=0;status?.remove();return;}
     const failed=[...document.querySelectorAll('img[data-uworld-essential="true"]')].some(img=>img.dataset.uworldQid===String(q.id)&&img.complete&&!img.naturalWidth);
+    // A figure that arrives at once needs no notice; a line that flashes up and goes only moves the page.
+    if(!failed&&!status){
+      if(!nkUworldWaitingSince){nkUworldWaitingSince=Date.now();setTimeout(nkUworldRefreshMedia,700);}
+      if(Date.now()-nkUworldWaitingSince<650)return;
+    }
+    if(!status){status=document.createElement('span');status.className='nk-uworld-media-status';status.setAttribute('role','status');stem.append(status);}
     const message=failed?`The source figure could not load. <button type="button" onclick="window.QB.uworldRetryFigures()">Retry figures</button>`:(review?'Loading the source figure…':'Loading the source figure needed to answer this question…');
     if(status.innerHTML!==message)status.innerHTML=message;
   }

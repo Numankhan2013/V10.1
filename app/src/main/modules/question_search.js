@@ -76,7 +76,7 @@
     const badges=[reference?'Reference only':progress.unattempted?'Unattempted':progress.missed?'Missed before':'Attempted'];
     if(progress.bookmarked)badges.push('Bookmarked');
     if(Array.isArray(q.studyCollections)&&q.studyCollections.includes('pyq'))badges.push('PYQ');
-    return `<article class="nk-question-search-item"><div class="nk-question-search-meta">${esc(q.subject||'Subject')} · ${esc(q.bank||'Question bank')} · ${esc(topic)}</div><p>${esc(nkQuestionSearchPlain(q.question)||'Question text unavailable')}</p><div class="nk-question-search-bottom"><span class="nk-question-search-id">${esc(id)} · ${badges.map(esc).join(' · ')}</span><button type="button" onclick="window.QB.nkQuestionSearchOpen(${esc(JSON.stringify(encodeURIComponent(id)))})">${reference?'Read reference':'Practice'} ${navIcon('chevron',16)}</button></div></article>`;
+    return `<article class="nk-question-search-item"><div class="nk-question-search-meta">${esc(String(q.subject||'Subject').replace(/^UWorld · /,''))} · ${esc(q.bank||'Question bank')} · ${esc(topic)}</div><p>${esc(nkQuestionSearchPlain(q.question)||'Question text unavailable')}</p><div class="nk-question-search-bottom"><span class="nk-question-search-id">${esc(id)} · ${badges.map(esc).join(' · ')}</span><button type="button" onclick="window.QB.nkQuestionSearchOpen(${esc(JSON.stringify(encodeURIComponent(id)))})">${reference?'Read reference':'Practice'} ${navIcon('chevron',16)}</button></div></article>`;
   }
   function nkQuestionSearchResultsMarkup(){
     const {rows,idle,short}=nkQuestionSearchMatches();
@@ -89,7 +89,7 @@
   function nkQuestionSearchPage(){
     const subjects=[...new Set(nkQuestionSearchIndex().map(entry=>entry.q.subject).filter(Boolean))].sort();
     const option=(value,label,selected)=>`<option value="${esc(value)}"${selected?' selected':''}>${esc(label)}</option>`;
-    return shell(`<main class="nk-app-v114 nk-question-search"><header class="nk-v3-page-hero"><div class="nk-kicker">Question bank</div><h1>Find a question</h1><p>Search every subject and bank, then practice exactly what you found.</p></header><label class="nk-question-search-box"><span aria-hidden="true">${navIcon('search',20)}</span><input type="search" value="${esc(nkQuestionSearchState.query)}" placeholder="Question wording or ID" aria-label="Search all questions" autocomplete="off" oninput="window.QB.nkQuestionSearchQuery(this.value)"></label><div class="nk-question-search-filters"><label>Subject<select onchange="window.QB.nkQuestionSearchSetFilter('subject',this.value)">${option('','All subjects',!nkQuestionSearchState.subject)}${subjects.map(subject=>option(subject,subject,nkQuestionSearchState.subject===subject)).join('')}</select></label><label>Bank<select id="nk-question-search-bank" onchange="window.QB.nkQuestionSearchSetFilter('bank',this.value)">${nkQuestionSearchBankOptions()}</select></label><label>Progress<select onchange="window.QB.nkQuestionSearchSetFilter('status',this.value)">${option('','Any progress',!nkQuestionSearchState.status)}${option('unattempted','Unattempted',nkQuestionSearchState.status==='unattempted')}${option('missed','Missed before',nkQuestionSearchState.status==='missed')}${option('bookmarked','Bookmarked',nkQuestionSearchState.status==='bookmarked')}</select></label></div><div class="nk-question-search-results">${nkQuestionSearchResultsMarkup()}</div></main>`,'more');
+    return shell(`<main class="nk-app-v114 nk-question-search"><header class="nk-v3-page-hero"><div class="nk-kicker">Question bank</div><h1>Find a question</h1><p>Search every subject and bank, then practice exactly what you found.</p></header><label class="nk-question-search-box"><span aria-hidden="true">${navIcon('search',20)}</span><input type="search" value="${esc(nkQuestionSearchState.query)}" placeholder="Question wording or ID" aria-label="Search all questions" autocomplete="off" oninput="window.QB.nkQuestionSearchQuery(this.value)"></label><div class="nk-question-search-filters"><label>Subject<select onchange="window.QB.nkQuestionSearchSetFilter('subject',this.value)">${option('','All subjects',!nkQuestionSearchState.subject)}${subjects.map(subject=>option(subject,subject,nkQuestionSearchState.subject===subject)).join('')}</select></label><label>Bank<select id="nk-question-search-bank" onchange="window.QB.nkQuestionSearchSetFilter('bank',this.value)">${nkQuestionSearchBankOptions()}</select></label><label>Progress<select onchange="window.QB.nkQuestionSearchSetFilter('status',this.value)">${option('','Any progress',!nkQuestionSearchState.status)}${option('unattempted','Unattempted',nkQuestionSearchState.status==='unattempted')}${option('missed','Missed before',nkQuestionSearchState.status==='missed')}${option('bookmarked','Bookmarked',nkQuestionSearchState.status==='bookmarked')}</select></label></div><div class="nk-question-search-results">${nkQuestionSearchResultsMarkup()}</div></main>`,'question-search');
   }
   function nkQuestionSearchUpdate(){const list=document.querySelector('.nk-question-search-results');if(list)list.innerHTML=nkQuestionSearchResultsMarkup();}
   function nkQuestionSearchQuery(value){nkQuestionSearchState.query=String(value||'');nkQuestionSearchState.limit=30;nkQuestionSearchUpdate();}
@@ -117,6 +117,11 @@
     if(keyboard)added[0]?.querySelector('button')?.focus({preventScroll:true});
     window.scrollTo(x,y);
   }
+  // UWorld items go by their question ID; their number in a source block means nothing to the reader.
+  function nkQuestionTitle(q){
+    if(q?.bank==='UWorld'&&typeof nkUwQuestionNumber==='function')return `UWorld question ${nkUwQuestionNumber(q)}`;
+    return q?.questionNumber!=null?`Question ${q.questionNumber}`:'Question';
+  }
   function nkQuestionSearchStart(rows,title){
     if(!rows.length)return false;
     if(state.activeSession?.mode==='exam'){showToast('Resume or abandon your timed test before starting Practice.','bad');return false;}
@@ -135,7 +140,7 @@
     if(nkQuestionSearchReferenceOnly(entry.q))return nkUworldReference(entry.q.id);
     // Set the bank context without visiting Topics, so Back from the question returns to the search results.
     if(typeof applySubject==='function'&&entry.q.subject&&entry.q.bank&&(typeof nkBankRecord!=='function'||nkBankRecord(entry.q.subject,entry.q.bank)))applySubject(entry.q.subject,entry.q.bank);
-    return nkQuestionSearchStart([entry],`Question ${entry.q.questionNumber||id}`);
+    return nkQuestionSearchStart([entry],nkQuestionTitle(entry.q));
   }
   function nkQuestionSearchPracticeMatches(){
     const rows=nkQuestionSearchMatches().rows.filter(entry=>!nkQuestionSearchReferenceOnly(entry.q)).slice(0,20);

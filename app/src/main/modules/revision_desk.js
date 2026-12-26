@@ -79,13 +79,15 @@
     const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const pool=typeof nkReviewPool==='function'?nkReviewPool(nkRevisionScope.subject).filter(q=>nkRevisionScopeMatches(q)):[];
     const start=new Date();start.setHours(0,0,0,0);
-    const days=Array.from({length:7},(_,i)=>{const day=new Date(start);day.setDate(day.getDate()+i);return day;});
-    const end=new Date(days[6]);end.setDate(end.getDate()+1);
-    const forecast=Array(7).fill(0);
+    // The ladder's first step is seven days, so its week runs through the same weekday: today's misses must show.
+    const span=ladder?Math.max(7,Math.min(8,nkFsrsPreferences().ladderStep1Days+1)):7;
+    const days=Array.from({length:span},(_,i)=>{const day=new Date(start);day.setDate(day.getDate()+i);return day;});
+    const end=new Date(days[span-1]);end.setDate(end.getDate()+1);
+    const forecast=Array(span).fill(0);
     for(const q of pool){const at=ladder&&typeof nkLadderState==='function'?Number(nkLadderState(q.id).due||0):Number(state.reviews?.[q.id]?.nextReviewAt||state.reviews?.[q.id]?.due||0);if(!at||at<start.getTime())forecast[0]++;else if(at<end.getTime()){const index=days.reduce((index,day,i)=>at>=day.getTime()?i:index,0);forecast[index]++;}}
     const max=Math.max(1,...forecast),total=forecast.reduce((n,x)=>n+x,0);
-    const copy=ladder?'Misses, guesses, and genuine skips coming off cooldown over the next seven days.':'Scheduled reviews for this focus over the next seven days.';
-    const foot=ladder?(pool.length?fmtNum(total)+' in next 7 days':'Only misses, guesses, and genuine skips enter review'):(pool.length?fmtNum(total)+' scheduled · daily review limit applies':'Answer questions to build your review schedule');
+    const copy=ladder?'Misses, guesses, and genuine skips coming off cooldown over the next week.':'Scheduled reviews for this focus over the next seven days.';
+    const foot=ladder?(pool.length?fmtNum(total)+' in the next 7 days':'Only misses, guesses, and genuine skips enter review'):(pool.length?fmtNum(total)+' scheduled · daily review limit applies':'Answer questions to build your review schedule');
     return '<section class="nk-revision-forecast" aria-label="'+(ladder?'Review schedule forecast':'Spaced repetition forecast')+'"><div class="nk-revision-forecast-head"><h2>Review forecast</h2><button type="button" onclick="window.QB.nav(\'fsrs\')">'+(ladder?'Review schedule':'Open FSRS')+' '+navIcon('chevron',16)+'</button></div><p>'+copy+'</p><div class="nk-review-chart" role="img" aria-label="'+esc(forecast.map((n,i)=>(i===0?'Today':days[i].toLocaleDateString(undefined,{weekday:'short'}))+': '+n+' reviews').join('; '))+'">'+forecast.map((n,i)=>'<span><i style="height:'+(n?Math.max(4,Math.round(n/max*64)):0)+'px"></i><b>'+fmtNum(n)+'</b><small>'+(i===0?'Today':esc(days[i].toLocaleDateString(undefined,{weekday:'short'})))+'</small></span>').join('')+'</div><div class="nk-revision-forecast-foot"><small>'+foot+'</small><button type="button" onclick="window.QB.nav(\'fsrs-settings\')">Review settings</button></div></section>';
   }
   if(typeof dashboard==='function'){
@@ -108,7 +110,8 @@
     const ladder=typeof nkReviewMode==='function'&&nkReviewMode()==='ladder';
     const wrongCopy=ladder?'Wrong answers you can drill right away.':'Questions you have answered incorrectly.';
     const dueTitle=ladder?'Scheduled review':'Due review';
-    const dueCopy=data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':ladder?'Misses, guesses, and skips ready after cooldown.':'Questions scheduled by spaced repetition.';
+    const waiting=ladder&&!data.due.length?nkReviewNextDueAt():0;
+    const dueCopy=data.due.length&&!data.dueCards.length?'Today\'s review limit is done. The rest roll to tomorrow.':data.rolledOver?fmtNum(data.dueCards.length)+' left today under your daily limit.':waiting?'Nothing ready yet. Next review '+nkReviewWhen(waiting)+'.':ladder?'Misses, guesses, and skips ready after cooldown.':'Questions scheduled by spaced repetition.';
     const dueDetail=data.rolledOver?fmtNum(data.dueCards.length)+' available today · '+fmtNum(data.rolledOver)+' roll forward under the daily limit.':ladder?'':'Daily review limit applies.';
     return nkRevisionCard('wrong','Mistakes',wrongCopy,data.wrong.length,'Practice mistakes',!data.wrong.length,'A question leaves this list once you get it right.')
       +nkRevisionCard('bookmarks','Bookmarks','Questions you saved while studying.',data.bookmarked.length,'Practice bookmarks',!data.bookmarked.length,'Questions you saved while studying.')
@@ -188,7 +191,7 @@
     if(state.activeSession?.mode==='exam'){showToast('Finish or leave your timed test before opening another question.','bad');return;}
     const kind=nkRevisionBrowseKind(),previous=state.activeSession?.id;
     BY_ID={...BY_ID,[id]:q};
-    const started=startSession([id],'practice',q.questionNumber!=null?`Question ${q.questionNumber}`:'Question',kind==='wrong'?'wrong':kind==='bookmarks'?'bookmarked':'normal');
+    const started=startSession([id],'practice',nkQuestionTitle(q),kind==='wrong'?'wrong':kind==='bookmarks'?'bookmarked':'normal');
     if(started!==false&&state.activeSession?.id!==previous&&state.activeSession?.questionIds?.[0]===id){
       if(typeof applySubject==='function'&&q.subject&&q.bank&&(typeof nkBankRecord!=='function'||nkBankRecord(q.subject,q.bank))){applySubject(q.subject,q.bank);BY_ID={...BY_ID,[id]:q};}
       state.activeSession.originRoute=kind?'revision-browse/'+kind:'quick-revision';saveState();

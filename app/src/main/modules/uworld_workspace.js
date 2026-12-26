@@ -53,7 +53,7 @@
     const selected=Number(s.answers?.[q.id])||0,ok=selected===Number(q.correctOption),kind=!selected?'is-omitted':ok?'is-correct':'is-wrong';
     const letter=(q.options||[])[(q.correctOption||0)-1]?.letter||'',level=nkUwDifficulty(q),stats=[];
     if(level)stats.push(`<div>${nkUwIcon('chart')}<span><b>${esc(level.percent)}%</b><small>Answered correctly</small></span></div>`);
-    if(selected)stats.push(`<div>${nkUwIcon('clock')}<span><b>${esc(nkFormatQuestionTime(nkUwAnswerTime(s,q)))}</b><small>Time spent</small></span></div>`);
+    if(selected)stats.push(`<div>${nkUwIcon('clock')}<span><b>${esc(nkFormatQuestionTime(nkUwAnswerTime(s,q)))}</b><small>Time to answer</small></span></div>`);
     if(level)stats.push(`<div class="nk-uw-difficulty"><span><b class="nk-uw-stars" role="img" aria-label="Difficulty ${level.stars} of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=level.stars?'is-on':''}">★</i>`).join('')}</b><small>${level.label}</small></span></div>`);
     return `<section class="nk-uw-verdict ${kind}" aria-label="Result"><div class="nk-uw-verdict-main"><strong>${!selected?'Omitted':ok?'Correct':'Incorrect'}</strong>${ok?'':`<span>Correct answer <b>${esc(letter)}</b></span>`}</div>${stats.length?`<div class="nk-uw-stats">${stats.join('')}</div>`:''}</section>${nkUwTrap(q)}`;
   }

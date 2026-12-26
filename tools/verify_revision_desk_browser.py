@@ -110,7 +110,7 @@ def main() -> None:
             assert page.locator('.nk-revision-card.is-green button').is_disabled()
             # Geist draws empty days as a 2px baseline stub (span.nkg-zero) instead of nothing.
             assert page.locator('.nk-revision-forecast .nk-review-chart > span').evaluate_all(
-                "(nodes)=>nodes.length===7&&nodes.every(n=>n.classList.contains('nkg-zero')&&n.querySelector('b').textContent.trim()==='0'&&n.querySelector('i').style.height==='0px'&&n.querySelector('i').getBoundingClientRect().height<=2)")
+                "(nodes)=>nodes.length===8&&nodes.every(n=>n.classList.contains('nkg-zero')&&n.querySelector('b').textContent.trim()==='0'&&n.querySelector('i').style.height==='0px'&&n.querySelector('i').getBoundingClientRect().height<=2)")
             page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
             page.screenshot(path=str(output/'revision-empty-phone.png'),full_page=True)
             page.evaluate("""([wrong,bookmark]) => {
@@ -154,7 +154,7 @@ def main() -> None:
             page.get_by_role("heading", name="Revision", exact=True).wait_for(state="visible")
             page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
             assert page.locator('.bottom-nav button[aria-current="page"]').inner_text().startswith('Revision')
-            assert page.locator('.nk-revision-forecast .nk-review-chart span').count() == 7
+            assert page.locator('.nk-revision-forecast .nk-review-chart > span').count() == 8
             # Geist turns the forecast image into a group of selectable day columns with a live readout.
             forecast=page.locator('.nk-revision-forecast .nk-review-chart')
             assert forecast.get_attribute('role')=='group'

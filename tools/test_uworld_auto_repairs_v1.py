@@ -224,6 +224,27 @@ assert(nkUworldCleanProse('Reviewed in UWorld 2024.') === 'Reviewed in UWorld 20
 assert.deepStrictEqual(nkUworldRequiredAssets(q), ['stem.webp'], 'Required assets must only include role=question stem figures');
 assert.strictEqual(typeof nkRevisionDeskData.peek, 'function', 'nkRevisionDeskData.peek must survive wrapping');
 assert.deepStrictEqual(nkRevisionDeskData.peek().wrong.map(x => x.id), ['ok'], 'peek must filter ineligible UWorld questions');
+const one = nkUworldNodes([
+  {type: 'paragraph', text: 'Findings include: • Small bowel lymphocytosis'},
+  {type: 'paragraph', text: '• Crypt hyperplasia ◦ Elongation ◦ More mitoses\n\nProse again.'},
+  {type: 'paragraph', text: '(Choice A) Wrong because: • First • Second'},
+  {type: 'figure', asset: 'late.webp', caption: 'Villi', role: 'explanation', bbox: [10, 20, 110, 70]},
+  {type: 'table', columns: ['A', 'B'], rows: [['x', 'y']]},
+  {type: 'paragraph', text: 'IBS = irritable bowel syndrome.'},
+  {type: 'paragraph', text: '(Choice B) Also wrong.'},
+], q, {proseFirst: true});
+assert(!/[•◦]/.test(one), 'No bullet character may reach the page');
+assert(one.includes('<p>Findings include:</p><ul class="nk-uworld-list"><li>Small bowel lymphocytosis</li><li>Crypt hyperplasia<ul><li>Elongation</li><li>More mitoses</li></ul></li></ul><p>Prose again.</p>'), 'One bullet is a list, neighbouring lists join, and sub-items nest: ' + one);
+assert(one.indexOf('late.webp') > 0 && one.indexOf('late.webp') < one.indexOf('nk-uworld-choices'), 'A figure stored after the choices must come before them');
+assert(one.indexOf('IBS = irritable') < one.indexOf('nk-uworld-choices') && one.indexOf('IBS = irritable') > one.indexOf('<table'), 'An abbreviation key travels with its table');
+assert(one.includes('<h4>Choice A</h4><p>Wrong because:</p><ul class="nk-uworld-list">'), 'A list inside a choice discussion is a list');
+assert(one.includes('aspect-ratio:100/50'), 'A figure holds its place while it loads');
+const halves = nkUworldNodes([
+  {type: 'figure', asset: 'top.webp', role: 'explanation', page: 5, bbox: [46, 58, 789, 677]},
+  {type: 'figure', asset: 'end.webp', role: 'explanation', page: 6, bbox: [46, 601, 789, 640]},
+  {type: 'figure', asset: 'other.webp', role: 'explanation', page: 7, bbox: [300, 110, 900, 590]},
+], q, {});
+assert((halves.match(/<figure/g) || []).length === 2 && halves.indexOf('top.webp') < halves.indexOf('end.webp') && halves.includes('is-joined'), 'A table captured in two halves is one figure: ' + halves);
 console.log('UWORLD_RENDERER_REPAIRS_OK');
 '''
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as tf:

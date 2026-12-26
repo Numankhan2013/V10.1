@@ -95,6 +95,13 @@ def main():
     bad = [f'{qid}: {t[max(0, m.start() - 20):m.end() + 20]!r}' for qid, doc in raw_docs.items()
            for t in texts(doc) for rx in misread for m in rx.finditer(t)]
     assert not bad, 'Scanner misreading in the text:\n' + '\n'.join(bad[:20])
+    # An objective that stops without a full stop has lost its last lines, and a bullet starts its own line.
+    cut = [qid for qid, doc in raw_docs.items() if (doc.get('educational_objective') or '.').rstrip()[-1] not in '.?!")”']
+    assert not cut, f'Educational objective cut short: {cut[:20]}'
+    # Biochemistry pictures come from the exhibit window: its blue title bar and Zoom toolbar stay outside the crop.
+    framed = [qid for qid, doc in raw_docs.items() if 'biochem' in qid for n in doc['explanation'] if n['type'] == 'figure'
+              and n['bbox'][2] > 790 and (n['bbox'][1] < 103 or n['bbox'][3] > 610)]
+    assert not framed, f'Exhibit window frame inside a figure: {framed[:20]}'
     ids = set()
     for entry in ledger['records']:
         qid = entry['question_id']; assert qid not in ids; ids.add(qid)

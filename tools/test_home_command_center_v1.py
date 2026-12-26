@@ -81,6 +81,9 @@ const context={state,Date,Math,Number,Object,Set};vm.createContext(context);vm.r
 let stats=vm.runInContext('nkHomeProgressStats("today")',context);
 assert.equal(stats.attempted,2);assert.equal(Math.round(stats.accuracy),33);
 assert.equal(stats.studyMs,70000,'Practice attempt time plus one completed test, without exam double count');
+// A saved practice session counts whole (answering and reading), once, exactly as Insights counts it.
+state.attempts.a.forEach(x=>{x.sessionId='s1';});state.tests.push({id:'practice_s1',kind:'practice',sessionId:'s1',createdAt:now-50,totalTimeMs:100000});
+assert.equal(vm.runInContext('nkHomeProgressStats("today")',context).studyMs,130000,'A saved practice session adds its full time without its answers twice');
 state.attempts={};state.tests=[];stats=vm.runInContext('nkHomeProgressStats("today")',context);
 assert.equal(stats.attempted,0);assert.equal(stats.accuracy,null);assert.equal(stats.studyMs,0);
 console.log('HOME_PERIOD_METRICS_OK unique=true denominator=answered time=true empty=true');

@@ -59,6 +59,8 @@ def check(page, width, output):
     expect(page.locator('.nk-uw-verdict')).to_be_visible()
     now = page.evaluate(NOW)
     assert now['submitted'] and now['attempts'] == 1, now
+    faded = '''s=>[...document.querySelectorAll(s)].filter(e=>Number(getComputedStyle(e).opacity)<1).map(e=>e.className)'''
+    assert page.evaluate(faded, '.nk-source-section,.nk-question-note') == [], 'The explanation fades in over a blank pane'
     assert page.evaluate('__stem.isConnected'), 'Submitting replaced the question'
     assert submit(page).count() == 0 and page.locator('.option-list .correct').count() == 1
     expect(page.locator('.nk-uw-verdict')).to_contain_text('Answered correctly')
@@ -78,6 +80,7 @@ def check(page, width, output):
     verdict = page.locator('.nk-uw-verdict').inner_text()
     page.get_by_role('button', name='Next', exact=True).click()
     assert page.evaluate(NOW)['index'] == 1
+    assert page.evaluate(faded, '.question-shell,.nk-session-count strong') == [], 'The next question fades in over a blank pane'
     page.get_by_role('button', name='Previous', exact=True).click()
     assert page.locator('.nk-uw-verdict').inner_text() == verdict
     page.get_by_role('button', name='Next', exact=True).click()
@@ -86,6 +89,7 @@ def check(page, width, output):
     mark.click()
     expect(mark).to_have_attribute('aria-pressed', 'true')
     expect(mark).to_contain_text('Mark question')
+    assert mark.evaluate("e=>{const t=getComputedStyle(e).transform;return t==='none'?1:new DOMMatrix(t).a}") > .95, 'Marking shrinks the label'
     expect(page.locator('.nk-uw-rail-flag')).to_have_count(1)
 
     if wide:
@@ -225,6 +229,35 @@ def check(page, width, output):
     page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();QB.practiceOne("UWORLD_19550")}')
     page.locator('.nk-uw-session .nk-uworld-table-scroll').first.wait_for()
     assert page.locator('.nk-uw-session .nk-uworld-table-scroll').first.evaluate('b=>b.scrollWidth<=b.clientWidth+1'), 'The table is cut off'
+    page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();}')
+
+    # The explanation reads prose, then figures, then the other choices; its bullets are a list.
+    page.evaluate('QB.practiceOne("uw2024_biochem_757")')
+    assert page.evaluate('QB.getState().activeSession.title') == 'UWorld question 757'
+    options.nth(1).click()
+    submit(page).click()
+    reading = page.locator('.nk-uw-session .nk-uworld-reading')
+    expect(reading.locator('.nk-uworld-list > li')).to_have_count(2)
+    assert '•' not in reading.inner_text()
+    assert reading.evaluate('''r=>{const at=s=>[...r.querySelectorAll('*')].indexOf(r.querySelector(s));return at('.nk-uworld-list')<at('.nk-uworld-figure')&&[...r.querySelectorAll('.nk-uworld-figure')].every(f=>f.compareDocumentPosition(r.querySelector('.nk-uworld-choices'))&4)}''')
+    figure = reading.locator('.nk-uworld-figure').first
+    figure.scroll_into_view_if_needed()
+    page.wait_for_function('''()=>{const i=document.querySelector('.nk-uworld-reading .nk-uworld-figure img');return i.complete&&i.naturalWidth>0}''')
+    assert figure.evaluate('''f=>f.querySelector('button>span:not(.nk-uworld-figure-missing)').getBoundingClientRect().top>=f.querySelector('img').getBoundingClientRect().bottom-1'''), 'The enlarge control covers the figure'
+    figure.locator('button').click()
+    page.wait_for_function('''()=>document.querySelector('#nk-source-viewer img')?.naturalWidth>0''')
+    page.wait_for_timeout(200)
+    assert page.evaluate('''()=>{const i=document.querySelector('#nk-source-viewer img'),a=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}'''), 'The enlarged figure does not fit'
+    page.keyboard.press('Escape')
+    # Back from the results reaches My UWorld even when the finished session's own entry lies underneath.
+    page.evaluate('QB.getState().activeSession.originRoute="uworld"')
+    page.evaluate('QB.finishPracticeSession?.()??QB.endSession()')
+    page.locator('.nk-na-back').wait_for()
+    expect(page.locator('.nk-na-back')).to_have_attribute('aria-label', 'Back to My UWorld')
+    page.evaluate('()=>{const r=location.hash;history.replaceState(null,"","#practice");history.pushState(null,"",r);}')
+    page.locator('.nk-na-back').click()
+    page.wait_for_function('location.hash==="#uworld"')
+    page.get_by_role('heading', name='My UWorld', exact=True).wait_for()
     page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();}')
 
     # Other banks keep their own screen and answer on tap.
