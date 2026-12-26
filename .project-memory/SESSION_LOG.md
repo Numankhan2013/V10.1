@@ -3240,3 +3240,6 @@ Moved from STATE.md at the pause:
 - Three longest verifiers split by screen size or part; `run_browser_suite.py --shard K/N` balances by measured seconds. `test_ci_speed_contracts.py` proves every verifier runs exactly once and no split part is missing.
 - 56 page greps became `verify_built_page_markers.py` (page read once, same markers). UWorld crops: each page drawn once, in parallel; a crop is reused only if PDF, page, box and bytes are unchanged. Two groups of independent source tests run four at a time.
 - `AGENTS.md`: every repair updates the tests that expect the old state (owner rule).
+- Result: run `51920481444` (`ba7b76dc`) passed in 22 min (37 before), 69/69 browser entries. It drew all 633 PDF crops afresh; all 5,773 pictures shared with the earlier preview have identical hashes. Run `51919381570` was cancelled: hung 10 min in checkout, superseded.
+- Preview browser-checked: 7 repaired questions, 2,968 shown at 390/820/1440, no page errors. Not device-verified.
+- Slowest remaining part: moving the 2.4 GB PWA artifact between jobs (29-212 s each). The older, unmerged `perf/ci-speedup` (`d139c42a`, 20 min) leaves `marrow_visuals` out of the browser machines' copy; not adopted yet.
