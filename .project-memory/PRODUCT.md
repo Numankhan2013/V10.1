@@ -118,10 +118,9 @@ Prefer building over narrating.
 - **Home:** one cohesive surface; greeting + Home-only streak (rectangular/
   chiseled, integrated axis, restrained motion) + week strip; Today’s Focus
   (Continue Practice, Review-Due-when-due, permanent Practice-20-Random,
-  Timed CBT); Connected study-day dots, with gaps for missed days and progressive
-  blue/violet liquid flow reaching toward the next unfilled day and vivid
-  flame/ember milestones at 3, 7, 14, and 30 days; no celebration notices.
-  Animation respects
+  Timed CBT); compact streak card with ink study-day dots, dashed for unfilled
+  days, and an orange flame tile that deepens at 3, 7, 14, and 30 days; no
+  celebration notices. Animation respects
   reduced motion and does not alter streak calculation. Subjects library
   with accurate counts/progress; progress
   snapshot; Quick Access; Performance/Recent; clear next action.
@@ -232,9 +231,8 @@ Prefer building over narrating.
 ## Design language
 
 Compact, medically serious, phone-native (~576px-class width, 44–48px targets).
-Palette: primary cyan `#3FCFE8`, deep `#135262`, ink `#171A2B`, muted
-`#6F7385`, success `#159A68`, error `#D64B58`, info `#3F7BE8`, amber `#D98B16`,
-canvas ~`#F6F7FB`, surface `#FFFFFF`, line ~`#E4E6EF`.
+Black and white Geist look in light and dark; colour only carries meaning.
+Palette, type and layout: `DESIGN.md` (tokens at the top of `app.css`).
 Differentiate via spacing/hierarchy/density/state/restrained color, not chrome.
 Figma `QBank V11 — Design Foundation` is visual reference only, not architecture.
 
