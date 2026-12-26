@@ -3229,7 +3229,7 @@ Moved from STATE.md at the pause:
 - CI rendered the pages; local Tesseract and sweep scripts compared every question, answer list, objective, explanation, table and picture with its own pages. Doubtful spots were read by eye.
 - Batch 1 (`93fbe30c`, `65c6356d`): 938 questions repaired, missing tables restored, pictures belonging to other questions removed. Preview build run `51904622156` succeeded and was browser-checked.
 - Batch 2: ledger now 1282 questions. Released the last 40 held; 21 of those hold rebuilt parts, tagged for the learner: 1262, 14743, 15021, 15419, 1596, 18620, 18927, 19031, 19422, 2001, 20586, 20932, 2096, 2105, 2107, 2108, 2109, 327, 7243, 87, biochem_1244.
-- 62 lab panels that had run into the vignette are tables again; 8 of them had lost values (e.g. 1529 pressures, 19975 hormone levels, 15227 protein). 52 crops rendered by a temporary workflow (run `51913337628`, removed after use) and viewed.
+- 63 lab panels that had run into the vignette are tables again; 8 of them had lost values (e.g. 1529 pressures, 19975 hormone levels, 15227 protein). 52 crops rendered by a temporary workflow (run `51913337628`, removed after use) and viewed.
 - No key, option count, percentage or page list changed (compared with the pre-repair bank).
 - Method limit: OCR sweeps find differences, they do not prove each sentence. Not device-verified.
 - Absent from the bank though in the PDFs: 59 biostatistics; cardio 108070 1518 1652 18618 19567 20258 2055 2071 2106 2117 7646 8332; derm 17855 7649; endo 209; GI 14894 1605 391; pharm 1708 1777 852; immuno 2079; micro 111 14870 15152 15438 20848; pathology 14772 22635 22656; pulm 120 1541 1677 481 7660 7661; renal 1 2 3 7 8 8881 9.
