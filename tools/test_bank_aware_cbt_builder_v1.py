@@ -74,7 +74,7 @@ call('nkCbtSetBanks(false)');assert.deepEqual(ids(),[]);
 call('nkCbtToggleBank(1)');assert.deepEqual(ids().sort(),['marrow1','marrow2']);
 const beforeNoPyq=JSON.stringify(call('nkCbtDraft.topicKeys'));
 call('nkCbtSelectVerifiedPyqs()');assert.equal(JSON.stringify(call('nkCbtDraft.topicKeys')),beforeNoPyq,'empty PYQ selection preserves draft');
-assert(call('nkCbtBuilderPage()').includes('No verified PYQ topics in the selected banks'));
+assert(call('nkCbtBuilderPage()').includes('no previous-year questions'));
 call('nkCbtSetTopics(false)');assert.deepEqual(ids(),[]);
 call('nkCbtToggleTopic(1,0)');assert.deepEqual(ids(),['marrow1'],'same chapter ID in another bank stays separate');
 call('nkCbtSetStep(2)');
