@@ -857,7 +857,9 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   }
   function nkHomeFocusSection(focus,module){
     if(state.activeSession?.mode==='exam'&&typeof nkTimedFocusCard==='function')return nkTimedFocusCard();
-    const title=module?module.name:focus?.topic||'Choose what to learn today';
+    // "Block 1" alone does not say of what: a UWorld block carries its subject.
+    const topic=focus?.topic||'',block=focus?.q?.bank==='UWorld'&&/^Block \d+$/.test(topic)?`${String(focus.q.subject||'UWorld').replace(/^UWorld · /,'')} · `:'';
+    const title=module?module.name:topic?block+topic:'Choose what to learn today';
     const total=Number(focus?.total||0),index=Math.min(total,Math.max(1,Number(focus?.position||0)+1));
     const copy=module?`${nkModuleProgress(module).remaining} questions remain in this study set.`:focus?.savedCount?`${focus.savedCount} saved sessions. Choose the one you want to resume.`:focus?.live&&total?`Question ${index} of ${total}. Pick up where you left off.`:focus?.live?'Pick up exactly where you left off.':focus?.nextTopic?'Your previous topic is complete. Open the next topic when you’re ready.':focus?'Continue with the questions you haven’t answered in this topic.':'Pick a subject below and make today’s study session yours.';
     const action=module?`window.QB.startStudyModule(${esc(JSON.stringify(String(module.id)))})`:focus?'window.QB.nkContinueRecentPractice()':"window.QB.nkLearnOpen()";

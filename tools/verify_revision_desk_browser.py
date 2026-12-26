@@ -163,10 +163,12 @@ def main() -> None:
             assert '1 review due' in ' '.join(page.locator('.nk-revision-forecast .nkg-fc-readout').inner_text().split())
             cards = page.locator(".nk-revision-card")
             assert cards.count() == 4, "Revision desk should show mistakes, bookmarks, unseen, and due"
-            assert cards.nth(0).locator("b").inner_text() == "1"
-            assert cards.nth(1).locator("b").inner_text() == "1"
+            # The totals count up on arrival.
+            expect(cards.nth(0).locator("b")).to_have_text("1")
+            expect(cards.nth(1).locator("b")).to_have_text("1")
+            expect(cards.nth(2).locator("b")).not_to_have_text("0")
             assert int(cards.nth(2).locator("b").inner_text().replace(",", "")) > 0
-            assert cards.nth(3).locator("b").inner_text() == "1"
+            expect(cards.nth(3).locator("b")).to_have_text("1")
             scope = " ".join(page.locator(".nk-revision-scope").inner_text().split())
             assert scope == "All subjects · All question banks", f"Unexpected revision scope: {scope!r}"
             for width,height,name in [(390,844,'phone'),(889,1280,'tablet'),(320,740,'small-phone')]:
@@ -194,11 +196,13 @@ def main() -> None:
             assert page.locator(".nk-revision-scope").inner_text() == "Anatomy · All question banks"
             page.locator("#nk-revision-bank").select_option("Marrow")
             assert page.locator(".nk-revision-scope").inner_text() == "Anatomy · Marrow"
-            assert cards.nth(0).locator("b").inner_text() == "1"
-            assert cards.nth(1).locator("b").inner_text() == "0"
+            # The totals count up on arrival.
+            expect(cards.nth(0).locator("b")).to_have_text("1")
+            expect(cards.nth(1).locator("b")).to_have_text("0")
             page.locator("#nk-revision-topic").select_option(index=1)
             assert "Anatomy · Marrow · " in page.locator(".nk-revision-scope").inner_text()
-            assert cards.nth(0).locator("b").inner_text() == "1"
+            # The totals count up on arrival.
+            expect(cards.nth(0).locator("b")).to_have_text("1")
             cards.nth(0).get_by_role("button", name="View all mistakes").click()
             page.get_by_role("heading", name="Mistakes").wait_for(state="visible")
             assert page.locator(".nk-revision-item").count() == 1

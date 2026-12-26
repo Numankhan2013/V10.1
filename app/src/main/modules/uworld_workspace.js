@@ -119,6 +119,8 @@
     if(rating){slot.after(rating);footer.classList.remove('nk-fsrs-docked');}
     options.querySelectorAll('.option').forEach((option,index)=>{
       const letter=q.options[index]?.letter;if(!letter)return;
+      // The percentage follows the last word of the choice, also when the choice wraps.
+      const share=option.querySelector('.nk-uworld-option-percent');if(share)option.querySelector('.option-text')?.append(share);
       option.classList.toggle('nk-uw-picked',answered&&Number(s.answers?.[q.id])===letter.charCodeAt(0)-64);
       option.classList.toggle('nk-uw-struck',!answered&&nkUwStruck(s,q).has(letter));
       if(option.tagName==='BUTTON'){
@@ -328,12 +330,21 @@
     document.body.appendChild(box);box.querySelector('[data-key="="]').focus({preventScroll:true});
   }
 
+  // A tall picture gives way until the choices fit above the bar; Enlarge shows it in full.
+  function nkUwFitFigure(){
+    const pane=document.querySelector('.nk-uw-question'),imgs=pane?.querySelectorAll('.nk-uworld-figure.is-question img'),last=pane?.querySelector('.option-list .option:last-child'),bar=document.querySelector('.nk-session-footer');
+    if(!nkUwWide()||imgs?.length!==1||!last||!bar)return;
+    // Its height is only known once it has loaded.
+    if(!imgs[0].complete){imgs[0].addEventListener('load',nkUwFitFigure,{once:true});return;}
+    const over=last.getBoundingClientRect().bottom+window.scrollY+pane.scrollTop-bar.getBoundingClientRect().top,height=imgs[0].getBoundingClientRect().height;
+    if(over>0&&height>220)imgs[0].style.maxHeight=Math.round(Math.max(220,height-over-12))+'px';
+  }
   /* Paint: mark the page as the workspace before the browser draws it. */
   function nkUwAfterRender(previous){
     const active=Boolean(document.querySelector('.nk-uw-session'));
     document.documentElement.toggleAttribute('data-nk-uw',active);
     if(!active){document.getElementById('nk-uw-calc')?.remove();return;}
-    nkUwApplyPrefs();nkUwRefreshSubmit();
+    nkUwApplyPrefs();nkUwRefreshSubmit();nkUwFitFigure();
     if(previous?.identity===nkQuestionIdentity())['.nk-uw-question','.nk-study-support','.nk-uw-rail'].forEach((selector,i)=>{const node=document.querySelector(selector);if(node)node.scrollTop=previous.tops[i];});
     const rail=document.querySelector('.nk-uw-rail'),current=rail?.querySelector('.is-current');
     if(current&&(current.offsetTop<rail.scrollTop||current.offsetTop+current.offsetHeight>rail.scrollTop+rail.clientHeight))rail.scrollTop=current.offsetTop-rail.clientHeight/2;

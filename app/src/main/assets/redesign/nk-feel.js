@@ -1235,7 +1235,7 @@
     var x = dir === 'pop' ? -22 : 22;
     var bars = collectEnterDocks(node);
     var dy = Math.round(window.innerHeight - node.getBoundingClientRect().bottom);
-    var enter = node.animate([{ opacity: 0, translate: x + 'px 0' }, { opacity: 1, translate: '0 0' }], { duration: 340, easing: ENTER_EASING });
+    var enter = node.animate([{ translate: x + 'px 0' }, { translate: '0 0' }], { duration: 340, easing: ENTER_EASING });
     if (bars.length && dy) pinDocksForEnter(node, bars, enter, dy, 340);
   }
   function pageEnter(app, page, session) {
@@ -1258,7 +1258,7 @@
       var main = app.querySelector('main.page');
       if (!main) return;
       pageEnter.cur = { dir: dir, t: performance.now(), main: main };
-      if (dir === 'tab') { if (!staggerPage(main)) anim(main, { opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); return; }
+      if (dir === 'tab') { if (!staggerPage(main)) anim(main, { transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); return; }
       slideIn(main, dir);
     });
   }
@@ -1476,11 +1476,12 @@
   }
   window.addEventListener('resize', function () { navSpots = {}; navGlide(); });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { navSpots = {}; navGlide(); });
-  /* Route entrance: the page's sections rise in sequence instead of fading as one block. */
+  /* Route entrance: the page's sections rise in sequence. They are never hidden or blurred first:
+     on a slow device that left a finished page blank for seconds. */
   function staggerPage(main) {
     var secs = [].slice.call(main.querySelectorAll(':scope > section, :scope > div > section, :scope > div > header, :scope > header')).filter(function (n) { var r = n.getBoundingClientRect(); return r.height && r.top < window.innerHeight; }).slice(0, 7);
     if (secs.length < 2) return false;
-    anim(secs, { opacity: [0, 1], transform: ['translateY(10px)', 'none'], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
+    anim(secs, { transform: ['translateY(10px)', 'none'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
     var cta = main.querySelector('.nk-home-focus-card :is(.nk-focus-primary, .nk-home-focus-action)');
     if (cta && motionOK()) { cta.classList.remove('nkg-shine'); void cta.offsetWidth; cta.classList.add('nkg-shine'); window.setTimeout(function () { cta.classList.remove('nkg-shine'); }, 1800); }
     return true;

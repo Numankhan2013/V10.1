@@ -236,6 +236,8 @@ def check(page, width, output):
     assert page.evaluate('QB.getState().activeSession.title') == 'UWorld question 757'
     options.nth(1).click()
     submit(page).click()
+    # Each percentage follows its choice's last word, also when the choice wraps.
+    assert page.locator('.option-list .option-text > .nk-uworld-option-percent').count() == page.locator('.option-list .option').count()
     reading = page.locator('.nk-uw-session .nk-uworld-reading')
     expect(reading.locator('.nk-uworld-list > li')).to_have_count(2)
     assert '•' not in reading.inner_text()
@@ -259,6 +261,14 @@ def check(page, width, output):
     page.wait_for_function('location.hash==="#uworld"')
     page.get_by_role('heading', name='My UWorld', exact=True).wait_for()
     page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();}')
+
+    # A tall question picture gives way to the choices on a tablet.
+    if width == 820:
+        page.evaluate('QB.practiceOne("UWORLD_12257")')
+        page.wait_for_function('''()=>{const i=document.querySelector('.nk-uworld-figure.is-question img');return i?.complete&&i.naturalWidth>0&&parseFloat(i.style.maxHeight)>=220}''')
+        page.evaluate('() => {const s=QB.getState();s.activeSession=null;QB.saveState();}')
+    # A finished page is never hidden while it slides in.
+    assert page.evaluate('''()=>new Promise(done=>{QB.nav('analytics');requestAnimationFrame(()=>requestAnimationFrame(()=>done([document.querySelector('main.page'),...document.querySelectorAll('main.page section')].every(n=>+getComputedStyle(n).opacity>.9))))})'''), 'The page is hidden on arrival'
 
     # Other banks keep their own screen and answer on tap.
     page.evaluate('QB.practiceOne("physiology-1-1")')

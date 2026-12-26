@@ -102,7 +102,7 @@
     attempts:{label:'Questions practised',unit:['answer','answers'],value:s=>s.attempts,plot:s=>s.attempts,format:n=>fmtNum(n),small:5},
     accuracy:{label:'Accuracy',unit:['%','%'],value:s=>s.accuracy,plot:s=>s.accuracy,format:n=>nkLearningPct(n),points:true},
     time:{label:'Study time',unit:['min','min'],value:s=>s.time,plot:s=>s.time/60000,format:ms=>nkLearningTime(ms),small:5*60000},
-    reviews:{label:'Scheduled reviews',unit:['review','reviews'],value:s=>s.reviews,plot:s=>s.reviews,format:n=>fmtNum(n),small:5}
+    reviews:{label:'Reviews done',unit:['review','reviews'],value:s=>s.reviews,plot:s=>s.reviews,format:n=>fmtNum(n),small:5}
   };
   // A change with what it compares to; a tiny base reads "was N" in grey instead of a loud percentage.
   function nkLearningVs(key,current,previous,label){
@@ -186,7 +186,7 @@
   function nkLearningTopics(model){
     // Needs improvement ranks topics with enough answers first; a one-answer topic never leads the list.
     const rows=model.topicRows.slice().sort((a,b)=>(b.total>=3)-(a.total>=3)||(nkLearningTopicMode==='top'?b.accuracy-a.accuracy:a.accuracy-b.accuracy)||b.total-a.total).slice(0,6);
-    return `<div class="nk-li-tabs" role="group" aria-label="Sort topic performance">${[['needs','Needs improvement'],['top','Top performing']].map(([v,l])=>`<button type="button" aria-pressed="${nkLearningTopicMode===v}" onclick="window.QB.nkLearningSetTopics('${v}')">${l}</button>`).join('')}</div>${rows.length?`<ol class="nk-li-rank">${rows.map(t=>`<li><button type="button" class="nk-li-topic" onclick="window.QB.nkLearningOpenTopic('${encodeURIComponent(t.key)}')" aria-label="${esc(t.title)}, ${t.correct} of ${t.total} correct. Open topic"><span><strong>${esc(t.title)}</strong><small>${esc(t.subject)} · ${esc(t.bank)} · ${t.correct}/${t.total}</small></span><b class="${t.total>=3&&t.accuracy<60?'is-low':''}">${nkLearningPct(t.accuracy)}</b><i class="nk-li-share" style="--share:${t.accuracy}%"></i></button></li>`).join('')}</ol>`:nkLearningEmpty('Answer questions to reveal topic strengths and gaps.')}`;
+    return `<div class="nk-li-tabs" role="group" aria-label="Sort topic performance">${[['needs','Needs improvement'],['top','Top performing']].map(([v,l])=>`<button type="button" aria-pressed="${nkLearningTopicMode===v}" onclick="window.QB.nkLearningSetTopics('${v}')">${l}</button>`).join('')}</div>${rows.length?`<ol class="nk-li-rank">${rows.map(t=>`<li><button type="button" class="nk-li-topic" onclick="window.QB.nkLearningOpenTopic('${encodeURIComponent(t.key)}')" aria-label="${esc(t.title)}, ${t.correct} of ${t.total} correct. Open topic"><span><strong>${esc(t.title)}</strong><small>${esc(String(t.subject||'').replace(/^UWorld · /,''))} · ${esc(t.bank)} · ${t.correct}/${t.total}</small></span><b class="${t.total>=3&&t.accuracy<60?'is-low':''}">${nkLearningPct(t.accuracy)}</b><i class="nk-li-share" style="--share:${t.accuracy}%"></i></button></li>`).join('')}</ol>`:nkLearningEmpty('Answer questions to reveal topic strengths and gaps.')}`;
   }
   // Subjects with no answers in either period carry no information; list them in one line.
   // Subjects ranked by answers in the period, each with its accuracy and the change since the previous period.

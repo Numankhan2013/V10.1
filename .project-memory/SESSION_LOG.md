@@ -3281,3 +3281,9 @@ Moved from STATE.md at the pause:
 - Checked on the live site: 3,075 questions; all 88 redrawn crops load and were viewed; UWorld biochemistry and workspace suites pass at 390/820/1194/1440 (the biochemistry one needs a browser user agent, the host answers Python's with 403); joined tables 8884, 741, 31; a day-7 review shows in the forecast. Not device-verified.
 - Study time = answering plus reading: confirmed by the owner. Reading is added when the block is finished; an open block counts answering only, on Home and Insights alike (live check: 3m on both).
 - Found live and fixed, NOT built: 13 redrawn crops started 3 points low and three of them (2037, 1475, 11595) shaved the title; Home said "0m" under a minute where Insights says "<1m". Both have tests.
+
+## 2026-12-26 — Claude Code (parent agent): retest of the preview, last UWorld round (pushed, NOT built)
+- The owner's retest confirmed 13 of 18 fixes. Owner rule from here: do not chase flaws too small to affect a learner; say when UWorld can be closed.
+- Fixed: tab switches no longer hide or blur the arriving page (on an 8x slowed CPU a finished page stayed blank for 2 s); a tall question picture shrinks on tablets until the choices fit (12257); percentages follow the choice text; Home names the subject of a UWorld block; Insights says "Reviews done" and no longer repeats "UWorld".
+- Dropped as too small: spacing in "37.6C", JPEG noise in 12299, ID formats in search, the tab lit on results opened from search, "Q1 Q1".
+- Not reproduced: pictures in 1111 staying blank until scrolled to (all 11 loaded in 3 s without scrolling).
