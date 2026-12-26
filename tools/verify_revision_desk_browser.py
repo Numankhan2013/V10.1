@@ -154,7 +154,8 @@ def main() -> None:
             page.get_by_role("heading", name="Revision", exact=True).wait_for(state="visible")
             page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
             assert page.locator('.bottom-nav button[aria-current="page"]').inner_text().startswith('Revision')
-            assert page.locator('.nk-revision-forecast .nk-review-chart > span').count() == 8
+            # FSRS mode (chosen above) forecasts seven days; only the ladder shows an eighth.
+            assert page.locator('.nk-revision-forecast .nk-review-chart > span').count() == 7
             # Geist turns the forecast image into a group of selectable day columns with a live readout.
             forecast=page.locator('.nk-revision-forecast .nk-review-chart')
             assert forecast.get_attribute('role')=='group'
