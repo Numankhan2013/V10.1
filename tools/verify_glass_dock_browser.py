@@ -85,6 +85,18 @@ def main():
                         const r=e.getBoundingClientRect();return r.width&&r.height&&!e.closest('.bottom-nav')&&r.bottom>n.top+1&&r.top<n.bottom-1&&r.right>n.left+1&&r.left<n.right-1}).map(e=>(fixed(e)?'fixed ':'')+(e.innerText||e.outerHTML).slice(0,80))}""")
                     assert not hidden, (width, theme, route, hidden)
                     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), (width, route)
+                # The test builder's bar floats on every screen in the same glass, with its words whole.
+                page.evaluate('window.QB.openMultiSubjectTestBuilder()')
+                for step in ('banks', 'topics', 'questions'):
+                    bar = page.locator('.nkg-builder :is(.nk-cbt-main-actions,.nk-cbt-actions)')
+                    bar.wait_for()
+                    page.wait_for_timeout(700)
+                    b = bar.evaluate('''e=>{const r=e.getBoundingClientRect(),n=document.querySelector('.bottom-nav').getBoundingClientRect(),p=[...e.querySelectorAll('button')].map(x=>[x,x.getBoundingClientRect()]);
+                      return {left:r.left,right:innerWidth-r.right,bottom:innerHeight-r.bottom,blur:getComputedStyle(e).backdropFilter,hits:!(r.right<=n.left||r.left>=n.right||r.bottom<=n.top||r.top>=n.bottom),
+                        cut:p.filter(([x,q])=>x.scrollWidth>x.clientWidth+1||q.right>r.right+1||q.left<r.left-1||q.height<44).map(([x])=>x.innerText)}}''')
+                    assert b['left'] >= 12 and b['right'] >= 12 and b['bottom'] >= 12 and 'blur' in b['blur'] and not b['hits'] and not b['cut'], (width, theme, step, b)
+                    if step != 'questions':
+                        bar.locator('.is-primary').click()
                 # Icons and words stay readable over the worst thing that can pass under.
                 page.evaluate("c=>document.body.insertAdjacentHTML('beforeend','<div style=\"position:fixed;inset:0;z-index:39;background:'+c+'\"></div>')", '#000' if theme == 'light' else '#fff')
                 page.wait_for_timeout(120)

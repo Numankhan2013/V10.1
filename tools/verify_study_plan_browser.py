@@ -72,7 +72,16 @@ def main():
                 # Home carries the make-up until it is sat.
                 page.evaluate("window.QB.nav('dashboard')")
                 expect(page.locator('.nk-sched-makeup')).to_have_count(1)
-                page.locator('.nk-sched-makeup button').click()
+                # The other missed paper is booked for another day from Tests: same questions, nothing owed for it.
+                page.evaluate("window.QB.nav('tests')")
+                page.locator('.nk-sched-ticket.is-missed .nk-sched-again').first.click()
+                expect(page.locator('#nk-sched-sheet')).to_contain_text('Pick another day')
+                page.locator('#nk-sched-confirm').click()
+                expect(page.locator('.nk-sched-ticket.is-upcoming')).to_have_count(1)
+                booked = page.evaluate("window.QB.getState().scheduledMocks.filter(m=>m.fromId).map(m=>m.questionIds.length)")
+                assert booked == [len(ids)], booked
+                page.evaluate("window.QB.nav('dashboard')")
+                page.locator('.nk-sched-makeup .nk-sched-go').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 session = page.evaluate("(()=>{const s=window.QB.getState().activeSession;return {makeup:s.makeupFor,n:s.questionIds.length,marking:s.marking}})()")
                 assert session['makeup'] in ('late-1', 'missed-1') and session['n'] == len(ids), session

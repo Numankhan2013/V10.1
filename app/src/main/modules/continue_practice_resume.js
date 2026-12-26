@@ -138,11 +138,18 @@
       const result=describe(cp.sessionId,saved,mapped>=0?mapped:cp.position?.index,cp.submitted);
       if(result)return result;
     }
-    const topics=record.topics||[],remaining=t=>{
-      const qs=(record.questions||[]).filter(q=>String(q.chapterId)===String(t.id)&&nkPracticeAnswerable(q));
-      return {total:qs.length,done:qs.filter(q=>qAttempts(q.id).length).length};
-    };
-    const topic=topics.find(t=>{const s=remaining(t);return s.done>0&&s.done<s.total;})||topics.find(t=>{const s=remaining(t);return s.done<s.total;});
+    // Where you studied last, not the first topic of the book that was ever opened: the latest unfinished topic,
+    // else the next unfinished one after the topic just completed. A timed test or a review touches many topics
+    // at once and does not move the place.
+    const topics=record.topics||[],stats=new Map(topics.map(t=>[String(t.id),{total:0,done:0,last:0}]));
+    for(const q of record.questions||[]){
+      const row=stats.get(String(q.chapterId));if(!row||!nkPracticeAnswerable(q))continue;
+      row.total++;const list=qAttempts(q.id);if(!list.length)continue;row.done++;
+      for(const a of list)if(!a.isUndo&&a.mode!=='exam'&&!['exam','fsrs-review'].includes(a.source))row.last=Math.max(row.last,Number(a.at)||0);
+    }
+    const remaining=t=>stats.get(String(t.id)),open=t=>remaining(t).done<remaining(t).total,latest=list=>list.reduce((best,t)=>!best||remaining(t).last>remaining(best).last?t:best,null);
+    const place=latest(topics.filter(t=>remaining(t).last>0)),started=topics.filter(t=>remaining(t).done>0&&open(t));
+    const topic=(place&&(open(place)?place:topics.slice(topics.indexOf(place)+1).find(open)))||latest(started)||topics.find(open);
     return topic?{topicId:String(topic.id),sessionId:null,remaining:remaining(topic).total-remaining(topic).done}:null;
   }
   function nkPracticeLatestCompletedContext(){

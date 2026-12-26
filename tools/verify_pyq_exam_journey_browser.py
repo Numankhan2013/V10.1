@@ -87,11 +87,11 @@ def main() -> None:
                     assert len(rows) <= 2 and all(abs(t['top'] - row[0]['top']) < 3 for row in rows for t in row), tools
                     if width >= 768:
                         assert len(rows) == 1, ('tablet keeps the topic tools on one row', tools)
-                    expect(toggle.locator('small')).to_have_text(f'{topics} topics · {questions:,} Q')
+                    expect(toggle.locator('small')).to_have_text(f'{topics:,} topics · {questions:,} Q')
                     before = page.locator('#nk-cbt-footer-count').inner_text()
                     toggle.click()
                     expect(toggle).to_have_attribute('aria-pressed', 'true')
-                    expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{topics} topics · {questions:,} questions')
+                    expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{topics:,} topics · {questions:,} questions')
                     toggle.click()
                     expect(toggle).to_have_attribute('aria-pressed', 'false')
                     # Turning PYQs off returns to the selection made before turning them on.
@@ -111,7 +111,7 @@ def main() -> None:
                 expect(page.locator('#nk-cbt-pyq-toggle small')).to_have_text(f'{ALL_TOPICS} topics · {ALL_PYQ:,} Q')
                 page.locator('#nk-cbt-pyq-toggle').click()
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_have_attribute('aria-pressed', 'true')
-                expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{ALL_TOPICS} topics · {ALL_PYQ:,} questions')
+                expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{ALL_TOPICS:,} topics · {ALL_PYQ:,} questions')
                 page.screenshot(path=str(output / f'pyq-topics-{width}.png'), full_page=True)
                 page.get_by_role('button', name='Continue to questions').click()
                 page.locator('#nk-cbt-custom-count').fill('2')
@@ -157,7 +157,7 @@ def main() -> None:
                 page.locator('#nk-cbt-pyq-toggle').click()
                 regular = page.locator('.nk-cbt-topic-group .nk-cbt-topic').filter(has_not_text='· PYQs').first
                 regular.click()
-                selected_count = int(page.locator('#nk-cbt-footer-count').inner_text().split(' topics')[0])
+                selected_count = int(page.locator('#nk-cbt-footer-count').inner_text().split(' topics')[0].replace(',', ''))
                 assert selected_count == 15
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_have_attribute('aria-pressed', 'true')
                 page.get_by_role('button', name='Continue to questions').click()
