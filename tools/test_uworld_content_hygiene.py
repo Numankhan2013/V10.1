@@ -74,9 +74,12 @@ def main():
         assert current['source_record_sha256'] == entry['source_record_sha256']
         assert current['reviewed_pages'] == entry['source_pages']
         assert old['correct_label'] == current['correct_label'] and old['statistics'] == current['statistics']
-        # Only a picture added by the page-verified ledger may differ from the pinned set.
-        added = [(f['page'], f['bbox']) for f in repairs.get(qid, []) if f['op'] == 'add']
-        assert figures(old) == [f for f in figures(current) if (f['page'], f['bbox']) not in added], 'Content repair moved a protected source figure'
+        # Only a picture the page-verified ledger adds, recrops or removes may differ from the pinned set.
+        ops = repairs.get(qid, [])
+        new = [(f['page'], f['bbox']) for f in ops if f['op'] in ('add', 'recrop')]
+        gone = [(f['page'], f.get('from', f['bbox'])) for f in ops if f['op'] in ('remove', 'recrop')]
+        assert ([f for f in figures(old) if (f['page'], f['bbox']) not in gone]
+                == [f for f in figures(current) if (f['page'], f['bbox']) not in new]), 'Content repair moved a protected source figure'
         assert [n for n in old['explanation'] if n['type']=='table'] == [n for n in current['explanation'] if n['type']=='table']
     print(f'UWORLD_CONTENT_HYGIENE_OK questions={len(questions)} pinned_repairs={len(ids)} raw_runtime_removed=true')
 

@@ -13,7 +13,7 @@
         7,
         8
       ],
-      "question": "Which of the following is the most likely cause of this patient's presentation?",
+      "question": "A 13-year-old boy is admitted to the hospital due to fever and fatigue for the past week. The patient recently received a kidney transplant, and his immunosuppressive medications were increased 2 months ago due to acute graft rejection. He has also had night sweats. On physical examination, there is generalized lymphadenopathy and hepatosplenomegaly. Laboratory studies show leukopenia. Histopathology of an enlarged lymph node is shown below. Which of the following is the most likely cause of this patient's presentation?",
       "options": [
         {
           "letter": "A",
@@ -42,7 +42,19 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 2,
+          "bbox": [
+            116,
+            62,
+            641,
+            428
+          ],
+          "role": "question"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -120,11 +132,10 @@
           "E": 7
         }
       },
-      "status": "blocked",
-      "issues": [
-        "review: this is Item 2 of a two-item set whose shared vignette (Item 1) is not in the source PDF, so it is reference-only."
-      ],
-      "source_record_sha256": "ceed95186310b49954b9cf0c4be4f40825ae26e1c93e15611e9c0d6975bff2e5"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "f81534cff2f93a220d03a7c1badd55f05e0a31e8ce43116ebaca2cf831b837a2",
+      "reconstructed": "A window covers most of the case description in the source. Its first line is original; the rest was rewritten from the visible line starts and the explanation. The type of transplant and the timing are assumed."
     },
     {
       "id": "UWORLD_1762",
@@ -359,7 +370,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Leukotriene B, is a metabolite of arachidonic acid. Its main function is to stimulate neutrophil migration to the site of inflammation."
+          "text": "(Choice D) Leukotriene B₄ is a metabolite of arachidonic acid. Its main function is to stimulate neutrophil migration to the site of inflammation."
         },
         {
           "type": "paragraph",
@@ -370,7 +381,7 @@
           "text": "(Choice F) Thromboxane A, is one of the products of the cyclooxygenase pathway. It is synthesized by platelets and causes platelet activation and aggregation. It does not cause erythrocyte aggregation or rouleaux formation."
         }
       ],
-      "educational_objective": "Chronic inflammation is associated with increased circulating pro-inflammatory cytokines (eg, IL-1, IL-6, tumor necrosis fac or-alpha), which stimulates the liver to release acute-phase reactants (eg, C-reactive protein, fibrinogen). The presence of acute-phase reactants increases the erythrocyte sedimentation rate, a nonspecific marker for inflammation.",
+      "educational_objective": "Chronic inflammation is associated with increased circulating pro-inflammatory cytokines (eg, IL-1, IL-6, tumor necrosis factor-alpha), which stimulates the liver to release acute-phase reactants (eg, C-reactive protein, fibrinogen). The presence of acute-phase reactants increases the erythrocyte sedimentation rate, a nonspecific marker for inflammation.",
       "statistics": {
         "answered_correctly_percent": 45,
         "selection_percent": {
@@ -384,7 +395,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "0658ea26a3301d87dde1751457cdfbf43efaedb77c8fa40f00914d42bb57311b"
+      "source_record_sha256": "b409bb0040989e560587aadb3b5a616d170da05b99ef1f6e4a1fb0187641992b"
     },
     {
       "id": "UWORLD_2093",
@@ -393,7 +404,7 @@
         23,
         24
       ],
-      "question": "The cells identified by the special immunohistochemical stain are shown to overexpress a 185 kD glycoprotein that spans the cell membrane and has tyrosine kinase activity in the intracellular domain. Which of the following is the most likely function of this protein?",
+      "question": "A 36-year-old woman comes to the office after she noticed some lumps under her arm while getting dressed. She says she feels fine and has no other symptoms. Her medical history is significant for hypothyroidism. Family history is negative. On physical examination, her body mass index is 24 kg/m². Breast examination shows nontender left axillary lymphadenopathy. The patient is sent for an ultrasound-guided biopsy. Microscopy of the tissue specimen shows clumps of cells that have positive immunohistochemical staining for cytokeratin. The cells identified by the special immunohistochemical stain are shown to overexpress a 185 kD glycoprotein that spans the cell membrane and has tyrosine kinase activity in the intracellular domain. Which of the following is the most likely function of this protein?",
       "options": [
         {
           "letter": "A",
@@ -458,7 +469,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6fbb20f8240d0d7d0f30d8e2282a22cc11e09f7f5496d7cf1cd78852767fb1eb"
+      "source_record_sha256": "7d7c9d9ceb25ec8d8faa5fb703701c0ac634b8fda13c22284af869a0acaf47a3"
     },
     {
       "id": "UWORLD_2092",
@@ -466,7 +477,7 @@
         25,
         26
       ],
-      "question": "These cells most likely belong to which of the following lineages?",
+      "question": "A 36-year-old woman comes to the office after she noticed some lumps under her arm while getting dressed. She says she feels fine and has no other symptoms. Her medical history is significant for hypothyroidism. Family history is negative. On physical examination, her body mass index is 24 kg/m². Breast examination shows nontender left axillary lymphadenopathy. The patient is sent for an ultrasound-guided biopsy. Microscopy of the tissue specimen shows clumps of cells that have positive immunohistochemical staining for cytokeratin. These cells most likely belong to which of the following lineages?",
       "options": [
         {
           "letter": "A",
@@ -533,11 +544,9 @@
           "E": 2
         }
       },
-      "status": "blocked",
-      "issues": [
-        "review: Replaced the swapped 2093 HER2 text with the Id 2092 cytokeratin item (Item 4 of 40); options, 84/4/7/1/2 percents and correct A read from screen. Blocked: the case text above 'These cells most likely belong...' and the cell figure are not in these screenshots, so the stem is incomplete."
-      ],
-      "source_record_sha256": "3641648cae58c26066a6a874c2862db9cee5d83e07a3708c9c3c3d661d8d4193"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "daef7f07df8802fb8d6720cd24dc09608f78f0335230758b6eceb5fad41476a0"
     },
     {
       "id": "UWORLD_18929",
@@ -548,7 +557,7 @@
         31,
         32
       ],
-      "question": "A 64-year-old man develops diarrhea, abdominal pain, nausea, vomiting, and anorexia 3 weeks after starting radiation therapy for prostate cancer. Physical examination shows abdominal tenderness. Sigmoidoscopy reveals hyperemia, edema, erosion, and ulceration of the intestinal mucosa. Stool and serum chemistries are normal. Radiation enteritis is suspected. Which of the following is most likely the primary mec anism responsible for this patient's intestinal changes?",
+      "question": "A 64-year-old man develops diarrhea, abdominal pain, nausea, vomiting, and anorexia 3 weeks after starting radiation therapy for prostate cancer. Physical examination shows abdominal tenderness. Sigmoidoscopy reveals hyperemia, edema, erosion, and ulceration of the intestinal mucosa. Stool and serum chemistries are normal. Radiation enteritis is suspected. Which of the following is most likely the primary mechanism responsible for this patient's intestinal changes?",
       "options": [
         {
           "letter": "A",
@@ -620,7 +629,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "19f0aba0d9d6f6adeb2a60bab53363c86523a26374eff42a1ba913f4c0ff9d3c"
+      "source_record_sha256": "5ece6ee66a2da1fbeda639fe2c0a640b16b604a47085dfa4913791706b740eb0"
     },
     {
       "id": "UWORLD_20879",
@@ -1210,15 +1219,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Oncoviruses can induce cancer-forming mutations through the expression of proteins that activate protooncogenes or inactivate tumor suppressor genes. Human papillomavirus (HPV) is implicated in several types of cancer, including head and neck, cervical, anal, and penile cancer. HPV produces viral oncoproteins E6 and E7, both of which affect tumor suppressors: • HPV viral protein E6 binds to p53, a tumor suppressor protein that normally inhibits the proliferation of cells with genetic abnormalities. Ubiquitination of the E6-p53 complex induces degradation of p53, leading to unregulated cellular growth. • HPV viral protein E7 binds to retinoblastoma (Rb) protein, which results in the displacement of E2F (a transcription factor that induces cell cycle activation), promoting unregulated DNA replication and cyclinmediated cell cycling."
+          "text": "Oncoviruses can induce cancer-forming mutations through the expression of proteins that activate protooncogenes or inactivate tumor suppressor genes. Human papillomavirus (HPV) is implicated in several types of cancer, including head and neck, cervical, anal, and penile cancer. HPV produces viral oncoproteins E6 and E7, both of which affect tumor suppressors: • HPV viral protein E6 binds to p53, a tumor suppressor protein that normally inhibits the proliferation of cells with genetic abnormalities. Ubiquitination of the E6-p53 complex induces degradation of p53, leading to unregulated cellular growth. • HPV viral protein E7 binds to retinoblastoma (Rb) protein, which results in the displacement of E2F (a transcription factor that induces cell cycle activation), promoting unregulated DNA replication and cyclin-mediated cell cycling."
         },
         {
           "type": "paragraph",
-          "text": "(Choices A and C) BRAF encodes for a serine/threonine specific protein kinase involved in regulating the mitogen-activated protein kinase signaling pathway. It is often mutated in melanoma, non-Hodgkin lymphoma, and papillary thyroid cancer. RET encodes for a receptor tyrosine kinase and is associated with multiple endocrine neoplasia (MEN) 2A, MEN 2B, and papillary thyroid cancer. Both RET and BRAF are protooncogenes that require gain-of-function mutations to become oncogenes. Decreased activity can protect against uncontrolled proliferation"
+          "text": "(Choices A and C) BRAF encodes for a serine/threonine specific protein kinase involved in regulating the mitogen-activated protein kinase signaling pathway. It is often mutated in melanoma, non-Hodgkin lymphoma, and papillary thyroid cancer. RET encodes for a receptor tyrosine kinase and is associated with multiple endocrine neoplasia (MEN) 2A, MEN 2B, and papillary thyroid cancer. Both RET and BRAF are protooncogenes that require gain-of-function mutations to become oncogenes. Decreased activity can protect against uncontrolled proliferation (eg, BRAF inhibitors used in melanoma)."
         },
         {
           "type": "paragraph",
-          "text": "repair protein. MEN1 (associated with MEN1) encodes for the protein menin, which has diverse functions that may be related to regulation of cell cycle kinase inhibitor and homeobox genes. Both BRCA1/2 and MEN1 are tumor suppressor genes, meaning that their inactivation (rather than overexpression) leads to tumor development."
+          "text": "(Choices D and E) BRCA1 and BRCA2 (associated with breast, ovarian, and pancreatic cancers) encode a DNA repair protein. MEN1 (associated with MEN1) encodes for the protein menin, which has diverse functions that may be related to regulation of cell cycle kinase inhibitor and homeobox genes. Both BRCA1/2 and MEN1 are tumor suppressor genes, meaning that their inactivation (rather than overexpression) leads to tumor development."
         }
       ],
       "educational_objective": "Inactivation of retinoblastoma protein activity by human papillomavirus can lead to the formation of head and neck squamous cell carcinoma.",
@@ -1234,7 +1243,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "ec2af72ad05fef9f7a04e1121062adccaf22be79ae8dff868b5b511a52db3c91"
+      "source_record_sha256": "263c381dc01830ee6fba9594167e103581c17c27d117ae7b153e184cdef33799"
     },
     {
       "id": "UWORLD_15645",
@@ -1604,24 +1613,12 @@
           "type": "figure",
           "page": 94,
           "bbox": [
-            192,
-            186,
-            531,
-            662
+            38,
+            100,
+            720,
+            664
           ],
           "role": "explanation"
-        },
-        {
-          "type": "paragraph",
-          "text": "Proto-oncogenes & tumor suppressor genes Proto-oncogenes Tumor suppressor genes 1-hit GAIN of function 2-hit LOSS of function"
-        },
-        {
-          "type": "paragraph",
-          "text": "RAS • Breast & ovarian cancer (GTP binding protein)"
-        },
-        {
-          "type": "paragraph",
-          "text": "• Colon, gastric & MYC pancreatic cancer (Transcription factor) • Familial adenomatous polyposis ERBB1 (EGFR) • Most cancers (Receptor tyrosine • Li-Fraumeni syndrome kinase) ERBB2 (HER2) • Retinoblastoma (Receptor tyrosine • Osteosarcoma kinase) ABL (Nonreceptor tyrosine • Wilms tumor kinase) BRAF • Renal cell carcinoma (Ras signal • Von Hippel-Lindau transduction) syndrome"
         },
         {
           "type": "paragraph",
@@ -1661,7 +1658,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "93ce007a7b208daf4e95ed62626e5ac4012fa58eb0cb0d13d2912b529d1febbf"
+      "source_record_sha256": "ecef297e4d6b006735be74f1f61112ecdf2836c56c5134717ef2eeaf1999bb74"
     },
     {
       "id": "UWORLD_178",
@@ -1711,22 +1708,14 @@
       "explanation": [
         {
           "type": "figure",
-          "page": 99,
+          "page": 100,
           "bbox": [
-            416,
-            528,
-            688,
-            576
+            38,
+            62,
+            720,
+            674
           ],
           "role": "explanation"
-        },
-        {
-          "type": "paragraph",
-          "text": "Patterns of tissue necrosis Type Morphology • Necrotic tissue is digested by hydrolytic enzymes into a viscous fluid: Liquefactive Infected abscess fluid is creamy yellow due necrosis to dead leukocytes (pus) Brain infarcts resolve into CSF-filled spaces • Damaged vessels leak fibrin/immune Fibrinoid complexes necrosis • Eosinophilic layer of proteinaceous material in vessel walls • Free fatty acids released by active enzymes (eg, lipases) or mechanical damage Fat necrosis • Fatty acids combine with calcium, forming chalky-white deposits (saponification) • Friable, cheeselike material composed of cell Caseous fragments & amorphous proteinaceous debris necrosis"
-        },
-        {
-          "type": "paragraph",
-          "text": "• Tissue architecture is preserved due to denaturation of lytic enzymes: Coagulative Cells are anucleate with eosinophilic necrosis cytoplasm Leukocytes eventually infiltrate & digest necrotic tissue"
         },
         {
           "type": "paragraph",
@@ -1763,7 +1752,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "504e08a04ce352080b88be0f8b092aba64cbdbfc26ad5f1d15b2f83c72b344e6"
+      "source_record_sha256": "8822471edfa75af46fa0623dfe105acf7298491ab71cd294f146ef2e40ca6629"
     },
     {
       "id": "UWORLD_297",

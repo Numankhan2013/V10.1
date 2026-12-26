@@ -10,6 +10,11 @@ the PDF pages that prove the correction, and the exact change:
            that starts with `before`, or last. With op: remove, drops the paragraph
            that is exactly `text`
   figures: {op: recrop|add|remove, role: question|explanation, page, bbox, from, at}
+  tables:  {role, columns, rows, at}  a table that was lost or flattened
+  objective: text        fills an objective the source does not show
+  release: true          the hold is over: status verified, no open issues
+  reconstructed: note    what the source does not show and was written by judgement;
+           stored on the question and shown to the learner
 A find string must occur exactly once (or `count` times). Applying twice is a no-op.
 --check changes nothing and fails unless every correction is present, so a later
 re-extraction cannot silently bring an old error back.
@@ -118,6 +123,43 @@ def edit_figure(doc, edit):
     return True
 
 
+def edit_table(doc, edit):
+    nodes = doc.setdefault(ROLE[edit['role']], [])
+    node = {'type': 'table', 'columns': edit['columns'], 'rows': edit['rows']}
+    if node in nodes:
+        return False
+    nodes.insert(edit.get('at', 0), node)
+    return True
+
+
+def edit_state(doc, rep):
+    did = False
+    if rep.get('objective') and doc.get('educational_objective') != rep['objective']:
+        if doc.get('educational_objective'):
+            raise ValueError(doc['id'] + ': the question already has an objective')
+        doc['educational_objective'], did = rep['objective'], True
+    if rep.get('release') and (doc['status'] != 'verified' or doc['issues']):
+        doc['status'], doc['issues'], did = 'verified', [], True
+    if rep.get('reconstructed') and doc.get('reconstructed') != rep['reconstructed']:
+        doc['reconstructed'], did = rep['reconstructed'], True
+    return did
+
+
+def sync_holds(src, batch_dir):
+    """Keep the package's counts and open list equal to the questions themselves."""
+    m_path, q_path = src / 'manifest.json', src / 'qa_report.json'
+    if not q_path.exists():
+        return
+    docs = [d for f in sorted(batch_dir.glob('batch-*.json')) for d in json.loads(f.read_text(encoding='utf-8'))['records']]
+    held = [d for d in docs if d['status'] != 'verified']
+    m = json.loads(m_path.read_text(encoding='utf-8'))
+    m.update(verified=len(docs) - len(held), blocked=len(held))
+    dump(m_path, m)
+    qa = json.loads(q_path.read_text(encoding='utf-8'))
+    qa['flagged'] = [{'id': d['id'], 'pages': d['reviewed_pages'], 'issues': d['issues']} for d in held]
+    dump(q_path, qa)
+
+
 def sync_row(row, doc):
     row['question_text'] = doc['question']
     for o, d in zip(row['options'], doc['options']):
@@ -132,6 +174,7 @@ def main(check=False, ledger=LEDGER):
     todo = {r['id']: r for r in records}
     if len(todo) != len(records):
         raise ValueError('A question may have only one repair record')
+    todo_release = {r['id']: r.get('release') for r in records}
     changed, autos = [], {}
     for path in batch_files():
         raw = path.read_text(encoding='utf-8')
@@ -145,7 +188,9 @@ def main(check=False, ledger=LEDGER):
             label = doc['correct_label']
             did = ([edit_text(doc, e) for e in rep.get('text', [])]
                    + [edit_paragraph(doc, e) for e in rep.get('paragraphs', [])]
-                   + [edit_figure(doc, e) for e in rep.get('figures', [])])
+                   + [edit_figure(doc, e) for e in rep.get('figures', [])]
+                   + [edit_table(doc, e) for e in rep.get('tables', [])]
+                   + [edit_state(doc, rep)])
             if not any(did):
                 continue
             # a paragraph whose whole text was removed goes with it
@@ -179,9 +224,13 @@ def main(check=False, ledger=LEDGER):
                 fixes = json.loads(f_path.read_text(encoding='utf-8'))
                 for i, doc in autos.pop(src).items():
                     fixes.setdefault(i, {}).update({k: doc[k] for k in (
-                        'question', 'options', 'question_blocks', 'explanation', 'educational_objective') if k in doc})
+                        'question', 'options', 'question_blocks', 'explanation', 'educational_objective',
+                        'reconstructed') if k in doc})
+                    if todo_release.get(i):
+                        fixes[i].update(status=doc['status'], issues=doc['issues'])
                 dump(f_path, fixes)
             dump(path, batch)
+            sync_holds(src, path.parent)
     if todo:
         raise ValueError('Repair names unknown questions: ' + ', '.join(sorted(todo)))
     print('SOURCE_REPAIRS_OK' if check else 'repaired', len(records) if check else len(changed), 'questions')

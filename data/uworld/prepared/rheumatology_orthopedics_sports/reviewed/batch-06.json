@@ -525,7 +525,7 @@
         939,
         940
       ],
-      "question": "A 6-year-old girl is brought to the office by her mother due to abdominal pain. The pain is diffuse and began this morning; it waxes and wanes in intensity. The patient has had 2 episodes of nonbilious emesis. She has had no fevers, sore throat, diarrhea, or bloody stools. Two days ago, the patient developed an erythematous, macular rash over her legs and back that has become darker and more confluent today. Blood pressure is 95/60 mm Hg. The abdomen is soft and there is diffuse, mild tenderness on palpation with no rebound, guarding, or appreciable masses. A raised, nonblanching rash is noted over the legs and back. Urinalysis results are as follows: Specific gravity 1.022; Protein +1; Blood +3; Glucose negative; Ketones negative; Leukocyte esterase negative; Nitrites negative. Which of the following renal abnormalities is most likely to be present in this patient?",
+      "question": "A 6-year-old girl is brought to the office by her mother due to abdominal pain. The pain is diffuse and began this morning; it waxes and wanes in intensity. The patient has had 2 episodes of nonbilious emesis. She has had no fevers, sore throat, diarrhea, or bloody stools. Two days ago, the patient developed an erythematous, macular rash over her legs and back that has become darker and more confluent today. Blood pressure is 95/60 mm Hg. The abdomen is soft and there is diffuse, mild tenderness on palpation with no rebound, guarding, or appreciable masses. A raised, nonblanching rash is noted over the legs and back. Urinalysis results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -559,7 +559,49 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Specific gravity",
+              "1.022"
+            ],
+            [
+              "Protein",
+              "+1"
+            ],
+            [
+              "Blood",
+              "+3"
+            ],
+            [
+              "Glucose",
+              "negative"
+            ],
+            [
+              "Ketones",
+              "negative"
+            ],
+            [
+              "Leukocyte esterase",
+              "negative"
+            ],
+            [
+              "Nitrites",
+              "negative"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following renal abnormalities is most likely to be present in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -641,7 +683,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "dba1ddca567cdce689245bf6afd597f9cbf591561ffde5f5f12e9683a89b59ba"
+      "source_record_sha256": "ea9abf141085779d95ba8251fd651812cf78ffd5d83011bec2a32e095c6dea64"
     },
     {
       "id": "UWORLD_1900",
@@ -850,9 +892,9 @@
           "type": "figure",
           "page": 971,
           "bbox": [
-            162,
-            112,
-            1222,
+            473,
+            116,
+            848,
             575
           ],
           "role": "explanation"
@@ -1253,9 +1295,9 @@
           "type": "figure",
           "page": 1008,
           "bbox": [
-            162,
-            112,
-            1222,
+            447,
+            114,
+            858,
             575
           ],
           "role": "explanation"
@@ -1640,9 +1682,9 @@
           "type": "figure",
           "page": 1047,
           "bbox": [
-            162,
+            400,
             112,
-            1222,
+            916,
             576
           ],
           "role": "explanation"
@@ -2363,9 +2405,9 @@
           "type": "figure",
           "page": 983,
           "bbox": [
-            162,
+            560,
             112,
-            1222,
+            764,
             575
           ],
           "role": "explanation"
@@ -2385,9 +2427,9 @@
           "type": "figure",
           "page": 985,
           "bbox": [
-            162,
+            542,
             112,
-            1222,
+            771,
             575
           ],
           "role": "explanation"
@@ -2555,7 +2597,7 @@
         1055,
         1056
       ],
-      "question": "A 20-year-old man comes to the office due to pain in the left thigh. Three months ago, a horse kicked him in the left midthigh, resulting in deep pain and swelling in the thigh muscles; x-ray was normal, and, over the next several days, the symptoms resolved with rest and ice packs. However, a few weeks later, the patient gradually developed recurrent pain and swelling in the same area. Vital signs are normal. Examination shows a solitary, hard, mobile, oval mass of approximately 4 5 cm in the anterior aspect of the left thigh. Excision of the mass is performed. Histologic examination is likely to show which of the following?",
+      "question": "A 20-year-old man comes to the office due to pain in the left thigh. Three months ago, a horse kicked him in the left midthigh, resulting in deep pain and swelling in the thigh muscles; x-ray was normal, and, over the next several days, the symptoms resolved with rest and ice packs. However, a few weeks later, the patient gradually developed recurrent pain and swelling in the same area. Vital signs are normal. Examination shows a solitary, hard, mobile, oval mass of approximately 4 × 5 cm in the anterior aspect of the left thigh. Excision of the mass is performed. Histologic examination is likely to show which of the following?",
       "options": [
         {
           "letter": "A",
@@ -2675,7 +2717,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "9ea01c8b3a6465ca088a769a873289c940d4290b8b413baa0b96f704bc1c4d39"
+      "source_record_sha256": "3d6d687ae1af80664cca990cb9815e781274ed85734911ed29d292d3ad6acb84"
     },
     {
       "id": "UWORLD_8670",
@@ -2773,9 +2815,9 @@
           "type": "figure",
           "page": 1066,
           "bbox": [
-            162,
-            112,
-            1222,
+            476,
+            114,
+            833,
             575
           ],
           "role": "explanation"
@@ -2795,9 +2837,9 @@
           "type": "figure",
           "page": 1068,
           "bbox": [
-            162,
-            112,
-            1222,
+            354,
+            184,
+            958,
             512
           ],
           "role": "explanation"

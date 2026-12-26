@@ -824,7 +824,7 @@
         509,
         510
       ],
-      "question": "A 24-year-old man comes to the office due to 2 days of burning pain with urination. The patient has also had increased urinary frequency over the past few days. He has had no fever, chills, nausea, vomiting, flank pain, or penile discharge. The patient is sexually active with his longtime boyfriend. Vital signs are within normal limits. Physical examination shows mild suprapubic tenderness. There is no costovertebral angle tenderness. The penis is uncircumcised. Laboratory results are as follows: Urinalysis Specific gravity 1.016 pH 5 Blood negative Leukocyte esterase positive Nitrites positive Based on the urinalysis results, which of the following organisms is the most likely cause of this patient's illness?",
+      "question": "A 24-year-old man comes to the office due to 2 days of burning pain with urination. The patient has also had increased urinary frequency over the past few days. He has had no fever, chills, nausea, vomiting, flank pain, or penile discharge. The patient is sexually active with his longtime boyfriend. Vital signs are within normal limits. Physical examination shows mild suprapubic tenderness. There is no costovertebral angle tenderness. The penis is uncircumcised. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -858,7 +858,41 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Urinalysis",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Specific gravity",
+              "1.016"
+            ],
+            [
+              "pH",
+              "5"
+            ],
+            [
+              "Blood",
+              "negative"
+            ],
+            [
+              "Leukocyte esterase",
+              "positive"
+            ],
+            [
+              "Nitrites",
+              "positive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on the urinalysis results, which of the following organisms is the most likely cause of this patient's illness?"
+        }
+      ],
       "explanation": [
         {
           "type": "table",
@@ -932,7 +966,7 @@
         517,
         518
       ],
-      "question": "A 23-year-old woman comes to the emergency department for evaluation of right lower abdominal pain and bloody vaginal discharge. Her symptoms began this morning and are progressively worsening. She is sexually active with 1 male partner. The patient takes no daily medications and has no known drug allergies. Her last menstrual period was 5 weeks ago, and she has never been pregnant. Blood pressure is 112/70 mm Hg while supine and 96/60 mm Hg while standing. The patient is tachycardic and ill appearing. On pelvic examination, the uterus is small and mobile, and there is right adnexal tenderness. Laboratory results are as follows: Complete blood count Hemoglobin 11 g/dL Platelets 200,000/mm³ Leukocytes 9,000/mm³ Urine β-hCG positive This patient's clinical presentation is most likely due to a prior infection with which of the following pathogens?",
+      "question": "A 23-year-old woman comes to the emergency department for evaluation of right lower abdominal pain and bloody vaginal discharge. Her symptoms began this morning and are progressively worsening. She is sexually active with 1 male partner. The patient takes no daily medications and has no known drug allergies. Her last menstrual period was 5 weeks ago, and she has never been pregnant. Blood pressure is 112/70 mm Hg while supine and 96/60 mm Hg while standing. The patient is tachycardic and ill appearing. On pelvic examination, the uterus is small and mobile, and there is right adnexal tenderness. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -971,7 +1005,37 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "11 g/dL"
+            ],
+            [
+              "Platelets",
+              "200,000/mm³"
+            ],
+            [
+              "Leukocytes",
+              "9,000/mm³"
+            ],
+            [
+              "Urine β-hCG",
+              "positive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This patient's clinical presentation is most likely due to a prior infection with which of the following pathogens?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",

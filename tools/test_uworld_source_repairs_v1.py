@@ -41,6 +41,13 @@ assert s.edit_paragraph(d, {**drop, 'text': 'Middle'}) and [n['text'] for n in d
 fig = {'op': 'add', 'role': 'explanation', 'page': 2, 'bbox': [0, 0, 9, 9], 'at': 0}
 assert s.edit_figure(d, fig) and not s.edit_figure(d, fig) and d['explanation'][0]['type'] == 'figure'
 assert fails(s.edit_figure, d, {**fig, 'page': 3}), 'a page of another question must be refused'
+table = {'role': 'question', 'columns': ['Test', 'Result'], 'rows': [['Sodium', '140 mEq/L']]}
+assert s.edit_table(d, table) and not s.edit_table(d, table) and d['question_blocks'][0]['rows'] == table['rows']
+h = {**copy.deepcopy(DOC), 'educational_objective': '', 'status': 'needs_source', 'issues': ['no picture']}
+state = {'objective': 'Learn this', 'release': True, 'reconstructed': 'Rebuilt from the explanation.'}
+assert s.edit_state(h, state) and not s.edit_state(h, state)
+assert h['status'] == 'verified' and h['issues'] == [] and h['reconstructed'] and h['educational_objective'] == 'Learn this'
+assert fails(s.edit_state, h, {'objective': 'Other'}), 'an objective read from the source must not be replaced'
 
 s.main(check=True)
 print('UWORLD_SOURCE_REPAIRS_TEST_OK')

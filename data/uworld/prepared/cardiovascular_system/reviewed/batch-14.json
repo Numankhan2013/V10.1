@@ -2847,7 +2847,7 @@
         447,
         448
       ],
-      "question": "A 55-year-old man comes to the office for follow-up of abnormal serum chemistries found on routine laboratory testing. He has a history of hypertension, for which he is being treated with pharmacologic therapy, weight loss, and dietary salt restriction. Blood pressure is 130/80 mm Hg and pulse is 80/min. BMI is 27 kg/m². Physical examination reveals no abnormalities. Laboratory studies are as follows:\nSerum chemistry\nSodium 134 mEq/L\nPotassium 3.8 mEq/L\nBlood urea nitrogen 18 mg/dL\nCreatinine 0.8 mg/dL\nCalcium 11.0 mg/dL\nGlucose 98 mg/dL\nAlbumin 4 g/dL\nParathyroid hormone decreased\nWhich of the following is most likely responsible for these findings?",
+      "question": "A 55-year-old man comes to the office for follow-up of abnormal serum chemistries found on routine laboratory testing. He has a history of hypertension, for which he is being treated with pharmacologic therapy, weight loss, and dietary salt restriction. Blood pressure is 130/80 mm Hg and pulse is 80/min. BMI is 27 kg/m². Physical examination reveals no abnormalities. Laboratory studies are as follows:",
       "options": [
         {
           "letter": "A",
@@ -2876,7 +2876,53 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "134 mEq/L"
+            ],
+            [
+              "Potassium",
+              "3.8 mEq/L"
+            ],
+            [
+              "Blood urea nitrogen",
+              "18 mg/dL"
+            ],
+            [
+              "Creatinine",
+              "0.8 mg/dL"
+            ],
+            [
+              "Calcium",
+              "11.0 mg/dL"
+            ],
+            [
+              "Glucose",
+              "98 mg/dL"
+            ],
+            [
+              "Albumin",
+              "4 g/dL"
+            ],
+            [
+              "Parathyroid hormone",
+              "decreased"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is most likely responsible for these findings?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -2924,7 +2970,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "7d27f59709a998861766cfefc9e883a8fbac6b194c88b414e3aaf433d9aa2ef3"
+      "source_record_sha256": "0f5fb9ea412e4d39e0335525466c9aaec4498709ec1f1c617568dc06e46dcf4e"
     },
     {
       "id": "UWORLD_11640",
@@ -3706,7 +3752,7 @@
         713,
         714
       ],
-      "question": "A 35-year-old previously healthy woman comes to the hospital due to increasing shortness of breath and cough. Over the past few months, she has had arthralgias, fatigue, low-grade fever, and weight loss. Laboratory results are as follows:\nComplete blood count\nHemoglobin 10.4 g/dL\nLeukocytes 8,000/mm³\nSerum chemistry\nBlood urea nitrogen 28 mg/dL\nCreatinine 2.7 mg/dL\nUrinalysis\nNitrites negative\nBacteria none\nRed blood cells 20-30/hpf\nCT scan of chest is shown in the exhibit. Histologic examination of the lung would most likely reveal which of the following findings?",
+      "question": "A 35-year-old previously healthy woman comes to the hospital due to increasing shortness of breath and cough. Over the past few months, she has had arthralgias, fatigue, low-grade fever, and weight loss. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3732,6 +3778,51 @@
       "correct_label": "B",
       "question_blocks": [
         {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Complete blood count",
+              "Hemoglobin",
+              "10.4 g/dL"
+            ],
+            [
+              "Complete blood count",
+              "Leukocytes",
+              "8,000/mm³"
+            ],
+            [
+              "Serum chemistry",
+              "Blood urea nitrogen",
+              "28 mg/dL"
+            ],
+            [
+              "Serum chemistry",
+              "Creatinine",
+              "2.7 mg/dL"
+            ],
+            [
+              "Urinalysis",
+              "Nitrites",
+              "negative"
+            ],
+            [
+              "Urinalysis",
+              "Bacteria",
+              "none"
+            ],
+            [
+              "Urinalysis",
+              "Red blood cells",
+              "20-30/hpf"
+            ]
+          ]
+        },
+        {
           "type": "figure",
           "page": 710,
           "bbox": [
@@ -3741,6 +3832,10 @@
             594
           ],
           "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "CT scan of chest is shown in the exhibit. Histologic examination of the lung would most likely reveal which of the following findings?"
         }
       ],
       "explanation": [
@@ -3804,7 +3899,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "1bf384d8c4fbf42bd50e709e6fb905defda22f8410c049038a30ecf546ae7642"
+      "source_record_sha256": "765927e65908bd393e5cd2e2dc49f1200b67eb503850f9d827ed968ad53d8f71"
     },
     {
       "id": "UWORLD_843",
@@ -4556,7 +4651,7 @@
         919,
         920
       ],
-      "question": "A 76-year-old woman is brought to the emergency department by her son due to lethargy and confusion over the past 2 days. The patient has persistent atrial fibrillation and congestive heart failure and is on multiple medications. Recently, she has had nausea and decreased appetite. Today, she had 3 episodes of vomiting. The patient also reports vision difficulties. Temperature is 36.7 C (98 F) and blood pressure is 133/80 mm Hg. Laboratory results are as follows:\nSodium 140 mEq/L\nPotassium 5.7 mEq/L\nCalcium 9.3 mg/dL\nCreatinine 1.2 mg/dL\nGlucose 85 mg/dL\nECG shows junctional escape rhythm at a rate of 48/min with occasional ventricular premature beats. Increased blood level of which of the following medications is most likely responsible for her symptoms?",
+      "question": "A 76-year-old woman is brought to the emergency department by her son due to lethargy and confusion over the past 2 days. The patient has persistent atrial fibrillation and congestive heart failure and is on multiple medications. Recently, she has had nausea and decreased appetite. Today, she had 3 episodes of vomiting. The patient also reports vision difficulties. Temperature is 36.7 C (98 F) and blood pressure is 133/80 mm Hg. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -4600,7 +4695,41 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "140 mEq/L"
+            ],
+            [
+              "Potassium",
+              "5.7 mEq/L"
+            ],
+            [
+              "Calcium",
+              "9.3 mg/dL"
+            ],
+            [
+              "Creatinine",
+              "1.2 mg/dL"
+            ],
+            [
+              "Glucose",
+              "85 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "ECG shows junctional escape rhythm at a rate of 48/min with occasional ventricular premature beats. Increased blood level of which of the following medications is most likely responsible for her symptoms?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -4681,7 +4810,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4469ba33c47012c2613e9eddc2f430c2560333e34c3c4888806dddd392407598"
+      "source_record_sha256": "549e32603ddcd883e68dff9c9769e774fe5608fe253b025ca9508e302d411b8a"
     },
     {
       "id": "UWORLD_15528",

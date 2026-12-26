@@ -322,7 +322,7 @@
     "issues": []
   },
   "UWORLD_21437": {
-    "question": "A 16-year-old girl is brought to the emergency department because of progressively increasing nausea, vomiting and right upper quadrant pain. She was initially seen in the emergency department 24 hours ago for nausea and vomiting but was discharged when her examination and laboratory studies were unremarkable. At today's visit, the patient reveals, \"I am so upset. My boyfriend broke up with me and I have been taking a lot of pain medication to relieve my pain.\" Temperature is 37.1 C (98.8 F), blood pressure is 108/70 mm Hg, pulse is 102/min, and respirations are 16/min. Pulse oximetry is 98% on room air. On examination, scleral icterus and marked right upper quadrant tenderness are present. Pupils are normal in size and reactive to light. Neurologic examination shows no abnormalities. Laboratory results are as follows: Total bilirubin 1.3 mg/dL; Alkaline phosphatase 120 U/L; Aspartate aminotransferase (SGOT) 3,906 U/L; Alanine aminotransferase (SGPT) 4,014 U/L. Which of the following is the most likely underlying mechanism of drug toxicity in this patient?",
+    "question": "A 16-year-old girl is brought to the emergency department because of progressively increasing nausea, vomiting and right upper quadrant pain. She was initially seen in the emergency department 24 hours ago for nausea and vomiting but was discharged when her examination and laboratory studies were unremarkable. At today's visit, the patient reveals, \"I am so upset. My boyfriend broke up with me and I have been taking a lot of pain medication to relieve my pain.\" Temperature is 37.1 C (98.8 F), blood pressure is 108/70 mm Hg, pulse is 102/min, and respirations are 16/min. Pulse oximetry is 98% on room air. On examination, scleral icterus and marked right upper quadrant tenderness are present. Pupils are normal in size and reactive to light. Neurologic examination shows no abnormalities. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -397,7 +397,37 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": []
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Total bilirubin",
+            "1.3 mg/dL"
+          ],
+          [
+            "Alkaline phosphatase",
+            "120 U/L"
+          ],
+          [
+            "Aspartate aminotransferase (SGOT)",
+            "3,906 U/L"
+          ],
+          [
+            "Alanine aminotransferase (SGPT)",
+            "4,014 U/L"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is the most likely underlying mechanism of drug toxicity in this patient?"
+      }
+    ]
   },
   "UWORLD_17511": {
     "question": "A 31-year-old man comes to the office due to persistent nasal congestion and rhinorrhea. The patient has a history of allergic rhinitis and recently moved across the country to start a new job. His nasal symptoms worsened after the move, and he started using an over-the-counter intranasal decongestant spray that initially provided prompt relief. However, after a few days, he had to increase the frequency and number of sprays per nostril needed for adequate symptom control. On examination, the nasal turbinates are swollen and pale with a clear nasal discharge. Which of the following mechanisms is most likely responsible for this patient's increased medication use?",
@@ -1511,12 +1541,12 @@
     "explanation": [
       {
         "type": "figure",
-        "page": 100,
+        "page": 98,
         "bbox": [
-          220.0,
-          167.0,
-          618.0,
-          472.0
+          345,
+          169,
+          919,
+          538
         ],
         "role": "explanation"
       },
@@ -1557,12 +1587,12 @@
     "question_blocks": [
       {
         "type": "figure",
-        "page": 98,
+        "page": 100,
         "bbox": [
-          345,
-          169,
-          919,
-          538
+          206,
+          158,
+          630,
+          482
         ],
         "role": "question"
       }
@@ -1829,16 +1859,75 @@
         "type": "paragraph",
         "text": "(Choices B and D) Immunoglobulins are too large to undergo substantial filtration at the glomerular basement membrane and are not secreted by the renal tubules. Therefore, renal dysfunction does not significantly affect monoclonal antibody clearance."
       }
-    ]
+    ],
+    "question": "A clinical trial is being conducted to evaluate the safety and efficacy of a novel therapy to treat refractory Crohn disease. The medication is a monoclonal antibody against the α4β7 integrin, which inhibits migration of Tlymphocytes into the intestinal parenchyma and produces a gut-selective anti-inflammatory effect. Patients who have active, moderate to severe Crohn disease and have failed conventional therapy are enrolled in the study. Many of these patients have renal or hepatic dysfunction, and some take other medications that affect cytochrome P450 enzymes. Which of the following is the most appropriate dose adjustment in this patient population to decrease drug toxicity?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Higher dose in patients taking cytochrome P450 inducers",
+        "selection_percent": 17
+      },
+      {
+        "letter": "B",
+        "text": "Lower dose in patients with decreased glomerular filtration",
+        "selection_percent": 21
+      },
+      {
+        "letter": "C",
+        "text": "Lower dose in patients with hepatocellular dysfunction",
+        "selection_percent": 21
+      },
+      {
+        "letter": "D",
+        "text": "Lower dose in patients with renal tubular dysfunction",
+        "selection_percent": 7
+      },
+      {
+        "letter": "E",
+        "text": "No dose adjustment necessary",
+        "selection_percent": 32
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Monoclonal antibodies (mAbs) are not eliminated by hepatic or renal clearance. Therefore, no dose adjustment is necessary with impaired hepatic/ renal function or use of cytochrome P450 inducers or inhibitors."
   },
   "UWORLD_11678": {
     "educational_objective": "The half-life (t112) of a drug is the time required to lower its concentration by 50%). The volume of distribution (V 0) refers to how well the drug distributes into tissues compared to plasma; the higher the Vo, the greater the drug distribution into the tissues. The drug concentration (mg/L) is equal to drug dose (mg) divided by Vo (L).",
     "explanation": [
       {
         "type": "paragraph",
-        "text": "Optimal antibiotic therapy often requires monitoring of serum drug concentrations to ensure adequate dosing, which is necessary to achieve therapeutic levels while avoiding toxicity (eg, nephrotoxicity due to aminoglycosides). The highest level (peak) of drug concentration is usually½ hour after intravenous or 1 hour after intramuscular dosing, whereas the lowest drug concentration (trough) occurs during the last ½ hour before the next dose. The drug concentration (mg/L) can be calculated by dividing the drug dose (mg) by the volume of distribution (V 0). V 0 refers to the theoretically required volume (in liters) if the drug were contained completely in the plasma. It can vary depending on how well the drug distributes into tissues; the higher the V 0 , the greater the drug binds to the tissues. When drug metabolism occurs via first-order kinetics, the half-life (t 112) represents the amount of time required to lower the drug concentration by 50%. In this example, the first dose of the drug is 240 mg, Vo is 30 L, and t112 is 4 hours. The initial drug concentration is the dose (240 mg) divided by the V 0 (30 L), which equals 8 mg/L. After the first half-life (4 hours), the drug concentration will decrease by half to 4 mg/L. After the next half-life (4 hours later, or 8 hours after the initial dose), the drug concentration will decrease by half again to 2 mg/L (Choices A, B, C, and E)."
+        "text": "Optimal antibiotic therapy often requires monitoring of serum drug concentrations to ensure adequate dosing, which is necessary to achieve therapeutic levels while avoiding toxicity (eg, nephrotoxicity due to aminoglycosides). The highest level (peak) of drug concentration is usually½ hour after intravenous or 1 hour after intramuscular dosing, whereas the lowest drug concentration (trough) occurs during the last ½ hour before the next dose. The drug concentration (mg/L) can be calculated by dividing the drug dose (mg) by the volume of distribution (V 0). V 0 refers to the theoretically required volume (in liters) if the drug were contained completely in the plasma. It can vary depending on how well the drug distributes into tissues; the higher the V 0 , the greater the drug binds to the tissues. When drug metabolism occurs via first-order kinetics, the half-life (t 112) represents the amount of time required to lower the drug concentration by 50%. In this example, the first dose of the drug is 240 mg, Vo is 30 L, and t½ is 4 hours. The initial drug concentration is the dose (240 mg) divided by the V 0 (30 L), which equals 8 mg/L. After the first half-life (4 hours), the drug concentration will decrease by half to 4 mg/L. After the next half-life (4 hours later, or 8 hours after the initial dose), the drug concentration will decrease by half again to 2 mg/L (Choices A, B, C, and E)."
       }
-    ]
+    ],
+    "question": "A 64-year-old man is evaluated for persistent fever and weakness. He has a history of aortic valve replacement for aortic stenosis. Physical examination reveals a new cardiac murmur with scattered petechiae and splinter hemorrhages seen on his extremities. Echocardiogram shows a vegetation involving one of the aortic valve leaflets, and blood cultures grow enterococci. As part of the patient's treatment, 240 mg of intravenous gentamicin is started. The pharmacy calculates that, in this patient, gentamicin has a volume of distribution of 30 L, a half-life of 4 hours, and demonstrates first-order and one-compartment kinetics. Which of the following is the most likely serum drug concentration just before the next dose 8 hours later?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0.5 mg/L",
+        "selection_percent": 4
+      },
+      {
+        "letter": "B",
+        "text": "1 mg/L",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "1.5 mg/L",
+        "selection_percent": 10
+      },
+      {
+        "letter": "D",
+        "text": "2 mg/L",
+        "selection_percent": 75
+      },
+      {
+        "letter": "E",
+        "text": "3 mg/L",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": []
   },
   "UWORLD_18648": {
     "explanation": [

@@ -907,7 +907,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The vomiting reflex can be activated by either humeral or neuronal stimuli. The area postrema in the fourth ventricle has a chemoreceptor trigger zone that can respond to many neurotransmitters, drugs, or toxins. The nucleus tractus solitarius (NTS) in the medulla receives information from the area postrema, gastrointestinal (GI) tract via the vagus nerve, vestibular system, and central nervous system (eg, meninges, hypothalamus). Neurons from the NTS project to other medullary nuclei and coordinate the vomiting process. The 5 major receptors involved in stimulating the vomiting reflex in the area postrema and adjacent vomiting center nuclei are M, muscarinic, 0 2 dopaminergic, H, histaminic, 5-HT₃ serotonergic, and neurokinin 1 (NK1) receptors. 5-HT3 receptor antagonists (eg, ondansetron, granisetron, dolasetron) are highly effective in preventing chemotherapy-induced vomiting. These agents act by 2 primary mechanisms: blocking v agus-mediated nausea and vomiting (from the GI tract stimuli) and blocking central serotonin receptors in the area postrema and the NTS. Other agents useful for chemotherapy-induced vomiting include NK1 receptor antagonists (eg, aprepitant), which inhibit substance P and help prevent both acute vomiting and delayed emesis; and dopamine receptor antagonists (eg, metoclopramide), which are associated with drowsiness and dystonic reactions."
+          "text": "The vomiting reflex can be activated by either humeral or neuronal stimuli. The area postrema in the fourth ventricle has a chemoreceptor trigger zone that can respond to many neurotransmitters, drugs, or toxins. The nucleus tractus solitarius (NTS) in the medulla receives information from the area postrema, gastrointestinal (GI) tract via the vagus nerve, vestibular system, and central nervous system (eg, meninges, hypothalamus). Neurons from the NTS project to other medullary nuclei and coordinate the vomiting process. The 5 major receptors involved in stimulating the vomiting reflex in the area postrema and adjacent vomiting center nuclei are M₁ muscarinic, D₂ dopaminergic, H₁ histaminic, 5-HT₃ serotonergic, and neurokinin 1 (NK1) receptors. 5-HT3 receptor antagonists (eg, ondansetron, granisetron, dolasetron) are highly effective in preventing chemotherapy-induced vomiting. These agents act by 2 primary mechanisms: blocking v agus-mediated nausea and vomiting (from the GI tract stimuli) and blocking central serotonin receptors in the area postrema and the NTS. Other agents useful for chemotherapy-induced vomiting include NK1 receptor antagonists (eg, aprepitant), which inhibit substance P and help prevent both acute vomiting and delayed emesis; and dopamine receptor antagonists (eg, metoclopramide), which are associated with drowsiness and dystonic reactions."
         },
         {
           "type": "paragraph",
@@ -935,7 +935,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6af0c7d9c8968b540b11e8364810773da0f426bbd699342b595a99d1f6eb1353"
+      "source_record_sha256": "31b04de8766e4ed485ba3f045651f10f1c12b9a5e4ffca3f2772a092b9a5cb17"
     },
     {
       "id": "UWORLD_87",
@@ -946,7 +946,7 @@
         615,
         616
       ],
-      "question": "A 68-year-old woman comes to the office for a preventive visit. The patient feels well, and recently lost 4 kg (8.8 lb) on a new diet and exercise regimen. She has no recent history of abdominal pain, jaundice, or changes in her stools. Past medical history is notable for hypertension and hypercholesterolemia, for which the patient takes appropriate medications. She does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. On examination, the abdomen is soft and nontender, and no hepatosplenomegaly is noted. However, a firm mass is palpated in the right upper quadrant. CT scan of the abdomen is ordered and is given in the exhibit. This patient is at elevated risk for which of the following conditions?",
+      "question": "A 68-year-old woman comes to the office for a preventive visit. The patient feels well, and recently lost 4 kg (8.8 lb) on a new diet and exercise regimen. She has no recent history of abdominal pain, jaundice, or changes in her stools. Past medical history is notable for hypertension and hypercholesterolemia, for which the patient takes appropriate medications. She does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. On examination, the abdomen is soft and nontender, and no hepatosplenomegaly is noted. However, a firm mass is palpated in the right upper quadrant. CT scan of the abdomen shows a rim of calcification throughout the gallbladder wall. This patient is at elevated risk for which of the following conditions?",
       "options": [
         {
           "letter": "A",
@@ -1027,11 +1027,10 @@
           "E": 2
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem refers to an abdominal CT exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "a5321136e92a6bb6ccade6b754c4667980bc617aa85a543a253864b7850a8705"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "174eaf8cec9885785f290f30b8bfc1ed0734a065f3862d79e282d6d521c85c14",
+      "reconstructed": "The exhibit is not in the source. The finding is described in words, based on the source's explanation."
     },
     {
       "id": "UWORLD_1971",
@@ -1040,7 +1039,7 @@
         618,
         619
       ],
-      "question": "In an animal experiment, the pancreatic duct is cannulated and different secretory stimuli are applied to the gland. The following tracings are obtained by measuring pancreatic fluid constituents: constituents: Substance 'X' is most likely which of the following?",
+      "question": "In an animal experiment, the pancreatic duct is cannulated and different secretory stimuli are applied to the gland. The following tracings are obtained by measuring pancreatic fluid constituents:",
       "options": [
         {
           "letter": "A",
@@ -1069,19 +1068,24 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
-      "explanation": [
+      "question_blocks": [
         {
           "type": "figure",
-          "page": 618,
+          "page": 617,
           "bbox": [
-            16,
-            353,
-            256,
-            521
+            264,
+            100,
+            494,
+            246
           ],
-          "role": "explanation"
+          "role": "question"
         },
+        {
+          "type": "paragraph",
+          "text": "Substance 'X' is most likely which of the following?"
+        }
+      ],
+      "explanation": [
         {
           "type": "paragraph",
           "text": "Secretin is a hormone produced by duodenal S-cells and released in response to increased duodenal H⁺ concentrations. Secretin stimulates pancreatic ductal cells to increase bicarbonate secretion in order to neutralize the acidity of the gastric contents entering the duodenum. Remember that pancreatic juice is an isotonic secretion, which normally contains Na⁺ and K⁺ in the same concentrations as found in plasma, a higher HCO₃⁻ concentration than in plasma and a lower Cl⁻ concentration than in plasma. As pancreatic juice flow rates and secretin stimulation increase, the concentration of HCO₃⁻ increases and the concentration of Cl⁻ decreases."
@@ -1114,11 +1118,9 @@
           "E": 0
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem refers to pancreatic fluid tracings that are missing from question_blocks. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "3d853e1ccf88333a3e0fb47bdabaf178ea9882d1e14fc08aa8aaa1868b77930f"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "0409e86c66e39000fbad3c932ab45db102fc3da4a69aa62993c7bcfb6de09c9a"
     },
     {
       "id": "UWORLD_330",
@@ -1509,7 +1511,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice E) Secretin is a peptide hormone secreted by theS cells of the duodenum; it stimulates the secretion of bicarbonate from the pancreas and inhibits gastric acid secretion in the stomach. Neutralization of the acidic pH of food entering the duodenum from the stomach is necessary for the proper function of pancreatic enzymes."
+          "text": "(Choice E) Secretin is a peptide hormone secreted by the S cells of the duodenum; it stimulates the secretion of bicarbonate from the pancreas and inhibits gastric acid secretion in the stomach. Neutralization of the acidic pH of food entering the duodenum from the stomach is necessary for the proper function of pancreatic enzymes."
         }
       ],
       "educational_objective": "The duodenal brush border enzyme enteropeptidase activates trypsin from its inactive precursor, trypsinogen. Trypsin degrades complex polypeptides to dipeptides, tripeptides, and amino acids while activating other pancreatic enzymes. Enteropeptidase deficiency impairs both protein and fat absorption, leading to diarrhea, failure to thrive, and hypoproteinemia.",
@@ -1526,7 +1528,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "d5dcc15b173a5bb66fcd4fcd0e37cf03e302cba0cd22842721d2fbe096803e27"
+      "source_record_sha256": "9138b53f978a8238c2907711e39796cbcdedabf0e35e3d584998f885b2245ab8"
     },
     {
       "id": "UWORLD_21019",
@@ -1784,7 +1786,7 @@
         677,
         678
       ],
-      "question": "A 4-week-old boy is brought to the office for a routine well-baby visit. The boy has been exclusively breastfeeding every 2-3 hours and is making 6 or 7 wet diapers a day. His urine has appeared dark yellow, and he has had a few pale-colored stools. His parents also noticed that his skin has appeared yellow for the past 2 weeks, but they were not concerned as they heard from friends that yellow skin is common with breastfeeding. The patient was born full term without complications by vaginal delivery to a primigravida. On physical examination, he is well-appearing with icteric sclerae and jaundice of the head and upper chest. Abdominal examination reveals a mildly enlarged and firm liver. Liver function results are as follows: Total bilirubin 7.3 mg/dL Direct bilirubin 5 mg/dL Which of the following is the most likely mechanism for the patient's presentation?",
+      "question": "A 4-week-old boy is brought to the office for a routine well-baby visit. The boy has been exclusively breastfeeding every 2-3 hours and is making 6 or 7 wet diapers a day. His urine has appeared dark yellow, and he has had a few pale-colored stools. His parents also noticed that his skin has appeared yellow for the past 2 weeks, but they were not concerned as they heard from friends that yellow skin is common with breastfeeding. The patient was born full term without complications by vaginal delivery to a primigravida. On physical examination, he is well-appearing with icteric sclerae and jaundice of the head and upper chest. Abdominal examination reveals a mildly enlarged and firm liver. Liver function results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1813,7 +1815,29 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Total bilirubin",
+              "7.3 mg/dL"
+            ],
+            [
+              "Direct bilirubin",
+              "5 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely mechanism for the patient's presentation?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1871,7 +1895,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "68a8eea22f8035e8d0b8dc1047c7ecc92ce30b76d5aed9ce19a5e17aa3d1cab9"
+      "source_record_sha256": "75e79acbc654837add12ef9aa814c89661ca59d66a387aadc2e0bd6e6933bd8c"
     },
     {
       "id": "UWORLD_8873",

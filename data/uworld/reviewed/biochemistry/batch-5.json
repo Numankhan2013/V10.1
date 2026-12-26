@@ -219,7 +219,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Two allele loci are said to be in linkage disequilibrium when a pair of alleles is inherited together in the same gamete (haplotype) more often or less often than would be expected given random pairing. This most often occurs when the genes are in close physical proximity on the s-ame chromosome."
+          "text": "(Choice D) Two allele loci are said to be in linkage disequilibrium when a pair of alleles is inherited together in the same gamete (haplotype) more often or less often than would be expected given random pairing. This most often occurs when the genes are in close physical proximity on the same chromosome."
         },
         {
           "type": "paragraph",
@@ -835,7 +835,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice F) Vitamin E is a fat-soluble vitamin that functions as a scavenger of free radicals (antioxidant). Deficiency of vitamin E is rare but can result in neurologic dysfunction (ataxia, hyporeftexia, loss of sensation) as well as hemolytic anemia."
+          "text": "(Choice F) Vitamin E is a fat-soluble vitamin that functions as a scavenger of free radicals (antioxidant). Deficiency of vitamin E is rare but can result in neurologic dysfunction (ataxia, hyporeflexia, loss of sensation) as well as hemolytic anemia."
         }
       ],
       "question_blocks": [],
@@ -1047,7 +1047,7 @@
         624,
         625
       ],
-      "question": "A young couple has undergone a successful in vitro fertilization procedure. The father has cystic fibrosis and the mother has a sister with cystic fibrosis. The father as well as the mother's sister are both known to have ΔF508 mutations, but the mother's carrier status is unknown. Before making the decision to conceive, the couple underwent extensive genetic counseling regarding the potential risks of having a child with cystic fibrosis. The family pedigree is diagrammed below with the unborn child marked by the red arrow. Ill  What is the probability that the unborn child will have cystic fibrosis?",
+      "question": "A young couple has undergone a successful in vitro fertilization procedure. The father has cystic fibrosis and the mother has a sister with cystic fibrosis. The father as well as the mother's sister are both known to have ΔF508 mutations, but the mother's carrier status is unknown. Before making the decision to conceive, the couple underwent extensive genetic counseling regarding the potential risks of having a child with cystic fibrosis. The family pedigree is diagrammed below with the unborn child marked by the red arrow.",
       "options": [
         {
           "letter": "A",
@@ -1081,7 +1081,23 @@
           "text": "Cystic fibrosis (CF) results from an autosomal recessive defect in the CF transmembrane conductance regulator (CFTR) gene. Although most men with CF are infertile due to congenital absence of the vas deferens, they are not sterile and can have children via assisted reproductive technology. Calculating the probability that the unborn child will have CF can be done by analyzing the above pedigree as follows: 1. Because the father is homozygous for the mutant CFTR allele, he will always transmit the mutant allele to his offspring. 2. Because the mother has an affected sibling and neither of her parents is affected, she most likely had 2 heterozygous carrier parents. Therefore, the mother's 4 possible genotypes are: homozygous for the normal allele, heterozygous with her mother's mutant allele, heterozygous with her father's mutant allele, and homozygous for the mutant allele. However, the mother does not have CF and therefore is not homozygous for the mutant allele. This leaves 3 possible genotypes for the mother. Two of the 3 remaining genotypes result in her being a carrier for the mutant CFTR allele, while the last one results in her being homozygous normal. Therefore, the mother's probability of being a carrier equals 2/3. 3. If the mother is a carrier (2/3 chance), the probability that she will transmit the mutant allele to the child is 1 in 2. As a result, the probability that the child will inherit a mutant allele from the mother (and therefore have CF as the father will always contribute a mutant allele) is: 2/3 x 1/2 = 1/3."
         }
       ],
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 624,
+          "bbox": [
+            194,
+            180,
+            593,
+            412
+          ],
+          "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "What is the probability that the unborn child will have cystic fibrosis?"
+        }
+      ],
       "educational_objective": "The probability that an autosomal recessive disease will be transmitted to a child can be calculated based on the maternal and paternal pedigrees. An unaffected individual (with unaffected parents) who has a sibling affected by an autosomal recessive condition has a 2/3 chance of being a carrier for that condition.",
       "statistics": {
         "answered_correctly_percent": 35,
@@ -1094,10 +1110,8 @@
           "F": 5
         }
       },
-      "issues": [
-        "P0 wave-2 hold: stem refers to a family pedigree diagram that is missing from question_blocks. Repair from source PDF before re-enabling."
-      ],
-      "status": "blocked"
+      "issues": [],
+      "status": "verified"
     },
     {
       "id": "uw2024_biochem_2038",
@@ -1411,7 +1425,7 @@
         596,
         597
       ],
-      "question": "A genetic study performed on a 10-year-old boy reveals a single base substitution mutation involving a DNA segment that encodes a cellular protein, as shown in the image below. Nonnal coding strand: 5' - - - G CCC AATCT - - - - TA T AAA - -· • CAAG CTCG TC ATGCG GAG - - • 3' Patient's codlng strand: 5' • • • GC CC AATCT • - - - TAGAAA - - - • CAAG CTCG TCATGC G GAG - - • 3' -25 bp This mutation is most likely to affect which of the following processes?",
+      "question": "A genetic study performed on a 10-year-old boy reveals a single base substitution mutation involving a DNA segment that encodes a cellular protein, as shown in the image below. Normal coding strand: 5' - - - G CCC AATCT - - - - TA T AAA - -· • CAAG CTCG TC ATGCG GAG - - • 3' Patient's codlng strand: 5' • • • GC CC AATCT • - - - TAGAAA - - - • CAAG CTCG TCATGC G GAG - - • 3' -25 bp This mutation is most likely to affect which of the following processes?",
       "options": [
         {
           "letter": "A",
@@ -1600,7 +1614,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "Pyridoxine (vitamin Bs) is necessary for the transamination and decarboxylation of amino acids, for gluconeogenesis, and for other essential biochemical processes. Transamination reactions typically occur between an amino acid and an α-keto acid. The amino group is transferred to the α-keto acid from the amino acid, and the α-keto acid thereby becomes an amino acid. For example, glutamate (amino acid) reacts with oxaloacetate (α-keto acid) to form aspartate (the resulting amino acid) and α-ketoglutarate (the resulting α-keto acid). Transaminases (aminotransferases) are the enzymes that catalyze transamination reactions, and pyridoxal phosphate (active vitamin B6) serves as an essential cofactor for the transaminase."
+          "text": "Pyridoxine (vitamin B6) is necessary for the transamination and decarboxylation of amino acids, for gluconeogenesis, and for other essential biochemical processes. Transamination reactions typically occur between an amino acid and an α-keto acid. The amino group is transferred to the α-keto acid from the amino acid, and the α-keto acid thereby becomes an amino acid. For example, glutamate (amino acid) reacts with oxaloacetate (α-keto acid) to form aspartate (the resulting amino acid) and α-ketoglutarate (the resulting α-keto acid). Transaminases (aminotransferases) are the enzymes that catalyze transamination reactions, and pyridoxal phosphate (active vitamin B6) serves as an essential cofactor for the transaminase."
         },
         {
           "type": "paragraph",

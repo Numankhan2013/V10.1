@@ -554,7 +554,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice E) Many gram-negative bacteria (including E coll) have surface lipoproteins (SLPs), or proteins attached to a lipid anchor, projecting from the inner or outer membrane. These SLPs help move nutrients into the cell and facilitate immune evasion but are not responsible for causing septic shock."
+          "text": "(Choice E) Many gram-negative bacteria (including E coli) have surface lipoproteins (SLPs), or proteins attached to a lipid anchor, projecting from the inner or outer membrane. These SLPs help move nutrients into the cell and facilitate immune evasion but are not responsible for causing septic shock."
         }
       ],
       "educational_objective": "Pathogenesis of Escherichia coli sepsis involves the release of lipopolysaccharide (ie, endotoxin) from bacterial cells. Lipid A is the major virulence factor of lipopolysaccharides that induces macrophages to release cytokines (eg, IL-1, tumor necrosis factor-alpha), leading to the manifestations of septic shock (eg, end-organ dysfunction).",
@@ -570,7 +570,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e6c422f750764c70dc6f85edfe839283bd6a358dd54b2be081254023d02cdd96"
+      "source_record_sha256": "fb79dda9f99f1501fab3847761a8987335376b039a3c9fbd52aec140f53d554d"
     },
     {
       "id": "UWORLD_723",
@@ -801,7 +801,7 @@
         180,
         181
       ],
-      "question": "A 38-year-old woman who works as a nurse at a large community hospital is undergoing evaluation following an accidental needlestick in the operating room. The patient being operated on is not known to have any infections. As part of her evaluation, the nurse has serologic testing for viral hepatitis. Laboratory results are as follows:\n\nAnti-HAV IgM  negative\nAnti-HAV IgG  positive\nHBsAg  negative\nHBeAg  negative\nAnti-HBs  positive\nAnti-HBc IgM  negative\nAnti-HBc IgG  negative\nAnti-HBe  negative\nAnti-HCV  negative\n\nWhich of the following statements is most likely to be true regarding the nurse's viral status?",
+      "question": "A 38-year-old woman who works as a nurse at a large community hospital is undergoing evaluation following an accidental needlestick in the operating room. The patient being operated on is not known to have any infections. As part of her evaluation, the nurse has serologic testing for viral hepatitis. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -835,7 +835,57 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Anti-HAV IgM",
+              "negative"
+            ],
+            [
+              "Anti-HAV IgG",
+              "positive"
+            ],
+            [
+              "HBsAg",
+              "negative"
+            ],
+            [
+              "HBeAg",
+              "negative"
+            ],
+            [
+              "Anti-HBs",
+              "positive"
+            ],
+            [
+              "Anti-HBc IgM",
+              "negative"
+            ],
+            [
+              "Anti-HBc IgG",
+              "negative"
+            ],
+            [
+              "Anti-HBe",
+              "negative"
+            ],
+            [
+              "Anti-HCV",
+              "negative"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following statements is most likely to be true regarding the nurse's viral status?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -883,7 +933,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "36c3856c0e0bba16b7d5f11b5f18734b31759372d5502d002c3971f32e2d971b"
+      "source_record_sha256": "d6293741c775f290bd48c65300bbb7aabb2542569cc2ac84b8d2f9a747d70967"
     },
     {
       "id": "UWORLD_1958",
@@ -923,20 +973,19 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [
+      "question_blocks": [],
+      "explanation": [
         {
           "type": "figure",
           "page": 190,
           "bbox": [
-            104,
-            129,
-            648,
-            633
+            106,
+            62,
+            650,
+            628
           ],
-          "role": "question"
-        }
-      ],
-      "explanation": [
+          "role": "explanation"
+        },
         {
           "type": "paragraph",
           "text": "This patient has bacterial vaginosis (BV), an alteration in the normal vaginal flora associated with loss of lactobacilli and overgrowth of anaerobes, particularly the gram-variable rod Gardnerella vaginalis. Although BV is not a sexually transmitted infection, it is associated with sexual activity (due to alterations of the vaginal flora from semen or contraceptives [eg, spermicide])."
@@ -1093,7 +1142,7 @@
         367,
         368
       ],
-      "question": "An 83-year-old woman is brought to the emergency department from a nursing home due to fever and altered mental status. The patient has a history of hypertension, diabetes, fecal incontinence, and bladder dysfunction requiring intermittent urinary catheterization. Her temperature is 38.3 C (100.9 F), blood pressure is 100/68 mm Hg, and pulse is 114/min. She is lethargic and unable to answer questions. Her abdomen is soft, with suprapubic tenderness. Lungs are clear bilaterally. There is no cardiac murmur or skin rash. Laboratory results are as follows:\n\nBlood\nLeukocytes 17,000/mm³\nPotassium 3.8 mEq/L\nBicarbonate 22 mEq/L\nCreatinine 0.8 mg/dL\n\nUrinalysis\nLeukocyte esterase positive\nNitrites positive\nLeukocytes 10/hpf\n\nChest x-ray reveals normal-appearing lungs. Blood and urine cultures are performed, and empiric antibiotics are initiated. Urine cultures are positive for bacteria that grow readily on MacConkey agar, are lactose-fermenting, and are indole-positive. Which of the following is the most likely organism causing this patient's infection?",
+      "question": "An 83-year-old woman is brought to the emergency department from a nursing home due to fever and altered mental status. The patient has a history of hypertension, diabetes, fecal incontinence, and bladder dysfunction requiring intermittent urinary catheterization. Her temperature is 38.3 C (100.9 F), blood pressure is 100/68 mm Hg, and pulse is 114/min. She is lethargic and unable to answer questions. Her abdomen is soft, with suprapubic tenderness. Lungs are clear bilaterally. There is no cardiac murmur or skin rash. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1122,7 +1171,57 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Blood",
+              "Leukocytes",
+              "17,000/mm³"
+            ],
+            [
+              "Blood",
+              "Potassium",
+              "3.8 mEq/L"
+            ],
+            [
+              "Blood",
+              "Bicarbonate",
+              "22 mEq/L"
+            ],
+            [
+              "Blood",
+              "Creatinine",
+              "0.8 mg/dL"
+            ],
+            [
+              "Urinalysis",
+              "Leukocyte esterase",
+              "positive"
+            ],
+            [
+              "Urinalysis",
+              "Nitrites",
+              "positive"
+            ],
+            [
+              "Urinalysis",
+              "Leukocytes",
+              "10/hpf"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chest x-ray reveals normal-appearing lungs. Blood and urine cultures are performed, and empiric antibiotics are initiated. Urine cultures are positive for bacteria that grow readily on MacConkey agar, are lactose-fermenting, and are indole-positive. Which of the following is the most likely organism causing this patient's infection?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -1158,7 +1257,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "c42fee89267936a6d6a50fd4c7650bc4f834c0dded7dce7a8d47097e40958d34"
+      "source_record_sha256": "f42777a23a446cfab24176ace74e41735faa8183f9db136f61d778521605a748"
     },
     {
       "id": "UWORLD_931",
@@ -1169,7 +1268,7 @@
         553,
         554
       ],
-      "question": "A 3-year-old boy is brought to the emergency department due to high fever, vomiting, and lethargy. His symptoms started 1 day ago but rapidly worsened over the last few hours. Physical examination shows hypotension, tachycardia, neck stiffness, and a petechial rash over the trunk and lower extremities. Laboratory results are as follows:\n\nComplete blood count\nHemoglobin 12.0 g/L\nPlatelets 80,000/mm³\nLeukocytes 34,500/mm³\nNeutrophils 66%\nBand forms 20%\nLymphocytes 14%\nChemistry panel\nBlood urea nitrogen 30 mg/dL\nSerum creatinine 1.8 mg/dL\nBlood glucose 50 mg/dL\n\nWhile being evaluated, the patient develops apnea and asystole. Despite aggressive resuscitation efforts, the patient dies. Autopsy would most likely reveal which of the following?",
+      "question": "A 3-year-old boy is brought to the emergency department due to high fever, vomiting, and lethargy. His symptoms started 1 day ago but rapidly worsened over the last few hours. Physical examination shows hypotension, tachycardia, neck stiffness, and a petechial rash over the trunk and lower extremities. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1198,7 +1297,67 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Complete blood count",
+              "Hemoglobin",
+              "12.0 g/L"
+            ],
+            [
+              "Complete blood count",
+              "Platelets",
+              "80,000/mm³"
+            ],
+            [
+              "Complete blood count",
+              "Leukocytes",
+              "34,500/mm³"
+            ],
+            [
+              "Complete blood count",
+              "Neutrophils",
+              "66%"
+            ],
+            [
+              "Complete blood count",
+              "Band forms",
+              "20%"
+            ],
+            [
+              "Complete blood count",
+              "Lymphocytes",
+              "14%"
+            ],
+            [
+              "Chemistry panel",
+              "Blood urea nitrogen",
+              "30 mg/dL"
+            ],
+            [
+              "Chemistry panel",
+              "Serum creatinine",
+              "1.8 mg/dL"
+            ],
+            [
+              "Chemistry panel",
+              "Blood glucose",
+              "50 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "While being evaluated, the patient develops apnea and asystole. Despite aggressive resuscitation efforts, the patient dies. Autopsy would most likely reveal which of the following?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1245,7 +1404,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "e22c44d584e8935a316ffcedd70f6294d9de9489de5bed1a7c3a3afaf3b41f66"
+      "source_record_sha256": "cf4630f0bc45333d56cc3f8bdcd93ab4583325e7a974b0a5c17e4358bec8fbce"
     },
     {
       "id": "UWORLD_48",
@@ -1673,7 +1832,7 @@
         811,
         812
       ],
-      "question": "A 23-year-old woman is brought to the emergency department due to one day of fever, vomiting, diarrhea, and muscle pains. The symptoms developed rapidly over the course of the day. The patient is confused and unable to answer questions. She has no known medical problems and takes no medications. She lives with her boyfriend. The patient's temperature is 39.1 C (102.4 F), blood pressure is 88/50 mm Hg, pulse is 120/min, and respirations are 20/min. A diffuse, erythematous, macular rash resembling a sunburn is noted on dermatologic examination; pelvic examination reveals a tampon in the vagina. Laboratory results are as follows:\n\nLeukocytes 8,000/mm³\nCreatinine 1.4 mg/dL\nAspartate aminotransferase (SGOT) 62 U/L\nAlanine aminotransferase (SGPT) 49 U/L\n\nA pregnancy test is negative. Activation of which of the following cells is most likely primarily responsible for this patient's condition?",
+      "question": "A 23-year-old woman is brought to the emergency department due to one day of fever, vomiting, diarrhea, and muscle pains. The symptoms developed rapidly over the course of the day. The patient is confused and unable to answer questions. She has no known medical problems and takes no medications. She lives with her boyfriend. The patient's temperature is 39.1 C (102.4 F), blood pressure is 88/50 mm Hg, pulse is 120/min, and respirations are 20/min. A diffuse, erythematous, macular rash resembling a sunburn is noted on dermatologic examination; pelvic examination reveals a tampon in the vagina. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1702,7 +1861,37 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Leukocytes",
+              "8,000/mm³"
+            ],
+            [
+              "Creatinine",
+              "1.4 mg/dL"
+            ],
+            [
+              "Aspartate aminotransferase (SGOT)",
+              "62 U/L"
+            ],
+            [
+              "Alanine aminotransferase (SGPT)",
+              "49 U/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A pregnancy test is negative. Activation of which of the following cells is most likely primarily responsible for this patient's condition?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -1738,7 +1927,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "608ca098f4c256d04926442e7148bc3e7d15a17124e4d097b8d195f61bea1032"
+      "source_record_sha256": "94329dda81f4df0480f636435fe0cd8b976f870395a73824339c996a78b292a5"
     },
     {
       "id": "UWORLD_16855",
@@ -1856,7 +2045,7 @@
         1135,
         1136
       ],
-      "question": "A 48-year-old man comes to the hospital due to 10 days of persistent fever, chills, fatigue, and dyspnea. He had a splenectomy at age 28 after a motor vehicle accident and is up to date on appropriate vaccinations. The patient does not use tobacco, alcohol, or illicit drugs. He recently traveled from New York City to Connecticut for a family wedding. His temperature is 38.6 C (101.5 F), blood pressure is 118/70 mm Hg, and pulse is 108/min. Lung examination reveals coarse crackles. Laboratory results are as follows:\n\nComplete blood count\nHemoglobin 9.6 g/dL\nReticulocytes 4%\nPlatelets 108,000/mm³\nLeukocytes 11,000/mm³\n\nLiver function studies\nTotal bilirubin 1.8 mg/dL\nDirect bilirubin 0.6 mg/dL\nAlkaline phosphatase 120 U/L\nAspartate aminotransferase (SGOT) 87 U/L\nAlanine aminotransferase (SGPT) 74 U/L\n\nLactate dehydrogenase 188 U/L (normal: 45-90 U/L)\nHaptoglobin 36 mg/dL (normal: 50-150 mg/dL)\n\nChest x-ray reveals bilateral infiltrates. A peripheral blood smear shows normocytic, normochromic anemia with ring- and cross-shaped intraerythrocytic inclusions. The vector responsible for this patient's current condition can also transmit which of the following organisms?",
+      "question": "A 48-year-old man comes to the hospital due to 10 days of persistent fever, chills, fatigue, and dyspnea. He had a splenectomy at age 28 after a motor vehicle accident and is up to date on appropriate vaccinations. The patient does not use tobacco, alcohol, or illicit drugs. He recently traveled from New York City to Connecticut for a family wedding. His temperature is 38.6 C (101.5 F), blood pressure is 118/70 mm Hg, and pulse is 108/min. Lung examination reveals coarse crackles. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1890,7 +2079,77 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Complete blood count",
+              "Hemoglobin",
+              "9.6 g/dL"
+            ],
+            [
+              "Complete blood count",
+              "Reticulocytes",
+              "4%"
+            ],
+            [
+              "Complete blood count",
+              "Platelets",
+              "108,000/mm³"
+            ],
+            [
+              "Complete blood count",
+              "Leukocytes",
+              "11,000/mm³"
+            ],
+            [
+              "Liver function studies",
+              "Total bilirubin",
+              "1.8 mg/dL"
+            ],
+            [
+              "Liver function studies",
+              "Direct bilirubin",
+              "0.6 mg/dL"
+            ],
+            [
+              "Liver function studies",
+              "Alkaline phosphatase",
+              "120 U/L"
+            ],
+            [
+              "Liver function studies",
+              "Aspartate aminotransferase (SGOT)",
+              "87 U/L"
+            ],
+            [
+              "Liver function studies",
+              "Alanine aminotransferase (SGPT)",
+              "74 U/L"
+            ],
+            [
+              "Serum",
+              "Lactate dehydrogenase",
+              "188 U/L (normal: 45-90 U/L)"
+            ],
+            [
+              "Serum",
+              "Haptoglobin",
+              "36 mg/dL (normal: 50-150 mg/dL)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Chest x-ray reveals bilateral infiltrates. A peripheral blood smear shows normocytic, normochromic anemia with ring- and cross-shaped intraerythrocytic inclusions. The vector responsible for this patient's current condition can also transmit which of the following organisms?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1938,7 +2197,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "3bc076ce0db84e7da2fb2d327f97977154beffe988f154588c3fcba76d1f147d"
+      "source_record_sha256": "29f98cdcf57c881e15516a09404d47f3642b177a0aa185d594150cf7d2013e10"
     },
     {
       "id": "UWORLD_22125",
@@ -2098,7 +2357,7 @@
         1375,
         1376
       ],
-      "question": "A 26-year-old man is being screened as a potential kidney donor for his mother, who has end-stage renal disease. The patient has no history of diabetes, hypertension, or kidney disease and is up to date with all recommended vaccinations. Physical examination is unremarkable. Blood type and crossmatch testing demonstrate biological compatibility. As part of the evaluation, screening for transmissible diseases is performed and is notable for the following results:\n\nHIV-1 antibody  negative\nHepatitis B core antibody, IgM  negative\nHepatitis B core antibody, IgG  negative\nHepatitis B surface antigen  negative\nHepatitis B surface antibody  positive\nHepatitis C virus antibody  negative\nCytomegalovirus antibody, IgM  negative\nCytomegalovirus antibody, IgG  positive\n\nBased on these data, the patient most likely has had which of the following conditions in the past?",
+      "question": "A 26-year-old man is being screened as a potential kidney donor for his mother, who has end-stage renal disease. The patient has no history of diabetes, hypertension, or kidney disease and is up to date with all recommended vaccinations. Physical examination is unremarkable. Blood type and crossmatch testing demonstrate biological compatibility. As part of the evaluation, screening for transmissible diseases is performed and is notable for the following results:",
       "options": [
         {
           "letter": "A",
@@ -2132,7 +2391,53 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "HIV-1 antibody",
+              "negative"
+            ],
+            [
+              "Hepatitis B core antibody, IgM",
+              "negative"
+            ],
+            [
+              "Hepatitis B core antibody, IgG",
+              "negative"
+            ],
+            [
+              "Hepatitis B surface antigen",
+              "negative"
+            ],
+            [
+              "Hepatitis B surface antibody",
+              "positive"
+            ],
+            [
+              "Hepatitis C virus antibody",
+              "negative"
+            ],
+            [
+              "Cytomegalovirus antibody, IgM",
+              "negative"
+            ],
+            [
+              "Cytomegalovirus antibody, IgG",
+              "positive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on these data, the patient most likely has had which of the following conditions in the past?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -2169,7 +2474,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "d2756c6779efbf5aa0f46a0039d182f0c74807657177002a53dc956ef3a2c5c1"
+      "source_record_sha256": "0dd890fc71a58d994e846aafb5b1d067a2703bb18fc028668e4e8b65b83f9b4b"
     },
     {
       "id": "UWORLD_20315",

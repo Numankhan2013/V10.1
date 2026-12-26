@@ -10,7 +10,7 @@
         124,
         125
       ],
-      "question": "A 64-year-old man comes to the office due to 2 days of dysuria, urinary frequency, and urgency. He recently underwent a cystoscopy for evaluation of hematuria. The patient has a history of hypertension, type 2 diabetes mellitus, and 30 pack-years of cigarette smoking. His temperature is 38.2 C (100.8 F). On examination, there is suprapubic tenderness on deep palpation but no costovertebral angle tenderness. Urinalysis findings are as follows: Leukocyte esterase positive Nitrites negative Bacteria many White blood cells 20-30/hpf Red blood cells many/hpf Midstream urine culture grows gram-positive cocci in chains with growth >100,000 colony-forming units/mL. The organism responsible for this patient's condition is most likely to demonstrate which of the following?",
+      "question": "A 64-year-old man comes to the office due to 2 days of dysuria, urinary frequency, and urgency. He recently underwent a cystoscopy for evaluation of hematuria. The patient has a history of hypertension, type 2 diabetes mellitus, and 30 pack-years of cigarette smoking. His temperature is 38.2 C (100.8 F). On examination, there is suprapubic tenderness on deep palpation but no costovertebral angle tenderness. Urinalysis findings are as follows:",
       "options": [
         {
           "letter": "A",
@@ -39,19 +39,42 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
-      "explanation": [
+      "question_blocks": [
         {
-          "type": "figure",
-          "page": 124,
-          "bbox": [
-            280,
-            153,
-            432,
-            217
+          "type": "table",
+          "columns": [
+            "Urinalysis",
+            "Result"
           ],
-          "role": "explanation"
+          "rows": [
+            [
+              "Leukocyte esterase",
+              "positive"
+            ],
+            [
+              "Nitrites",
+              "negative"
+            ],
+            [
+              "Bacteria",
+              "many"
+            ],
+            [
+              "White blood cells",
+              "20-30/hpf"
+            ],
+            [
+              "Red blood cells",
+              "many/hpf"
+            ]
+          ]
         },
+        {
+          "type": "paragraph",
+          "text": "Midstream urine culture grows gram-positive cocci in chains with growth >100,000 colony-forming units/mL. The organism responsible for this patient's condition is most likely to demonstrate which of the following?"
+        }
+      ],
+      "explanation": [
         {
           "type": "figure",
           "page": 124,
@@ -97,7 +120,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c78f7aea543e294db36a7f831253043e9d557c1d8e04459f5e7ec24b7ec7b1c0"
+      "source_record_sha256": "0657f81e423f3814a093d7382c8750e51679a99fdeadc72813ba6a31913d3b3f"
     },
     {
       "id": "UWORLD_1140",
@@ -202,7 +225,7 @@
         134,
         135
       ],
-      "question": "Microbiologists are investigating sugar metabolism in wild-type and mutant strains of Escherichia coli. Both strains are found to grow viable colonies on lactose-containing media. Each strain is then cultured on a new growth medium containing only glucose. Representative colonies of each strain from the new media undergo Western blot processing using a fluorescently labeled probe specific for g-galactosidase. Wild-type bacterial colonies are found to contain only trace quantities of g-galactosidase. However, the mutant colonies express significant amounts of 3galactosidase. Further analysis reveals that the variant strain contains a mutation that inhibits the binding of a certain protein to its regulatory sequence. In which of the following locations did this mutation most likely occur?",
+      "question": "Microbiologists are investigating sugar metabolism in wild-type and mutant strains of Escherichia coli. Both strains are found to grow viable colonies on lactose-containing media. Each strain is then cultured on a new growth medium containing only glucose. Representative colonies of each strain from the new media undergo Western blot processing using a fluorescently labeled probe specific for β-galactosidase. Wild-type bacterial colonies are found to contain only trace quantities of β-galactosidase. However, the mutant colonies express significant amounts of β-galactosidase. Further analysis reveals that the variant strain contains a mutation that inhibits the binding of a certain protein to its regulatory sequence. In which of the following locations did this mutation most likely occur?",
       "options": [
         {
           "letter": "A",
@@ -246,11 +269,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The lac operon consists of a regulatory gene (lac I), a promoter region (lac p), an operator region (lac o), and three"
-        },
-        {
-          "type": "paragraph",
-          "text": "structural genes (lac Z, lacY, and lac A). The lac Z gene codes for 3-galactosidase, which is responsible for the hydrolysis of lactose to glucose and galactose. The lacY gene codes for permease, which allows lactose to enter the bacterium. The lac p region is the binding site for RNA polymerase during the initiation of transcription. The Lac I repressor protein is the product of the lac I gene and is constitutively expressed. Repressor proteins, when bound to the operator region, prevent binding of RNA polymerase to the promoter region, thus decreasing transcription of the lac Z, lacY and lac A genes. Culture of E coli in lactose-containing media causes a conformational change in the repressor protein, preventing its attachment to the operator region and increasing transcription of the lac operon structural genes. Culturing E coli in media containing glucose results in reduced expression of the lac operon, even when the media contains lactose as well. This occurs because the lac operon is positively regulated by the binding of catabolite activator protein (CAP) to a site slightly upstream from the promoter region. This only occurs when cAMP concentrations are high. Since glucose decreases the activity of adenylyl cyclase (reducing intracellular cAMP), the lac operon is repressed in high-glucose conditions. In summary, the lac operon is regulated by 2 distinct mechanisms: 1. Negatively by binding of the repressor protein to the operator locus 2. Positively by cAMP-CAP binding upstream from the promoter region"
+          "text": "The lac operon consists of a regulatory gene (lac I), a promoter region (lac p), an operator region (lac o), and three structural genes (lac Z, lacY, and lac A). The lac Z gene codes for β-galactosidase, which is responsible for the hydrolysis of lactose to glucose and galactose. The lacY gene codes for permease, which allows lactose to enter the bacterium. The lac p region is the binding site for RNA polymerase during the initiation of transcription. The Lac I repressor protein is the product of the lac I gene and is constitutively expressed. Repressor proteins, when bound to the operator region, prevent binding of RNA polymerase to the promoter region, thus decreasing transcription of the lac Z, lacY and lac A genes. Culture of E coli in lactose-containing media causes a conformational change in the repressor protein, preventing its attachment to the operator region and increasing transcription of the lac operon structural genes. Culturing E coli in media containing glucose results in reduced expression of the lac operon, even when the media contains lactose as well. This occurs because the lac operon is positively regulated by the binding of catabolite activator protein (CAP) to a site slightly upstream from the promoter region. This only occurs when cAMP concentrations are high. Since glucose decreases the activity of adenylyl cyclase (reducing intracellular cAMP), the lac operon is repressed in high-glucose conditions. In summary, the lac operon is regulated by 2 distinct mechanisms: 1. Negatively by binding of the repressor protein to the operator locus 2. Positively by cAMP-CAP binding upstream from the promoter region"
         },
         {
           "type": "paragraph",
@@ -278,7 +297,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "727b724b67e8e559a4a42d73107e284f6a1bd1327a2895a0efaf10fad9f0c9c3"
+      "source_record_sha256": "f33cbd398f7ccf07ea2b5cc6a3bc06676dd32ad3ab19c7045a9b59be842afa71"
     },
     {
       "id": "UWORLD_1411",
@@ -408,11 +427,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "Staphylococcus epidermidis is a low-virulence skin commensal that rarely causes infection in healthy patients. However, those with prosthetic devices (eg, indwelling catheters, artificial heart valves, artificial joints) are at risk because the pathogen produces adhesion and biofilm proteins that allow it to grow on artificial surfaces. S epidermidis is one of the most common contaminants of blood cultures, but infection should be suspected when multiple blood cultures grow the bacteria and/or the patient has symptoms of clinical infection such as fever, malaise, and leukocytosis. Staphylococcus species are gram-positive cocci that grow in grape-like clusters. They are differentiated from streptococci by the catalase test: Streptococci are catalase-negative whereas staphylococci are catalase-positive"
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choice C). Further speciation of staphylococci leverages the coagulase test (the ability to clot blood plasma), which differentiates Saureus from coagulase-negative staphylococci such asS epidermidis, S haemolyticus, andS saprophyticus."
+          "text": "Staphylococcus epidermidis is a low-virulence skin commensal that rarely causes infection in healthy patients. However, those with prosthetic devices (eg, indwelling catheters, artificial heart valves, artificial joints) are at risk because the pathogen produces adhesion and biofilm proteins that allow it to grow on artificial surfaces. S epidermidis is one of the most common contaminants of blood cultures, but infection should be suspected when multiple blood cultures grow the bacteria and/or the patient has symptoms of clinical infection such as fever, malaise, and leukocytosis. Staphylococcus species are gram-positive cocci that grow in grape-like clusters. They are differentiated from streptococci by the catalase test: Streptococci are catalase-negative whereas staphylococci are catalase-positive (Choice C). Further speciation of staphylococci leverages the coagulase test (the ability to clot blood plasma), which differentiates Saureus from coagulase-negative staphylococci such asS epidermidis, S haemolyticus, andS saprophyticus."
         },
         {
           "type": "paragraph",
@@ -445,7 +460,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4134a06dfcf906d508050afb01164edcf7803b03c4cea07b0bfdc646d7c58256"
+      "source_record_sha256": "f65d38e1c2ea39bc538de893cb19e484dd29b2759c9fb5f07eff59e6bcf7610c"
     },
     {
       "id": "UWORLD_11604",
@@ -496,50 +511,6 @@
             91,
             715,
             601
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
-          "page": 146,
-          "bbox": [
-            21,
-            243,
-            302,
-            403
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
-          "page": 147,
-          "bbox": [
-            172,
-            124,
-            315,
-            570
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
-          "page": 147,
-          "bbox": [
-            314,
-            124,
-            457,
-            570
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
-          "page": 147,
-          "bbox": [
-            456,
-            124,
-            577,
-            570
           ],
           "role": "explanation"
         },
@@ -648,7 +619,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Campylobacter jejuni is a motile, oxidase-positive, gram-negative, curved rod that is a leading cause of bacterial gastroenteritis. This pathogen resides in the gastrointestinal tract of a wide range of mammals and is transmitted via the fecal-oral route. Most cases arise when humans ingest contaminated food, particularly undercooked poultry or unpasteurized milk, but a minority are caused by dose contact with domesticated animals (eg, dogs, farm animals). C jejuni is enteroinvasive and typically causes fever, abdominal pain, and diarrhea that may be bloody. Stool studies usually reveal inflammation (ie, blood, leukocytes); culture of stool (enriched media at 42 C [107 .6 FJ and microaerophilic conditions) is diagnostic. Most cases are self-limited and resolve within a week with supportive treatment."
+          "text": "Campylobacter jejuni is a motile, oxidase-positive, gram-negative, curved rod that is a leading cause of bacterial gastroenteritis. This pathogen resides in the gastrointestinal tract of a wide range of mammals and is transmitted via the fecal-oral route. Most cases arise when humans ingest contaminated food, particularly undercooked poultry or unpasteurized milk, but a minority are caused by dose contact with domesticated animals (eg, dogs, farm animals). C jejuni is enteroinvasive and typically causes fever, abdominal pain, and diarrhea that may be bloody. Stool studies usually reveal inflammation (ie, blood, leukocytes); culture of stool (enriched media at 42 C [107.6 F] and microaerophilic conditions) is diagnostic. Most cases are self-limited and resolve within a week with supportive treatment."
         },
         {
           "type": "paragraph",
@@ -680,7 +651,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "3e8a4c08bb3d8ab61c196c3b72e5be08f3a746ea0c1279ba376c631bfe1f3cd0"
+      "source_record_sha256": "6283999584777c7c7ab21d299a76db39ac0743ab8ce24d5e9726b41de7c39666"
     },
     {
       "id": "UWORLD_483",
@@ -785,7 +756,7 @@
         171,
         172
       ],
-      "question": "A 71-year-old man with chronic obstructive pulmonary disease (COPD) is hospitalized due to shortness of breath and wheezing. The patient is treated with bronchodilators and systemic corticosteroids for acute COD exacerbation. His symptoms improve over the next 2 days. Before being discharged, an intramuscular vaccine containing inactivated viral components, which he normally receives annually, is administered. Several weeks later, the patient comes in close contact with an individual infected with the same virus contained in the vaccine. Which of the following is most likely to occur in this patient as a result of the vaccination?",
+      "question": "A 71-year-old man with chronic obstructive pulmonary disease (COPD) is hospitalized due to shortness of breath and wheezing. The patient is treated with bronchodilators and systemic corticosteroids for acute COPD exacerbation. His symptoms improve over the next 2 days. Before being discharged, an intramuscular vaccine containing inactivated viral components, which he normally receives annually, is administered. Several weeks later, the patient comes in close contact with an individual infected with the same virus contained in the vaccine. Which of the following is most likely to occur in this patient as a result of the vaccination?",
       "options": [
         {
           "letter": "A",
@@ -846,7 +817,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e25079958d176ff3f1b1eb5617a200376cc26a32ba2c96bf1fd530a680de78cd"
+      "source_record_sha256": "29a7c068686a4d9695b8554c15eceddb0302e8bb2330162ad7e878af6ed5f320"
     },
     {
       "id": "UWORLD_105676",
@@ -858,7 +829,7 @@
         177,
         178
       ],
-      "question": "A 55-year-old man comes to the office for evaluation of progressive watery diarrhea for the last 2 weeks. Tho patient has a history of kidney transplantation 5 years ago due to polycystic kidney disease and currently takes multiple immunosuppressive medications. Temperature is 36.2 C (97.2 F), pulse is 98/min, blood pressure is 106/72 mm Hg, and respirations are 15/min. Examination shows dry mucous membranes. The abdomen is soft, nontender, and without organomegaly. Rectal examination shows brown stool. Stool microscopy using modified Ziehl-Neelsen staining shows multiple acid-fast organisms. Which of the following is the most likely cause of this patient's current condition?",
+      "question": "A 55-year-old man comes to the office for evaluation of progressive watery diarrhea for the last 2 weeks. The patient has a history of kidney transplantation 5 years ago due to polycystic kidney disease and currently takes multiple immunosuppressive medications. Temperature is 36.2 C (97.2 F), pulse is 98/min, blood pressure is 106/72 mm Hg, and respirations are 15/min. Examination shows dry mucous membranes. The abdomen is soft, nontender, and without organomegaly. Rectal examination shows brown stool. Stool microscopy using modified Ziehl-Neelsen staining shows multiple acid-fast organisms. Which of the following is the most likely cause of this patient's current condition?",
       "options": [
         {
           "letter": "A",
@@ -956,7 +927,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "d1430053d4ba0a6a65850550bb19624437a09e81cabb380089215c7f807ece89"
+      "source_record_sha256": "1944397a9113b46cb1dd6968697f91bd97292b012c2e76499609e744f88be904"
     },
     {
       "id": "UWORLD_1675",
@@ -1119,17 +1090,6 @@
           "type": "figure",
           "page": 233,
           "bbox": [
-            160,
-            57,
-            272,
-            129
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
-          "page": 233,
-          "bbox": [
             134.0,
             38.0,
             620.0,
@@ -1139,11 +1099,11 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient with enterococcal endocarditis likely received an aminoglycoside (AG) such as gentamicin, a ribosome-targeting antibiotic. AGs are associated with ototoxicity (hearing loss, tinnitus) and nephrotoxicity. mRNA is translated into amino acids (AAs) and proteins on ribosomes. • The small ribosomal subunit (30S in prokaryotes, 40S in eukaryotes) binds mRNA, which contains genetic information serving as a reading frame, and tRNA, which serves as an AA carrier The larger ribosomal subunit (50S in prokaryotes, 60S in eukaryotes) contains peptidyltransferase, which catalyzes peptide bond formation between AAs"
+          "text": "This patient with enterococcal endocarditis likely received an aminoglycoside (AG) such as gentamicin, a ribosome-targeting antibiotic. AGs are associated with ototoxicity (hearing loss, tinnitus) and nephrotoxicity. mRNA is translated into amino acids (AAs) and proteins on ribosomes. • The small ribosomal subunit (30S in prokaryotes, 40S in eukaryotes) binds mRNA, which contains genetic information serving as a reading frame, and tRNA, which serves as an AA carrier • The larger ribosomal subunit (50S in prokaryotes, 60S in eukaryotes) contains peptidyltransferase, which catalyzes peptide bond formation between AAs"
         },
         {
           "type": "paragraph",
-          "text": "In prokaryotes, a unique mRNA sequence (Shine-Dalgarno) is located upstream from initiation codon AUG, which recognizes an N-formylmethionine-tRNA. This sequence allows 30S binding to mRNA and this N-formylmethionine-tRNA (forming the prokaryotic 30S initiation complex). The energy for this reaction (GTP hydrolysis) brings the 50S subunit into the initiation complex, resulting in a 70S ribosomal unit. AGs irreversibly bind to bacterial 30S but not eukaryotic 40S; this causes genetic code misreading and bacterial protein synthesis inhibition. AGs also appear to impact translocation, whereby an aminoacyl-tRNA is shifted from the ribosomal A site (after initial binding) to theP site (after AA incorporation into the peptide chain during elongation) to theE site (after AA cleaving from its tRNA). The initial N-formylmethionine-tRNA notably binds at theP site."
+          "text": "In prokaryotes, a unique mRNA sequence (Shine-Dalgarno) is located upstream from initiation codon AUG, which recognizes an N-formylmethionine-tRNA. This sequence allows 30S binding to mRNA and this N-formylmethionine-tRNA (forming the prokaryotic 30S initiation complex). The energy for this reaction (GTP hydrolysis) brings the 50S subunit into the initiation complex, resulting in a 70S ribosomal unit. AGs irreversibly bind to bacterial 30S but not eukaryotic 40S; this causes genetic code misreading and bacterial protein synthesis inhibition. AGs also appear to impact translocation, whereby an aminoacyl-tRNA is shifted from the ribosomal A site (after initial binding) to the P site (after AA incorporation into the peptide chain during elongation) to the E site (after AA cleaving from its tRNA). The initial N-formylmethionine-tRNA notably binds at the P site."
         },
         {
           "type": "paragraph",
@@ -1176,7 +1136,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f39a0f06a4c58870908fde28fe74e6292e5cc85f57907259847f83f203ec7a0c"
+      "source_record_sha256": "7fa75fa64d88cf768cfaab7ebe906c9d328883573b5ba333261e420c2f7728ee"
     },
     {
       "id": "UWORLD_472",
@@ -1478,7 +1438,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Patients with gonococcal urethritis who have coinfection with C trachomatis or uncertain C rachomatis status (as in this patient whose NAAT results are pending) require a third-generation cephalosporin (eg, ceftriaxone) and a tetracycline (eg, doxycycline) to cover gonococcus and possible C trachomatis coinfection. Patients with gonococcal urethritis who have negative C trachomatis NAAT should be treated with third-generation cephalosporin (eg, ceftriaxone) alone (Choice F). Patients with nongonococcal urethritis should be treated with macrolide (eg, azithromycin) or tetracycline (eg, doxycycline) monotherapy (Choice C)."
+          "text": "Patients with gonococcal urethritis who have coinfection with C trachomatis or uncertain C trachomatis status (as in this patient whose NAAT results are pending) require a third-generation cephalosporin (eg, ceftriaxone) and a tetracycline (eg, doxycycline) to cover gonococcus and possible C trachomatis coinfection. Patients with gonococcal urethritis who have negative C trachomatis NAAT should be treated with third-generation cephalosporin (eg, ceftriaxone) alone (Choice F). Patients with nongonococcal urethritis should be treated with macrolide (eg, azithromycin) or tetracycline (eg, doxycycline) monotherapy (Choice C)."
         },
         {
           "type": "paragraph",
@@ -1503,7 +1463,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "13c864a93602f8621723e470fb4b1c7052c898fe3c9f4ab1fefd54f76f93269e"
+      "source_record_sha256": "61193434f4c67fec38bc12381606c1f850336ae5293d64bd34e2fd1f0cebd5d2"
     },
     {
       "id": "UWORLD_15243",
@@ -1513,7 +1473,7 @@
         196,
         197
       ],
-      "question": "A 5-year-old girl is brought to the office by her mother due to 2 weeks of anorexia, nausea, epigastric discomfort, and loose bowel movements. She has had no fever or bloody stools. The patient recently returned from rural Brazil, where she spent the summer with family. She had no gastrointestinal symptoms during the trip but developed intensely pruritic eruptions between the toes of her right foot. The skm rash spontaneously resolved within a few days and was attributed to insect bites from walking barefoot in the fields. The patient has no prior medical conditions, takes no medications, and has received all age-appropriate vaccinations. On physical examination, the abdomen is soft and nontender with normoactive bowel sounds. Stool microscopy reveals smooth, thin-walled eggs. If loft untreated, this patient's condition can lead to which of the following complications?",
+      "question": "A 5-year-old girl is brought to the office by her mother due to 2 weeks of anorexia, nausea, epigastric discomfort, and loose bowel movements. She has had no fever or bloody stools. The patient recently returned from rural Brazil, where she spent the summer with family. She had no gastrointestinal symptoms during the trip but developed intensely pruritic eruptions between the toes of her right foot. The skin rash spontaneously resolved within a few days and was attributed to insect bites from walking barefoot in the fields. The patient has no prior medical conditions, takes no medications, and has received all age-appropriate vaccinations. On physical examination, the abdomen is soft and nontender with normoactive bowel sounds. Stool microscopy reveals smooth, thin-walled eggs. If left untreated, this patient's condition can lead to which of the following complications?",
       "options": [
         {
           "letter": "A",
@@ -1557,11 +1517,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Human hookworm infection is caused by Necator americanus and Ancylostoma duodenale. These pathogens"
-        },
-        {
-          "type": "paragraph",
-          "text": "are called hookworms because the head of the worm is often curved away from the body, giving the organism a \"hooked\" appearance. Most cases occur in tropical and subtropical regions where sanitation is poor. Transmission occurs when egg-containing human feces is deposited into shady, warm, moist soil, which allows the eggs to hatch into larvae. Spread occurs when larvae come into direct contact with human skin (eg, when walking barefoot). Dermal penetration often results in a transient, pruritic, maculopapular or serpiginous rash at the entry site. The larvae then spread through the bloodstream to the lungs, where they rupture into the alveoli and are subsequently coughed up and swallowed. In the small intestine, the larvae mature into adults, attach to the gastrointestinal mucosa, and feed on human blood by lacerating capillaries. Because these organisms can live in the gastrointestinal tract for up to 14 years, total blood loss can be substantial. Therefore, the biggest risk of hookworm infection is iron-deficiency anemia (microcytic anemia) due to chronic blood loss. Although many patients with hookworm infection are asymptomatic for months or years, some individuals develop transient pulmonary symptoms (eg, cough) during pulmonary migration or gastrointestinal symptoms (eg, nausea, vomiting, diarrhea) during gastrointestinal migration. Diagnosis is generally made when smooth, thin-walled hookworm eggs are identified by stool microscopy. Peripheral eosinophilia is also an important diagnostic clue."
+          "text": "Human hookworm infection is caused by Necator americanus and Ancylostoma duodenale. These pathogens are called hookworms because the head of the worm is often curved away from the body, giving the organism a \"hooked\" appearance. Most cases occur in tropical and subtropical regions where sanitation is poor. Transmission occurs when egg-containing human feces is deposited into shady, warm, moist soil, which allows the eggs to hatch into larvae. Spread occurs when larvae come into direct contact with human skin (eg, when walking barefoot). Dermal penetration often results in a transient, pruritic, maculopapular or serpiginous rash at the entry site. The larvae then spread through the bloodstream to the lungs, where they rupture into the alveoli and are subsequently coughed up and swallowed. In the small intestine, the larvae mature into adults, attach to the gastrointestinal mucosa, and feed on human blood by lacerating capillaries. Because these organisms can live in the gastrointestinal tract for up to 14 years, total blood loss can be substantial. Therefore, the biggest risk of hookworm infection is iron-deficiency anemia (microcytic anemia) due to chronic blood loss. Although many patients with hookworm infection are asymptomatic for months or years, some individuals develop transient pulmonary symptoms (eg, cough) during pulmonary migration or gastrointestinal symptoms (eg, nausea, vomiting, diarrhea) during gastrointestinal migration. Diagnosis is generally made when smooth, thin-walled hookworm eggs are identified by stool microscopy. Peripheral eosinophilia is also an important diagnostic clue."
         },
         {
           "type": "paragraph",
@@ -1593,7 +1549,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "dfb093977070b998a4ebc235cdd8d2ec0d2496ebe1ff95fe10958ec0ec41b73f"
+      "source_record_sha256": "c86f0e0d08dfc016ff1bd0bf561f435ce0ee655b861f7a380d79276cbae25f59"
     },
     {
       "id": "UWORLD_106575",
@@ -1670,7 +1626,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient with dysuria and urinary leukocyte esterase and nitrites likely has a urinary tract infection (UTI), which is most commonly caused by fecal flora (eg, Escherichia coli). Females are at increased risk because the urethra is shorter and closer to the anus. Bacterial growth of a single pathogenic organism on urine culture is typically diagnostic. However, urine dipstick is usually performed initially because it rapidly assesses for UTI pending culture results. The most specific dipstick finding for bacterial UTI is nitrites. Pathophysiology involves production of nitrate reductase by certain bacteria (eg, E coli, KJebsiella, Proteus); this bacterial enzyme reduces normal urinary nitrate (NO, ) to nitrite (NO). The level of nitrites correlates with the incubation time of bacteria in the bladder. In patients with UTI caused by nitrate reductase-producing bacteria, dipstick analysis performed on the first voided urine in the morning is usually positive due to prolonged overnight bacterial incubation (>4 hr), allowing nitrites to accumulate. In contrast, specimens obtained during the day may show false negative results, as in this patient's initial sample, because of the shorter duration of urine in the bladder and urinary frequency."
+          "text": "This patient with dysuria and urinary leukocyte esterase and nitrites likely has a urinary tract infection (UTI), which is most commonly caused by fecal flora (eg, Escherichia coli). Females are at increased risk because the urethra is shorter and closer to the anus. Bacterial growth of a single pathogenic organism on urine culture is typically diagnostic. However, urine dipstick is usually performed initially because it rapidly assesses for UTI pending culture results. The most specific dipstick finding for bacterial UTI is nitrites. Pathophysiology involves production of nitrate reductase by certain bacteria (eg, E coli, Klebsiella, Proteus); this bacterial enzyme reduces normal urinary nitrate (NO, ) to nitrite (NO). The level of nitrites correlates with the incubation time of bacteria in the bladder. In patients with UTI caused by nitrate reductase-producing bacteria, dipstick analysis performed on the first voided urine in the morning is usually positive due to prolonged overnight bacterial incubation (>4 hr), allowing nitrites to accumulate. In contrast, specimens obtained during the day may show false negative results, as in this patient's initial sample, because of the shorter duration of urine in the bladder and urinary frequency."
         },
         {
           "type": "paragraph",
@@ -1702,7 +1658,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "03ebb8f41ac94bef2c8c3e42b653a0c6bce88b1605027afef34dc1e4179a5a66"
+      "source_record_sha256": "66d65929e39d96613ab185810ffbf1a29456e25193bcbe7507000877fd0ff1fe"
     },
     {
       "id": "UWORLD_1312",
@@ -1772,7 +1728,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice B) Cryptosporidium parvum is a common cause of high-volume diarrhea and biliary disease in patients with advanced AIDS. This organism's oocytes can be visualized with modified acid-fast stain, and the pathogen ts intracellular. However, it infects epithelial cells and does not spread through the reticuloendothelial system to the bone marrow or lymph nodes."
+          "text": "(Choice B) Cryptosporidium parvum is a common cause of high-volume diarrhea and biliary disease in patients with advanced AIDS. This organism's oocytes can be visualized with modified acid-fast stain, and the pathogen is intracellular. However, it infects epithelial cells and does not spread through the reticuloendothelial system to the bone marrow or lymph nodes."
         },
         {
           "type": "paragraph",
@@ -1801,7 +1757,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "036e2d68c9e507867f3863c701cf32b8b5a71b03cf35c87dd2f58ffb6995dbd6"
+      "source_record_sha256": "7d3938ad4512abcb48d194171da5d25830b7fdbc2c6f70ecdd193a49626bb097"
     },
     {
       "id": "UWORLD_1469",
@@ -2168,7 +2124,7 @@
         239,
         240
       ],
-      "question": "A 50-year-old woman comes to the emergency department due to fever and abdominal pain. The patient has a history of type 2 diabetes mellitus. Her temperature is 38.3 C (101 F), Abdominal examination is notable for right upper quadrant tenderness to palpation that is worsened by deep mspiration. laboratory studies show leukocytosis. An ultrasound of the abdomen reveals multiple gallstones and gallbladder wall thickening with pericholecystic fluid. Blood cultures are drawn, and surgical consultation is requested. The patient is initiated on intravenous piperacillin combined with tazobactam. Which of the following is the most likely reason to use this drug combination in this patient?",
+      "question": "A 50-year-old woman comes to the emergency department due to fever and abdominal pain. The patient has a history of type 2 diabetes mellitus. Her temperature is 38.3 C (101 F), Abdominal examination is notable for right upper quadrant tenderness to palpation that is worsened by deep inspiration. laboratory studies show leukocytosis. An ultrasound of the abdomen reveals multiple gallstones and gallbladder wall thickening with pericholecystic fluid. Blood cultures are drawn, and surgical consultation is requested. The patient is initiated on intravenous piperacillin combined with tazobactam. Which of the following is the most likely reason to use this drug combination in this patient?",
       "options": [
         {
           "letter": "A",
@@ -2223,7 +2179,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient's fever, leukocytosis, right upper quadrant pain with positive Murphy sign, and ultrasound findings (eg, gallstones, wall thickening, pericholecystic fluid) indicate acute cholecystitis. Antibiotic therapy is often administered to prevent secondary infection (eg, Escherichia coli, K/ebsiella) due to biliary stasis, particularly in patients who have diabetes mellitus or immunodeficiency. The penicillin family of antibiotics (eg, piperacillin) contains a beta-lactam ring, which inhibits peptidoglycan crosslinking and causes bacterial cell wall disruptions. Resistance is often due to beta-lactamase, a bacterial enzyme that hydrolyzes and inactivates the beta-lactam ring. The coadministration of a beta-lactamase inhibitor such as tazobactam prevents beta-lactamase producing organisms from inactivating penicillins, which extends their spectrum of activity (broadens the range of microbes that can be treated). Some penicillin-derivative antibiotics (eg, late-generation cephalosporins, carbapenems) have beta-lactam rings with additional chemical components, which make them partially or completely resistant to beta-lactamases."
+          "text": "This patient's fever, leukocytosis, right upper quadrant pain with positive Murphy sign, and ultrasound findings (eg, gallstones, wall thickening, pericholecystic fluid) indicate acute cholecystitis. Antibiotic therapy is often administered to prevent secondary infection (eg, Escherichia coli, Klebsiella) due to biliary stasis, particularly in patients who have diabetes mellitus or immunodeficiency. The penicillin family of antibiotics (eg, piperacillin) contains a beta-lactam ring, which inhibits peptidoglycan crosslinking and causes bacterial cell wall disruptions. Resistance is often due to beta-lactamase, a bacterial enzyme that hydrolyzes and inactivates the beta-lactam ring. The coadministration of a beta-lactamase inhibitor such as tazobactam prevents beta-lactamase producing organisms from inactivating penicillins, which extends their spectrum of activity (broadens the range of microbes that can be treated). Some penicillin-derivative antibiotics (eg, late-generation cephalosporins, carbapenems) have beta-lactam rings with additional chemical components, which make them partially or completely resistant to beta-lactamases."
         },
         {
           "type": "paragraph",
@@ -2255,7 +2211,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "a94fc36e5d81505b21bd0542a50840968005dac675245fce78951d6b8a7cc7e0"
+      "source_record_sha256": "a77f1dbcccba679cad40cf8b6f06445ec66dc6650dde3b4442cb49636f700393"
     },
     {
       "id": "UWORLD_18550",

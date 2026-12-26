@@ -480,7 +480,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "This patient has secretory diarrhea, distinguished from inflammatory diarrhea by the absence of blood or pus and from osmotic diarrhea (eg, due to lactose intolerance) by its failure to improve with dietary modification. Excess vasoactive intestinal peptide (VIP) secretion due to a pancreatic islet cell tumor called VI Poma can result in watery diarrhea, hypokalemia, and achlorhydria (WDHA) syndrome (pancreatic cholera). VIP stimulates pancreatic bicarbonate and chloride secretion, and its binding to intestinal epithelial cells leads to adenylate cyclase activation and increased cyclic AMP production, causing sodium, chloride, and water secretion into the bowel (secretory watery diarrhea, often >3 Uday). Somatostatin (octreotide) decreases the production of many gastrointestinal (GI) hormones (eg, VIP, gastrin, glucagon, cholecystokinin (CCK]). Its inhibition of VIP production by this VI Poma is responsible for the resolution of this patient's symptoms."
+          "text": "This patient has secretory diarrhea, distinguished from inflammatory diarrhea by the absence of blood or pus and from osmotic diarrhea (eg, due to lactose intolerance) by its failure to improve with dietary modification. Excess vasoactive intestinal peptide (VIP) secretion due to a pancreatic islet cell tumor called VI Poma can result in watery diarrhea, hypokalemia, and achlorhydria (WDHA) syndrome (pancreatic cholera). VIP stimulates pancreatic bicarbonate and chloride secretion, and its binding to intestinal epithelial cells leads to adenylate cyclase activation and increased cyclic AMP production, causing sodium, chloride, and water secretion into the bowel (secretory watery diarrhea, often >3 L/day). Somatostatin (octreotide) decreases the production of many gastrointestinal (GI) hormones (eg, VIP, gastrin, glucagon, cholecystokinin (CCK]). Its inhibition of VIP production by this VI Poma is responsible for the resolution of this patient's symptoms."
         },
         {
           "type": "paragraph",
@@ -517,7 +517,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c804a87351a0bb3be05c635aac105d8c047eb73901dc71697be49f7fa2d26ab6"
+      "source_record_sha256": "3ba4cc2768767c43904f4077301237c030cac08db7ad200513c14cf88043dd4c"
     },
     {
       "id": "UWORLD_416",
@@ -1082,7 +1082,7 @@
         1258,
         1259
       ],
-      "question": "A 34-year-old man comes to the emergency department due to 5 days of progressive anorexia, nausea, and abdominal pain. The patient is a known hepatitis B carrier. He admits to using IV drugs and has shared needles with other drug users on several occasions. His temperature is 37.7 C (99.9 F). Examination shows scleral icterus and mild, tender hepatomegaly. Laboratory studies are notable for highly elevated levels of liver aminotransferases and serum bilirubin and also show the following results: Hepatitis B surface positive antigen Hepatitis C virus negative antibody HIV-1 antibody negative Hepatitis D RNA positive This patient's chronic infection assists which of the following life cycle aspects of the current infectious agent?",
+      "question": "A 34-year-old man comes to the emergency department due to 5 days of progressive anorexia, nausea, and abdominal pain. The patient is a known hepatitis B carrier. He admits to using IV drugs and has shared needles with other drug users on several occasions. His temperature is 37.7 C (99.9 F). Examination shows scleral icterus and mild, tender hepatomegaly. Laboratory studies are notable for highly elevated levels of liver aminotransferases and serum bilirubin and also show the following results:",
       "options": [
         {
           "letter": "A",
@@ -1111,7 +1111,37 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hepatitis B surface antigen",
+              "positive"
+            ],
+            [
+              "Hepatitis C virus antibody",
+              "negative"
+            ],
+            [
+              "HIV-1 antibody",
+              "negative"
+            ],
+            [
+              "Hepatitis D RNA",
+              "positive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This patient's chronic infection assists which of the following life cycle aspects of the current infectious agent?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -1135,7 +1165,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "b2cb271a2ec40352adcf0d1de10ee65bb7dcdc5ec00609163ab0596d11c82aaa"
+      "source_record_sha256": "0e7ea9928b7a56c5575999e6b470940c754153cc42169931f469582b96ae51aa"
     },
     {
       "id": "UWORLD_1061",
@@ -1271,11 +1301,11 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice B) Vitamin 8 3 (niacin) deficiency, or pellagra, is characterized by dermatitis, dementia, and diarrhea. Bleeding symptoms are not seen."
+          "text": "(Choice B) Vitamin B3 (niacin) deficiency, or pellagra, is characterized by dermatitis, dementia, and diarrhea. Bleeding symptoms are not seen."
         },
         {
           "type": "paragraph",
-          "text": "(Choices C, E, and G) Vitamin 8 6 (pyridoxine) and 8 , 2 (cobalamin) deficiencies may cause peripheral neuropathy that leads to difficulty walking. Similarly, vitamin D deficiency can cause difficulty walking but due to osteomalacia and bone pain. None of these conditions are associated with the subperiosteal and perifollicular hemorrhages seen in this patient."
+          "text": "(Choices C, E, and G) Vitamin B6 (pyridoxine) and 8 , 2 (cobalamin) deficiencies may cause peripheral neuropathy that leads to difficulty walking. Similarly, vitamin D deficiency can cause difficulty walking but due to osteomalacia and bone pain. None of these conditions are associated with the subperiosteal and perifollicular hemorrhages seen in this patient."
         },
         {
           "type": "paragraph",
@@ -1286,7 +1316,7 @@
           "text": "(Choice H) Vitamin K deficiency leads to impaired synthesis of coagulation factors, most commonly causing easy bruising and mucosal bleeding. In contrast to this case, gingivitis (swollen, tender gums) would not be seen. Moreover, the perifollicular hemorrhages seen in this patient are more specific for scurvy because they represent capillary fragility, not impaired coagulation."
         }
       ],
-      "educational_objective": "Vitamin C is a cofactor for the hydroxylation of praline and lysine during collagen synthesis, which is essential for maximum tensile strength. Deficiency (scurvy) is characterized by periodontal disease, impaired wound healing, vascular wall frag ility (eg, perifollicular, subperiosteal hemorrhage), follicular hyperkeratosis, and corkscrew hairs.",
+      "educational_objective": "Vitamin C is a cofactor for the hydroxylation of proline and lysine during collagen synthesis, which is essential for maximum tensile strength. Deficiency (scurvy) is characterized by periodontal disease, impaired wound healing, vascular wall frag ility (eg, perifollicular, subperiosteal hemorrhage), follicular hyperkeratosis, and corkscrew hairs.",
       "statistics": {
         "answered_correctly_percent": 68,
         "selection_percent": {
@@ -1302,7 +1332,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "054b8b738f50cf302b34e0fed5dcf24d611ad253baabd33171cb1c61225a8ee4"
+      "source_record_sha256": "b0ff2dfee5b468fc693ee6ac00691d4a40fc55fc1223cd66e9376c17daa7dce9"
     },
     {
       "id": "UWORLD_7584",
@@ -1827,7 +1857,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choices D and F) First-generation H, receptor antagonists (eg, diphenhydramine, meclizine) and muscarinic acetylcholine receptor antagonists (eg, scopolamine) are frequently used to treat vestibular nausea (eg, motion sickness). Promethazine is a dopamine and H, receptor antagonist that can also treat vestibular nausea. All of these medications can cause significant sedation."
+          "text": "(Choices D and F) First-generation H₁ receptor antagonists (eg, diphenhydramine, meclizine) and muscarinic acetylcholine receptor antagonists (eg, scopolamine) are frequently used to treat vestibular nausea (eg, motion sickness). Promethazine is a dopamine and H₁ receptor antagonist that can also treat vestibular nausea. All of these medications can cause significant sedation."
         },
         {
           "type": "paragraph",
@@ -1853,7 +1883,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "ed3044c120dfd26f0fccfc176cf40362d3217258e4d64f81aa8ff97ef037498c"
+      "source_record_sha256": "fbcde760b7a4efd6575c4c499a0b7604f451a094d7184045b14be755a36a751c"
     },
     {
       "id": "UWORLD_255",

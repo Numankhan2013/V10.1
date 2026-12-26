@@ -1290,11 +1290,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has a kidney stone in the left ureter; the hydroureter and hydronephrosis suggest acute urinary tract obstruction. The resultant reflux of urine backward into the relatively noncompliant renal tubules results in increased renal tubular hydrostatic pressure. As the intraglomerular capillary hydrostatic pressure is unchanged, this results in a decreased hydrostatic pressure gradient leading to a reduction in glomerular filtration"
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choices B and C)."
+          "text": "This patient has a kidney stone in the left ureter; the hydroureter and hydronephrosis suggest acute urinary tract obstruction. The resultant reflux of urine backward into the relatively noncompliant renal tubules results in increased renal tubular hydrostatic pressure. As the intraglomerular capillary hydrostatic pressure is unchanged, this results in a decreased hydrostatic pressure gradient leading to a reduction in glomerular filtration (Choices B and C)."
         },
         {
           "type": "paragraph",
@@ -1314,7 +1310,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "b5de2469ee052b081f647617a8309d9fb2e9c734acba1442b96d69d011b9a511"
+      "source_record_sha256": "9fdf8b751967cdb1bb5ecbaca8f3b34ee5ce0c02e6e1d41c370a141bf8289692"
     },
     {
       "id": "UWORLD_1982",
@@ -1355,17 +1351,6 @@
       ],
       "correct_label": "B",
       "question_blocks": [
-        {
-          "type": "figure",
-          "page": 616,
-          "bbox": [
-            425,
-            191,
-            832,
-            513
-          ],
-          "role": "question"
-        },
         {
           "type": "figure",
           "page": 615,
@@ -1501,7 +1486,7 @@
         625,
         626
       ],
-      "question": "A 36-year-old woman comes to the office due to frequent urination since an exacerbation of multiple sclerosis 2 months ago. Most of her symptoms, including dizziness, leg weakness, and numbness, have improved with corticosteroid treatment. However, she has continued difficulty holding urine, and on several occasions has passed a small amount of urine while trying to reach the bathroom. She has no urine leakage during coughing or sneezing. The patient has no other medical problems. Her abdomen is soft and nontender. Neurological examination shows hyperreflexia and increased tone in the lower extremities. Her postvoid residual volume is low. Glucose, serum Urinalysis Blood negative Leukocyte negative esterase Bacteria none White blood cells 3-4/HPF Which of the following is the most likely explanation for her urinary symptoms?",
+      "question": "A 36-year-old woman comes to the office due to frequent urination since an exacerbation of multiple sclerosis 2 months ago. Most of her symptoms, including dizziness, leg weakness, and numbness, have improved with corticosteroid treatment. However, she has continued difficulty holding urine, and on several occasions has passed a small amount of urine while trying to reach the bathroom. She has no urine leakage during coughing or sneezing. The patient has no other medical problems. Her abdomen is soft and nontender. Neurological examination shows hyperreflexia and increased tone in the lower extremities. Her postvoid residual volume is low.",
       "options": [
         {
           "letter": "A",
@@ -1530,7 +1515,47 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Serum chemistry",
+              "Glucose",
+              "160 mg/dL"
+            ],
+            [
+              "Urinalysis",
+              "Blood",
+              "negative"
+            ],
+            [
+              "Urinalysis",
+              "Leukocyte esterase",
+              "negative"
+            ],
+            [
+              "Urinalysis",
+              "Bacteria",
+              "none"
+            ],
+            [
+              "Urinalysis",
+              "White blood cells",
+              "3-4/hpf"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely explanation for her urinary symptoms?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1577,7 +1602,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "379e76006e9f4ba8ed4140e35fd6cc57bc3b8c922ffa830f8a1c80eaf402587a"
+      "source_record_sha256": "4600995929f78f0cc96ac483154935e4e7bdd4e335ee92a6f2a5d05391d1c1e8"
     },
     {
       "id": "UWORLD_690",
@@ -2000,11 +2025,11 @@
         },
         {
           "type": "paragraph",
-          "text": "The net filtration pressure is a result of pressure gradients formed by Starling forces and is calculated by subtracting the oncotic pressure gradient from the hydrostatic pressure gradient (ie, net filtration pressure = [P.-"
+          "text": "The net filtration pressure is a result of pressure gradients formed by Starling forces and is calculated by subtracting the oncotic pressure gradient from the hydrostatic pressure gradient (ie, net filtration pressure = [Pc − Pi] − [πc − πi]):"
         },
         {
           "type": "paragraph",
-          "text": "• The hydrostatic pressure gradient (P. - P,) is the difference between the hydrostatic pressure in the intraglomerular capillaries and Bowman's space. Hydrostatic pressure in the capillaries is higher than in Bowman's space, and provides the driving force for fluid efflux from the capillaries. • The oncotic pressure gradient (n. - m,) is the difference between the oncotic pressure in the intraglomerular capillaries and Bowman's space. Oncotic pressure is driven chiefly by large plasma proteins (eg, albumin), which do not freely filter across the glomerular capillary basement membrane due to both a size and a charge barrier. The high oncotic pressure in the capillaries counteracts the capillary hydrostatic pressure and decreases net fluid effllux from the capillaries."
+          "text": "• The hydrostatic pressure gradient (Pc − Pi) is the difference between the hydrostatic pressure in the intraglomerular capillaries and Bowman's space. Hydrostatic pressure in the capillaries is higher than in Bowman's space, and provides the driving force for fluid efflux from the capillaries. • The oncotic pressure gradient (πc − πi) is the difference between the oncotic pressure in the intraglomerular capillaries and Bowman's space. Oncotic pressure is driven chiefly by large plasma proteins (eg, albumin), which do not freely filter across the glomerular capillary basement membrane due to both a size and a charge barrier. The high oncotic pressure in the capillaries counteracts the capillary hydrostatic pressure and decreases net fluid efflux from the capillaries."
         },
         {
           "type": "paragraph",
@@ -2040,7 +2065,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "dc3bf07e7ceaf1a20ea127c62be9dbbd4a9d8a18410ffe3bed93277bd4ba1d21"
+      "source_record_sha256": "95e0b11899279f6aa3d6bb5b7475c9a2195b89b58388957d8254a82e9a8464bf"
     },
     {
       "id": "UWORLD_7623",

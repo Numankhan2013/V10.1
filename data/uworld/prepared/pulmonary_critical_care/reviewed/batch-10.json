@@ -567,7 +567,7 @@
         263,
         264
       ],
-      "question": "A 47-year-old man comes to the office due to worsening shortness of breath for several months. The patient has no fever, weight loss, or cough. He has no other medical conditions and takes no medications. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Pulmonary examination demonstrates wheezing and poor air movement. Laboratory results are as follows:\nPlatelets 160,000/mm³\nLeukocytes 6,500/mm³\nCreatinine 0.8 mg/dL\nTotal bilirubin 1.3 mg/dL\nAspartate aminotransferase (SGOT) 112 U/L\nAlanine aminotransferase (SGPT) 124 U/L\nA liver biopsy is subsequently performed. Light microscopy of the tissue specimen after treatment with diastase and periodic acid–Schiff staining is shown in the exhibit. Given these findings, which of the following is the most likely cause of this patient's shortness of breath?",
+      "question": "A 47-year-old man comes to the office due to worsening shortness of breath for several months. The patient has no fever, weight loss, or cough. He has no other medical conditions and takes no medications. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Pulmonary examination demonstrates wheezing and poor air movement. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -603,6 +603,39 @@
       "correct_label": "B",
       "question_blocks": [
         {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Platelets",
+              "160,000/mm³"
+            ],
+            [
+              "Leukocytes",
+              "6,500/mm³"
+            ],
+            [
+              "Creatinine",
+              "0.8 mg/dL"
+            ],
+            [
+              "Total bilirubin",
+              "1.3 mg/dL"
+            ],
+            [
+              "Aspartate aminotransferase (SGOT)",
+              "112 U/L"
+            ],
+            [
+              "Alanine aminotransferase (SGPT)",
+              "124 U/L"
+            ]
+          ]
+        },
+        {
           "type": "figure",
           "page": 257,
           "bbox": [
@@ -612,6 +645,10 @@
             550
           ],
           "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "A liver biopsy is subsequently performed. Light microscopy of the tissue specimen after treatment with diastase and periodic acid–Schiff staining is shown in the exhibit. Given these findings, which of the following is the most likely cause of this patient's shortness of breath?"
         }
       ],
       "explanation": [
@@ -673,7 +710,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "5f62f30a00ff5d44ed32a670e06e658b79861ee4efe02cf849d6ee846a9df8e6"
+      "source_record_sha256": "758450c2c35316c493990db5c711e764e437109ebd87a28c48f4f5141e0094fa"
     },
     {
       "id": "UWORLD_19916",
@@ -756,10 +793,10 @@
           "type": "figure",
           "page": 313,
           "bbox": [
-            63,
-            131,
-            1214,
-            595
+            370,
+            142,
+            907,
+            592
           ],
           "role": "explanation"
         },
@@ -767,10 +804,10 @@
           "type": "figure",
           "page": 314,
           "bbox": [
-            63,
-            132,
-            1214,
-            594
+            369,
+            144,
+            908,
+            592
           ],
           "role": "explanation"
         },
@@ -3718,10 +3755,10 @@
           "type": "figure",
           "page": 595,
           "bbox": [
-            64,
-            131,
-            1214,
-            594
+            373,
+            198,
+            908,
+            540
           ],
           "role": "explanation"
         },

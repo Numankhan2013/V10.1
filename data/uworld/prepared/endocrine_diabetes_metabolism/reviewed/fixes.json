@@ -1409,17 +1409,6 @@
         "role": "explanation"
       },
       {
-        "type": "figure",
-        "page": 392,
-        "bbox": [
-          298,
-          111,
-          980,
-          463
-        ],
-        "role": "explanation"
-      },
-      {
         "type": "paragraph",
         "text": "Cholesterol-lowering agents commonly work in 1 of 3 ways: • Decreasing hepatic cholesterol synthesis • Decreasing intestinal cholesterol absorption • Altering cholesterol transport between the blood and tissues"
       },
@@ -1456,7 +1445,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_18952": {
     "question": "A 52-year-old woman comes to the office for follow-up of type 2 diabetes mellitus. The patient was diagnosed with diabetes 6 months ago and initiated intensive lifestyle modification with increased exercise and a calorie-restricted diet; since that time, she has felt better subjectively but has lost only 2 kg (4.4 lb). Vital signs are normal. BMI is 35 kg/m². Fasting glucose is 155 mg/dL and hemoglobin A1c is 8.0%. Serum renal and liver function markers are normal. After discussion with the patient, metformin therapy is initiated. Which of the following physiologic changes are most likely to result as a direct effect of this medication?",
@@ -1562,7 +1552,7 @@
     "issues": []
   },
   "UWORLD_21663": {
-    "question": "A 45-year-old man comes to the office due to a 3-month history of dull, aching, daily headaches and peripheral vision loss. He also has erectile dysfunction and loss of libido. The patient has no known chronic medical conditions and takes no medications. Blood pressure is 120/70 mm Hg and pulse is 80/min. BMI is 27 kg/m². Examination shows bilateral gynecomastia and bitemporal hemianopsia. Serum laboratory test results are as follows:\nCreatinine 1.2 mg/dL\nTSH 1.1 µU/mL\nCortisol 12 µg/dL\nProlactin 332 ng/mL\nMRI reveals a 1.3-cm pituitary macroadenoma. Cabergoline therapy is prescribed. Which of the following changes are most likely to occur in the first few weeks following initiation of therapy?",
+    "question": "A 45-year-old man comes to the office due to a 3-month history of dull, aching, daily headaches and peripheral vision loss. He also has erectile dysfunction and loss of libido. The patient has no known chronic medical conditions and takes no medications. Blood pressure is 120/70 mm Hg and pulse is 80/min. BMI is 27 kg/m². Examination shows bilateral gynecomastia and bitemporal hemianopsia. Serum laboratory test results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -1677,7 +1667,37 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": []
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Creatinine",
+            "1.2 mg/dL"
+          ],
+          [
+            "TSH",
+            "1.1 µU/mL"
+          ],
+          [
+            "Cortisol",
+            "12 µg/dL"
+          ],
+          [
+            "Prolactin",
+            "332 ng/mL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "MRI reveals a 1.3-cm pituitary macroadenoma. Cabergoline therapy is prescribed. Which of the following changes are most likely to occur in the first few weeks following initiation of therapy?"
+      }
+    ]
   },
   "UWORLD_602": {
     "question": "A group of investigators is studying the regulation of catecholamine synthesis in response to severe stress. In the experiments, subject rats are randomly assigned to either an experimental or a control group. The experimental rats undergo resection of the pituitary gland, and the control rats undergo craniotomy without pituitary resection. The experimental animals are subsequently found to have decreased production of epinephrine by the adrenal medulla and cortisol from the adrenal cortex compared with the control animals. Decreased activity of which of the following enzymes is most likely responsible for the lower epinephrine in the experimental animals?",
@@ -2013,9 +2033,9 @@
         "type": "figure",
         "page": 470,
         "bbox": [
-          64,
-          131,
-          1214,
+          412,
+          132,
+          856,
           593
         ],
         "role": "explanation"
@@ -2024,10 +2044,10 @@
         "type": "figure",
         "page": 471,
         "bbox": [
-          64,
+          443,
           131,
-          1214,
-          595
+          834,
+          338
         ],
         "role": "explanation"
       },
@@ -2064,7 +2084,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_584": {
     "question": "A 57-year-old woman comes to the office due to left breast pain associated with fatigue, nausea, and unexplained weight loss. She is referred for mammography, which reveals a 3-cm dominant mass in the left breast. Biopsy confirms the mass to be adenocarcinoma, and subsequent studies find that the tumor is estrogen receptor-positive and human epidermal growth factor receptor 2- (HER2) negative. The patient experienced menopause at age 52, and her past medical history is otherwise unremarkable. Anastrozole treatment is initiated and leads to a substantial decrease in the size of the primary tumor. Which of the following is the best explanation for the therapeutic effect of this agent?",
@@ -3036,7 +3057,7 @@
         "text": "(Choice E) Unlike most pituitary hormones, which are under positive regulation by the hypothalamus, prolactin is primarily under negative regulation by hypothalamic dopaminergic neurons via the pituitary stalk. Because of this, any pituitary tumor of significant size that disrupts these dopaminergic pathways can cause moderate hyperprolactinemia. However, somatotroph adenomas typically cause acromegaly, with prognathism and bony enlargement of the hands and feet."
       }
     ],
-    "educational_objective": "",
+    "educational_objective": "Prolactinoma is the most common pituitary adenoma. Excess prolactin suppresses GnRH production, causing oligomenorrhea/amenorrhea and infertility. Large tumors can also cause headache and, by compressing the optic chiasm, bitemporal hemianopsia.",
     "statistics": {
       "answered_correctly_percent": 85,
       "selection_percent": {
@@ -3047,10 +3068,10 @@
         "E": 8
       }
     },
-    "status": "blocked",
-    "issues": [
-      "review: Removed ©UWorld from para 1, fixed 'insuffi ciency'; answer D unchanged (green tick p743). BLOCKED: Educational objective text is not visible in any page (p745 cuts off at the heading; p747 only covered by popup)."
-    ]
+    "status": "verified",
+    "issues": [],
+    "question_blocks": [],
+    "reconstructed": "The educational objective is hidden in the source and was written from the explanation."
   },
   "UWORLD_20148": {
     "question": "A 34-year-old woman comes to the office with a 2-week history of palpitations, excessive sweating, and anxiety. The patient has obesity and has been unsuccessful in achieving significant weight loss with diet and exercise. In an attempt to lose weight, she has been taking excessive amounts of levothyroxine given to her by a friend. Pulse is 110/min. Physical examination shows sweaty palms and a soft, nontender, normal-sized thyroid gland. Laboratory evaluation reveals suppressed TSH and elevated free thyroxine (T4). Which of the following additional findings is most likely to be present in this patient?",
@@ -4086,11 +4107,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Most neonates with hypoglycemia are asymptomatic but may develop autonomic symptoms (eg, jitteriness, irritability) and, if severe, hypotonia and seizures. Macrosomia (>4 kg [8 lb 14 oz] birth weight) is also common in infants of diabetic mothers due to increased exposure to growth factors (eg, insulin, insulin-like growth factors, growth hormone) that stimulate fetal growth and increased deposition of glycogen and fat in developing tissues."
-      },
-      {
-        "type": "paragraph",
-        "text": "(Choice A)."
+        "text": "Most neonates with hypoglycemia are asymptomatic but may develop autonomic symptoms (eg, jitteriness, irritability) and, if severe, hypotonia and seizures. Macrosomia (>4 kg [8 lb 14 oz] birth weight) is also common in infants of diabetic mothers due to increased exposure to growth factors (eg, insulin, insulin-like growth factors, growth hormone) that stimulate fetal growth and increased deposition of glycogen and fat in developing tissues (Choice A)."
       },
       {
         "type": "paragraph",
@@ -4113,7 +4130,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_1336": {
     "question": "A 4-day-old infant is brought to the emergency department due to abnormal movements. The patient has had intermittent episodes of tonic posturing over the past 3 hours as well as vomiting, poor feeding, and irritability for the past 2 days. The mother also reports that the infant's diapers smell like caramelizing sugar. There are no known medical conditions in the family, but the mother's sister died \"sometime in the first year\" of life from unknown causes. On examination, the patient is lethargic and demonstrates intermittent posturing and increased generalized muscle tone. Laboratory evaluation of plasma and urine samples confirms the suspected diagnosis. This patient is most likely deficient in an enzyme that requires which of the following substances?",
@@ -4552,7 +4570,7 @@
     "issues": []
   },
   "UWORLD_930": {
-    "question": "A 1-week-old boy is brought to the emergency department due to recurrent vomiting and poor feeding. The infant was born at term via spontaneous vaginal delivery with no complications. Temperature is 36.7 C (98 F), blood pressure is 58/30 mm Hg, pulse is 180/min, and respirations are 40/min. On examination, the patient is tired appearing with a sunken anterior fontanelle and dry mucous membranes. The remainder of the examination is unremarkable. Laboratory results are as follows:\nSerum chemistry\nSodium 122 mEq/L\nPotassium 5.7 mEq/L\nBlood urea nitrogen 25 mg/dL\nCreatinine 0.6 mg/dL\nWhich of the following additional laboratory findings are most likely to be seen in this patient?",
+    "question": "A 1-week-old boy is brought to the emergency department due to recurrent vomiting and poor feeding. The infant was born at term via spontaneous vaginal delivery with no complications. Temperature is 36.7 C (98 F), blood pressure is 58/30 mm Hg, pulse is 180/min, and respirations are 40/min. On examination, the patient is tired appearing with a sunken anterior fontanelle and dry mucous membranes. The remainder of the examination is unremarkable. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -4653,7 +4671,37 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": []
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Sodium",
+            "122 mEq/L"
+          ],
+          [
+            "Potassium",
+            "5.7 mEq/L"
+          ],
+          [
+            "Blood urea nitrogen",
+            "25 mg/dL"
+          ],
+          [
+            "Creatinine",
+            "0.6 mg/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following additional laboratory findings are most likely to be seen in this patient?"
+      }
+    ]
   },
   "UWORLD_20146": {
     "question": "A 46-year-old woman comes to the office for follow-up. Six months ago, the patient underwent total thyroidectomy followed by radioactive iodine ablation for invasive follicular thyroid cancer with distant metastasis. After surgery, she was prescribed levothyroxine to prevent thyroid cancer regrowth. Over the past 4 months, the patient has had a 4.5-kg (10 lb) unintentional weight loss despite having a normal appetite. She also feels unusually hot and sweaty. Temperature is 37 C (98.6 F), blood pressure is 150/70 mm Hg, pulse is 110/min, and respirations are 17/min. Examination reveals a fine hand tremor and sweaty palms. Serum thyroid function testing would most likely reveal which of the following?",
@@ -4762,7 +4810,7 @@
     "question_blocks": []
   },
   "UWORLD_985": {
-    "question": "A 20-year-old woman comes to the emergency department with lethargy, abdominal pain, and nausea. She has had polyuria and excessive thirst for one day. She also complains of dysuria and chills over the last few days but did not seek medical care until today. Physical examination shows tachycardia and dry mucous membranes. Laboratory results are as follows:\nSerum chemistry panel\nSodium 130 mEq/L\nChloride 93 mEq/L\nBicarbonate 12 mEq/L\nBlood urea nitrogen 30 mg/dL\nCreatinine 1.3 mg/dL\nCalcium 10.0 mg/dL\nGlucose 698 mg/dL\nWhich of the following electrolyte findings would most likely be seen in this patient?",
+    "question": "A 20-year-old woman comes to the emergency department with lethargy, abdominal pain, and nausea. She has had polyuria and excessive thirst for one day. She also complains of dysuria and chills over the last few days but did not seek medical care until today. Physical examination shows tachycardia and dry mucous membranes. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -4837,7 +4885,50 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Sodium",
+            "130 mEq/L"
+          ],
+          [
+            "Chloride",
+            "93 mEq/L"
+          ],
+          [
+            "Bicarbonate",
+            "12 mEq/L"
+          ],
+          [
+            "Blood urea nitrogen",
+            "30 mg/dL"
+          ],
+          [
+            "Creatinine",
+            "1.3 mg/dL"
+          ],
+          [
+            "Calcium",
+            "10.0 mg/dL"
+          ],
+          [
+            "Glucose",
+            "698 mg/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following electrolyte findings would most likely be seen in this patient?"
+      }
+    ]
   },
   "UWORLD_983": {
     "question": "A 30-year-old woman comes to the office due to excessive weight gain without any changes in her diet or physical activity. She has also been feeling more tired lately and has had frequent constipation. The patient has no prior medical problems and takes no medications. She has been pregnant once and gave birth to a healthy infant 3 years ago. Family history is significant for a thyroid disorder in her mother. Blood pressure is 116/90 mm Hg and pulse is 58/min. BMI is 28.5 kg/m². Physical examination reveals a diffusely enlarged and nontender thyroid with no nodules. There is delayed relaxation of deep tendon reflexes. Her hair is thin and the skin appears dry. Which of the following sets of laboratory findings is most likely to be seen in this patient?",
@@ -5487,7 +5578,7 @@
     "issues": []
   },
   "UWORLD_17244": {
-    "question": "A 37-year-old woman comes to the office due to a two-month history of abdominal pain, salt craving, and weight loss.  She also has dizziness on standing.  The patient has no chronic medical conditions and takes no medications.  She does not use tobacco, alcohol, or illicit drugs.  Her mother and sister have hypothyroidism.  Blood pressure is 100/70 mm Hg supine and 80/50 mm Hg standing.  Laboratory results are as follows:\nSodium 129 mEq/L\nPotassium 5.9 mEq/L\nChloride 100 mEq/L\nBicarbonate 21 mEq/L\nCreatinine 1.4 mg/dL\nBlood urea nitrogen 38 mg/dL\nWhich of the following changes in circulating hormone levels are expected in this patient?",
+    "question": "A 37-year-old woman comes to the office due to a two-month history of abdominal pain, salt craving, and weight loss.  She also has dizziness on standing.  The patient has no chronic medical conditions and takes no medications.  She does not use tobacco, alcohol, or illicit drugs.  Her mother and sister have hypothyroidism.  Blood pressure is 100/70 mm Hg supine and 80/50 mm Hg standing.  Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -5594,7 +5685,45 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": []
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Sodium",
+            "129 mEq/L"
+          ],
+          [
+            "Potassium",
+            "5.9 mEq/L"
+          ],
+          [
+            "Chloride",
+            "100 mEq/L"
+          ],
+          [
+            "Bicarbonate",
+            "21 mEq/L"
+          ],
+          [
+            "Creatinine",
+            "1.4 mg/dL"
+          ],
+          [
+            "Blood urea nitrogen",
+            "38 mg/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following changes in circulating hormone levels are expected in this patient?"
+      }
+    ]
   },
   "UWORLD_17247": {
     "question": "A 26-year-old woman comes to the clinic due to worsening generalized weakness, myalgias, and unintentional weight loss.  She has primary hypothyroidism for which she takes levothyroxine.  Blood pressure is 110/70 mm Hg supine and 90/60 mm Hg standing.  She appears mildly emaciated.  Cardiopulmonary examination reveals no abnormalities.  Laboratory studies show mild normochromic, normocytic anemia; eosinophil count of 15%; and serum glucose of 65 mg/dL.  Which of the following additional changes is most likely in this patient?",
@@ -6777,7 +6906,7 @@
       },
       {
         "type": "paragraph",
-        "text": "The endoplasmic reticulum (ER) is an interconnected, membrane-bound network found in almost all eukaryotic cells. It is highly metabolically active and plays a signifi cant role in the synthesis and modification of cellular components. The ER is recognizable on electron microscopy as a flattened tubular or laminar structure near or adjacent to the nucleus. The smooth endoplasmic reticulum (SER) is involved in the synthesis and processing of hydrophobic compounds, including lipids, phospholipids, and cholesterol derivatives (eg, steroid hormones). Cholesterol is initially converted to pregnenolone in the mitochondria and then transferred to the SER, where the remaining steps of steroidogenesis occur. The SER contains the enzymes (eg, 21-hydroxylase) required for steroid and phospholipid biosynthesis. Steroid-producing cells (in the adrenals, gonads, and liver) characteristically contain a well-developed SER. This patient is likely experiencing virilization due to an androgen-secreting ovarian or adrenal tumor. Paraneoplastic syndromes can also occur due to overproduction of other sex steroids, cortisol (ie, Cushing syndrome), or aldosterone. By contrast, the rough endoplasmic reticulum (RER) is characterized by numerous ribosomes on the outer membrane. The RER plays an important role in the synthesis and modification of targeted proteins, including secretable polypeptide hormones. Some of the clinically significant syndromes due to overproduction of peptide hormones by the RER include: • Syndrome of inappropriate antidiuretic hormone (characterized by increased water reabsorption in the renal collecting ducts), often abbreviated SIADH, due to overproduction of vasopressin (Choice A) • Hypoglycemia due to overproduction of insulin by certain pancreatic neuroendocrine tumors (insulinomas)"
+        "text": "The endoplasmic reticulum (ER) is an interconnected, membrane-bound network found in almost all eukaryotic cells. It is highly metabolically active and plays a significant role in the synthesis and modification of cellular components. The ER is recognizable on electron microscopy as a flattened tubular or laminar structure near or adjacent to the nucleus. The smooth endoplasmic reticulum (SER) is involved in the synthesis and processing of hydrophobic compounds, including lipids, phospholipids, and cholesterol derivatives (eg, steroid hormones). Cholesterol is initially converted to pregnenolone in the mitochondria and then transferred to the SER, where the remaining steps of steroidogenesis occur. The SER contains the enzymes (eg, 21-hydroxylase) required for steroid and phospholipid biosynthesis. Steroid-producing cells (in the adrenals, gonads, and liver) characteristically contain a well-developed SER. This patient is likely experiencing virilization due to an androgen-secreting ovarian or adrenal tumor. Paraneoplastic syndromes can also occur due to overproduction of other sex steroids, cortisol (ie, Cushing syndrome), or aldosterone. By contrast, the rough endoplasmic reticulum (RER) is characterized by numerous ribosomes on the outer membrane. The RER plays an important role in the synthesis and modification of targeted proteins, including secretable polypeptide hormones. Some of the clinically significant syndromes due to overproduction of peptide hormones by the RER include: • Syndrome of inappropriate antidiuretic hormone (characterized by increased water reabsorption in the renal collecting ducts), often abbreviated SIADH, due to overproduction of vasopressin (Choice A) • Hypoglycemia due to overproduction of insulin by certain pancreatic neuroendocrine tumors (insulinomas)"
       },
       {
         "type": "paragraph",
@@ -6787,7 +6916,37 @@
         "type": "paragraph",
         "text": "(Choice E)"
       }
-    ]
+    ],
+    "question": "A 47-year-old woman has a tumor that is causing symptoms of excessive hormone production. Surgical resection of the lesion is performed with no operative complications, and the neoplastic tissue is subjected to detailed pathologic studies. Electron microscopy reveals the tumor cells have highly developed, smooth endoplasmic reticulum. Which of the following is a possible direct effect of the substance secreted by these cells?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increase in water reabsorption in the renal collecting ducts",
+        "selection_percent": 8
+      },
+      {
+        "letter": "B",
+        "text": "Induction of hypoglycemia with increased cellular glucose uptake",
+        "selection_percent": 10
+      },
+      {
+        "letter": "C",
+        "text": "Promotion of male-pattern hair growth and virilization",
+        "selection_percent": 63
+      },
+      {
+        "letter": "D",
+        "text": "Stimulation of acid secretion from the gastric parietal cells",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Stimulation of milk production by the mammary tissue",
+        "selection_percent": 12
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "The initial step in the synthesis of steroid hormones is the conversion of cholesterol to pregnenolone in the mitochondria. The remainder of steroidogenesis occurs in the smooth endoplasmic reticulum. Steroid-producing cells contain a well-developed smooth endoplasmic reticulum."
   },
   "UWORLD_21761": {
     "explanation": [
@@ -7824,7 +7983,7 @@
         "text": "(Choice E) SGL T2 inhibitors are associated with increased, not suppressed, glucagon secretion, possibly due to lower blood glucose and insulin levels or a direct effect on pancreatic alpha cells. Glucagon-like peptide-1 agonists (eg, exenatide) lower blood glucose levels by increasing glucose-dependent insulin secretion and suppressing glucagon secretion."
       }
     ],
-    "question": "A 56-year-old man with type 2 diabetes mellitus, hypertension, and hyperlipidemia comes to the office due to elevated blood glucose levels. The patient's current medications include metformin, lisinopril, and simvastatin. Blood pressure is 150/90 mm Hg and pulse is 88/min. BMI is 37 kg/m². Physical examination is unremarkable. Laboratory studies show a fasting glucose level of 156 mg/dL, serum creatinine of 1.1 mg/dL, hemoglobin A 1 c of 8. 1 %, and urine albumin-creatinine ratio of 200 mg/g (normal: <30). Treatment with empagliflozin is initiated. Which of the following effects is most likely to be seen with this new treatment?",
+    "question": "A 56-year-old man with type 2 diabetes mellitus, hypertension, and hyperlipidemia comes to the office due to elevated blood glucose levels. The patient's current medications include metformin, lisinopril, and simvastatin. Blood pressure is 150/90 mm Hg and pulse is 88/min. BMI is 37 kg/m². Physical examination is unremarkable. Laboratory studies show a fasting glucose level of 156 mg/dL, serum creatinine of 1.1 mg/dL, hemoglobin A 1 c of 8.1%, and urine albumin-creatinine ratio of 200 mg/g (normal: <30). Treatment with empagliflozin is initiated. Which of the following effects is most likely to be seen with this new treatment?",
     "options": [
       {
         "letter": "A",
@@ -8302,9 +8461,39 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Patients with small intestinal bacterial overgrowth (SI 8 0)-colonization of the small intestine with colonic bacteria-often develop bloating, abdominal discomfort, flatulence, and/or diarrhea. However, early satiety and vomiting of undigested food would be atypical. In addition, S180 is generally treated with rifaximin or neomycin."
+        "text": "(Choice E) Patients with small intestinal bacterial overgrowth (SIBO)-colonization of the small intestine with colonic bacteria-often develop bloating, abdominal discomfort, flatulence, and/or diarrhea. However, early satiety and vomiting of undigested food would be atypical. In addition, S180 is generally treated with rifaximin or neomycin."
       }
-    ]
+    ],
+    "question": "A 32-year-old man is evaluated for recurrent nausea and vomiting. The patient has nausea and upper abdominal discomfort after meals and feels full even after eating a small amount of food. He also has experienced several episodes of vomiting of undigested food particles but has had no fever or diarrhea. The patient has a history of type 1 diabetes mellitus and diabetic neuropathy. Physical examination shows a clear oropharynx. The abdomen is soft, nondistended, and nontender with no organomegaly. Bowel sounds are normoactive. Stool testing for occult blood is negative. Upper gastrointestinal endoscopy reveals no abnormalities. Treatment with an oral medication is initiated, but it is stopped after the patient experiences abnormal involuntary movements. A macrolide antibiotic is prescribed, which improves his symptoms. Which of following mechanisms is most likely responsible for the improvement in this patient's symptoms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agonistic activity on motilin receptors",
+        "selection_percent": 63
+      },
+      {
+        "letter": "B",
+        "text": "Blockade of gastrointestinal muscarinic receptors",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Increase in intestinal fluid secretion",
+        "selection_percent": 2
+      },
+      {
+        "letter": "D",
+        "text": "Protective effect on gastric mucosa",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Suppression of intestinal bacterial growth",
+        "selection_percent": 23
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Erythromycin stimulates upper gastrointestinal motility by acting as an agonist on motilin receptors in the muscularis externa. Therefore, it can be used to treat gastroparesis (ie, delayed gastric emptying), a condition that frequently occurs in patients with long standing diabetes mellitus."
   },
   "UWORLD_1658": {
     "explanation": [
@@ -8561,7 +8750,7 @@
       }
     ],
     "educational_objective": "complex: phosphofructokinase-2 increases F2,6BP levels in response to insulin, and fructose 2,6-bisphosphatase decreases F2,6BP levels in response to glucagon.",
-    "question": "A 45-year-old man is referred to an endocrinologist for newly diagnosed diabetes mellitus. A week ago, his primary care physician noted an elevated fasting serum glucose level. The endocrinologist discusses the different treatment options available, including oral and injectable medications. He recommends treatment with a medication that alters glucose metabolism within the liver by increasing the concentration of fructose 2,6bisphosphate within hepatocytes. Which of the following conversions will be inhibited by high intracellular concentrations of this metabolite?",
+    "question": "A 45-year-old man is referred to an endocrinologist for newly diagnosed diabetes mellitus. A week ago, his primary care physician noted an elevated fasting serum glucose level. The endocrinologist discusses the different treatment options available, including oral and injectable medications. He recommends treatment with a medication that alters glucose metabolism within the liver by increasing the concentration of fructose 2,6-bisphosphate within hepatocytes. Which of the following conversions will be inhibited by high intracellular concentrations of this metabolite?",
     "options": [
       {
         "letter": "A",
@@ -9190,7 +9379,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Insulin decreases blood glucose levels by increasing glucose uptake into skeletal muscle and adipocytes. In addition to having glucose lowering effects, insulin is an anabolic hormone that promotes synthesis of glycogen, triglycerides, nucleic acids, and proteins. Furthermore, insulin inhibits glycogenolysis and gluconeogenesis. The surface receptor for insulin is a transmembrane protein with intrinsic tyrosine kinase activity in its cytoplasmic domain. Insulin binding activates tyrosine kinase, leading to phosphorylation of insulin receptor substrate 1 (I RS-1). IRS-1 then activates several intracellular pathways that induce the physiologic effects of insulin. Activation of the MAP kinase pathway promotes mitogenic functions such as ONA synthesis and cell growth. In contrast, activation of phosphatidylinositol-3-kinase (Pl3K) stimulates metabolic functions such as translocation of GLUT-4 to the cell membrane, glycogen synthesis, and fat synthesis. PI3K promotes glycogen synthesis by activating protein phosphatase, an enzyme that dephosphorylates glycogen synthase, leading to its activation."
+        "text": "Insulin decreases blood glucose levels by increasing glucose uptake into skeletal muscle and adipocytes. In addition to having glucose lowering effects, insulin is an anabolic hormone that promotes synthesis of glycogen, triglycerides, nucleic acids, and proteins. Furthermore, insulin inhibits glycogenolysis and gluconeogenesis. The surface receptor for insulin is a transmembrane protein with intrinsic tyrosine kinase activity in its cytoplasmic domain. Insulin binding activates tyrosine kinase, leading to phosphorylation of insulin receptor substrate 1 (I RS-1). IRS-1 then activates several intracellular pathways that induce the physiologic effects of insulin. Activation of the MAP kinase pathway promotes mitogenic functions such as DNA synthesis and cell growth. In contrast, activation of phosphatidylinositol-3-kinase (Pl3K) stimulates metabolic functions such as translocation of GLUT-4 to the cell membrane, glycogen synthesis, and fat synthesis. PI3K promotes glycogen synthesis by activating protein phosphatase, an enzyme that dephosphorylates glycogen synthase, leading to its activation."
       },
       {
         "type": "paragraph",
@@ -9209,7 +9398,7 @@
         "text": "(Choice D) Protein kinase A is the primary intracellular effector enzyme in the G-protein/adenylate cyclase second messenger system. Glucagon acts through this pathway to stimulate glycogen breakdown. Protein kinase A activates glycogen phosphorylase via activation of glycogen phosphorylase kinase."
       }
     ],
-    "question": "A 14-year-old boy is brought to the emergency department due to excessive urination and thirst. He has lost 4.5 kg (10 lb) in the last 3 weeks. The patient has no past medical problems. His father has type 1 diabetes mellitus. Physical examination shows dry mucous membranes. Laboratory studies reveal blood glucose of 455 mg/dL, normal anion gap, and hemoglobin A 1 c of 11 .3%. The patient is diagnosed with type 1 diabetes, and treatment with insulin is initiated. In addition to lowering blood glucose, insulin increases glycogen synthesis in hepatocytes. Activation of which of the following molecules most likely promotes this metabolic effect?",
+    "question": "A 14-year-old boy is brought to the emergency department due to excessive urination and thirst. He has lost 4.5 kg (10 lb) in the last 3 weeks. The patient has no past medical problems. His father has type 1 diabetes mellitus. Physical examination shows dry mucous membranes. Laboratory studies reveal blood glucose of 455 mg/dL, normal anion gap, and hemoglobin A 1 c of 11.3%. The patient is diagnosed with type 1 diabetes, and treatment with insulin is initiated. In addition to lowering blood glucose, insulin increases glycogen synthesis in hepatocytes. Activation of which of the following molecules most likely promotes this metabolic effect?",
     "options": [
       {
         "letter": "A",
@@ -9487,7 +9676,69 @@
     ]
   },
   "UWORLD_920": {
-    "question": "A 50-year-old woman enrolls in a clinical trial testing a medication for type 2 diabetes mellitus that may slow the progression of or reverse nonalcoholic steatohepatitis (NASH). Medical history includes type 2 diabetes mellitus and NASH, which was diagnosed a year ago by biopsy. Medications include metformin, atorvastatin, and aspirin. Laboratory studies show a fasting glucose of 155 mg/dL, hemoglobin A 1 c of 8.2%, ALT of 85 U/L, and AST of 7 4 U/L. The study drug will be taken in addition to metformin to enhance glycemic control, and markers for NASHrelated disease activity will be measured at 12 months. The study drug activates peroxisome proliferator- activated receptor gamma, a nuclear receptor and transcription factor. Activation of this receptor would most likely result in which of the following metabolic changes?"
+    "question": "A 50-year-old woman enrolls in a clinical trial testing a medication for type 2 diabetes mellitus that may slow the progression of or reverse nonalcoholic steatohepatitis (NASH). Medical history includes type 2 diabetes mellitus and NASH, which was diagnosed a year ago by biopsy. Medications include metformin, atorvastatin, and aspirin. Laboratory studies show a fasting glucose of 155 mg/dL, hemoglobin A 1 c of 8.2%, ALT of 85 U/L, and AST of 74 U/L. The study drug will be taken in addition to metformin to enhance glycemic control, and markers for NASHrelated disease activity will be measured at 12 months. The study drug activates peroxisome proliferator- activated receptor gamma, a nuclear receptor and transcription factor. Activation of this receptor would most likely result in which of the following metabolic changes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased insulin resistance",
+        "selection_percent": 49
+      },
+      {
+        "letter": "B",
+        "text": "Downregulation of adiponectin",
+        "selection_percent": 13
+      },
+      {
+        "letter": "C",
+        "text": "Increased free fatty acid levels",
+        "selection_percent": 12
+      },
+      {
+        "letter": "D",
+        "text": "Increased insulin release",
+        "selection_percent": 16
+      },
+      {
+        "letter": "E",
+        "text": "Upregulation of leptin activity",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 418,
+        "bbox": [
+          401,
+          116,
+          878,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This clinical trial is studying a thiazolidinedione (TZD), a class of medications that decrease insulin resistance, a key pathologic factor in both type 2 diabetes mellitus and nonalcoholic steatohepatitis (NASH). TZDs (eg, pioglitazone) bind to peroxisome proliferator-activated receptor gamma (PPAR-y), a transcriptional regulator of genes involved in glucose and lipid metabolism. The activated complex then binds to the transcriptional regulatory sequences to upregulate target genes that enhance insulin sensitivity, including: • Glucose transporter-4, an insulin-responsive, transmembrane glucose transporter expressed in adipocytes and skeletal myocytes that increases glucose uptake by target cells • Adiponectin, a cytokine secreted by fat tissue that increases the number of insulin-responsive adipocytes and stimulates fatty acid oxidation (Choice B)"
+      },
+      {
+        "type": "paragraph",
+        "text": "TZDs are functionally similar to fibrate medications (eg, fenofibrate, gemfibrozil), which bind PPAR-a and are effective in lowering blood triglyceride levels. The PPAR family of transcriptional regulators also plays a significant role in the pathogenesis of metabolic syndrome (obesity, hypertension, dyslipidemia, and insulin resistance), and their activation and subsequent increase in insulin sensitivity are thought to reverse the histologic changes in NASH."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) PPAR-y activation leads to an increase in fat mass secondary to the increased differentiation of preadipocytes into mature adipocytes. The increased movement of free fatty acids into fat cells, along with increased fatty acid oxidation (adiponectin effect), causes circulating free fatty acid levels to decrease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) TZDs do not stimulate insulin secretion; rather, as insulin resistance diminishes, circulating levels of insulin tend to decrease over time."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Leptin is a hormone secreted by fat cells that acts on the hypothalamus to decrease appetite. Although PPAR-y activation increases fat cell mass, circulating leptin levels remain unchanged or decrease due to the inhibiting effect of PPAR-y on leptin gene transcription."
+      }
+    ],
+    "educational_objective": "Thiazolidinediones (TZDs) activate peroxisome proliferator- activated receptor gamma, a nuclear receptor that alters the transcription of genes involved in glucose and lipid metabolism. The resulting decrease in insulin resistance lowers blood glucose and can help reverse nonalcoholic steatohepatitis."
   },
   "UWORLD_223": {
     "explanation": [
@@ -9534,7 +9785,7 @@
         "text": "(Choice E) Excess growth hormone secretion from a somatotroph pituitary adenoma can lead to diabetes mellitus due to increased insulin resistance in peripheral tissues. However, adults typically present with acromegaly."
       }
     ],
-    "question": "A 43-year-old woman comes to the office to discuss amenorrhea. She began having irregular menses 2 years ago, and her last menstrual period was 9 months ago. Family history is unremarkable. Laboratory studies show an increased serum prolactin level, a normal TSH level, and an undetectable r3-hCG concentration. Serum calcium is normal. MRI reveals a 6-mm pituitary adenoma. The patient refuses medical and surgical therapy as she is happy about not having menstrual periods. If left untreated, this patient is at greatest risk of developing which of the following?",
+    "question": "A 43-year-old woman comes to the office to discuss amenorrhea. She began having irregular menses 2 years ago, and her last menstrual period was 9 months ago. Family history is unremarkable. Laboratory studies show an increased serum prolactin level, a normal TSH level, and an undetectable β-hCG concentration. Serum calcium is normal. MRI reveals a 6-mm pituitary adenoma. The patient refuses medical and surgical therapy as she is happy about not having menstrual periods. If left untreated, this patient is at greatest risk of developing which of the following?",
     "options": [
       {
         "letter": "A",
@@ -9928,7 +10179,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Glucocerebroside accumulation occurs in Gaucher disease, an autosomal recessive disorder of 13glucocerebrosidase deficiency. Patients typically have hepatosplenomegaly, pancytopenia, and skeletal problems."
+        "text": "(Choice D) Glucocerebroside accumulation occurs in Gaucher disease, an autosomal recessive disorder of β-glucocerebrosidase deficiency. Patients typically have hepatosplenomegaly, pancytopenia, and skeletal problems."
       },
       {
         "type": "paragraph",
@@ -10132,7 +10383,37 @@
         "type": "paragraph",
         "text": "(Choice E) Thiazolidinediones (eg, pioglitazone) increase the transcription of certain insulin-responsive genes and decrease insulin resistance. Weight gain and fluid retention are common side effects; weight loss is not seen."
       }
-    ]
+    ],
+    "question": "A 44-year-old man comes to the office for follow-up of type 2 diabetes mellitus. He was diagnosed 4 years ago and has since been taking metformin. Six months ago, a new antidiabetic agent was added because of suboptimal glycemic control. Today, the patient is pleased because he has unintentionally lost 7 kg (15.4 lb). His only symptoms are occasional nausea, vomiting, and a prolonged sensation of fullness after eating. Vital signs are within normal limits. BMI is 34 kg/m². Physical examination reveals normal heart and lung sounds, a nontender abdomen, and normal deep tendon reflexes. Laboratory testing shows normal renal function and a hemoglobin A 1 c of 7.2%. If this patient's weight loss is due to the new medication, which of the following agents is most likely responsible?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal-bolus insulin therapy",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Dipeptidyl peptidase-4 inhibitor",
+        "selection_percent": 16
+      },
+      {
+        "letter": "C",
+        "text": "Glucagon-like peptide-1 agonist",
+        "selection_percent": 59
+      },
+      {
+        "letter": "D",
+        "text": "Sulfonylurea",
+        "selection_percent": 11
+      },
+      {
+        "letter": "E",
+        "text": "Thiazolidinedione",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Glucagon-like peptide-1 (GLP-1) agonists slow gastric emptying, suppress glucagon secretion, and increase glucose-dependent insulin release. These agents cause significant weight loss by suppressing the appetite and increasing satiety."
   },
   "UWORLD_22438": {
     "explanation": [
@@ -10175,7 +10456,65 @@
         "text": "(Choice C) Hereditary vitamin D- resistant rickets is caused by vitamin D receptor mutations. The loss of vitamin D effect causes decreased intestinal calcium absorption, lowering serum calcium; the compensatory rise in PTH induces 1-alpha-hydroxylase activity, raising 1,25-dihydroxyvitamin D levels above normal values (unlike this patient)."
       }
     ],
-    "question": "An 18-month-old child is brought to the office for evaluation of delayed walking and lower limb deformity. The mother has short stature and underwent corrective surgery for bowed legs when she was an adolescent. Vital signs are within normal limits. Examination shows delayed developmental milestones for gross motor function but age-appropriate findings for social function, vision, speech, and hearing. Musculoskeletal examination reveals widening of the knee joints with significant bowing of the legs. Serum laboratory results are as follows: Calcium normal Phosphorus low 25-hydroxyvitamin D normal 1,25-dihydroxyvitamin D normal Parathyroid hormone normal Which of the following is the most likely cause of this patient's current condition?"
+    "question": "An 18-month-old child is brought to the office for evaluation of delayed walking and lower limb deformity. The mother has short stature and underwent corrective surgery for bowed legs when she was an adolescent. Vital signs are within normal limits. Examination shows delayed developmental milestones for gross motor function but age-appropriate findings for social function, vision, speech, and hearing. Musculoskeletal examination reveals widening of the knee joints with significant bowing of the legs. Serum laboratory results are as follows:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased dietary calcium intake",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Deficiency of 1-alpha-hydroxylase",
+        "selection_percent": 7
+      },
+      {
+        "letter": "C",
+        "text": "Hereditary resistance to vitamin D",
+        "selection_percent": 42
+      },
+      {
+        "letter": "D",
+        "text": "Increased urinary phosphate excretion",
+        "selection_percent": 47
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Calcium",
+            "normal"
+          ],
+          [
+            "Phosphorus",
+            "low"
+          ],
+          [
+            "25-hydroxyvitamin D",
+            "normal"
+          ],
+          [
+            "1,25-dihydroxyvitamin D",
+            "normal"
+          ],
+          [
+            "Parathyroid hormone",
+            "normal"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is the most likely cause of this patient's current condition?"
+      }
+    ],
+    "educational_objective": "Rickets is characterized by defective mineralization at sites of rapid bone growth. It can be due to deficiency of calcium or phosphorus. Calcium deficiency conditions are mainly due to vitamin D abnormalities or low dietary calcium intake. Phosphorus deficiency is usually due to impaired renal reabsorption."
   },
   "UWORLD_19219": {
     "explanation": [
@@ -10289,7 +10628,7 @@
     ]
   },
   "UWORLD_622": {
-    "question": "A 28-year-old woman comes to the office due to progressively worsening eye irritation and double vision over the last 2 months. She also reports unintentional weight loss, mood swings, and palpitations. The patient has no prior medical problems and takes no medications. She has no known drug allergies and does not use tobacco, alcohol, or illicit drugs. Blood pressure is 140/70 mm Hg, and pulse is 11 0/min and regular. Physical examination shows bilateral conjunctival redness and severe proptosis. Appropriate therapy is begun. On a follow-up visit 4 weeks later, her eye symptoms have improved, and examination reveals a small decrease in proptosis with no redness. The drug that improved her ocular symptoms most likely did so by affecting which of the following?",
+    "question": "A 28-year-old woman comes to the office due to progressively worsening eye irritation and double vision over the last 2 months. She also reports unintentional weight loss, mood swings, and palpitations. The patient has no prior medical problems and takes no medications. She has no known drug allergies and does not use tobacco, alcohol, or illicit drugs. Blood pressure is 140/70 mm Hg, and pulse is 110/min and regular. Physical examination shows bilateral conjunctival redness and severe proptosis. Appropriate therapy is begun. On a follow-up visit 4 weeks later, her eye symptoms have improved, and examination reveals a small decrease in proptosis with no redness. The drug that improved her ocular symptoms most likely did so by affecting which of the following?",
     "explanation": [
       {
         "type": "figure",
@@ -10325,7 +10664,36 @@
         "type": "paragraph",
         "text": "(Choice D) Sympathetic activation secondary to hyperthyroidism is responsible for a number of symptoms, including palpitations and tremors. Beta blockers can provide rapid symptomatic relief while awaiting definitive therapy. Although lid lag (which is seen in hyperthyroidism of any cause) would improve with beta blockers, the specific features of Graves ophthalmopathy (eg, diplopia, proptosis) would not be affected."
       }
-    ]
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inflammatory infiltration",
+        "selection_percent": 48
+      },
+      {
+        "letter": "B",
+        "text": "Iodine organification",
+        "selection_percent": 29
+      },
+      {
+        "letter": "C",
+        "text": "Iodine uptake by the thyroid",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Sympathetic hyperactivity",
+        "selection_percent": 8
+      },
+      {
+        "letter": "E",
+        "text": "T3/T4 release by the thyroid",
+        "selection_percent": 9
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Graves ophthalmopathy is caused by stimulation of orbital fibroblasts by thyrotropin receptor antibodies and cytokines released by activated T-cells. Excess deposition of extracellular glycosaminoglycans and inflammatory infiltration lead to expansion of extraocular muscles and retro-orbital tissues. Glucocorticoids improve Graves ophthalmopathy by decreasing the severity of inflammation and reducing the excess extraocular volume."
   },
   "UWORLD_1845": {
     "explanation": [
@@ -10495,7 +10863,7 @@
     "educational_objective": "Norepinephrine-releasing agents (eg, phentermine) are sympathomimetic weight-loss drugs indicated for short- term treatment of obesity. They stimulate the release and inhibit the reuptake of norepinephrine. Subjective effects include an increased sensation of satiety, leading to reduced caloric intake. Weight regain after cessation is common with these drugs."
   },
   "UWORLD_19975": {
-    "question": "A 17-year-old girl is brought to the clinic due to irregular menses. Menarche was at age 12 and her cycles since then have been irregular, often with multiple months between menstrual periods. The patient also has had an increase in hair growth along her chest and face. Temperature is 37.3 C (99.1 F), blood pressure is 110/70 mm Hg, and pulse is 80/min. There are dark, terminal hairs above the patient's upper lip and nodulocystic acne across her forehead. Cardiopulmonary examination is normal. Sexual maturity rating (Tanner stage) is 5. Ultrasound examination of the pelvis reveals a normal uterus and ovaries. Electrolytes are normal; other laboratory results are as follows: Testosterone, serum (normal: 25-75 ng/dL) 17-hydroxyprogesterone (normal: <200 ng/dL) Which of the following enzyme reaction steps is most likely to be disrupted in this patient?",
+    "question": "A 17-year-old girl is brought to the clinic due to irregular menses. Menarche was at age 12 and her cycles since then have been irregular, often with multiple months between menstrual periods. The patient also has had an increase in hair growth along her chest and face. Temperature is 37.3 C (99.1 F), blood pressure is 110/70 mm Hg, and pulse is 80/min. There are dark, terminal hairs above the patient's upper lip and nodulocystic acne across her forehead. Cardiopulmonary examination is normal. Sexual maturity rating (Tanner stage) is 5. Ultrasound examination of the pelvis reveals a normal uterus and ovaries. Electrolytes are normal; other laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -10523,7 +10891,32 @@
         "selection_percent": 27
       }
     ],
-    "question_blocks": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result",
+          "Normal range"
+        ],
+        "rows": [
+          [
+            "Testosterone, serum",
+            "400 ng/dL",
+            "25-75 ng/dL"
+          ],
+          [
+            "17-hydroxyprogesterone",
+            "350 ng/dL",
+            "<200 ng/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following enzyme reaction steps is most likely to be disrupted in this patient?"
+      }
+    ],
     "explanation": [
       {
         "type": "figure",
@@ -10745,7 +11138,32 @@
         "type": "paragraph",
         "text": "(Choice D) Euthyroid sick syndrome (low T3 syndrome) is a characteristic set of thyroid function abnormalities in patients with severe systemic illness. It resembles mild, central hypothyroidism with normal/low TSH and low T3 levels. The thyroid is not enlarged or tender, and the syndrome is not usually seen following ordinary upper respiratory illnesses."
       }
-    ]
+    ],
+    "question": "A 25-year-old woman comes to the office due to a 2-week history of neck pain. The patient had an upper respiratory infection a month ago, during which she experienced nasal congestion, rhinorrhea, and a cough productive of clear sputum; her respiratory symptoms lasted for 5 days and resolved spontaneously. The patient then felt well until 2 weeks ago, when she developed pain in the anterior neck associated with mild fever, palpitations, and excessive sweating. She is otherwise healthy and takes no medications. Pulse is 110/min. The thyroid gland is tender to palpation and diffusely enlarged. Other findings include sweaty palms, fine hand tremor, and brisk deep tendon reflexes. Laboratory studies show suppressed TSH and elevated free thyroxine levels. Erythrocyte sedimentation rate is 70 mm/hr. Which of the following additional findings is most likely to be present in this patient at this time?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated thyroid peroxidase antibody level",
+        "selection_percent": 27
+      },
+      {
+        "letter": "B",
+        "text": "Low radioactive iodine uptake",
+        "selection_percent": 42
+      },
+      {
+        "letter": "C",
+        "text": "Low serum thyroglobulin",
+        "selection_percent": 25
+      },
+      {
+        "letter": "D",
+        "text": "Low serum triiodothyronine level",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Subacute (granulomatous, deQuervain) thyroiditis presents with fever; a painful, tender goiter; and an elevated erythrocyte sedimentation rate. Patients initially develop hyperthyroidism due to the destruction of thyroid follicles and release of preformed thyroid hormone. TSH is suppressed due to feedback inhibition on the pituitary; as a result, thyroid metabolic activity and organification of iodine are decreased, and radioactive iodine uptake is low."
   },
   "UWORLD_1010": {
     "question": "A 24-year-old postpartum woman comes to the office for follow-up of gestational diabetes. The patient was diagnosed with gestational diabetes mellitus during routine screening at 28 weeks gestation; she was treated with dietary modification and exercise and required insulin briefly. Since delivery 12 weeks ago, she has continued to follow dietary recommendations, and her blood glucose has been fairly well controlled without insulin. The patient has fasting blood glucose levels of 100-120 mg/dL. Medical history is otherwise unremarkable. Family history is significant for diabetes mellitus in her mother and gestational diabetes in her sister. Vital signs are within normal limits. BMI is 22 kg/m². Physical examination shows no abnormalities. Her gestational diabetes and fasting hyperglycemia are suspected to be genetically predisposed. This patient's condition is most likely caused by reduced activity of which of the following enzymes?",
@@ -11248,6 +11666,82 @@
     ],
     "educational_objective": "Patients with adrenal insufficiency are not able to increase glucocorticoid production in response to acute stress (eg, illness, surgery). Adrenal crisis is characterized by severe hypotension, abdominal pain, vomiting, weakness, and fever. In addition to aggressive fluid resuscitation, treatment requires immediate glucocorticoid supplementation."
   },
+  "UWORLD_19566": {
+    "question": "A 24-year-old, healthy woman volunteers for an exercise research study. In the study, various radiolabeled compounds are used to determine the source of skeletal muscle ATP during exercise. The participants are given carbohydrate-rich food and are asked to run on a treadmill at high speed. Which of the following is the most likely source of ATP represented by the red curve on the graph below?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Amino acids",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Free fatty acids",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Glycogen",
+        "selection_percent": 42
+      },
+      {
+        "letter": "D",
+        "text": "Ketone bodies",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Phosphocreatine",
+        "selection_percent": 45
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 118,
+        "bbox": [
+          484,
+          282,
+          800,
+          431
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 120,
+        "bbox": [
+          484,
+          256,
+          800,
+          457
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 122,
+        "bbox": [
+          376,
+          187,
+          893,
+          521
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Skeletal muscle contraction requires the hydrolysis of ATP, which is only present in small amounts within the sarcoplasma. There are 3 main methods of ATP production during intense exercise, and the primary method varies with exercise duration. The phosphocreatine shuttle is the primary source of ATP at the beginning (eg, first 10 sec) of exercise. As ATP is consumed by the muscle cell, creatine kinase removes inorganic phosphate molecules from phosphocreatine and combines them with ADP to regenerate ATP. Phosphocreatine supplies a brief burst of energy before being quickly depleted. Increased dietary intake of creatine can enhance this phase of ATP production by increasing sarcoplasmic phosphocreatine stores. Once phosphocreatine is depleted, anaerobic glycolysis becomes the primary source of ATP for the next stage of exercise (eg, 10 to 60 sec). Muscle glycogen is rapidly broken down into glucose, which is converted to pyruvate (generating ATP in the process) and then lactic acid (Choice C). However, the process quickly becomes limited by reduced sarcoplasmic pH caused by the accumulation of lactic acid. Oxidative phosphorylation is the slowest of the 3 sources to reach peak production, but it is the most efficient generator of ATP and serves as the primary energy source for the remainder of exercise (eg, >60 sec). Pyruvate generated during glycolysis along with free fatty acids taken up from the circulation are converted to acetylcoen zyme A, which is catabolized within the citric acid cycle (Krebs cycle) (Choice B). This process produces NADH and FADH₂, which then enter the electron transport chain, where electrons are transferred to oxygen and large quantities of ATP are generated."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and D) Amino acids and ketone bodies are sometimes used as an energy source for oxidative phosphorylation but only after glycogen and free fatty acid stores are depleted. Because amino acids are derived from muscle protein, their use as an energy source leads to muscle breakdown."
+      }
+    ],
+    "educational_objective": "Intense exercise creates a high demand for ATP, and the primary method of ATP production varies with the duration of exercise. The phosphocreatine shuttle is the primary source of ATP at the beginning of exercise, followed sequentially by anaerobic glycolysis and then oxidative phosphorylation."
+  },
   "UWORLD_19750": {
     "question": "A 7-year-old boy is brought to the clinic for a well-child visit. Over the past year, the patient has become fidgety, impulsive, inattentive, and restless, leading to a progressive decline in his grades. Height and weight are at the 50th and 5th percentiles for his age, respectively. The patient takes no medications or supplements. The thyroid gland is diffusely enlarged to palpation without tenderness or bruit. Neurologic examination reveals no focal findings. Results of thyroid function tests are as follows:",
     "options": [
@@ -11361,6 +11855,95 @@
       }
     ],
     "educational_objective": "Thyroid hormone resistance is characterized by decreased sensitivity of peripheral tissues to thyroid hormones due to a defect in the thyroid hormone receptor. Levels of thyroxine, triiodothyronine, and TSH are increased. Patients classically have goiter and frequently develop attention deficit hyperactivity disorder."
+  },
+  "UWORLD_8424": {
+    "question": "A researcher is investigating factors affecting adrenal hormone synthesis and release. An intact adrenal gland is obtained from a donor cadaver, and a histologic section of the gland is shown below. Cells from a specific part of the gland, indicated by the arrow, are extracted for further analysis.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acetylcholine",
+        "selection_percent": 42
+      },
+      {
+        "letter": "B",
+        "text": "ACTH",
+        "selection_percent": 28
+      },
+      {
+        "letter": "C",
+        "text": "Angiotensin II",
+        "selection_percent": 10
+      },
+      {
+        "letter": "D",
+        "text": "Epinephrine",
+        "selection_percent": 10
+      },
+      {
+        "letter": "E",
+        "text": "Norepinephrine",
+        "selection_percent": 8
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 180,
+        "bbox": [
+          467,
+          107,
+          811,
+          592
+        ],
+        "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "These cells are most likely to be directly activated by which of the following substances?"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 183,
+        "bbox": [
+          456,
+          117,
+          820,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "The adrenal gland is made up of an outer cortex (divided into 3 zones) and an inner medulla:"
+      },
+      {
+        "type": "paragraph",
+        "text": "1. The zona glomerulosa is the outermost zone of the cortex and is composed of cells arranged in rounded or arched clusters (glomus is Latin for ball) that secrete mineralocorticoid hormones (primarily aldosterone). 2. The zona fasciculata is the middle zone and contains foamy-appearing cells in columns (fascis is Latin for bundle or stack) that secrete glucocorticoid hormones (primarily cortisol). 3. The zona reticularis is the inner zone of the cortex and contains cells in anastomosing cords (rete is Latin for net) that secrete androgens. 4. The adrenal medulla is sharply demarcated from the cortex and is composed of chromaffin cells with a deeply basophilic cytoplasm."
+      },
+      {
+        "type": "paragraph",
+        "text": "Chromaffin cells are modified neuroendocrine cells derived from the neural crest. They are stimulated by acetylcholine released by sympathetic preganglionic neurons and secrete catecholamines (80% epinephrine, 20% norepinephrine) directly into the bloodstream to amplify sympathetic nervous system activity."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) ACTH stimulates secretion of glucocorticoid hormones from the zona fasciculata. Cortisol produced in response to ACTH increases activity of the adrenal medullary enzyme phenylethanolamine N-methyltransferase, which catalyzes the conversion of norepinephrine to epinephrine. ACTH therefore indirectly upregulates medullary epinephrine production, but does not directly control it."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Aldosterone secretion from the zona glomerulosa is primarily regulated by angiotensin II and extracellular potassium levels."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Epinephrine released by the adrenal medulla acts on adrenergic receptors in the heart, lungs, liver, and skeletal muscle to increase sympathetic tone and mediate the acute stress response."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Most sympathetic postganglionic neurons release norepinephrine to activate adrenergic receptors on the target tissues. However, the preganglionic fibers innervating the adrenal medulla (and postganglionic sympathetic neurons innervating eccrine sweat glands) release acetylcholine."
+      }
+    ],
+    "educational_objective": "Chromaffin cells are modified neuroendocrine cells derived from the neural crest. Chromaffin cells in the adrenal medulla are stimulated by acetylcholine released by sympathetic preganglionic neurons and secrete catecholamines directly into the bloodstream to amplify sympathetic nervous system activity."
   },
   "UWORLD_14953": {
     "question": "A 26-year-old pregnant woman at 16 weeks gestation comes to the office for prenatal follow-up. The patient has a 2-year history of mild hyperthyroidism due to Graves disease and started taking propylthiouracil when she decided to attempt pregnancy. The patient has had no tremulousness, palpitations, diarrhea, or heat intolerance. She has no other medical problems and no drug allergies. She takes a prenatal vitamin. The patient does not use tobacco, alcohol, or illicit drugs. Temperature is 36.7 C (98 F), blood pressure is 110/60 mm Hg, and pulse is 88/min. Physical examination reveals no lid lag, exophthalmos, or hand tremors. The thyroid gland is normal to palpation. Fetal heart rate is normal. Thyroid hormone levels are within the laboratory's reference ranges. During this visit, her thyroid treatment is changed from propylthiouracil to methimazole. Switching the patient's therapy at this time is aimed at decreasing which of the following complications?",
@@ -12430,6 +13013,104 @@
     ],
     "educational_objective": "Raloxifene is a selective estrogen receptor modulator (SERM) that has estrogen agonist activity on bone and decreases bone resorption. Medicines with estrogen agonist activity, including SERMs, oral contraceptives, and hormone replacement therapy, can increase the risk for venous thromboembolism."
   },
+  "UWORLD_543": {
+    "question": "A 1-week-old boy is brought to the emergency department with poor feeding, lethargy, and unusual \"muscle movements\" involving the left thumb and hand over the last 2 days. The patient's mother had appropriate prenatal care, a normal pregnancy, and took no medications other than prenatal vitamins. The infant's vital signs are normal, but unusual flexion of the left wrist and thumb and extension of the fingers are observed with cuff blood pressure measurement. Physical examination reveals a hypoplastic mandible, low-set ears, bifid uvula, and cleft palate. A chest x-ray reveals decreased soft-tissue attenuation in the right anterior mediastinum. These findings most likely suggest impaired development of which of the following embryonic structures?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anterior neuropore",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Foramen cecum",
+        "selection_percent": 1
+      },
+      {
+        "letter": "C",
+        "text": "Rathke pouch",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "Second pharyngeal cleft",
+        "selection_percent": 12
+      },
+      {
+        "letter": "E",
+        "text": "Third pharyngeal pouch",
+        "selection_percent": 77
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 661,
+        "bbox": [
+          408,
+          175,
+          872,
+          526
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 664,
+        "bbox": [
+          366,
+          146,
+          911,
+          576
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 665,
+        "bbox": [
+          373,
+          164,
+          905,
+          535
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 666,
+        "bbox": [
+          384,
+          118,
+          891,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A 22q11.2 microdeletion underlies the spectrum of physical features seen in DiGeorge syndrome (DGS). Embryologically, the neural crest fails to migrate into the derivatives of the third (affects inferior parathyroid and thymus) and fourth (affects superior parathyroid) pharyngeal/branchial pouches. The consequent parathyroid and thymic hypoplasia results in hypocalcemia and T cell deficiency, respectively. The hypocalcemia in DGS leads to increased neuromuscular excitability, which manifests as tetany, carpopedal spasms, or seizures. Tapping on the facial nerve usually elicits twitching of the nose and lips (Chvostek sign), and inflation of the blood pressure cuff leads to carpal spasm (Trousseau sign). Normally, the thymic shadow is visible on a newborn's x-ray. Its absence reflects thymic hypoplasia, which leads to T cell dysfunction and results in recurrent viral, fungal, and protozoan infections. Conotruncal cardiac anomalies (eg, interrupted aortic arch, truncus arteriosus) may also result from failure of neural crest migration. If there is additional involvement of the first and second pharyngeal/branchial pouches, patients with DGS may have features such as hypertelorism, short palpebral fissures, micrognathia, bifid uvula, and cleft palate."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Failure of the anterior neuropore to close leads to neural tube defects such as anencephaly. Neural tube defects can be prevented with maternal folic acid supplementation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) The foramen cecum is a depression on the tongue that represents the embryological remnant of the superior end of the obliterated thyroglossal duct. A persistent duct results in a thyroglossal cyst that presents as a midline neck mass."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Rathke pouch represents an invaginated oral ectoderm that eventually develops into the anterior pituitary. Craniopharyngiomas arise from remnants of this pouch and can result in hypopituitarism, hydrocephalus, and diabetes insipidus, but not hypocalcemia."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) The second branchial cleft (ie, second pharyngeal groove) is normally obliterated in utero. Persistence leads to a branchial cleft cyst between the angle of the mandible and sternocleidomastoid muscle."
+      }
+    ],
+    "educational_objective": "DiGeorge syndrome results from maldevelopment of the third (inferior parathyroid and thymus) and fourth (superior parathyroid) pharyngeal/branchial pouches. Subsequent parathyroid and thymic hypoplasia results in hypocalcemia and T cell deficiency."
+  },
   "UWORLD_954": {
     "question": "A 22-year-old woman with no prenatal care has a normal vaginal delivery. On physical examination, the infant's external genitalia are atypical and ambiguous. There is an intermediate clitorophallic length and a perineal urethral opening. Well-circumscribed, mobile masses are palpable bilaterally in the inguinal area. Vital signs are normal. Serum testosterone level is within normal limits. A karyotype is performed and shows 46,XY. This infant most likely has a deficiency in which of the following enzymes?",
     "options": [
@@ -12695,7 +13376,7 @@
     "educational_objective": "Cystic fibrosis (CF) causes the accumulation of thick, viscous secretions in ducts throughout the body. CF-related diabetes occurs after the progressive destruction of pancreatic islet cells leads to decreased insulin production."
   },
   "UWORLD_606": {
-    "question": "A 46-year-old woman comes to the office due to frequent episodes of headache, nausea, sweating, and a feeling as if she is going to pass out. The patient has had 3 such episodes in the past 2 weeks, with symptoms occurring when she skips a meal. During the most recent episode, finger-stick glucose was 50 mg/dL. She was diagnosed with type 2 diabetes mellitus 3 years ago and initially treated with metformin monotherapy; glipizide was added 3 months ago due to inadequate glycemic control. The patient has no other medical conditions. Vital signs are within normal limits and physical examination shows no abnormalities. Hemoglobin A 1 c is 6.9%. The medication most likely responsible for this patient's current symptoms works by targeting which of the following?",
+    "question": "A 46-year-old woman comes to the office due to frequent episodes of headache, nausea, sweating, and a feeling as if she is going to pass out. The patient has had 3 such episodes in the past 2 weeks, with symptoms occurring when she skips a meal. During the most recent episode, finger-stick glucose was 50 mg/dL. She was diagnosed with type 2 diabetes mellitus 3 years ago and initially treated with metformin monotherapy; glipizide was added 3 months ago due to inadequate glycemic control. The patient has no other medical conditions. Vital signs are within normal limits and physical examination shows no abnormalities. Hemoglobin A1c is 6.9%. The medication most likely responsible for this patient's current symptoms works by targeting which of the following?",
     "options": [
       {
         "letter": "A",
@@ -12838,6 +13519,73 @@
       }
     ],
     "educational_objective": "High levels of cortisol, as seen in patients with Cushing syndrome, frequently cause hypertension due to the increased production of angiotensinogen, adrenergic hypersensitivity, and activation of renal mineralocorticoid receptors, which induces sodium reabsorption. The combined effect leads to expanded blood volume and increased systemic vascular resistance."
+  },
+  "UWORLD_1655": {
+    "question": "A 64-year-old woman is brought to the emergency department due to confusion and lethargy. The patient was asymptomatic when her husband left for work in the morning, but when he arrived home, he found her in bed, weak and disoriented. The patient's medical conditions include type 2 diabetes mellitus and hypertension, for which she takes multiple medications. She does not use tobacco, alcohol, or recreational drugs. Temperature is 37 C (98.6 F), blood pressure is 140/70 mm Hg, pulse is 74/min, and respirations are 18/min. On physical examination, the patient is somnolent but withdraws all extremities to pain. Laboratory testing shows an elevated serum C-peptide level. If this patient's current condition is due to an antidiabetic drug, which of the following is the most likely culprit agent?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acarbose",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Canagliflozin",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Glyburide",
+        "selection_percent": 64
+      },
+      {
+        "letter": "D",
+        "text": "Long-acting insulin",
+        "selection_percent": 7
+      },
+      {
+        "letter": "E",
+        "text": "Metformin",
+        "selection_percent": 6
+      },
+      {
+        "letter": "F",
+        "text": "Pioglitazone",
+        "selection_percent": 8
+      },
+      {
+        "letter": "G",
+        "text": "Short-acting insulin",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 869,
+        "bbox": [
+          468,
+          117,
+          797,
+          592
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with type 2 diabetes mellitus has acute confusion and lethargy, findings consistent with symptomatic hypoglycemia, a common adverse effect of certain antidiabetic medications. Her elevated C-peptide level further indicates a medication that stimulates endogenous pancreatic insulin secretion independent of blood glucose levels, such as sulfonylureas (eg, glyburide) or meglitinides. Insulin is synthesized in pancreatic beta cells as preproinsulin, which is guided by a signal peptide into the rough endoplasmic reticulum during translation. The signal peptide is then removed, converting preproinsulin to proinsulin. Protein folding and disulfide bond formation take place as proinsulin traverses the rough endoplasmic reticulum. Proinsulin is then transported to the Golgi apparatus, where it is packaged with proteolytic enzymes into insulin secretory granules and cleaved into mature insulin and C-peptide. C-peptide and insulin are then cosecreted from pancreatic beta cells in equimolar amounts. When hypoglycemia is due to excessive endogenous insulin production (eg, sulfonylu reas, meglitinides, insulinoma), C-peptide levels are elevated. In contrast, exogenous insulin and insulin analogues (ie, insulin-like polypeptides with structural alterations to optimize pharmacokinetic properties) do not contain C-peptide. When hypoglycemia is induced by these agents, endogenous insulin secretion is suppressed and C-peptide levels are low (Choices D and G)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Acarbose inhibits alpha-glucosidase in the intestinal brush border, impairing the hydrolysis of polymeric carbohydrates and leading to decreased postprandial glucose absorption. Acarbose indirectly decreases endogenous insulin (and C-peptide) secretion by reducing postprandial hyperglycemia."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B, E, and F) Sodium-glucose cotransporter-2 inhibitors (eg, canagliflozin, dapagliflozin) act in the kidney to decrease the reabsorption of filtered glucose. Metformin decreases hepatic glucose production and increases peripheral glucose uptake and use. Thiazolidinediones (eg, pioglitazone) increase insulin sensitivity. These agents do not increase endogenous insulin secretion and therefore do not elevate the C-peptide level."
+      }
+    ],
+    "educational_objective": "Proinsulin is cleaved into insulin and C-peptide; therefore, C-peptide is a marker of endogenous insulin secretion. Diabetic medications that increase endogenous insulin secretion (eg, sulfonylureas) elevate the C-peptide level."
   },
   "UWORLD_18956": {
     "question": "A 65-year-old woman comes to the clinic for a follow-up appointment. Medical history is notable for type 2 diabetes mellitus, hypertension, stable coronary artery disease, and heart failure with preserved ejection fraction. Blood pressure is 144/95 mm Hg. Physical examination shows no murmurs and the lungs are clear on auscultation. Fasting glucose is 122 mg/dL and hemoglobin A 1 c is 7.8%. The remainder of the laboratory results, including hepatic and renal markers, are within normal limits. She is prescribed canagliflozin. Which of the following potential complications should this patient be counseled on prior to initiation of this medication?",
@@ -13352,9 +14100,9 @@
         "type": "figure",
         "page": 1084,
         "bbox": [
-          64,
-          131,
-          1214,
+          412,
+          132,
+          856,
           593
         ],
         "role": "explanation"
@@ -13363,10 +14111,10 @@
         "type": "figure",
         "page": 1085,
         "bbox": [
-          64,
+          443,
           131,
-          1214,
-          595
+          834,
+          338
         ],
         "role": "explanation"
       },
@@ -13656,7 +14404,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choices E and F) Neurofibromatosis type 1 is characterized by cafe au lait spots, cutaneous neurofibromas, axillary or inguinal freckling, optic glioma, and iris hamartomas. Neurofibromatosis type 2 (the more central form) is characterized by bilateral acoustic neuromas, brain meningiomas, and schwannomas of the dorsal roots in the spinal cord. Although this patient has (mucosal) neuromas, the remainder of his presentation is more consistent with MEN 2B."
+        "text": "(Choices E and F) Neurofibromatosis type 1 is characterized by café au lait spots, cutaneous neurofibromas, axillary or inguinal freckling, optic glioma, and iris hamartomas. Neurofibromatosis type 2 (the more central form) is characterized by bilateral acoustic neuromas, brain meningiomas, and schwannomas of the dorsal roots in the spinal cord. Although this patient has (mucosal) neuromas, the remainder of his presentation is more consistent with MEN 2B."
       }
     ],
     "educational_objective": "Multiple endocrine neoplasia type 2B is characterized by medullary thyroid cancer, pheochromocytoma, marfanoid habitus, and oral and intestinal mucosal neuromas."

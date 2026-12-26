@@ -277,9 +277,9 @@
           "type": "figure",
           "page": 797,
           "bbox": [
-            64,
-            131,
-            1214,
+            368,
+            136,
+            906,
             594
           ],
           "role": "explanation"
@@ -288,9 +288,9 @@
           "type": "figure",
           "page": 798,
           "bbox": [
-            64,
+            376,
             132,
-            1214,
+            898,
             594
           ],
           "role": "explanation"
@@ -1273,7 +1273,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The parallel (ie, separate) circulations in TGA are incompatible with life unless a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale, ventricular septal defect) is present to provide a path for partially oxygenated blood to enter the systemic circulation. Therefore, initial management of TGA involves ensuring adequate mixing of oxygenated and deoxygenated blood. For example, administration of prostaglandin E, to maintain patency of the ductus arteriosus or surgical procedures to open or widen the foramen ovale."
+          "text": "The parallel (ie, separate) circulations in TGA are incompatible with life unless a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale, ventricular septal defect) is present to provide a path for partially oxygenated blood to enter the systemic circulation. Therefore, initial management of TGA involves ensuring adequate mixing of oxygenated and deoxygenated blood. For example, administration of prostaglandin E₁ to maintain patency of the ductus arteriosus or surgical procedures to open or widen the foramen ovale."
         },
         {
           "type": "paragraph",
@@ -1305,7 +1305,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6d888ec42d3d143db11eefc61b6a43663e10d6bb08ba82379d0404fe58975ed4"
+      "source_record_sha256": "4b4ca5d273c419a92600a45c312630aeb447263d9dc9ab8418c96c1710eb8967"
     },
     {
       "id": "UWORLD_1591",
@@ -1437,7 +1437,7 @@
         913,
         914
       ],
-      "question": "A 54-year-old man is being evaluated for exertional dyspnea that started 6 months ago. The patient has no associated cough or wheezing. There is no known history of heart disease in his family. ECG, chest x-ray, exercise stress test, and echocardiogram are obtained to evaluate his symptoms. He subsequently undergoes right and left cardiac catheterization, and the results are as follows: Arterial blood oxygen content 20 ml 0 ) 100 ml blood Pulmonary artery diastolic pressure Left ventricular diastolic pressure Mean right atrial pressure Venous blood oxygen content 15 ml Oz/100 ml blood What additional information is necessary to calculate cardiac output in this patient?",
+      "question": "A 54-year-old man is being evaluated for exertional dyspnea that started 6 months ago. The patient has no associated cough or wheezing. There is no known history of heart disease in his family. ECG, chest x-ray, exercise stress test, and echocardiogram are obtained to evaluate his symptoms. He subsequently undergoes right and left cardiac catheterization, and the results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1466,7 +1466,41 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Measurement",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Arterial blood oxygen content",
+              "20 mL O₂/100 mL blood"
+            ],
+            [
+              "Pulmonary artery diastolic pressure",
+              "12 mm Hg"
+            ],
+            [
+              "Left ventricular diastolic pressure",
+              "10 mm Hg"
+            ],
+            [
+              "Mean right atrial pressure",
+              "4 mm Hg"
+            ],
+            [
+              "Venous blood oxygen content",
+              "15 mL O₂/100 mL blood"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What additional information is necessary to calculate cardiac output in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -1478,11 +1512,11 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood O2 content= (O2-binding capacity x % saturation)+ dissolved 0 2 Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
+          "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood O2 content= (O2-binding capacity x % saturation)+ dissolved O₂ Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
         },
         {
           "type": "paragraph",
-          "text": "(Choice E) The respiratory quotient is the ratio of CO 2 to 0 2 across the alveolar membrane, and is used to estimate the metabolic rate. The normal value is typically 0.8."
+          "text": "(Choice E) The respiratory quotient is the ratio of CO 2 to O₂ across the alveolar membrane, and is used to estimate the metabolic rate. The normal value is typically 0.8."
         }
       ],
       "educational_objective": "The Fick principle can be applied to calculate cardiac output using the rate of oxygen consumption and the arteriovenous oxygen content difference: Cardiac output = rate of O2 consumption / arteriovenous O2 content difference",
@@ -1498,7 +1532,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4e0da8f87f728a5ed0a7248567ff0b99e773edf6e32b8ed18e5433aeb2d7b324"
+      "source_record_sha256": "abfd9bdc7fee1367f057e8a33922ed893b82cd3c4b4dc529e78b4e5449ca2744"
     },
     {
       "id": "UWORLD_2074",

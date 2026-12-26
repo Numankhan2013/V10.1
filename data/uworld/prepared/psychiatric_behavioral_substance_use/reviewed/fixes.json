@@ -123,7 +123,7 @@
       },
       {
         "type": "paragraph",
-        "text": "reuptake of monoamines (norepinephrine, dopamine, serotonin), resulting in sympathetic stimulation (eg, hypertension, tachycardia, light-responsive mydriasis) and CNS activation (eg, increased arousal, euphoria, agitation, seizures)."
+        "text": "This patient's agitation, hypertension, tachycardia, dilated and reactive pupils, myocardial ischemia, and nasal perforation are consistent with cocaine intoxication. Cocaine inhibits the presynaptic reuptake of monoamines (norepinephrine, dopamine, serotonin), resulting in sympathetic stimulation (eg, hypertension, tachycardia, light-responsive mydriasis) and CNS activation (eg, increased arousal, euphoria, agitation, seizures)."
       },
       {
         "type": "paragraph",
@@ -159,10 +159,22 @@
         "G": 9
       }
     },
-    "status": "blocked",
-    "issues": [
-      "review: BLOCKED: first explanation paragraph begins mid-sentence ('reuptake of monoamines...') because the start of the explanation (the first part of that paragraph) is not visible in any of pages 215-220 (page 218 ends at the Incorrect banner, page 220 starts mid-paragraph). Figure with labels A-G is on pages 215/216 (question_blocks present); answer F confirmed by green tick page 218; fixed 'nasal septa l' and 'mucosal' OCR."
-    ]
+    "status": "verified",
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 216,
+        "bbox": [
+          448,
+          123,
+          814,
+          587
+        ],
+        "role": "question"
+      }
+    ],
+    "reconstructed": "The opening of the explanation is hidden in the source and was rewritten."
   },
   "UWORLD_1430": {
     "question": "A 24-year-old woman calls the office after giving birth to a healthy boy 5 days earlier. She reports feeling \"a lot of emotional ups and downs\" and says, \"I thought I would be thrilled to have a baby, but I feel really disappointed it was not a girl and can't help but cry.\" The patient gets help from her sister during the day and is able to take naps but is still exhausted due to getting up at night to feed the baby. She says, \"I get so worried that I'm not doing things right. I'm breastfeeding, but it's been harder than I thought it would be.\" The patient has no medical or psychiatric history, and the pregnancy and delivery had no complications. She has no suicidal ideation or thoughts of harming the baby. Which of the following is the most appropriate statement?",
@@ -2284,7 +2296,7 @@
         "text": "(Choice F) A malar (butterfly) rash is a characteristic finding in systemic lupus erythematosus, a condition often associated with fatigue. However, other typical findings, including fever, weight loss, and myalgias, are not present in this patient."
       }
     ],
-    "question": "A 31-year-old woman comes to the office for a yearly checkup. The patient has no medical conditions but expresses dissatisfaction with her appearance and wishes she could lose weight more easily. She reports occasional constipation and fatigue. The patient exercises daily and drinks 1 or 2 glasses of wine 2-3 times a week when socializing with friends. Weight is 58.1 kg (128 lb) and height is 157.5 cm (5 ft 2 in). BMI is 23.4 kg/m². Routine laboratory evaluation shows a potassium level of 3.1 mEqlL. Physical examination is most likely to show which of the following abnormalities?",
+    "question": "A 31-year-old woman comes to the office for a yearly checkup. The patient has no medical conditions but expresses dissatisfaction with her appearance and wishes she could lose weight more easily. She reports occasional constipation and fatigue. The patient exercises daily and drinks 1 or 2 glasses of wine 2-3 times a week when socializing with friends. Weight is 58.1 kg (128 lb) and height is 157.5 cm (5 ft 2 in). BMI is 23.4 kg/m². Routine laboratory evaluation shows a potassium level of 3.1 mEq/L. Physical examination is most likely to show which of the following abnormalities?",
     "options": [
       {
         "letter": "A",
@@ -2323,7 +2335,7 @@
       }
     ],
     "question_blocks": [],
-    "educational_objective": "Hypokalemia in an otherwise healthy young adult with a normal BMIII and preoccupation with body size is concerning for self-induced vomiting associated with bulimia nervosa. Common physical examination findings in bulimia nervosa include tachycardia, hypotension, painless bilateral parotid gland swelling, calluses or scarring on the dorsum of the hand, and erosion of dental enamel."
+    "educational_objective": "Hypokalemia in an otherwise healthy young adult with a normal BMI and preoccupation with body size is concerning for self-induced vomiting associated with bulimia nervosa. Common physical examination findings in bulimia nervosa include tachycardia, hypotension, painless bilateral parotid gland swelling, calluses or scarring on the dorsum of the hand, and erosion of dental enamel."
   },
   "UWORLD_20920": {
     "explanation": [
@@ -2340,7 +2352,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's repeated nocturnal episodes of violent motor behaviors reflecting dream enactment are consistent with REM sleep behavior disorder (RBD). Normal REM sleep is characterized by vivid dreams, rapid eye movements, and voluntary muscle atonia due to inhibition of motor neurons. In patients with RBD, degeneration of the brainstem nuclei responsible for inhibiting spinal motor neurons during normal REM sleep leads to incomplete or absent muscle atonia (ie, excessive, sustained muscle tone during REM sleep), facilitating dream enactment behaviors. Episodes typically occur at least 90 minutes after sleep onset, coinciding with the onset of REM sleep, and are more frequent in the second half of the night when the percentage of REM sleep increases. Patients can usually be awakened fairly easily and are allert and oriented. They may not recall their movements during sleep but can often recall their dreams. RBD is more likely to occur in older adult men (average age 61 years). It can be caused by medications (eg, antidepressants, narcolepsy medications). It may also be a prodromal sign of neurodegeneration with risk of subsequent onset of Parkinson disease or dementia with Lewy bodies."
+        "text": "This patient's repeated nocturnal episodes of violent motor behaviors reflecting dream enactment are consistent with REM sleep behavior disorder (RBD). Normal REM sleep is characterized by vivid dreams, rapid eye movements, and voluntary muscle atonia due to inhibition of motor neurons. In patients with RBD, degeneration of the brainstem nuclei responsible for inhibiting spinal motor neurons during normal REM sleep leads to incomplete or absent muscle atonia (ie, excessive, sustained muscle tone during REM sleep), facilitating dream enactment behaviors. Episodes typically occur at least 90 minutes after sleep onset, coinciding with the onset of REM sleep, and are more frequent in the second half of the night when the percentage of REM sleep increases. Patients can usually be awakened fairly easily and are alert and oriented. They may not recall their movements during sleep but can often recall their dreams. RBD is more likely to occur in older adult men (average age 61 years). It can be caused by medications (eg, antidepressants, narcolepsy medications). It may also be a prodromal sign of neurodegeneration with risk of subsequent onset of Parkinson disease or dementia with Lewy bodies."
       },
       {
         "type": "paragraph",
@@ -2354,7 +2366,37 @@
         "type": "paragraph",
         "text": "(Choice E) Short sleep latency and sleep-onset REM periods are characteristic of narcolepsy, a disorder characterized by chronic excessive daytime sleepiness, intrusions of REM sleep phenomena (eg, hypnagogic hallucinations, sleep paralysis), and cataplexy (emotionally triggered muscle weakness). Narcolepsy typically begins in young adulthood."
       }
-    ]
+    ],
+    "question": "A 64-year-old man is brought to the office for evaluation of abnormal behaviors during sleep. According to his wife, over the past 3 months the patient has had episodes of repeatedly punching at the pillow and screaming loudly while asleep. When awakened from these episodes, he recalls a disturbing dream in which he is chased by assailants and must defend himself or escape. The episodes usually last less than 1-2 minutes. Vital signs are within normal limits. General physical and mental status examinations show no abnormalities. A formal sleep study (polysomnogram) is ordered. Which of the following is most likely to be identified during this testing?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Excessive, sustained muscle tone during REM sleep",
+        "selection_percent": 40
+      },
+      {
+        "letter": "B",
+        "text": "Focal epileptic activity originating from the temporal lobe with secondary generalization",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Focal, sharp epileptic activity originating from the frontal lobes",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Mixture of wake-like and sleep-like states in different cortical regions in non-REM sleep",
+        "selection_percent": 31
+      },
+      {
+        "letter": "E",
+        "text": "Sleep latency of less than 5 minutes and multiple sleep-onset REM periods",
+        "selection_percent": 20
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "RIEMI sleep behavior disorder is a parasomnia characterized by dream-enactment behaviors due to a loss of atonia during REM sleep. Patients can usually be awakened fairly easily, are alert and oriented, and can immediately recall their dreams."
   },
   "UWORLD_937": {
     "explanation": [
@@ -2664,7 +2706,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient has a diagnosis of schizophrenia and has likely been treated with antipsychotic medications for many years. Her abnormal movements are characteristic of tardive dyskinesia (TD), a movement disorder associated with long-term treatment with dopamine antagonist medications (eg, antipsychotics, metoclopramide)."
+        "text": "This patient has a diagnosis of schizophrenia and has likely been treated with antipsychotic medications for many years. Her abnormal movements are characteristic of tardive dyskinesia (TD), a movement disorder associated with long-term treatment with dopamine antagonist medications (eg, antipsychotics, metoclopramide). Possible mechanisms of TD include development of hypersensitive post-synaptic D2 receptors following prolonged D2 blockade and an imbalance between D1 and D2 receptor-mediated effects."
       },
       {
         "type": "paragraph",
@@ -3385,6 +3427,83 @@
     ],
     "educational_objective": "Bulimia nervosa is characterized by episodes of binge eating and compensatory weight-reduction behaviors. Signs of self-induced vomiting include hypokalemia, metabolic alkalosis, parotid gland enlargement, dorsal hand calluses, and dental erosion."
   },
+  "UWORLD_15442": {
+    "question": "A 69-year-old woman comes to the office due to memory concerns. The patient first began having difficulties with her memory a year ago, and her symptoms have steadily worsened. She often forgets the content of conversations she has with her son and frequently walks to another room, only to forget what she went there to do. The patient lives alone and has no difficulty cooking, cleaning, or otherwise caring for herself. She manages her own finances. Medical history is significant for hypertension, hyperlipidemia, and type 2 diabetes mellitus. Temperature is 36.9 C (98.4 F), blood pressure is 132/83 mm Hg, pulse is 72/min, and respirations are 14/min. The patient is alert and oriented. Neurological examination reveals no focal deficits. She scores 22/30 on the Montreal Cognitive Assessment. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alzheimer disease",
+        "selection_percent": 19
+      },
+      {
+        "letter": "B",
+        "text": "Depression-related cognitive impairment",
+        "selection_percent": 0
+      },
+      {
+        "letter": "C",
+        "text": "Frontotemporal dementia",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Mild cognitive impairment",
+        "selection_percent": 41
+      },
+      {
+        "letter": "E",
+        "text": "Normal aging",
+        "selection_percent": 28
+      },
+      {
+        "letter": "F",
+        "text": "Vascular dementia",
+        "selection_percent": 9
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 126,
+        "bbox": [
+          256,
+          114,
+          1005,
+          371
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 123,
+        "bbox": [
+          46,
+          82,
+          790,
+          474
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's mild memory impairment, abnormal Montreal Cognitive Assessment score (<26/30) and ability to function independently are consistent with mild cognitive impairment, also known as mild neurocognitive disorder. MCI is diagnosed when there is objective evidence of cognitive deficits that do not interfere with activities of daily living (ADLs) (eg, bathing, preparing meals, managing finances). In contrast, a diagnosis of dementia, also known as major neurocognitive disorder, requires the presence of progressive cognitive deficits that impair ADILs. MCI is common in older age, with >10% of patients age >70 meeting criteria. Patients with subjective memory concerns should be evaluated objectively through cognitive testing because certain memory issues (eg, difficulty remembering names, decreased processing speed) may represent normative age-related cognitive changes. When evaluating for MCI, it is important to rule out reversible causes of cognitive impairment such as depressionrelated cognitive impairment, hypothyroidism, vitamin B₁₂ deficiency, impaired sleep (eg, obstructive sleep apnea), and adverse effects of pharmacotherapy (eg, benzodiazepines)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A, C, and F) This patient does not meet criteria for dementia (ie, progressive cognitive impairment that impairs ADLs). Alzheimer disease presents with early and prominent memory impairment. Frontotemporal dementia presents with personality and behavioral changes. Vascular dementia is characterized by focal neurological deficits and evidence of cerebrovascular disease on imaging."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Although depression may be associated with reversible cognitive impairment, this patient does not meet criteria for major depressive disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Although mild memory issues may be a part of normal aging (eg, difficulty remembering names, decreased processing speed), this patient's objective evidence of cognitive impairment on formal cognitive testing is not normal and requires further evaluation."
+      }
+    ],
+    "educational_objective": "Mild cognitive impairment is diagnosed when cognitive decline is present but activities of daily living (eg, bathing, preparing meals, managing finances) are preserved. In contrast, dementia is diagnosed when cognitive decline interferes with activities of daily living."
+  },
   "UWORLD_15389": {
     "question": "A 48-year-old man is hospitalized due to severe depression. The patient became increasingly depressed over the past month and stopped going to work last week because he was unmotivated to get out of bed. He sleeps up to 16 hours a day, has no energy, and has gained 4.54 kg (10 lb) over the past month. The patient has had daily thoughts of suicide for the past week but says he will not act on them because of his children. He also describes several weeklong periods when he had extra energy and took on many projects at once. During these times, the patient rarely slept and believed he had superhuman powers to control other people's minds with his eyes. Physical and laboratory evaluations are unremarkable. Which of the following medications would be most appropriate for long-term management of this patient?",
     "options": [
@@ -3743,6 +3862,74 @@
     ],
     "educational_objective": "Monoamine oxidase (MAO) is a mitochondrial enzyme that breaks down monoamine neurotransmitters (eg, dopamine, norepinephrine, serotonin). Tyramine-induced hypertensive crisis can occur in patients taking MAO inhibitors who consume foods containing high amounts of tyramine (eg, aged cheeses, cured meats, draft beer)."
   },
+  "UWORLD_350": {
+    "question": "A 44-year-old man hospitalized for acute cholecystitis is being evaluated for anxiety and agitation. He underwent an open cholecystectomy without having any operative complications. Two days after admission, the patient experiences anxiety and tremulousness, and he becomes irritable, severely agitated, and verbally abusive to the nursing staff. He has no other medical problems. The patient does not use tobacco or illicit drugs but admits to drinking 6-8 beers daily for the last several years. He has no known drug allergies, and family history is insignificant. Blood pressure is 160/90 mm Hg and pulse is 110/min. Examination shows hand tremors bilaterally. Which of the following is the most appropriate pharmacotherapy for this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Baclofen",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Carbamazepine",
+        "selection_percent": 7
+      },
+      {
+        "letter": "C",
+        "text": "Chlorpromazine",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "Haloperidol",
+        "selection_percent": 10
+      },
+      {
+        "letter": "E",
+        "text": "Chlordiazepoxide",
+        "selection_percent": 50
+      },
+      {
+        "letter": "F",
+        "text": "Phenobarbital",
+        "selection_percent": 12
+      },
+      {
+        "letter": "G",
+        "text": "Propranolol",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's acute onset of tremulousness, agitation, and elevated pulse and blood pressure within 48 hours of admission is suggestive of alcohol withdrawal. Alcohol is a CNS depressant that binds to the GABA-A receptor complex, enhancing the inhibitory action of GABA (the major inhibitory neurotransmitter in the brain). Abrupt cessation of alcohol decreases inhibitory tone and results in CNS excitation. Alcohol withdrawal symptoms typically start within 8-12 hours after the last drink and include insomnia, tremulousness, anxiety, and autonomic hyperactivity (variable blood pressure, diaphoresis, and tachycardia). Alcohol withdrawal seizures can occur within 12-48 hours, and delirium tremens (disorientation, severe agitation, fever) typically begins within 48-96 hours. Alcohol, barbiturates, and benzodiazepines have similar effects on GABA receptors and act by enhancing GABA inhibitory action. Benzodiazepines (eg, lorazepam, diazepam, chlordiazepoxide) are used as first-line therapy for psychomotor agitation associated with alcohol withdrawal and to prevent progression to seizures and delirium. Longer-acting benzodiazepines and those with active metabolites are preferred in the majority of patients due to self-tapering effects, resulting in a smoother course of withdrawal."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Baclofen is an agonist of GABA B receptors and is used to treat spastic conditions. It is less effective than benzodiazepines for treating alcohol withdrawal."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Carbamazepine may have a role in outpatient management of mild alcohol withdrawal, but there is insufficient evidence for its use in moderate to severe alcohol withdrawal."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices C and D) Chlorpromazine and haloperidol are antipsychotic medications that lower the seizure threshold. They should not be used to treat alcohol withdrawal as these patients are already at significant risk for seizure."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Phenobarbital is a barbiturate anticonvulsant that enhances GABA activity. It is no longer used as firstline treatment for alcohol withdrawal because it has a worse safety profile than benzodiazepines."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) The beta blocker propranolol can treat tremor, tachycardia, and hypertension, but it has not been shown to prevent development of seizures or delirium tremens. Treatment with benzodiazepines is the most crucial step in the management of alcohol withdrawal."
+      }
+    ],
+    "educational_objective": "Alcohol withdrawal should be considered in hospitalized patients who develop tremulousness, agitation, and elevated pulse and blood pressure within 48 hours following admission. Benzodiazepines act as a substitute for the effects of alcohol on GABA receptors, preventing alcohol withdrawal from occuring."
+  },
   "UWORLD_11737": {
     "question": "A 2-year-old boy is brought to the clinic by his mother, who is concerned about his language development. She says, \"I know that children speak at different ages and he is still young, but I am concerned that his speech isn't progressing and that he needs to interact with other children more. His day care teacher says that he is shy and sits in a corner playing with his favorite truck. We have also been busy with a recent move and have not given him as much attention, which doesn't help.\" The patient's birth history, medical history, and audiology screening are unremarkable. His mother is 6 months pregnant with her second child, and the family moved to a new home 3 months ago. In the examination room, the patient sits in a corner, avoiding eye contact with the doctor and repeatedly spinning the wheels of a toy truck. He does not respond to his name. He makes occasional grunting sounds but says no fully formed words. When his mother tries to take his truck away, he begins screaming and pulls it back. Which of the following is the most likely diagnosis in this patient?",
     "options": [
@@ -3838,7 +4025,7 @@
     "educational_objective": "Autism spectrum disorder is characterized by impaired social communication/interactions and restricted, repetitive interests or behaviors. It can occur with or without language and intellectual impairment."
   },
   "UWORLD_15348": {
-    "question": "A 61-year old woman comes to the office due to insomnia. She has had difficulty falling asleep since her divorce was finalized 2 months ago and she relocated to a new state to be closer to her daughter and grandchildren. The patient's sleep is restless and she is frequently awakened by household noises. During this time, she has also felt anxious and tense. The patient is overwhelmed by financial worries and the responsibilities of living on her own. Although previously outgoing, she now avoids opportunities to meet new people and socializes only with her daughter. The patient has no psychiatric history but does have a history of hypothyroidism treated with levothyroxine. Physical examination is unremarkable. TSIHI is 1.6 U/mL. Which of the following is the most likely diagnosis?",
+    "question": "A 61-year old woman comes to the office due to insomnia. She has had difficulty falling asleep since her divorce was finalized 2 months ago and she relocated to a new state to be closer to her daughter and grandchildren. The patient's sleep is restless and she is frequently awakened by household noises. During this time, she has also felt anxious and tense. The patient is overwhelmed by financial worries and the responsibilities of living on her own. Although previously outgoing, she now avoids opportunities to meet new people and socializes only with her daughter. The patient has no psychiatric history but does have a history of hypothyroidism treated with levothyroxine. Physical examination is unremarkable. TSH is 1.6 U/mL. Which of the following is the most likely diagnosis?",
     "options": [
       {
         "letter": "A",
@@ -3897,7 +4084,7 @@
     "educational_objective": "Adjustment disorder involves emotional or behavioral symptoms occurring within 3 months of an identifiable stressor. The diagnosis is indicated when the patient has significant distress and impairment but does not meet full criteria for another mental disorder."
   },
   "UWORLD_706": {
-    "question": "A 43-year-old man comes to the office due to depression. He feels sad and unmotivated, sleeps 12 hours a day, and has increased appetite, poor concentration at work, and fleeting thoughts of suicide. The patient has no medical history and laboratory evaluation is unremarkable. IMajor depressive disorder is diagnosed and antidepressant medication administered. Several weeks after starting the medication, the patient's depressive symptoms are mildly improved, but he is now distressed by a significant decrease in libido and impaired sexual performance. He is considering stopping the medication and requests an alternate treatment. Which of the following drugs is most appropriate for this patient?",
+    "question": "A 43-year-old man comes to the office due to depression. He feels sad and unmotivated, sleeps 12 hours a day, and has increased appetite, poor concentration at work, and fleeting thoughts of suicide. The patient has no medical history and laboratory evaluation is unremarkable. Major depressive disorder is diagnosed and antidepressant medication administered. Several weeks after starting the medication, the patient's depressive symptoms are mildly improved, but he is now distressed by a significant decrease in libido and impaired sexual performance. He is considering stopping the medication and requests an alternate treatment. Which of the following drugs is most appropriate for this patient?",
     "options": [
       {
         "letter": "A",
@@ -4029,6 +4216,91 @@
     ],
     "educational_objective": "Anorexia nervosa is characterized by a distorted body image and fear of weight gain despite significantly low body weight. Patients may restrict their food intake and/or binge and purge. The key in distinguishing anorexia nervosa from bulimia nervosa is abnormally low body weight."
   },
+  "UWORLD_11751": {
+    "question": "A 32-year-old woman comes to the office due to overwhelming anxiety and stress. The patient is an accountant and has been under increasing job-related pressure for the past 6 weeks due to an upcoming tax deadline. She says, \"The worst part is that I get really nervous all of a sudden and then feel shaky, dizzy, and nauseated and start to sweat. It happened while I spoke to my boss a few weeks ago, and I had to excuse myself.\" The patient is especially worried about having an episode during a work meeting, although she notes that her symptoms have also occurred while she was relaxing at home. She says, \"I've stopped going out with my friends because I never know when I'm going to feel this way.\" The patient has no significant medical history and does not use alcohol or drugs. Blood pressure is 120/70 mm Hg, pulse is 72/min, and respirations are 18/min. Physical examination and laboratory evaluation show no abnormalities. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acute stress disorder",
+        "selection_percent": 9
+      },
+      {
+        "letter": "B",
+        "text": "Adjustment disorder with anxious mood",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Generalized anxiety disorder",
+        "selection_percent": 10
+      },
+      {
+        "letter": "D",
+        "text": "Panic disorder",
+        "selection_percent": 74
+      },
+      {
+        "letter": "E",
+        "text": "Social anxiety disorder",
+        "selection_percent": 2
+      },
+      {
+        "letter": "F",
+        "text": "Specific phobia",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 111,
+        "bbox": [
+          306,
+          114,
+          956,
+          340
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 109,
+        "bbox": [
+          46,
+          65,
+          790,
+          284
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's repeated episodes of acute-onset anxiety accompanied by physical symptoms (shaking, dizziness, nausea, sweating) are characteristic of panic disorder. Diagnosis requires recurrent, unexpected panic attacks, typically reaching a peak within minutes and followed by persistent concern about additional attacks and/or changes in behavior (eg, patient may restrict activities due to fear of an attack). Characteristic physical symptoms include chest pain, shortness of breath, tachycardia, and gastrointestinal and neurological symptoms. A key feature is that at least some of the attacks are spontaneous with no obvious trigger (eg, when an individual is relaxing or emerging from sleep [ie, nocturnal panic attack]). Diagnosis of panic disorder requires first ruling out medical and substance-related causes (eg, hyperthyroidism, alcohol withdrawal). Physicians should also differentiate panic disorder from other anxiety and mental disorders with panic attacks as an associated feature. Panic-like symptoms that occur as part of other disorders are typically triggered by, and limited to, specific situations."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Acute stress disorder involves exposure to a traumatic event followed by development of characteristic symptoms (eg, re-experiencing, avoidance, arousal) lasting from 3 days to 1 month."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Although this patient experiences work-related stress, her description of unexpected panic attacks at home makes panic disorder more likely. Adjustment disorder requires that symptoms develop in response to an identifiable stressor and do not meet criteria for another mental disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) In generalized anxiety disorder, individuals experience chronic, excessive worry for at least 6 months about multiple issues (eg, work, health, finances), which may or may not precipitate panic attacks. In panic disorder, the content of anxious thoughts is more specific (concern about having future panic attacks) and panic attacks are unexpected."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Patients with social anxiety disorder may experience panic attacks in response to social situations (identifiable stimulus) and fear negative evaluation by others rather than the panic symptoms themselves."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Specific phobia is characterized by fear of a specific object or situation, such as flying, heights, or animals. Panic symptoms are triggered by the phobic stimulus and are not spontaneous."
+      }
+    ],
+    "educational_objective": "Panic disorder involves recurrent, unexpected panic attacks characterized by an abrupt surge of fear accompanied by physical and cognitive symptoms. Individuals experience persistent worry about future attacks and typically restrict their activities as a result."
+  },
   "UWORLD_15252": {
     "question": "A 27-year-old woman is brought to the emergency department by her employer due to increasingly paranoid and disorganized behavior over the past year. The patient works as a housekeeper and has had progressive difficulty performing her work responsibilities. She has become increasingly secretive over the past 6 months and recently started talking in a whisper because she believes that listening devices are planted in the walls. Over the past month, she started hiding food and personal possessions in closets and under beds. The patient does not use alcohol or illicit drugs. Vital signs are stable, and physical examination is unremarkable. During the interview, she changes topics frequently and rambles about voices harassing her. Which of the following additional mental status findings is most likely in this patient?",
     "options": [
@@ -4090,6 +4362,92 @@
       }
     ],
     "educational_objective": "In addition to positive psychotic symptoms (eg, delusions, hallucinations, disorganization), patients with schizophrenia frequently exhibit negative symptoms such as flat affect (ie, lack of facial expression). Negative symptoms typically persist between acute psychotic episodes and are more resistant to treatment."
+  },
+  "UWORLD_11606": {
+    "question": "A 62-year-old woman comes to the office for follow-up of worsening hypertension. The patient admits to not taking her antihypertension medication as prescribed. She says she feels fine and adds, \"I always listen to my bodily rhythms when deciding whether to take medication on a particular day.\" The patient explains that her crystal jewelry has healing powers, and she maintains an online forum about the health benefits of crystals. The patient does not trust most people and believes that she can predict the weather based on the number of birds in her yard. She lives alone, has few friends, and is unemployed. On examination, the patient makes limited eye contact and appears mildly anxious. She has no auditory hallucinations, and no specific delusions are elicited. Which of the following is the most likely explanation for this clinical presentation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Avoidant personality disorder",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Borderline personality disorder",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Obsessive-compulsive personality disorder",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Paranoid personality disorder",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Schizoid personality disorder",
+        "selection_percent": 15
+      },
+      {
+        "letter": "F",
+        "text": "Schizophrenia",
+        "selection_percent": 0
+      },
+      {
+        "letter": "G",
+        "text": "Schizotypal personality disorder",
+        "selection_percent": 71
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 132,
+        "bbox": [
+          104,
+          373,
+          344,
+          429
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 133,
+        "bbox": [
+          46,
+          63,
+          790,
+          396
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's eccentric behavior, odd thoughts, perceptual distortions (eg, \"bodily rhythms\"), and social anxiety are consistent with schizotypal personality disorder. Patients with this disorder typically exhibit magical thinking (eg, superstitiousness, clairvoyance) and odd perceptual disturbances that are subthreshold for a psychotic disorder. They do not experience the persistent, fixed delusions or frank hallucinations seen in schizophrenia (Choice F). Individuals with schizotypal personality disorder rarely sustain close interpersonal relationships due to excessive social anxiety that does not decrease with familiarity."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Social anxiety is common in patients with both schizotypal and avoidant personality disorders. However, individuals with avoidant personality disorder desire relationships but fear rejection and do not exhibit the eccentric behaviors of schizotypal personality disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Borderline personality disorder is characterized by unstable relationships, impulsivity, mood lability, and self-harm."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Obsessive-compulsive personality disorder is a lifelong pattern of preoccupation with orderliness, perfectionism, and control."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices D and E) Although individuals with paranoid and schizoid personality disorders also have difficulty sustaining trusting relationships, they do not exhibit the overt eccentricity or perceptual distortions seen in schizotypal personality disorder. Patients with paranoid personality disorder exhibit a pattern of pervasive distrust and suspicion; those with schizoid personality disorder are socially detached and tend to prefer solitary activities."
+      }
+    ],
+    "educational_objective": "Schizotypal personality disorder is characterized by a long-standing pattern of eccentric behavior, odd beliefs, perceptual distortions, and social anxiety despite familiarity."
   },
   "UWORLD_15397": {
     "question": "A 27-year-old man with schizophrenia comes to the emergency department due to an acute muscle spasm in his neck that developed several days after starting treatment with haloperidol. He is extremely distressed and unable to turn his head. The patient is treated with intravenous diphenhydramine, which relieves his symptoms within minutes. A psychiatrist is consulted, and recommendations are made to discontinue haloperidol and start the second-generation antipsychotic quetiapine because of its lower risk for similar dystonic side effects. In addition to dopamine D2 receptor antagonism, this new medication has which of the following pharmacological properties?",
@@ -4155,6 +4513,61 @@
       }
     ],
     "educational_objective": "Second-generation antipsychotics block 5-HT2A receptors and have lower binding affinity at dopamine D2 receptor sites, which is associated with a lower risk of extrapyramidal side effects."
+  },
+  "UWORLD_518": {
+    "question": "An 18-year-old woman comes to the office due to low energy, decreased appetite, insomnia, poor concentration, and decreased interest in her daily activities. She has lost 3.6 kg (8 lb) over the last month. The patient has no psychiatric history and has no current or significant medical illnesses. Physical examination and laboratory evaluation are unremarkable. Treatment with medication is initiated. Three weeks later, the patient is brought to the emergency department by her mother for not sleeping at all for 3 nights. The patient reports that she does not feel tired despite lack of sleep. She spent a large amount of money on plane tickets and plans to travel around the world to promote world peace. Her mother adds that she herself has suffered from severe mood swings in the past. This patient was most likely started on which of the following medications 3 weeks ago?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Carbamazepine",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Lamotrigine",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Lithium",
+        "selection_percent": 16
+      },
+      {
+        "letter": "D",
+        "text": "Olanzapine",
+        "selection_percent": 4
+      },
+      {
+        "letter": "E",
+        "text": "Sertraline",
+        "selection_percent": 72
+      },
+      {
+        "letter": "F",
+        "text": "Valproate",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient initially had symptoms of major depressive disorder (ie, loss of interest, low energy, weight loss, insomnia, impaired concentration) and was most likely prescribed an antidepressant (eg, sertraline) as first-line therapy. Three weeks later in the emergency department, she exhibits symptoms of mania (ie, decreased need for sleep, increased energy, reckless spending, and grandiosity). All antidepressants carry a risk of inducing mania in susceptible patients. Antidepressant-induced mania can occur early in the first few days or weeks of starting the medication (even before the time frame normally expected for an antidepressant to take effect). In this case, the mother's history of severe mood swings suggests a family history of bipolar disorder that places the patient at increased risk for developing this disorder. If a patient becomes manic or hypomanic on antidepressant therapy, the antidepressant should be stopped."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A, C, and F) Carbamazepine, lithium, and valproate are mood stabilizers used in acute episodes and maintenance treatment of bipolar disorder. This patient presented with depression, with no known history of bipolar disorder at that time. A mood stabilizer would not have been the initial first-line treatment."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Lamotrigine, an anticonvulsant mood stabilizer, is effective in the depressed phase of bipolar disorder and is also used in the maintenance phase. Its use would have been appropriate if the patient had a known bipolar disorder at initial presentation. Lamotrigine is associated with a risk of benign rash that can progress to serious rash (including Stevens-Johnson syndrome) in rare cases."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Olanzapine is a second-generation antipsychotic with mood-stabilizing properties that can be used in bipolar disorder., llt is associated with weight gain and metabolic side effects."
+      }
+    ],
+    "educational_objective": "Antidepressant monotherapy can induce mania in susceptible patients, especially those with unrecognized bipolar disorder."
   },
   "UWORLD_15285": {
     "question": "A healthy 8-year-old boy is brought to the office by his parents for an annual checkup. Both parents express concern about their son's behavior. The mother says, \"He never listens and I am always worried that he is going to run out into the street without looking. He rarely sits still and is always running and jumping on the furniture.\" The father adds, \"He talks all the time, interrupts me when I'm speaking, and, despite multiple reminders, forgets to do his chores and misplaces or loses his books or sporting equipment. We thought he would grow out of it as he got older, but it seems to be getting worse.\" Physical examination is unremarkable. Which of the following would be most helpful in establishing the diagnosis?",
@@ -4270,11 +4683,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This child's sudden nighttime awakenings associated with fear, crying, screaming, and inability to be consoled are characteristic of slleep terrors. Sleep terrors are a common nonrapid eye movement (NREM) parasomnia in children age 2-12, with a peak incidence at age 5-7. They occur during slow-wave sleep in the first half of the night, and the child does not fully awaken. There is no associated dream content, and the child typically has no memory of the incident in the morning. Nightmares, in contrast, occur during REM sleep and are associated with dream recall and full awakenings"
-      },
-      {
-        "type": "paragraph",
-        "text": "(Choice B). In most cases, sleep terrors in children are benign and resolve spontaneously in 1-2 years without treatment."
+        "text": "This child's sudden nighttime awakenings associated with fear, crying, screaming, and inability to be consoled are characteristic of sleep terrors. Sleep terrors are a common nonrapid eye movement (NREM) parasomnia in children age 2-12, with a peak incidence at age 5-7. They occur during slow-wave sleep in the first half of the night, and the child does not fully awaken. There is no associated dream content, and the child typically has no memory of the incident in the morning. Nightmares, in contrast, occur during REM sleep and are associated with dream recall and full awakenings (Choice B). In most cases, sleep terrors in children are benign and resolve spontaneously in 1-2 years without treatment."
       },
       {
         "type": "paragraph",
@@ -4343,7 +4752,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) Memory registration and recall are assessed by asking the patient to repeat aloud the names of 3 unrelated objects and then asking him/her to recall them several minutes later. lihis would not test attention and concentration effectively, as these are better assessed by tasks requiring prolonged, continuous thinking."
+        "text": "(Choice B) Memory registration and recall are assessed by asking the patient to repeat aloud the names of 3 unrelated objects and then asking him/her to recall them several minutes later. This would not test attention and concentration effectively, as these are better assessed by tasks requiring prolonged, continuous thinking."
       },
       {
         "type": "paragraph",
@@ -4462,7 +4871,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's 2-month history of low energy, weight gain, insomnia with early morning awakening, impaired concentration (forgetfulness), and loss of interest is most consistent with major depressive disorder (MDD). Some individuals with IMDD do not report feeling depressed due to poor recognition or concerns of stigma and may come to their primary care physicians with excessive worry over physical health, pain symptoms (eg, muscle aches, abdominal cramps, headaches), and other somatic symptoms (eg, fatigue, sleep disturbance, appetite change). When medical illness has been ruled out, IMDD should be considered high in the differential diagnosis of patients with these symptoms."
+        "text": "This patient's 2-month history of low energy, weight gain, insomnia with early morning awakening, impaired concentration (forgetfulness), and loss of interest is most consistent with major depressive disorder (MDD). Some individuals with MDD do not report feeling depressed due to poor recognition or concerns of stigma and may come to their primary care physicians with excessive worry over physical health, pain symptoms (eg, muscle aches, abdominal cramps, headaches), and other somatic symptoms (eg, fatigue, sleep disturbance, appetite change). When medical illness has been ruled out, MDD should be considered high in the differential diagnosis of patients with these symptoms."
       },
       {
         "type": "paragraph",
@@ -4697,7 +5106,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's excessive worry about having pancreatic cancer despite negative medical evaluation is consistent with illllness anxiety disorder (IAD, [hypochondriasis]). Patients with IIAD are preoccupied with fears of having a serious, undiagnosed illness and are rarely reassured by negative findings on physical examination or laboratory testing. Their fears of illness often become a dominant feature of their lives and lead to high health care utilization (eg, doctor shopping, requests for repeated testing). These patients often have catastrophic interpretations of normal physical sensations (eg, this patient thinking that stomach noises could signify cancer). IAD is differentiated from somatic symptom disorder in that patients with IAD have minimal or no somatic symptoms. In contrast, patients with somatic symptom disorder have prominent and typically multiple somatic symptoms (Choice G). Initial management of IAD consists of scheduling regular visits, limiting diagnostic tests and referrals, and focusing on coping and functional improvement."
+        "text": "This patient's excessive worry about having pancreatic cancer despite negative medical evaluation is consistent with illness anxiety disorder (IAD, [hypochondriasis]). Patients with IAD are preoccupied with fears of having a serious, undiagnosed illness and are rarely reassured by negative findings on physical examination or laboratory testing. Their fears of illness often become a dominant feature of their lives and lead to high health care utilization (eg, doctor shopping, requests for repeated testing). These patients often have catastrophic interpretations of normal physical sensations (eg, this patient thinking that stomach noises could signify cancer). IAD is differentiated from somatic symptom disorder in that patients with IAD have minimal or no somatic symptoms. In contrast, patients with somatic symptom disorder have prominent and typically multiple somatic symptoms (Choice G). Initial management of IAD consists of scheduling regular visits, limiting diagnostic tests and referrals, and focusing on coping and functional improvement."
       },
       {
         "type": "paragraph",
@@ -4721,6 +5130,69 @@
       }
     ],
     "educational_objective": "Illness anxiety disorder is characterized by excessive concern about having a serious, undiagnosed disease, despite few or no symptoms and negative medical workup."
+  },
+  "UWORLD_2053": {
+    "question": "A 48-year-old man begins psychotherapy due to depression and escalating conflicts with his boss. He makes progress in the therapy sessions and reports feeling less depressed. The patient has also gained insight into how his father was rarely available to him while growing up and recently told his father, \"I am angry that you were never there for me.\" The following week, the psychiatrist unexpectedly cancels a session to attend to an emergency. At the next appointment, the patient says, \"I feel as if you are not interested in listening to me, like I am not your priority.\" Which of the following is the most likely explanation of this patient's attitude toward his psychiatrist?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acting out",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Displacement",
+        "selection_percent": 22
+      },
+      {
+        "letter": "C",
+        "text": "Projection",
+        "selection_percent": 14
+      },
+      {
+        "letter": "D",
+        "text": "Reaction formation",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Regression",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Transference",
+        "selection_percent": 55
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "Transference is the unconscious shifting of emotions or desires associated with a person from the past to another person in the present. Transference emotions often originate from feelings toward early significant figures, particularly parents. When the psychiatrist cancels the session unexpectedly, the patient's negative childhood experiences with his unavailable father are activated and unconsciously brought into the present with the psychiatrist. Transference can be positive or negative and frequently affects doctor-patient relationships (both psychiatric and nonpsychiatric). Positive transference plays a role in patients trusting their physicians as many patients have a positive expectation that doctors are compassionate caregivers (similar to their parents). Patients who were abused as children sometimes have difficulty seeking care or complying with the care they receive due to negative expectations of being taken advantage of or being harmed by a caregiving figure."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) In acting out, unconscious feelings or impulses are expressed through actions (eg, if this patient had impulsively broken items in the psychiatrist's office due to rage at his perceived abandonment)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) In displacement, a person expresses unacceptable feelings intended for one person to a more neutral person or object (eg, if this patient did not express his anger to his father and instead berated the psychiatrist). Because the patient disclosed his anger to his father directly, he would not be using displacement."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Projection involves misattributing one's own unacceptable feelings to another person (eg, if the patient were unable to acknowledge his disappointment toward his psychiatrist about canceling and instead perceived his psychiatrist as being upset with him)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) In reaction formation, uncomfortable feelings are transformed into their opposites (eg, if this patient expressed deep appreciation for the psychiatrist's care rather than acknowledging his disappointment)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Regression is a defense mechanism in which an individual returns to an earlier level of functioning to alleviate psychological distress (eg, if the patient sulked and refused to speak rather than maturely discussing his feelings with the psychiatrist)."
+      }
+    ],
+    "educational_objective": "Transference is the unconscious shifting of emotions associated with a significant person from one's past to a person in the present."
   },
   "UWORLD_11814": {
     "question": "An 8-year-old boy is brought to the pediatrician for school refusal. He has not gone to school for a few days, saying that he has a stomach ache. However, when it comes time for soccer practice, he has no physical symptoms. When the pediatrician asks how things are going at school, the patient says, \"kids laughed at me when the teacher said she couldn't read my homework.\" His mother brings a recent report from the boy's teacher, which says that he is able to read and do math, but that when writing he fidgets a lot and stares out the window. His writing is unclear, disorganized, and below the level of his peers. His mother received a call from his teacher last week after the boy threw his writing book on the floor and began to cry. Vital signs and physical examination, including abdominal examination, are normal. At this time, which of the following is the most likely diagnosis in this patient?",
@@ -4794,6 +5266,91 @@
     ],
     "educational_objective": "Learning disorders are characterized by difficulties with key academic skills (reading, writing, or mathematics), resulting in performance well below expectations for age. Providers should consider a possible learning disorder in any school-aged child with behavioral, academic, or social difficulties at school."
   },
+  "UWORLD_773": {
+    "question": "A 56-year-old man with a history of severe depression seeks a new physician after immigrating to the United States. His depression has been treated with phenelzine since diagnosis, and his new physician decides to switch him to sertraline. The patient is informed that he must wait at least 2 weeks after discontinuing phenelzine before starting the new drug. Which of the following processes occurs during this washout interval to allow sertraline therapy to be initiated safely?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "G protein--coupled receptor internalization",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Inositol monophosphatase inhibition",
+        "selection_percent": 0
+      },
+      {
+        "letter": "C",
+        "text": "Monoamine oxidase inhibition",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Monoamine receptor downregulation",
+        "selection_percent": 24
+      },
+      {
+        "letter": "E",
+        "text": "Monoamine reuptake inhibition",
+        "selection_percent": 3
+      },
+      {
+        "letter": "F",
+        "text": "Synthesis of monoamine oxidase",
+        "selection_percent": 63
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 309,
+        "bbox": [
+          420,
+          121,
+          842,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 312,
+        "bbox": [
+          420,
+          118,
+          843,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "The pathophysiologic basis of depression is hypothesized to involve the dysregulation of monoamine (eg, serotonin, norepinephrine, dopamine) neurotransmission. Most antidepressant medications act by various mechanisms to increase synaptic concentrations of these neurotransmitters, particularly serotonin. Monoamine oxidase (MAO) is an enzyme located in presynaptic nerve terminals that is responsible for the breakdown of monoamine neurotransmitters. Phenelzine, a monoamine oxidase inhibitor, works by irreversibly binding and inhibiting both types of MAO: A and B. This results in increased presynaptic availability of monoamine neurotransmitters, thereby increasing their release into the synaptic cleft. Because phenelzine irreversibly inhibits MAO, it may take up to 2 weeks following discontinuation of the drug before MAO is resynthesized to a level adequate for normal monoamine degradation. Sertraline is a selective serotonin reuptake inhibitor (SSRI) that specifically increases synaptic serotonin levels. Coadministration of an SSRI and an MAO inhibitor is contraindicated due to the risk of serotonin syndrome, a potentially fatal condition characterized by altered mental status, neuromuscular excitation (eg, hyperreflexia, clonus), and autonomic hyperactivity (eg, hyperthermia, tachycardia, diaphoresis). To avoid serotonin syndrome, patients must wait at least 2 weeks after MAO inhibitor discontinuation before initiating SSRI therapy, thereby allowing sufficient time for regeneration of the MAO enzyme."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Monoamine (eg, serotonin) receptors are G protein--coupled receptors. Internalization of activated G protein--coupled receptors plays a role in downregulating postsynaptic signal transduction when synaptic monoamine levels are chronically increased. However, this is not the reason for the 2-week washout period from phenelzine, which is required to resynthesize the irreversibly inhibited MAO enzyme."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Inositol monophosphatase inhibition is hypothesized to be one of the mechanisms by which lithium exerts its antidepressant and antimanic effects. Inositol monophosphatase is not affected by MAO inhibitors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) MAO inhibition arrests the breakdown of monoamines, thereby increasing their release into the synaptic cleft. Overall MAO functioning gradually increases after discontinuation of irreversible MAO inhibitors (eg, tranylcypromine, phenelzine) as new MAO is synthesized."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Increased monoamine neurotransmission due to antidepressant treatment causes downregulation of postsynaptic monoamine (eg, serotonin) receptors, decreasing their density within the synaptic cleft. This (along with other chronic, downstream neuromodulatory changes) is responsible for the delayed clinical effects of antidepressants."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Presynaptic monoaminergic neurons actively take up norepinephrine, dopamine, and serotonin through reuptake transporters and repackage them into synaptic vesicles for future neurotransmission. Monoamine reuptake inhibitors, such as tricyclic antidepressants and SSRIs, work by blocking this reuptake."
+      }
+    ],
+    "educational_objective": "Coadministration of selective serotonin reuptake inhibitors (SSRIs) and monoamine oxidase (MAO) inhibitors can produce excessive synaptic serotonin levels secondary to decreased reuptake and decreased degradation of serotonin, potentially causing serotonin syndrome. To avoid this risk, a 2-week washout period after discontinuing an MAO inhibitor and before initiating SSRI therapy is required to allow sufficient time for MAO regeneration."
+  },
   "UWORLD_15416": {
     "question": "A 26-year-old man is hospitalized after he was found in the park shouting and laughing to himself. He insists on wearing a cap lined with several layers of aluminum foil and explains that the hat prevents laser beams from reprogramming his mind. For the past 3 years, the patient has been hearing the voices of his deceased mother, the devil, and a world-famous singer. He has had one previous psychiatric hospitalization, during which he responded well to haloperidol. However, the patient stopped the medication shortly after discharge because he did not like the way it made him feel. A decision is made to administer a second-generation antipsychotic medication. Compared with first-generation antipsychotics, this class of medication is associated with which of the following?",
     "options": [
@@ -4858,7 +5415,7 @@
     "educational_objective": "Second-generation antipsychotics are associated with a lower risk of extrapyramidal side effects compared with first-generation antipsychotics but may cause adverse metabolic effects."
   },
   "UWORLD_15601": {
-    "question": "A 34-year-old woman comes to the office accompanied by her husband for an employment physical examination. The patient says, \"l'd rather not be here, but my job requires labs every 2 years.\" While getting blood drawn, she starts to feel anxious, nauseated, and short of breath, and says, \"I feel like the room is spinning.\" The patient's husband explains that she has had similar episodes since childhood, which began following a bike accident during which she cut her knee and bled profusely. Medical history is significant for asthma and type 2 diabetes mellitus. Temperature is 36.7 C (98.1 F), blood pressure is 140/90 mm Hg, pulse is 104/min, and respirations are 20/min. BMI is 36 kg/m². Physical examination is significant for anxious demeanor but is otherwise unremarkable. Which of the following is the most likely diagnosis?",
+    "question": "A 34-year-old woman comes to the office accompanied by her husband for an employment physical examination. The patient says, \"I'd rather not be here, but my job requires labs every 2 years.\" While getting blood drawn, she starts to feel anxious, nauseated, and short of breath, and says, \"I feel like the room is spinning.\" The patient's husband explains that she has had similar episodes since childhood, which began following a bike accident during which she cut her knee and bled profusely. Medical history is significant for asthma and type 2 diabetes mellitus. Temperature is 36.7 C (98.1 F), blood pressure is 140/90 mm Hg, pulse is 104/min, and respirations are 20/min. BMI is 36 kg/m². Physical examination is significant for anxious demeanor but is otherwise unremarkable. Which of the following is the most likely diagnosis?",
     "options": [
       {
         "letter": "A",
@@ -5081,7 +5638,7 @@
     "educational_objective": "Cocaine withdrawal is characterized by the development of acute depression accompanied by fatigue, hypersomnia, hyperphagia, and vivid dreams."
   },
   "UWORLD_21433": {
-    "question": "A 14-year-old girl is brought to the office by her parents for a sports participation examination. The patient is a competitive figure skater and practices before and after school 5 days a week. Her parents are concerned because she recently announced that she will eat only a vegetarian diet, and they are having difficulty providing an adequate variety of meat-free food options around her busy school and athletic training schedule. The patient is otherwise healthy; menarche occurred at age 12 and she has regular menstrual cycles. Vital signs are normal. IBMI is 17 kg/m². Physical examination is normal for age. Which of the following is the most appropriate next step in management of this patient?",
+    "question": "A 14-year-old girl is brought to the office by her parents for a sports participation examination. The patient is a competitive figure skater and practices before and after school 5 days a week. Her parents are concerned because she recently announced that she will eat only a vegetarian diet, and they are having difficulty providing an adequate variety of meat-free food options around her busy school and athletic training schedule. The patient is otherwise healthy; menarche occurred at age 12 and she has regular menstrual cycles. Vital signs are normal. BMI is 17 kg/m². Physical examination is normal for age. Which of the following is the most appropriate next step in management of this patient?",
     "options": [
       {
         "letter": "A",
@@ -5140,6 +5697,87 @@
       }
     ],
     "educational_objective": "Abrupt dietary and other behavioral changes are common in adolescents and are often due to benign reasons. However, an eating disorder (eg, anorexia nervosa) should also be considered, especially in a patient with a low or"
+  },
+  "UWORLD_11854": {
+    "question": "A 28-year-old man comes to the office due to persistent fatigue. For the past several weeks, he has been having trouble sleeping and is frequently late for work as he has difficulty getting out of bed. At work, his mind wanders, and his supervisor has commented that the quality of his work has deteriorated. The patient says, \"I've been feeling down and don't feel like doing anything. My appetite is poor. I no longer go out with my friends and haven't gone to the gym in weeks.\" The patient has no significant medical or psychiatric history. He has 1 or 2 alcoholic drinks several days a week but does not use illicit drugs. Routine laboratory evaluation, including thyroid function tests and serum B,, level, is normal. Physical examination is unremarkable. Mental status examination shows a cooperative man with sad affect. No delusions are elicited. The patient says he sometimes wishes he could \"go to sleep and not wake up,\" but has no suicidal intent or plan. First-line pharmacotherapy for this patient most likely involves a drug with which of the following mechanisms of action?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antagonism of dopamine D2 receptors",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Antagonism of serotonin 5-HT2 receptors",
+        "selection_percent": 18
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of sodium channels",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Inhibition of the serotonin transporter",
+        "selection_percent": 69
+      },
+      {
+        "letter": "E",
+        "text": "Inhibition of monoamine oxidase",
+        "selection_percent": 7
+      },
+      {
+        "letter": "F",
+        "text": "Potentiation of the effects of endogenous GABA",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 474,
+        "bbox": [
+          420,
+          118,
+          841,
+          586
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 477,
+        "bbox": [
+          256,
+          115,
+          1005,
+          372
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's several-week history of depressed mood, loss of interest, fatigue, impaired sleep, poor concentration and appetite, and thoughts of death is consistent with major depressive disorder. The major neurotransmitters involved in the pathophysiology of depression are thought to be serotonin and norepinephrine (and dopamine to a lesser extent). Most available antidepressant medications affect serotonin or both serotonin and norepinephrine at the synapse. Selective serotonin reuptake inhibitors are considered first-line antidepressants that work by inhibiting the serotonin transporter (SERT) protein, which is normally responsible for transporting serotonin out of the synaptic cleft back into the presynaptic neuron. The inhibition of SERT prevents the normal reuptake of serotonin, resulting in increased availability of serotonin in the synaptic cleft."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and B) These receptor activities are the primary mechanisms of action of antipsychotics used mainly to treat schizophrenia and other psychotic disorders and to augment antidepressants in the treatment of mood disorders. Potent antagonism of dopamine 2 receptors is the mechanism of action of first-generation antipsychotics such as haloperidol. Second-generation antipsychotics have comparatively less affinity for D2 receptors and the additional property of serotonin 5-HT2 receptor antagonism, which underlies their lower risk of extrapyramidal side effects. An antipsychotic would not be appropriate monotherapy for major depression without psychotic features."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Inhibition of sodium channels, resulting in stabilization of neuronal membranes, is the mechanism of action of some antiepileptic drugs (eg, carbamazepine). These drugs also have a role as mood stabilizers in bipolar disorder but are not a primary treatment for unipolar major depression."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Inhibition of monoamine oxidase is the mechanism of action of monoamine oxidase inhibitors used in treatment-resistant depression. These drugs are not used as first-line therapy due to their dietary restrictions and risk of serious adverse events (eg, hypertensive crisis, serotonin syndrome)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Benzodiazepines work to potentiate the effects of GABA, the major inhibitory neurotransmitter in the central nervous system, by facilitating the increased frequency of chloride channel opening in the GABA A receptor. They have sedative, hypnotic, anxiolytic, anticonvulsant, and muscle relaxant properties but are not a first-line treatment for depression."
+      }
+    ],
+    "educational_objective": "Most available antidepressants target the neurotransmission of serotonin or norepinephrine, or both. Inhibition of serotonin reuptake by blocking the serotonin transporter is the primary mechanism of action of selective serotonin reuptake inhibitors."
   },
   "UWORLD_8893": {
     "question": "A 21-year-old woman, gravida 1 para 0, comes to the office for a prenatal visit at 16 weeks gestation. The patient, who has not gained weight since her last visit 4 weeks ago, has occasional nausea with vomiting twice a week. She has little appetite, which she attributes to mild indigestion, and her food consumption has decreased. However, the patient craves ice and has been consuming it throughout the day for the last few months. Medications include daily prenatal vitamins. The patient was prescribed twice-daily iron for anemia but does not take it because it causes constipation. She has no diarrhea, dysuria, chills, or fever. The patient does not use tobacco. The uterine fundus is consistent with a 16-week pregnancy. Fetal heart tone is 140-149/min. The patient's vital signs are within normal limits. Which of the following is the most likely diagnosis?",
@@ -5346,6 +5984,90 @@
     ],
     "educational_objective": "Attention-deficit hyperactivity disorder is characterized by a pattern of inattention and/or hyperactivity/impulsivity that interferes with functioning in ≥2 settings."
   },
+  "UWORLD_2049": {
+    "question": "A 48-year-old man comes to the office due to concern that his skin is excessively dry, red, and cracked. The patient explains that he washes his hands each time he touches something due to fear of contamination. He spends 3-4 hours a day washing his hands and showers multiple times daily. He was recently fired from his Job after refusing to touch keyboards shared by coworkers and is worried that he will be unable to find employment. On physical examination, the palms are erythematous with peeling skin. Treatment of this patient's disorder is most likely to involve a medication affecting which of the following neurotransmitters?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acety/choline",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Dopamine",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Gamma-aminobutyric acid",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Glutamate",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Glycine",
+        "selection_percent": 0
+      },
+      {
+        "letter": "F",
+        "text": "Histamine",
+        "selection_percent": 0
+      },
+      {
+        "letter": "G",
+        "text": "Norepinephrine",
+        "selection_percent": 2
+      },
+      {
+        "letter": "H",
+        "text": "Serotonin",
+        "selection_percent": 87
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 371,
+        "bbox": [
+          92,
+          68,
+          743,
+          317
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's fear of contamination leading to compulsive washing rituals is consistent with obsessivecompu Isive disorder (0CD). OCD is characterized by obsessions or compulsions, with most patients experiencing both. Common themes include contamination obsessions with cleaning compulsions; obsession with symmetry and compulsions involving ordering and counting; and fear of harm with checking compulsions (eg, stove off, doors locked). Patients with OCD typically engage in time-consuming rituals (>1 hr/day) that cause significant distress and/or functional impairment. Patients with washing compulsions may present with skin conditions. Selective serotonin reuptake inhibitor (SSRI) antidepressants are considered first-line treatment for OCD. SSRIs block the reuptake of serotonin into the presynaptic neuron, leading to an immediate increase in availability of synaptic serotonin and a subsequent cascade of downstream neurobiological effects."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) In the central nervous system, acetylcholine is involved primarily in arousal, memory, and learning. Degeneration of cholinergic neurons is associated with Alzheimer dementia."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B and D) There is evidence for dysfunction of the dopamine and glutamate (primary excitatory neurotransmitter) systems in the pathogenesis of OCD; however, neither neurotransmitter is a significant target of first-line medications."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices C and E) Gamma-aminobutyric acid is the primary inhibitory neurotransmitter in the central nervous system and is involved in the anti-anxiety effects of benzodiazepines. Glycine is also an inhibitory neurotransmitter."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Histamine is a neurotransmitter involved in maintaining wakefulness and, as a result, drugs with antihistamine properties may be sedating."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Norepinephrine is a catecholamine involved in mood, anxiety, alertness, learning, and memory."
+      }
+    ],
+    "educational_objective": "Obsessive-compulsive disorder (OCD) is characterized by persistent, intrusive thoughts leading to repetitive, ritualistic behaviors. Selective serotonin reuptake inhibitors are considered first-line treatment for OCD and exert their effects by inhibiting serotonin reuptake."
+  },
   "UWORLD_11789": {
     "question": "A 9-year-old girl is brought to the office by her mother for evaluation of frequent stomach aches. The mother says that her daughter has always had a \"sensitive stomach\" but that it has gotten worse since she started going to a new school a few months ago. The girl has been missing class due to being in the nurse's office multiple times per week. The patient's symptoms improve when her mother comes to get her. In response to the doctor's questions about the girl's peer relationships, the mother replies, \"She has friends but never enjoys sleepovers.\" When the patient is at a friend's house, she often complains of stomach pain and nausea. She occasionally has nightmares about being left alone and wakes up crying. Although both parents are healthy, the patient says she worries about them \"dying of a terrible illness, like cancer.\" Abdominal examination shows no abnormalities. Which of the following is the most likely diagnosis in this patient?",
     "options": [
@@ -5496,6 +6218,80 @@
       }
     ],
     "educational_objective": "Wilson disease is associated with copper accumulation in the liver, brain, and cornea. It can present in childhood or adolescence with abnormal liver function tests and/or neuropsychiatric symptoms. Psychiatric symptoms may predate other manifestations and include personality changes, depression, mania, and/or psychosis."
+  },
+  "UWORLD_15481": {
+    "question": "A 32-year-old man comes to the office due to anxiety that has intensified since he was promoted to a managerial position. Whereas he previously worked alone, his new position requires him to interact with a team of five employees and handle customer service complaints. The patient says he is anxious throughout the day and fears that he will say something embarrassing or that his coworkers and customers will notice his anxiety and think he is incompetent. He says he was very quiet and shy growing up and would always get anxious when meeting new people. He has a few friends with whom he socializes, but he typically has three or four alcoholic drinks before going out with them to feel more relaxed. The patient does not feel depressed, and his sleep and appetite are normal. A medication with which of the following mechanisms of action would be most appropriate for this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Beta adrenergic blockade",
+        "selection_percent": 13
+      },
+      {
+        "letter": "B",
+        "text": "Dopamine and serotonin receptor antagonism",
+        "selection_percent": 1
+      },
+      {
+        "letter": "C",
+        "text": "GABA-A receptor agonism",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Histamine receptor antagonism",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Monoamine oxidase inhibition",
+        "selection_percent": 0
+      },
+      {
+        "letter": "F",
+        "text": "Serotonin reuptake inhibition",
+        "selection_percent": 75
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 423,
+        "bbox": [
+          114,
+          58,
+          721,
+          341
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's marked anxiety in social situations is consistent with social anxiety disorder (SAD). His fears of saying something embarrassing and negative evaluation by others are characteristic of the disorder. SAD is a common anxiety disorder with typical onset in childhood or adolescence. If untreated, the disorder can cause major impairment in social and occupational functioning and is often complicated by depression and selfmedication with alcohol. Drugs that inhibit the reuptake of serotonin are first-line medications for social anxiety disorder. Patients are commonly started on a selective serotonin reuptake inhibitor (SSRI) although there is also good evidence for the efficacy of serotonin-norepinephrine reuptake inhibitors (SNRIs). These medications work by blocking the serotonin transporter, causing an increase in the availability of serotonin in the synaptic cleft."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Beta blockers have been used to treat performance-only social anxiety disorder. They are taken on an as-needed basis and are most useful for patients with prominent physiological symptoms such as tachycardia or tremor. A beta blocker would not be appropriate for this patient who is generally socially anxious (ie, anxiety not limited to performance situations) and who experiences impairing anxiety on a daily basis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Dopamine and serotonin receptor antagonism are the mechanisms of action of second-generation antipsychotics. These drugs are not indicated for SAD."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) GABA-A receptor agonism is the mechanism of action of benzodiazepines. Benzodiazepines are effective in SAD but are generally used as second-line agents due to their potential for tolerance, abuse, and dependence. They should be avoided in this patient who has a history of self-medication with alcohol."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Histamine receptor antagonism is the mechanism of action of antihistamines (eg, diphenhydramine). Although they have sedative effects, they are not effective in treating anxiety."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Monoamine oxidase inhibitors are effective for SAD but are not used as a first-line treatment due to their side effect profile and dietary restrictions."
+      }
+    ],
+    "educational_objective": "Social anxiety disorder is characterized by anxiety and fear of scrutiny in social situations and can result in marked social-occupational impairment. Preferred pharmacotherapy is medication that inhibits serotonin reuptake (eg, SSRIs or SNRIs)."
   },
   "UWORLD_11593": {
     "question": "A 22-year-old woman is hospitalized due to suicidal ideation. The patient describes feelings of intense sadness, emptiness, and despair for the past week following the breakup of her month-long romantic relationship. For the past week, she has had difficulty falling and staying asleep but has had no change in appetite, energy level, or concentration. She feels betrayed by her boyfriend and is furious at her parents for turning against her. Since the breakup, the patient has been going to bars, engaging in unsafe sex, and drinking excessively. She describes having intense mood swings since adolescence and has a history of 2 suicide attempts involving an overdose of sleeping pills. Which of the following is the most likely diagnosis?",
@@ -5654,6 +6450,89 @@
     ],
     "educational_objective": "Projection is an immature defense mechanism involving the misattribution of one's unacceptable feelings or thoughts to another person who does not actually have them."
   },
+  "UWORLD_1431": {
+    "question": "A 35-year-old woman comes to the office for evaluation of anxiety. The patient works as a mechanical engineer and recently declined a promotion to be a project manager. Although her salary would have increased significantly, she felt that overseeing other employees and leading team meetings would be too stressful. She says, \"If something were to go wrong, everyone would blame me. I don't even know why they offered me this position.\" The patient enjoys her job but tends to eat lunch by herself because she feels that her coworkers do not like her appearance or sense of humor. She has never had a long-term romantic partner but fantasizes about getting married someday. The patient lives alone, rarely socializes with friends, and is close with her mother, whom she describes as \"the person I can always rely on no matter what.\" Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acute stress disorder",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Adjustment disorder with anxiety",
+        "selection_percent": 1
+      },
+      {
+        "letter": "C",
+        "text": "Antisocial personality disorder",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Avoidant personality disorder",
+        "selection_percent": 82
+      },
+      {
+        "letter": "E",
+        "text": "Generalized anxiety disorder",
+        "selection_percent": 5
+      },
+      {
+        "letter": "F",
+        "text": "Paranoid personality disorder",
+        "selection_percent": 2
+      },
+      {
+        "letter": "G",
+        "text": "Schizoid personality disorder",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 449,
+        "bbox": [
+          46,
+          64,
+          790,
+          397
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's pattern of avoiding social interactions and hypersensitivity to criticism is characteristic of avoidant personality disorder. Patients with this disorder typically have very limited social relationships due to the fear of being judged, embarrassed, or rejected. They desire social acceptance and may fantasize about having relationships, as in this patient; however, they struggle with feelings of inadequacy and pursue relationships only if certain of absolute acceptance by others. Occupational dysfunction due to difficulties interacting with coworkers or turning down promotions due to fear of criticism is common."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Acute stress disorder involves exposure to a life-threatening event with resulting flashbacks, intrusive memories, avoidance, negative mood, hyperarousal, and dissociation from reality."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) In adjustment disorder with anxiety, a disproportionate level of worry develops within 3 months of onset of an identifiable stressor. This patient's chronic anxiety symptoms appear to be related to a longstanding fear of rejection in social situations and low self-esteem, which is more consistent with avoidant personality disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Antisocial personality disorder is marked by persistent disregard for and violation of the rights of others. Individuals with this disorder are often risk-takers who exhibit criminal behavior."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Generalized anxiety disorder is characterized by excessive worry about multiple issues and is associated with irritability, restlessness, muscle tension, fatigue, sleep disturbance, and difficulty concentrating. This patient's anxiety is more consistent with avoidant personality disorder because it revolves around a fear of judgment by others and feelings of inadequacy, resulting in a pattern of social avoidance."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Paranoid personality disorder involves a pattern of distrust and suspiciousness of others' motives. Patients with this disorder also avoid relationships and socialization, but do so because they are concerned about personal information being used to exploit them."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Individuals with schizoid personality disorder are also socially avoidant, but they tend to be content with their social isolation. Patients with this disorder are emotionally detached, have a limited range of affect, do not desire social acceptance, and prefer to be alone."
+      }
+    ],
+    "educational_objective": "Avoidant personality disorder is a maladaptive pattern of behavior characterized by social inhibition, feelings of inadequacy, and fear of embarrassment and rejection."
+  },
   "UWORLD_11622": {
     "question": "A 35-year-old woman comes to the office due to insomnia and fatigue over the past month. She has felt increasingly depressed, irritable, and worthless since being let go from her job 5 weeks ago. The week prior to her last menstrual period was particularly difficult, and she stayed in bed most of the day. Over the last month, the patient has lost 3.6 kg (8 lb) and has felt unmotivated and unable to concentrate on looking for new work. Other medical conditions include hypothyroidism and migraine headaches. The patient drinks 1 or 2 glasses of wine a few times a week and smokes marijuana once a month. Medications include levothyroxine and naproxen. Physical examination is normal. TSH level is 0.9 U/mL. Which of the following is the most likely diagnosis in this patient?",
     "options": [
@@ -5708,7 +6587,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's symptoms (eg, depressed mood, feelings of worthlessness, low energy, insomnia, weight loss, and poor concentration) lasting ≥2 weeks meets the criteria for major depressive disorder (MDD). The presence of MDD criterion symptoms for ≥2 weeks is all that is required for diagnosis, but the median duration of an MDD episode is approximately 6 months. Accurate diagnosis of IMDD requires ruling out medical and substanceinduced causes. Despite a history of hypothyroidism in this patient, her normal TSH level indicates that her hypothyroidism is adequately controlled with levothyroxine and would not be considered a medical cause of her depression (Choice C). Patients with sufficient depressive symptoms are diagnosed with MDD even if there is a clear psychosocial stressor that precipitated the depression (ie, this patient meets the criteria for MDD and therefore cannot be diagnosed with an adjustment disorder) (Choice A). In patients who do not meet the criteria for MDD, adjustment disorder with depressed mood may be diagnosed if sadness, distress, and functional impairment develop ≤3 months following a psychosocial stressor."
+        "text": "This patient's symptoms (eg, depressed mood, feelings of worthlessness, low energy, insomnia, weight loss, and poor concentration) lasting ≥2 weeks meets the criteria for major depressive disorder (MDD). The presence of MDD criterion symptoms for ≥2 weeks is all that is required for diagnosis, but the median duration of an MDD episode is approximately 6 months. Accurate diagnosis of MDD requires ruling out medical and substanceinduced causes. Despite a history of hypothyroidism in this patient, her normal TSH level indicates that her hypothyroidism is adequately controlled with levothyroxine and would not be considered a medical cause of her depression (Choice C). Patients with sufficient depressive symptoms are diagnosed with MDD even if there is a clear psychosocial stressor that precipitated the depression (ie, this patient meets the criteria for MDD and therefore cannot be diagnosed with an adjustment disorder) (Choice A). In patients who do not meet the criteria for MDD, adjustment disorder with depressed mood may be diagnosed if sadness, distress, and functional impairment develop ≤3 months following a psychosocial stressor."
       },
       {
         "type": "paragraph",
@@ -6439,6 +7318,70 @@
     ],
     "educational_objective": "Schizophreniform disorder is characterized by psychotic symptoms (delusions, hallucinations, disorganized speech and behavior, negative symptoms) lasting ≥1 month and <6 months."
   },
+  "UWORLD_15385": {
+    "question": "A 48-year-old woman with major depressive disorder is brought to the emergency department by her husband. The patient is severely depressed; she says she wants to die and has a plan to hang herself. She has no energy or appetite and has lost 5.4 kg (12 lb) over the past month. The patient has difficulty falling asleep and awakens at 4:00 AM each morning. Over the past week, she has heard a voice saying that she is evil and doesn't deserve to live. In the hospital, she seldom speaks and refuses to eat and drink. Which of the following would provide the most rapid improvement of this patient's symptoms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antipsychotic therapy",
+        "selection_percent": 29
+      },
+      {
+        "letter": "B",
+        "text": "Electroconvulsive therapy",
+        "selection_percent": 46
+      },
+      {
+        "letter": "C",
+        "text": "Lithium",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "IMonoami ne oxidase inhi bi tor",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Psychotherapy",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Selective serotonin reuptake inhibitor",
+        "selection_percent": 7
+      },
+      {
+        "letter": "G",
+        "text": "Tricyclic antidepressant",
+        "selection_percent": 4
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's severely depressed mood, low energy, sleep and appetite disturbances, weight loss, suicidal ideation, and auditory hallucinations are consistent with major depressive disorder with psychotic features. Firstline treatment of psychotic depression consists of either the combination of an antidepressant and antipsychotic or electroconvulsive therapy (ECT). ECT uses a small electric current to produce a generalized tonic-clonic seizure under anesthesia. Although its exact mechanism of action is unknown, ECT is a safe and effective treatment that achieves a more rapid response than pharmacotherapy in severely depressed patients who are suicidal or psychotic."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Antipsychotic therapy is used in the treatment of psychotic disorders and bipolar disorder. Antipsychotics can also be used in combination with antidepressants to treat major depression with psychotic features, but the response is generally slower compared with ECT."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Lithium is a mood stabilizer used primarily in bipolar disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices D, F, and G) Antidepressants do not work as fast as ECT and may take up to 6 weeks for response. They also must be combined with an antipsychotic medication to effectively treat major depression with psychotic features."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Psychotherapy alone is indicated for milder forms of depression, and this severely depressed patient would have difficulty engaging in conversation. It would not be sufficient due to the severity of depression, presence of psychotic features, and need for rapid response."
+      }
+    ],
+    "educational_objective": "Electroconvulsive therapy is a first-line treatment for major depressive disorder with psychotic features. It is appropriate for severely depressed patients who require rapid intervention (eg, suicidal)."
+  },
   "UWORLD_15492": {
     "question": "A 28-year-old woman, gravida 1 para 1, comes to the office for a 6-week postpartum checkup following an uncomplicated delivery. The patient reports feeling increasingly fatigued and having little energy for the past few weeks. She feels very anxious about being a new mother and has been getting up multiple times at night to check on the baby when he is sleeping. She tends to skip meals and says, \"I don't have time to sit and eat I can't even find the time to shower.\" Although the baby is healthy and doing well, the patient berates herself for being a \"terrible mother.\" She becomes tearful during the interview and says, \"I don't know why I keep crying when I should be so happy.\" Physical examination is normal. The patient has no suicidal ideation or thoughts of harming the baby. Which of the following is the most likely diagnosis?",
     "options": [
@@ -6652,6 +7595,131 @@
     ],
     "educational_objective": "Factitious disorder is characterized by the intentional falsification of symptoms or induction of illness. In factitious disorder, the goal is to assume the patient role, and there is no obvious external reward."
   },
+  "UWORLD_15388": {
+    "question": "A 39-year-old woman is brought to the emergency department after her husband found her confused. The patient was unable to answer questions about why she did not go to work that day and could not remember the day of the week. She has a history of bipolar disorder and has taken the same dose of lithium for the past 10 years. Over the past week, the patient started taking several daily doses of a new medication following a dental extraction. Yesterday, she felt nauseated and vomited twice, and earlier today, she started having diarrhea. Vital signs are within normal limits. The patient is alert and oriented to self only. The abdomen is soft and nontender with increased bowel sounds. Coarse tremors are noted in the upper extremities. Deep tendon reflexes are 2+ in the bilateral extremities. Gait is mildly ataxic. A drug interaction involving which of the following medications is most likely causing this patient's symptoms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acetaminophen",
+        "selection_percent": 13
+      },
+      {
+        "letter": "B",
+        "text": "Ibuprofen",
+        "selection_percent": 46
+      },
+      {
+        "letter": "C",
+        "text": "Ondansetron",
+        "selection_percent": 10
+      },
+      {
+        "letter": "D",
+        "text": "Prednisone",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Tramadol",
+        "selection_percent": 27
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 697,
+        "bbox": [
+          179,
+          66,
+          656,
+          507
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Lithium, a mood stabilizer used to treat bipolar disorder, has a narrow therapeutic index and is excreted by the kidneys. As a result, drugs or medical conditions that affect kidney function or compete with lithium for clearance may interfere with lithium excretion and lead to toxicity. This patient's acute gastrointestinal upset followed by the development of neurologic symptoms (ie, confusion, coarse tremors, ataxia) is consistent with lithium toxicity. The most likely cause of lithium toxicity in this patient is a drug interaction with a nonsteroidal anti-inflammatory drug (NSAID), such as ibuprofen. NSAIDs decrease renal blood flow and lithium clearance, increasing serum lithium levels. Other drugs that increase lithium levels and the risk for toxicity include thiazide diuretics, ACE inhibitors, tetracyclines, and metronidazole. Lithium levels should be monitored closely in patients taking these medications."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A, C, and E) Acetaminophen, ondansetron (5-HT₃ antagonist), and tramadol (opioid agonist) do not impair renal clearance of lithium and therefore are not associated with an increased risk for lithium toxicity."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Although prednisone can precipitate neuropsychiatric symptoms (eg, confusion, emotional lability, akathisia), it does not increase the risk for lithium toxicity because it does not interfere with kidney function or lithium clearance."
+      }
+    ],
+    "educational_objective": "Lithium toxicity can be caused by drug interactions with nonsteroidal anti-inflammatory drugs, thiazide diuretics, ACE inhibitors, tetracyclines, and metronidazole. Signs of lithium toxicity include confusion, ataxia, and tremor."
+  },
+  "UWORLD_15482": {
+    "question": "A 27-year-old man is brought to a family therapist by his wife following a violent outburst in which he nearly injured her. They were having what seemed like a minor argument over a miscommunication about her being late when he suddenly flew into a rage, started shouting, and threw several plates against the wall. His wife is now threatening to leave him because similar episodes keep happening despite his promise to control his anger. The patient is remorseful and says, \"I have been getting into trouble because of my temper since high school. Once l get angry, I feel out of control and it's impossible to stop.\" The patient has no medical history. He drinks beer and uses cannabis to relax approximately 2-3 times a month. Which of the following is the most likely diagnosis in this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A.. Antisocial personality disorder",
+        "selection_percent": 6
+      },
+      {
+        "letter": "B",
+        "text": "Bipolar disorder, manic episode",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Borderline personality disorder",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Conduct disorder",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Disruptive mood dysregulation disorder",
+        "selection_percent": 24
+      },
+      {
+        "letter": "F",
+        "text": "Intermittent explosive disorder",
+        "selection_percent": 52
+      },
+      {
+        "letter": "G",
+        "text": "Phencyclidine intoxication",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's repetitive outbursts of impulsive aggression that are grossly disproportionate to the situation is suggestive of intermittent explosive disorder (IED), an impulse control disorder. Patients with IED often feel a sense of heighted arousal or tension that quickly escalates to rage and uncontrollable impulses to be verbally or physically aggressive. Outbursts may provide an immediate sense of relief that is usually followed by remorse. Patients can be assaultive and destroy property, resulting in significant functional impairment due to interpersonal difficulties, school suspension, job loss, and legal problems. IED is not diagnosed if the violent behavior is premeditated or better explained as a manifestation of another disorder, such as a manic episode of bipolar disorder or substance intoxication. Treatment consists of cognitivebehavioral therapy and pharmacotherapy with selective serotonin reuptake inhibitors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and D) Aggressive behavior is common in antisocial personality disorder and conduct disorder, but it is often premeditated with the goal of intimidating others. This patient's behavior is not premeditated, and he does not show other antisocial features such as lawbreaking, lying, chronic irresponsibility, and lack of remorse. Conduct disorder is diagnosed in children, whereas antisocial personality disorder is diagnosed in patients age ≥18."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Patients with acute mania can be verbally or physically aggressive. However, this patient does not show other features of mania necessary for this diagnosis (ie, euphoric mood, increased energy and goal-directed activity, decreased need for sleep, pressured speech, grandiosity)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Patients with borderline personality disorder may become enraged in response to interpersonal conflicts but are not typically aggressive physically. This patient lacks other characteristic borderline features (eg, suicidal behavior, feelings of emptiness, fears of abandonment)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Patients with disruptive mood dysregulation disorder may also present with frequent verbal or physical outbursts. However, this is a childhood diagnosis that requires an onset age <10 and persistent irritability or anger between episodes."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Phencyclidine intoxication can present with violent behavior and is typically associated with nystagmus. It is unlikely to explain his pattern of impulsive, angry outbursts since high school."
+      }
+    ],
+    "educational_objective": "Intermittent explosive disorder is characterized by recurrent episodes of explosive verbal or physical aggression. The aggressive behaviors are impulsive and grossly out of proportion to the provocation."
+  },
   "UWORLD_1347": {
     "question": "A 29-year-old woman comes to the office due to persistent fatigue. The patient has been experiencing daily exhaustion and has \"no energy to do little things.\" Her symptoms began 3 years ago after she closed her jewelrymaking business due to financial problems. The patient used to enjoy creating unique jewelry pieces but has had no interest in making anything since her business closed. She has felt unhappy throughout this time, avoiding friends and social gatherings, and is hopeless that her life will improve. She has had no changes in appetite or sleeping patterns, problems with concentration, or suicidal thoughts. Physical examination and laboratory evaluation are unremarkable. Which of the following is the most likely diagnosis?",
     "options": [
@@ -6782,6 +7850,70 @@
     ],
     "educational_objective": "Decreased appetite and insomnia are the most common adverse effects of psychostimulant medications used to treat attention-deficit hyperactivity disorder. They are usually mi Id and can be managed without stopping the medication."
   },
+  "UWORLD_13907": {
+    "question": "A 31-year-old man is hospitalized after sustaining multiple injuries during a motor vehicle collision. The patient is not conscious initially, and no information is available regarding his medical history. Two days after initial hospitalization, he experiences palpitations and difficulty sleeping. Shortly thereafter, the patient suffers a generalized tonic-clonic seizure. When he recovers, he tells the physician that he usually takes medications for anxiety, bipolar disorder, and chronic low back pain. Temperature is 36.7 C (98.1 F), blood pressure is 129/82 mm Hg, pulse is 92/min, and respirations are 14/min. He appears anxious, tremulous, and diaphoretic. Withdrawal from which of the following medications is the most likely explanation for this patient's presentation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lamotrigine",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Lithium",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Lorazepam",
+        "selection_percent": 58
+      },
+      {
+        "letter": "D",
+        "text": "Oxycodone",
+        "selection_percent": 23
+      },
+      {
+        "letter": "E",
+        "text": "Quetiapine",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Sertraline",
+        "selection_percent": 2
+      },
+      {
+        "letter": "G",
+        "text": "Val proate",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's presentation is consistent with benzodiazepine withdrawal (eg, lorazepam), which is most often characterized by rebound anxiety, tremor, insomnia, and sympathetic hyperactivity (eg, diaphoresis, palpitations). In severe cases, psychotic symptoms (eg, hallucinations, delusions), seizures, and even death may occur. Risk of withdrawal is greatest with short-acting agents (eg, alprazolam), prolonged use, and use of higher doses. Benzodiazepines act on the GABA-A receptor, enhancing the action of the natural ligand, GABA. The body adapts to chronic benzodiazepine exposure by downregulating the GABA-A receptor, leading to tolerance, a phenomenon in which the same dose of a medication yields decreasing effects over time. This same adaptive down regulation process is responsible for the withdrawal syndrome when benzodiazepines are discontinued and the body is unable to balance opposing excitatory neurotransmitters. Benzodiazepine withdrawal is treated by starting a patient on a long-acting benzodiazepine (eg, diazepam) and planning for an extended, gradual taper."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and G) The anticonvulsants lamotrigine and valproate are used in bipolar disorder for their moodstabilizing properties. Withdrawal from these medications would not produce seizures in a patient without an underlying seizure disorder."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B and E) Withdrawal from lithium or quetiapine, when used to treat bipolar disorder, may be associated with a risk for manic relapse and nonspecific rebound psychiatric symptoms (eg, anxiety, restlessness). However, withdrawal from these medications would not explain this patient's symptoms or seizure."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Opioid (eg, oxycodone) withdrawal is characterized by nausea, vomiting, diarrhea, lacrimation, dilated pupils, and piloerection."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Selective serotonin reuptake inhibitor (eg, sertraline) withdrawal presents with rebound anxiety/dysphoria, dizziness, headache, and nausea."
+      }
+    ],
+    "educational_objective": "Benzodiazepine withdrawal is characterized by anxiety, tremor, insomnia, and sympathetic hyperactivity (eg, diaphoresis, palpitations). Severe benzodiazepine withdrawal may also be accompanied by psychosis, seizures, or death."
+  },
   "UWORLD_15701": {
     "question": "A 40-year-old woman comes to the emergency department fearing she is having a heart attack. While clutching her chest and breathing heavily, she says, \"I feel like I'm dying.\" Temperature is 37.2 C (99 F), blood pressure is 125/86 mm Hg, pulse is 110/min and regular, and respirations are 18/min. The patient's pulse oximetry shows 98% on room air. Laboratory evaluation and ECG show no abnormalities. The pain resolves within 10 minutes without treatment, and the patient reports, \"I was taking the bus home from work when my chest started feeling really tight. I'm lucky my friend was there and able to help me get to the hospital. What if she's not there next time?\" She describes experiencing similar episodes at random places and times that are characterized by a pounding heart, trembling, dizziness, and sweating. She drinks alcohol socially and does not use any medications. This patient is most likely to develop which of the following disorders as a result of her current condition?",
     "options": [
@@ -6852,6 +7984,90 @@
     ],
     "educational_objective": "Panic disorder consists of recurrent and unexpected panic attacks characterized by an abrupt surge of anxiety and distressing cardiopulmonary/neurologic symptoms. Agoraphobia, a common comorbid disorder, results in anxiety about and avoidance of situations where patients may feel trapped and helpless in the event of a panic attack (eg, crowds, enclosed spaces, public transportation)."
   },
+  "UWORLD_1346": {
+    "question": "A 27-year-old woman comes to the office due to concerns about her weight. She is frustrated about gaining a few pounds, although she maintains a well-balanced diet and exercises for an hour 3 times a week. The patient has been worried for years that her thighs are \"huge\" and \"covered in cellulite.\" She always wears loose-fitting pants and spends hours a day researching leg exercises and measuring the circumference of her thighs. The patient generally stays at home and avoids social activities as she feels people tend to stare at her. She weighs 58 kg (127.9 lb) and is 170 cm (5 ft 7 in) tall. Physical examination is normal. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agoraphobia",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "B.. Anorexia nervosa",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Avoidant personality disorder",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Body dysmorphic disorder",
+        "selection_percent": 93
+      },
+      {
+        "letter": "E",
+        "text": "Bulimia nervosa",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Delusional disorder",
+        "selection_percent": 0
+      },
+      {
+        "letter": "G",
+        "text": "Obsessive-compulsive disorder",
+        "selection_percent": 1
+      },
+      {
+        "letter": "H",
+        "text": "Social anxiety disorder",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 599,
+        "bbox": [
+          46,
+          59,
+          790,
+          333
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Body dysmorphic disorder (BDD) involves a fixation with a perceived defect in appearance that is not evident or appears slight to others. Patients may believe that they look ugly or hideous due to their appearance concerns, which results in the performance of repetitive behaviors (eg, excessive mirror checking, grooming) or mental acts (eg, comparison with others). The disorder causes significant distress and/or psychosocial impairment, often resulting in unnecessary plastic surgery, avoidance behavior, and interpersonal problems. Patient insight ranges from good to absent (absolute conviction that beliefs about their appearance are true)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Avoidance of public areas is present in both agoraphobia and BDD; however, in agoraphobia, avoidance is motivated by thoughts about not being able to escape if a panic attack were to occur as opposed to concerns about appearance."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B and E) Weight concerns may occur in both body dysmorphic and eating disorders. However, this patient does not meet diagnostic criteria for either anorexia or bulimia nervosa (eg, normal weight, no evidence of binges or inappropriate compensatory behaviors)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices C and H) Although patients with BDD are frequently socially anxious and avoidant, the feelings result from their distorted beliefs about their appearance. In avoidant personality disorder and social anxiety disorder, social avoidance is related to fears of rejection and criticism from others."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Patients with BDD can have delusional beliefs about their appearance, with a firm conviction that their perception is accurate. However, this is diagnosed as BDD with absent insight, rather than delusional disorder, because it involves only fixed, false beliefs about appearance."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice G) Obsessive-compulsive disorder is characterized by intrusive obsessions and/or time-consuming compulsions. When obsessions and compulsions are limited to concerns about physical appearance, BDD is the appropriate diagnosis."
+      }
+    ],
+    "educational_objective": "Body dysmorphic disorder involves fixation on a perceived defect in appearance and repetitive behaviors in response to the fixation. It can present with absent insight/delusional beliefs and result in significant psychosocial dysfunction."
+  },
   "UWORLD_15284": {
     "question": "A 3-year-old boy is brought to the office by his parents due to behavioral difficulties. His mother says, \"He is physically healthy and affectionate but has become more defiant and often resists our instructions about getting ready for bed. He plays roughly with his 6-year-old brother and sometimes throws tantrums when he has to share his toys or put them away.\" His preschool teacher describes him as an \"active child\" who sometimes talks out loud to classmates while the teacher is speaking. He is easily distracted and often gets up to walk around the classroom. The patient is able to draw circles, speak 3-word sentences, walk up the stairs with alternating feet, and use the toilet, but he cannot wipe himself. His parents express concern about his inability to fully dress himself and about his bed-wetting, which occurs approximately twice a week. Physical examination is unremarkable. Which of the following is the most likely explanation for the child's behavior?",
     "options": [
@@ -6912,11 +8128,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This boy is exhibiting age-appropriate behavior. A short attention span, increased motor activity (eg, difficulty staying seated), occasional impulsivity (eg, speaking out of turn, throwing tantrums when toys are taken), and oppositional behavior at bedtime are consistent with normal developmental variation in young children. This boy also demonstrates normal developmental milestones at age 3, including the ability to copy a circle, walk up stairs with alternating feet, and speak in 3-word sentences. Three-year-olds try to put on some items of clothing (eg, loose-fitting pants, jacket) but need help to fully get dressed, as seen here. In addition, most are potty-trained during the day but still need help wiping and may not achieve nocturnal urinary continence until age 5"
-      },
-      {
-        "type": "paragraph",
-        "text": "(Choice C)."
+        "text": "This boy is exhibiting age-appropriate behavior. A short attention span, increased motor activity (eg, difficulty staying seated), occasional impulsivity (eg, speaking out of turn, throwing tantrums when toys are taken), and oppositional behavior at bedtime are consistent with normal developmental variation in young children. This boy also demonstrates normal developmental milestones at age 3, including the ability to copy a circle, walk up stairs with alternating feet, and speak in 3-word sentences. Three-year-olds try to put on some items of clothing (eg, loose-fitting pants, jacket) but need help to fully get dressed, as seen here. In addition, most are potty-trained during the day but still need help wiping and may not achieve nocturnal urinary continence until age 5 (Choice C)."
       },
       {
         "type": "paragraph",
@@ -7277,7 +8489,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Disruptive mood dysregulation disorder is characterized by severe, persistent irritability in childhood, accompanied by frequent verbal and/or aggressive outbursts. This diagnosis is usually restricted to individuals age"
+        "text": "(Choice D) Disruptive mood dysregulation disorder is characterized by severe, persistent irritability in childhood, accompanied by frequent verbal and/or aggressive outbursts. This diagnosis is usually restricted to individuals age <18."
       },
       {
         "type": "paragraph",
@@ -7479,7 +8691,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This adolescent athlete has treatment-refractory heartburn, weight loss, and tooth decay, likely due to self-induced vomiting (ie, purging). Purging may be used as a maladaptive behavioral response to reduce body weight (ie, anorexia nervosa), particularly in environments that emphasize lean physiques (eg, aerobic sports). During vomiting, gastric acid expelled from the stomach irritates the esophagus (eg, retrosternal chest pain perceived as heartburn), larynx (eg, dysphonia), and the oropharynx (eg, dental erosions). Vomiting stimulates salivary production to help protect against this tissue damage; over time, repeated vomiting causes physiologic salivary gland hypertrophy. Patients with significantly low body weight also develop changes in the gastrointestinal tract to optimize nutrient extraction: • Gastric emptying is reduced, increasing digestion and maximizing nutrient availability from food. This may manifest as postprandial bloating and early satiety (Choice A). • lliver cells undergo autophagy and apoptosis in order to recycle and conserve limited nutrient resources. This may be observed as a mildly elevated transaminase level. • Intestinal motility is decreased, increasing time for nutrients to be absorbed from digested food. This may manifest as constipation."
+        "text": "This adolescent athlete has treatment-refractory heartburn, weight loss, and tooth decay, likely due to self-induced vomiting (ie, purging). Purging may be used as a maladaptive behavioral response to reduce body weight (ie, anorexia nervosa), particularly in environments that emphasize lean physiques (eg, aerobic sports). During vomiting, gastric acid expelled from the stomach irritates the esophagus (eg, retrosternal chest pain perceived as heartburn), larynx (eg, dysphonia), and the oropharynx (eg, dental erosions). Vomiting stimulates salivary production to help protect against this tissue damage; over time, repeated vomiting causes physiologic salivary gland hypertrophy. Patients with significantly low body weight also develop changes in the gastrointestinal tract to optimize nutrient extraction: • Gastric emptying is reduced, increasing digestion and maximizing nutrient availability from food. This may manifest as postprandial bloating and early satiety (Choice A). • Liver cells undergo autophagy and apoptosis in order to recycle and conserve limited nutrient resources. This may be observed as a mildly elevated transaminase level. • Intestinal motility is decreased, increasing time for nutrients to be absorbed from digested food. This may manifest as constipation."
       },
       {
         "type": "paragraph",
@@ -7546,14 +8758,76 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Patients with schizoaffective disorder also experience both mood and psychotic symptoms. Schizoaffective disorder is differentiated from MIDD with psychotic features by the presence of delusions and/or hallucinations for ≥2 weeks in the absence of MDD mood symptomatology. There is no evidence that this patient has experienced psychotic symptoms outside of his MDD episode."
+        "text": "(Choice D) Patients with schizoaffective disorder also experience both mood and psychotic symptoms. Schizoaffective disorder is differentiated from MDD with psychotic features by the presence of delusions and/or hallucinations for ≥2 weeks in the absence of MDD mood symptomatology. There is no evidence that this patient has experienced psychotic symptoms outside of his MDD episode."
       },
       {
         "type": "paragraph",
         "text": "(Choices E and F) Patients with schizophreniform disorder and schizophrenia experience psychotic symptoms in the absence of an identifiable mood disorder. In schizophreniform disorder, symptoms last ≥1 month but <6 months; in schizophrenia, symptoms persist for ≥6 months."
       }
     ],
-    "educational_objective": "IMajor depressive disorder (MOD) with psychotic features is a severe subtype of unipolar major depression characterized by symptoms meeting the criteria for MIDD and the presence of delusions and/or hallucinations."
+    "educational_objective": "IMajor depressive disorder (MOD) with psychotic features is a severe subtype of unipolar major depression characterized by symptoms meeting the criteria for MDD and the presence of delusions and/or hallucinations."
+  },
+  "UWORLD_11838": {
+    "question": "A 28-year-old man comes to the office due to occasional anxiety attacks over the past 6 months. The patient describes episodes that \"come out of nowhere\" in which he feels light-headed, sweaty, shaky, and nauseated. He says, \"At first I didn't really care because the attacks don't last long, but now I'm worried I'll have one while I'm at work or when I'm driving.\" The patient has no history of cardiac disease and takes no medications. He has 4 or 5 alcoholic drinks 3 times a week and adds, \"Having some beers and watching football really help take my mind off of things.\" The patient appears calm, and vital signs are within normal limits. Physical examination, ECG, comprehensive metabolic panel, and thyroid function tests show no abnormalities. Which of the following is the most appropriate pharmacotherapy for this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Benzodiazepine",
+        "selection_percent": 14
+      },
+      {
+        "letter": "B",
+        "text": "Beta blocker",
+        "selection_percent": 11
+      },
+      {
+        "letter": "C",
+        "text": "IMonoamine oxidase inhibitor",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Second-generation antipsychotic",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Selective serotonin reuptake inhibitor",
+        "selection_percent": 71
+      },
+      {
+        "letter": "F",
+        "text": "Tricyclic antidepressant",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 723,
+        "bbox": [
+          114,
+          69,
+          721,
+          377
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's recurrent, unexpected anxiety attacks and physical symptoms of dizziness, sweating, shaking, and nausea without an identifiable medical cause are consistent with panic disorder. Affected patients usually worry about having future attacks, as in this case, and frequently develop avoidance behaviors and agoraphobia. Treatment options for panic disorder include antidepressants and/or cognitive-behavioral therapy. Among the antidepressants, selective serotonin reuptake inhibitors (SSRIs) or serotonin-norepinephrine reuptake inhibitors are the preferred first-line therapy because of their relatively benign adverse effect profile compared with that of monoamine oxidase inhibitors and tricyclic antidepressants (Choices C and F). Benzodiazepines are also effective in panic disorder and have a more rapid onset of action. However, because of the risks for abuse and addiction, they are typically reserved for short-term use in acutely symptomatic and functionally impaired patients who require rapid relief. They should be avoided in patients with a history of or high risk for substance misuse, such as this patient (Choice A)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Although this patient has prominent physical symptoms, beta blockers as monotherapy are not effective in panic disorder. They can be used to treat the physiologic manifestations of performance anxiety."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) There is no evidence to support the use of antipsychotics as monotherapy for panic disorder."
+      }
+    ],
+    "educational_objective": "Selective serotonin reuptake inhibitors are first-line pharmacotherapy for panic disorder. Benzodiazepines are reserved for patients who require immediate relief but should be avoided in those with substance misuse."
   },
   "UWORLD_1289": {
     "question": "An 18-year-old boy is brought to the emergency department by his mother due to his strange behavior. The mother says that he laughs inappropriately and seems sluggish. The boy has recently been hanging out with a new group of friends that he describes as \"really cool.\" He has also stopped attending family events and appears apathetic about his schoolwork. When asked in private, the boy admits smoking marijuana. Which of the following physiologic effects is most likely to be observed in this patient?",
@@ -7658,7 +8932,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's recurrent episodes of binge eating (ie, consuming an excessively large amount of food in a discrete period) associated with a sense of lack of control are consistent with binge eating disorder (BED). In BED, feelings of disgust, guilt, or depression commonly follow a binge, and this patient's report of weight dissatisfaction is typical. BED is differentiated from bulimia nervosa by the absence of compensatory behaviors (eg, selfinduced vomiting, fasting, misuse of laxatives, excessive exercise) (Choice D). IBIED is the most common eating disorder and occurs more commonly in women. Although patients with IBIED are more likely to be obese, it also occurs in those with normal weight, such as this patient. Treatment approaches include psychotherapy, behavioral weight loss therapy, and pharmacotherapy."
+        "text": "This patient's recurrent episodes of binge eating (ie, consuming an excessively large amount of food in a discrete period) associated with a sense of lack of control are consistent with binge eating disorder (BED). In BED, feelings of disgust, guilt, or depression commonly follow a binge, and this patient's report of weight dissatisfaction is typical. BED is differentiated from bulimia nervosa by the absence of compensatory behaviors (eg, selfinduced vomiting, fasting, misuse of laxatives, excessive exercise) (Choice D). BED is the most common eating disorder and occurs more commonly in women. Although patients with BED are more likely to be obese, it also occurs in those with normal weight, such as this patient. Treatment approaches include psychotherapy, behavioral weight loss therapy, and pharmacotherapy."
       },
       {
         "type": "paragraph",

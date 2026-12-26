@@ -67,18 +67,18 @@
         },
         {
           "type": "paragraph",
-          "text": "The reduced partial pressure of inspired oxygen at high altitude leads to hypoxemia (ie, reduced partial pressure of arterial oxygen [PaO2]). Hyperventilation is the most immediate and important physiologic adjustment to high altitude; peripheral chemoreceptors stimulate increased minute ventilation (via both increased tidal volume and respiratory rate) to help increase PaO2 and minimize the symptoms of hypoxemia (eg, headache, dyspnea). In older individuals (eg, age >65), the body is less able to compensate for the hypoxemia at high altitude due to a number of age-related changes to the respiratory system. These changes include the following: • Decreased chest wall compliance: Calcification of the intercostal joints and tendon insertion sites, as well as degeneration of the spine (eg, kyphosis), reduces chest wall expansion and limits the potential increase in tidal volume. • Decreased alveolar elastic recoil: Degeneration of elastin causes increased alveolar compliance with alveolar enlargement and increased air trapping. This increases residual volume and decreases forced vital capacity, further limiting the achievable increase in tidal volume (Choices D and E). • Increased alveolar-arterial 0 2 gradient: The alveolar enlargement increases ventilation-perfusion mismatch and decreases the efficiency of 02 exchange in 2 ways. First, it decreases the percentage of alveolar surface area in contact with alveolar capillaries, effectively increasing dead space (Choice B). Second, the increased air trapping decreases ventilation of highly perfused alveoli at the base of the lungs."
+          "text": "The reduced partial pressure of inspired oxygen at high altitude leads to hypoxemia (ie, reduced partial pressure of arterial oxygen [PaO2]). Hyperventilation is the most immediate and important physiologic adjustment to high altitude; peripheral chemoreceptors stimulate increased minute ventilation (via both increased tidal volume and respiratory rate) to help increase PaO2 and minimize the symptoms of hypoxemia (eg, headache, dyspnea). In older individuals (eg, age >65), the body is less able to compensate for the hypoxemia at high altitude due to a number of age-related changes to the respiratory system. These changes include the following: • Decreased chest wall compliance: Calcification of the intercostal joints and tendon insertion sites, as well as degeneration of the spine (eg, kyphosis), reduces chest wall expansion and limits the potential increase in tidal volume. • Decreased alveolar elastic recoil: Degeneration of elastin causes increased alveolar compliance with alveolar enlargement and increased air trapping. This increases residual volume and decreases forced vital capacity, further limiting the achievable increase in tidal volume (Choices D and E). • Increased alveolar-arterial O₂ gradient: The alveolar enlargement increases ventilation-perfusion mismatch and decreases the efficiency of 02 exchange in 2 ways. First, it decreases the percentage of alveolar surface area in contact with alveolar capillaries, effectively increasing dead space (Choice B). Second, the increased air trapping decreases ventilation of highly perfused alveoli at the base of the lungs."
         },
         {
           "type": "paragraph",
-          "text": "In this elderly patient, the body's ability to maintain PaO2 at high altitude has likely been reduced, and, given her underlying coronary artery disease, she is likely experiencing angina (eg, exertional chest pain) due to inadequate 0 2 supply to the myocardium."
+          "text": "In this elderly patient, the body's ability to maintain PaO2 at high altitude has likely been reduced, and, given her underlying coronary artery disease, she is likely experiencing angina (eg, exertional chest pain) due to inadequate O₂ supply to the myocardium."
         },
         {
           "type": "paragraph",
           "text": "(Choice C) Aging appears to have minimal effect on chemoreceptor responsiveness; therefore, respiratory drive is appropriately increased at high altitude. Age-related changes that reduce the mechanical efficiency of the respiratory system (ie, ability to respond to increased respiratory drive) are primarily responsible for reduced compensation for hypoxemia at high altitude."
         }
       ],
-      "educational_objective": "Age-related changes to the respiratory system include decreased chest wall compliance and decreased alveolar elastic recoil with resulting alveolar enlargement and air trapping. These changes limit the potential increase in tidal volume and also increase the alveolar-arterial 0 2gradient (ie, decrease the efficiency of alveolar-capillary gas exchange), reducing the ability to compensate for hypoxemia.",
+      "educational_objective": "Age-related changes to the respiratory system include decreased chest wall compliance and decreased alveolar elastic recoil with resulting alveolar enlargement and air trapping. These changes limit the potential increase in tidal volume and also increase the alveolar-arterial O₂ gradient (ie, decrease the efficiency of alveolar-capillary gas exchange), reducing the ability to compensate for hypoxemia.",
       "statistics": {
         "answered_correctly_percent": null,
         "selection_percent": {
@@ -91,7 +91,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "285780d4f528d7db5d5ae2d3bee78cd46eca9a3aabaa84ea76d07afa46f005f7"
+      "source_record_sha256": "4cbbe4717dcd58ff33e44462249800b74b3d581231a80d273bc4e28439a51e55"
     },
     {
       "id": "UWORLD_663",
@@ -181,7 +181,7 @@
         983,
         984
       ],
-      "question": "A 63-year-old woman comes to the office due to slowly progressive dyspnea on exertion and cough productive of white-yellow sputum over the past several years. She has a history of rheumatoid arthritis and seasonal allergies. The patient has smoked a pack of cigarettes daily for 40 years. Blood pressure is 135/80 mm Hg and pulse is 76/min. Lung examination demonstrates bilateral expiratory wheezes, and chest x-ray reveals hyperinflated lungs. Pulmonary function test results are as follows: Forced expiratory volume in 1 second (FEV1) 58% of predicted (normal >80%) FEV1 /Forced vital capacity ratio (normal >75%) Diffusion capacity 67% of predicted (normal >80%) Which of the following cell types likely contributed the most to this patient's decline in pulmonary function?",
+      "question": "A 63-year-old woman comes to the office due to slowly progressive dyspnea on exertion and cough productive of white-yellow sputum over the past several years. She has a history of rheumatoid arthritis and seasonal allergies. The patient has smoked a pack of cigarettes daily for 40 years. Blood pressure is 135/80 mm Hg and pulse is 76/min. Lung examination demonstrates bilateral expiratory wheezes, and chest x-ray reveals hyperinflated lungs. Pulmonary function test results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -210,7 +210,37 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result",
+            "Normal range"
+          ],
+          "rows": [
+            [
+              "Forced expiratory volume in 1 second (FEV₁)",
+              "58% of predicted",
+              ">80%"
+            ],
+            [
+              "FEV₁/Forced vital capacity ratio",
+              "62%",
+              ">75%"
+            ],
+            [
+              "Diffusion capacity",
+              "67% of predicted",
+              ">80%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following cell types likely contributed the most to this patient's decline in pulmonary function?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -257,7 +287,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "561b56f5c431a79d620a89343788767c8acc62cb1cc9e2bb46f7c63f0170b0e8"
+      "source_record_sha256": "673dde9c9a0a640cae18f438a3aa3e01c5bad2cd5d0c02f0413e3c19ddfc1687"
     },
     {
       "id": "UWORLD_476",
@@ -607,7 +637,7 @@
         808,
         809
       ],
-      "question": "A 43-year-old man comes to the office due to malaise, night sweats, and cough for the past several weeks. He has also lost 4.5 kg (1 0 lb) over the past 4 months. The patient has no appreciable medical history and has not traveled recently. He has spent the last 10 years working as a respiratory therapist at an urban hospital. Chest xray is shown below. A palpable lymph node in the supraclavicular bed is biopsied and pathology reveals well-formed, noncaseating granulomas. Which of the following is the most likely diagnosis?",
+      "question": "A 43-year-old man comes to the office due to malaise, night sweats, and cough for the past several weeks. He has also lost 4.5 kg (10 lb) over the past 4 months. The patient has no appreciable medical history and has not traveled recently. He has spent the last 10 years working as a respiratory therapist at an urban hospital. Chest xray is shown below. A palpable lymph node in the supraclavicular bed is biopsied and pathology reveals well-formed, noncaseating granulomas. Which of the following is the most likely diagnosis?",
       "options": [
         {
           "letter": "A",
@@ -799,7 +829,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f154eec21d851469ad8d1139f68e5f557112b3f142be56bf2da77ebe8a40e70e"
+      "source_record_sha256": "d1cb91d32b296b3aaec5c9da11342c725c7e7f02ab8686065a1d318f32c21130"
     },
     {
       "id": "UWORLD_197",
@@ -1100,7 +1130,7 @@
         },
         {
           "type": "paragraph",
-          "text": "It can cause lung disease in immunocompetent patients and disseminated disease in the immunocompromised. Coccidioides exists in the environment in the form of mold (hyphae); in humans, microscopic examination of affected tissues shows thick-walled spherules packed with endospores. As seen in the image above, some spherules may be rupturing and others may be empty. The spherules are larger than surrounding red blood cells (RBCs). Culture on Sabouraud agar and serology are also important in making the diagnosis."
+          "text": "Coccidioides immitis is a dimorphic fungus that is endemic to the desert areas of the United States and Mexico. It can cause lung disease in immunocompetent patients and disseminated disease in the immunocompromised. Coccidioides exists in the environment in the form of mold (hyphae); in humans, microscopic examination of affected tissues shows thick-walled spherules packed with endospores. As seen in the image above, some spherules may be rupturing and others may be empty. The spherules are larger than surrounding red blood cells (RBCs). Culture on Sabouraud agar and serology are also important in making the diagnosis."
         },
         {
           "type": "paragraph",
@@ -1147,7 +1177,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "09219a9b4ff3697125206d09847e396db5e9a1db86bf4d474db4beff001dcb85"
+      "source_record_sha256": "1b2c18b4f962631752d53ed10d12eb3d1bbc3eded1d0755abb885e76ab1391e4"
     },
     {
       "id": "UWORLD_15070",
@@ -1340,17 +1370,6 @@
             128,
             906,
             532
-          ],
-          "role": "question"
-        },
-        {
-          "type": "figure",
-          "page": 995,
-          "bbox": [
-            104,
-            145,
-            648,
-            553
           ],
           "role": "question"
         }
@@ -2741,7 +2760,7 @@
         1133,
         1134
       ],
-      "question": "A 28-year-old previously healthy man comes to the urgent care clinic due to shortness of breath. The patient is on a ski vacation in Breckenridge, Colorado, which is situated at an altitude of 2926 m (9600 ft). On arrival 4 days ago, he experienced mild headache and nausea that resolved spontaneously, but since yesterday, he has had worsening dyspnea and cough. The patient now feels short of breath even with minimal exertion. Temperature is 37 .3 C (99.1) F, blood pressure is 134/82 mm Hg, pulse is 98/min, and respirations are 22/min. Oxygen saturation is 86% on ambient air, which rapidly improves to 95% with supplemental oxygen. Physical examination shows pink mucous membranes, flat neck veins, bilateral inspiratory crackles, and no heart murmurs or pedal edema. Chest x-ray reveals patchy alveolar infiltrates. Which of the following is the most likely cause of this patient's current condition?",
+      "question": "A 28-year-old previously healthy man comes to the urgent care clinic due to shortness of breath. The patient is on a ski vacation in Breckenridge, Colorado, which is situated at an altitude of 2926 m (9600 ft). On arrival 4 days ago, he experienced mild headache and nausea that resolved spontaneously, but since yesterday, he has had worsening dyspnea and cough. The patient now feels short of breath even with minimal exertion. Temperature is 37.3 C (99.1 F), blood pressure is 134/82 mm Hg, pulse is 98/min, and respirations are 22/min. Oxygen saturation is 86% on ambient air, which rapidly improves to 95% with supplemental oxygen. Physical examination shows pink mucous membranes, flat neck veins, bilateral inspiratory crackles, and no heart murmurs or pedal edema. Chest x-ray reveals patchy alveolar infiltrates. Which of the following is the most likely cause of this patient's current condition?",
       "options": [
         {
           "letter": "A",
@@ -2828,7 +2847,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f70c173781a1b716afe25407435b728e2262e20ee33ee7f479fde8e9ee46d2a8"
+      "source_record_sha256": "1bf10045abdad6903d4dca6f599e09be6a8a68bbdc6acf3156ceb36853e5473a"
     },
     {
       "id": "UWORLD_530",

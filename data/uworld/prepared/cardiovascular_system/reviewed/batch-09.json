@@ -703,7 +703,7 @@
         1636,
         1637
       ],
-      "question": "A 46-year-old man is diagnosed with resistant hypertension. He had a comprehensive workup for secondary hypertension, which was unrevealing. The patient has tried multiple antihypertensive medications without significant effect. Past medical history is otherwise unremarkable. He agrees to enroll in a trial of a new longacting medication that causes selective direct relaxation of the smooth muscle of arterioles but does not affect the veins. Which of the following adverse effects is most likely to be caused by the drug during the clinical trial?",
+      "question": "A 46-year-old man is diagnosed with resistant hypertension. He had a comprehensive workup for secondary hypertension, which was unrevealing. The patient has tried multiple antihypertensive medications without significant effect. Past medical history is otherwise unremarkable. He agrees to enroll in a trial of a new long-acting medication that causes selective direct relaxation of the smooth muscle of arterioles but does not affect the veins. Which of the following adverse effects is most likely to be caused by the drug during the clinical trial?",
       "options": [
         {
           "letter": "A",
@@ -776,7 +776,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "00362ac8bbb7d47c93c9cec8ad45d664f0c585fc10279f842dadbe90def633f4"
+      "source_record_sha256": "23c164039fdf5e31806be200f9897cc6c6145666d608dfb97337e0f3ac0ed491"
     },
     {
       "id": "UWORLD_76",
@@ -1765,7 +1765,7 @@
         1699,
         1700
       ],
-      "question": "A 22-year-old man comes to the office for an exercise evaluation. He is an avid long-distance runner. One of his team members was disqualified recently due to health issues, which made him worried about his own health. He has no medical history and takes no medications or recreational drugs. Blood pressure is 125/75 mmHg and pulse is 55/min. Examination shows no abnormalities. Transthoracic echocardiogram results are as follows: Left atrium mildly enlarged Left ventricular (LV) cavity size small LV septal thickness increased LV posterior wall thickness normal LV mass increased LVejection fraction The right ventricle appears normal, and there are no valvular lesions. Which of the following pathologic findings are most likely to be present within this patient's heart?",
+      "question": "A 22-year-old man comes to the office for an exercise evaluation. He is an avid long-distance runner. One of his team members was disqualified recently due to health issues, which made him worried about his own health. He has no medical history and takes no medications or recreational drugs. Blood pressure is 125/75 mmHg and pulse is 55/min. Examination shows no abnormalities. Transthoracic echocardiogram results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1794,7 +1794,45 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Finding",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Left atrium",
+              "mildly enlarged"
+            ],
+            [
+              "Left ventricular (LV) cavity size",
+              "small"
+            ],
+            [
+              "LV septal thickness",
+              "increased"
+            ],
+            [
+              "LV posterior wall thickness",
+              "normal"
+            ],
+            [
+              "LV mass",
+              "increased"
+            ],
+            [
+              "LV ejection fraction",
+              "70%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The right ventricle appears normal, and there are no valvular lesions. Which of the following pathologic findings are most likely to be present within this patient's heart?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1856,7 +1894,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "27332b3b8ab1426e14cbd3f515a284874a13fe6836fcc6c0fb86d4425493fee7"
+      "source_record_sha256": "039ee50109c7fe84dc247c5b1bb5c21bf90cf92c7f5730cb90377e8b45ec9c97"
     },
     {
       "id": "UWORLD_20253",
@@ -2245,7 +2283,7 @@
         1727,
         1728
       ],
-      "question": "This item has associated media that may require the use of headphones. Please ensure your system/speaker volume is set to an audible level. A 12-month-old boy is brought to the pediatrician by his parents for an upper respiratory infection. Temperature is 38.3 C (101 F), blood pressure is 92/45 mm Hg, pulse is 110/min, and respirations are 25/min. Physical examination shows erythema and swelling of the nasal mucosa and nasal discharge. Cardiac auscultation findings at the left sternal border are given below. Pulses are equal in all 4 extremities. The remainder of the examination is unremarkable. Which of the following is the most likely diagnosis?",
+      "question": "A 12-month-old boy is brought to the pediatrician by his parents for an upper respiratory infection. Temperature is 38.3 C (101 F), blood pressure is 92/45 mm Hg, pulse is 110/min, and respirations are 25/min. Physical examination shows erythema and swelling of the nasal mucosa and nasal discharge. Cardiac auscultation at the left sternal border reveals a continuous murmur that is loudest at S2. Pulses are equal in all 4 extremities. The remainder of the examination is unremarkable. Which of the following is the most likely diagnosis?",
       "options": [
         {
           "letter": "A",
@@ -2330,11 +2368,10 @@
           "E": 67
         }
       },
-      "status": "blocked",
-      "issues": [
-        "review: this item is answered from an auscultation audio clip ('Play Media') that is not in the source PDF, so it is reference-only."
-      ],
-      "source_record_sha256": "504db16c516153118dfb6e69029ef9bc828df05c6a17794e6e7b8ee9ab7071da"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "33404c66709970253f0abf3bfb53ba73f86778c19db1905a2ecdd5e9ea2b0a4e",
+      "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation."
     },
     {
       "id": "UWORLD_15885",

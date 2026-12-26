@@ -1324,17 +1324,6 @@
           "role": "explanation"
         },
         {
-          "type": "figure",
-          "page": 392,
-          "bbox": [
-            298,
-            111,
-            980,
-            463
-          ],
-          "role": "explanation"
-        },
-        {
           "type": "paragraph",
           "text": "Cholesterol-lowering agents commonly work in 1 of 3 ways: • Decreasing hepatic cholesterol synthesis • Decreasing intestinal cholesterol absorption • Altering cholesterol transport between the blood and tissues"
         },
@@ -1591,7 +1580,7 @@
         407,
         408
       ],
-      "question": "A 45-year-old man comes to the office due to a 3-month history of dull, aching, daily headaches and peripheral vision loss. He also has erectile dysfunction and loss of libido. The patient has no known chronic medical conditions and takes no medications. Blood pressure is 120/70 mm Hg and pulse is 80/min. BMI is 27 kg/m². Examination shows bilateral gynecomastia and bitemporal hemianopsia. Serum laboratory test results are as follows:\nCreatinine 1.2 mg/dL\nTSH 1.1 µU/mL\nCortisol 12 µg/dL\nProlactin 332 ng/mL\nMRI reveals a 1.3-cm pituitary macroadenoma. Cabergoline therapy is prescribed. Which of the following changes are most likely to occur in the first few weeks following initiation of therapy?",
+      "question": "A 45-year-old man comes to the office due to a 3-month history of dull, aching, daily headaches and peripheral vision loss. He also has erectile dysfunction and loss of libido. The patient has no known chronic medical conditions and takes no medications. Blood pressure is 120/70 mm Hg and pulse is 80/min. BMI is 27 kg/m². Examination shows bilateral gynecomastia and bitemporal hemianopsia. Serum laboratory test results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1620,7 +1609,37 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Creatinine",
+              "1.2 mg/dL"
+            ],
+            [
+              "TSH",
+              "1.1 µU/mL"
+            ],
+            [
+              "Cortisol",
+              "12 µg/dL"
+            ],
+            [
+              "Prolactin",
+              "332 ng/mL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "MRI reveals a 1.3-cm pituitary macroadenoma. Cabergoline therapy is prescribed. Which of the following changes are most likely to occur in the first few weeks following initiation of therapy?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1707,7 +1726,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "7475ab57f1374ec0c6267178c2630de9e81f2787e33672b054f6daac1a9860a0"
+      "source_record_sha256": "613e2197ea0037e5b3225cc639559f85bdb8ee15b1ae37a90f7c4bd95dc0be37"
     },
     {
       "id": "UWORLD_20306",
@@ -1836,7 +1855,7 @@
         419,
         420
       ],
-      "question": "A 50-year-old woman enrolls in a clinical trial testing a medication for type 2 diabetes mellitus that may slow the progression of or reverse nonalcoholic steatohepatitis (NASH). Medical history includes type 2 diabetes mellitus and NASH, which was diagnosed a year ago by biopsy. Medications include metformin, atorvastatin, and aspirin. Laboratory studies show a fasting glucose of 155 mg/dL, hemoglobin A 1 c of 8.2%, ALT of 85 U/L, and AST of 7 4 U/L. The study drug will be taken in addition to metformin to enhance glycemic control, and markers for NASHrelated disease activity will be measured at 12 months. The study drug activates peroxisome proliferator- activated receptor gamma, a nuclear receptor and transcription factor. Activation of this receptor would most likely result in which of the following metabolic changes?",
+      "question": "A 50-year-old woman enrolls in a clinical trial testing a medication for type 2 diabetes mellitus that may slow the progression of or reverse nonalcoholic steatohepatitis (NASH). Medical history includes type 2 diabetes mellitus and NASH, which was diagnosed a year ago by biopsy. Medications include metformin, atorvastatin, and aspirin. Laboratory studies show a fasting glucose of 155 mg/dL, hemoglobin A 1 c of 8.2%, ALT of 85 U/L, and AST of 74 U/L. The study drug will be taken in addition to metformin to enhance glycemic control, and markers for NASHrelated disease activity will be measured at 12 months. The study drug activates peroxisome proliferator- activated receptor gamma, a nuclear receptor and transcription factor. Activation of this receptor would most likely result in which of the following metabolic changes?",
       "options": [
         {
           "letter": "A",
@@ -1912,7 +1931,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c7581f30771b08f590c94bcf0a6432d87c136bdd6950722ba05573bb1f6d6597"
+      "source_record_sha256": "b31355dafea00864509ec48fbb96d7f1e62042de649420c8a21670e6cab94ec9"
     },
     {
       "id": "UWORLD_106771",

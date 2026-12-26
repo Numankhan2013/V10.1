@@ -383,7 +383,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Autosomal dominant polycystic kidney disease (ADPKD), like many autosomal dominant diseases, manifests later in life (eg, age 40-50). Microscopic cysts are present at birth but are too small to be detected by abdominal ultrasound. Over the years, the cysts enlarge, compression of the renal parenchyma occurs, and patients become symptomatic (eg, flank pain, hypertension). In contrast, autosomal recessive polycystic kidney disease (AIRPKD) presents at birth or during the first year of life with bilateral flank masses. Cysts are formed by dilated distal tubules and collecting ducts. Abdominal ultrasonography demonstrates enlarged kidneys at birth and often shows cysts, which are visualized if they are > 1 cm in diameter (Choice B)."
+          "text": "Autosomal dominant polycystic kidney disease (ADPKD), like many autosomal dominant diseases, manifests later in life (eg, age 40-50). Microscopic cysts are present at birth but are too small to be detected by abdominal ultrasound. Over the years, the cysts enlarge, compression of the renal parenchyma occurs, and patients become symptomatic (eg, flank pain, hypertension). In contrast, autosomal recessive polycystic kidney disease (ARPKD) presents at birth or during the first year of life with bilateral flank masses. Cysts are formed by dilated distal tubules and collecting ducts. Abdominal ultrasonography demonstrates enlarged kidneys at birth and often shows cysts, which are visualized if they are > 1 cm in diameter (Choice B)."
         },
         {
           "type": "paragraph",
@@ -411,7 +411,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "29f484c1cbf099fb3c20b206a1a8cf28d8db3d3dee7f884d36bec42a5bf26394"
+      "source_record_sha256": "aa6b6b16d23a72c22ac7857af4c95aa2f1a11fd730a3756ec5f4643a312d28f5"
     },
     {
       "id": "UWORLD_15288",
@@ -1133,7 +1133,7 @@
         1420,
         1421
       ],
-      "question": "A 4-year-old girl developed acute-onset colicky abdominal pain, vomiting, and loose bloody stools during a family vacation. She was treated with supportive care and began to feel better. A few days later, her parents bring her to the emergency department because she has urinated only once in the past 10 hours and the urine was red. Physical examination shows conjunctival pallor but is otherwise normal. Laboratory studies are as follows:\nHemoglobin 7.8 g/dL\nPlatelets 80,000/mm³\nCreatinine 1.7 mg/dL\nUrinalysis shows proteinuria and hematuria. Which of the following mechanisms is the most likely cause of this patient's condition?",
+      "question": "A 4-year-old girl developed acute-onset colicky abdominal pain, vomiting, and loose bloody stools during a family vacation. She was treated with supportive care and began to feel better. A few days later, her parents bring her to the emergency department because she has urinated only once in the past 10 hours and the urine was red. Physical examination shows conjunctival pallor but is otherwise normal. Laboratory studies are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1162,7 +1162,33 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "7.8 g/dL"
+            ],
+            [
+              "Platelets",
+              "80,000/mm³"
+            ],
+            [
+              "Creatinine",
+              "1.7 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Urinalysis shows proteinuria and hematuria. Which of the following mechanisms is the most likely cause of this patient's condition?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1250,7 +1276,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "297d7820c70fd0bb3c4c8abba99797a8e66d8f6a837c57ddd84499ef246a3353"
+      "source_record_sha256": "9ab5728c526b9124b1da5ee5ce171992172adea9693ac0e6cde695f672ccfea7"
     },
     {
       "id": "UWORLD_15227",
@@ -1262,7 +1288,7 @@
         1426,
         1427
       ],
-      "question": "A 65-year-old woman is treated with gentamicin for an abdominal infection complicated by multidrug-resistant organisms. After a week of treatment, the patient's urine output decreases noticeably, and serum creatinine rises to 2.3 mg/dL. She has no previous kidney disease, and baseline kidney function was normal prior to the initiation of therapy. The patient has remained afebrile for 24 hours. Blood pressure is 130/80 mmHg and pulse is 80/min. Examination shows moist mucous membranes. There is no rash. Results of urinalysis are as follows: Protein White blood cells 1-2/hpf Red blood cells none Microscopy granular casts Fractional excretion of sodium is >2%. Histologic examination of the patient's kidneys would most likely show which of the following?",
+      "question": "A 65-year-old woman is treated with gentamicin for an abdominal infection complicated by multidrug-resistant organisms. After a week of treatment, the patient's urine output decreases noticeably, and serum creatinine rises to 2.3 mg/dL. She has no previous kidney disease, and baseline kidney function was normal prior to the initiation of therapy. The patient has remained afebrile for 24 hours. Blood pressure is 130/80 mmHg and pulse is 80/min. Examination shows moist mucous membranes. There is no rash. Results of urinalysis are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1291,7 +1317,37 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Urinalysis",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Protein",
+              "+1"
+            ],
+            [
+              "White blood cells",
+              "1-2/hpf"
+            ],
+            [
+              "Red blood cells",
+              "none"
+            ],
+            [
+              "Microscopy",
+              "granular casts"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Fractional excretion of sodium is >2%. Histologic examination of the patient's kidneys would most likely show which of the following?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1345,7 +1401,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "9b33e65dbe6db60da4855b1a57f79d9778c801353c669f7269648d4f2d5a5246"
+      "source_record_sha256": "292da84f8b920c3339d06cc1613fcc708247584c087341d28146028e47d01ccb"
     },
     {
       "id": "UWORLD_229",
@@ -1398,7 +1454,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This young patient's constitutional (flulike) symptoms, fever, and a new systolic murmur suggest infective endocarditis (IE). Elevated serum creatinine with hematuria and proteinuria further suggest renal insufficiency due to a nephritic syndrome. In some patients, IIE may be complicated by deposition of circulating immune complexes in the glomerular capillary wall, resulting in glomerulonephritis. This can be seen as capillary wall thickening with subendothelial and subepithelial deposit formation. Hypercellularity similar to that seen in poststreptococcal glomerulonephritis or membranoproliferative glomerulonephritis is revealed on light microscopy."
+          "text": "This young patient's constitutional (flulike) symptoms, fever, and a new systolic murmur suggest infective endocarditis (IE). Elevated serum creatinine with hematuria and proteinuria further suggest renal insufficiency due to a nephritic syndrome. In some patients, IE may be complicated by deposition of circulating immune complexes in the glomerular capillary wall, resulting in glomerulonephritis. This can be seen as capillary wall thickening with subendothelial and subepithelial deposit formation. Hypercellularity similar to that seen in poststreptococcal glomerulonephritis or membranoproliferative glomerulonephritis is revealed on light microscopy."
         },
         {
           "type": "paragraph",
@@ -1426,7 +1482,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c2d0b6d83489fe7e0e0912d752b306926e98a6a89c07ca4b2f1b750070b3f402"
+      "source_record_sha256": "1414526546f9b48e5de9f70b263361ead56b4914f25c94302398810c6302d192"
     },
     {
       "id": "UWORLD_7631",
@@ -1510,7 +1566,7 @@
         1440,
         1441
       ],
-      "question": "A 56-year-old woman comes to the office due to generalized muscle weakness and muscle cramps. Medical history is significant for Sjögren syndrome, but she takes no medications. Physical examination shows mild muscle weakness. Laboratory results are as follows: Serum potassium decreased Serum bicarbonate decreased Serum anion gap normal Urinary ammonium excretion decreased Which of the following best explains the laboratory findings in this patient?",
+      "question": "A 56-year-old woman comes to the office due to generalized muscle weakness and muscle cramps. Medical history is significant for Sjögren syndrome, but she takes no medications. Physical examination shows mild muscle weakness. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1539,7 +1595,37 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Serum potassium",
+              "decreased"
+            ],
+            [
+              "Serum bicarbonate",
+              "decreased"
+            ],
+            [
+              "Serum anion gap",
+              "normal"
+            ],
+            [
+              "Urinary ammonium excretion",
+              "decreased"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following best explains the laboratory findings in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1630,7 +1716,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "20213d31ac8703ab3c7c2bc1b92c3309bbe87c34d2f4a4a1157f08d59aa62d85"
+      "source_record_sha256": "2a575c5650c2517ae18d69c1c2dc9f19e15048b70142ae60c2c2892214c08b4e"
     },
     {
       "id": "UWORLD_19550",
@@ -1640,7 +1726,7 @@
         106,
         107
       ],
-      "question": "A 15-year-old girl comes to the office for follow-up. The patient was diagnosed with Wilson disease a year ago, at which time she began penicillamine therapy. Her dysarthria and academic performance have since improved. Vital signs are normal. Laboratory results are as follows:\n\nSix months prior | Today\n24-hr urine copper excretion (normal: <40 mcg) | 500 mcg/24 hr | 300 mcg/24 hr\nUrinalysis | normal | protein 3+; otherwise normal\nAlanine aminotransferase (SGPT) | 240 U/L | 140 U/L\nAspartate aminotransferase (SGOT) | 200 U/L | 110 U/L\n\nWhich of the following is the most likely explanation for this patient's laboratory findings?",
+      "question": "A 15-year-old girl comes to the office for follow-up. The patient was diagnosed with Wilson disease a year ago, at which time she began penicillamine therapy. Her dysarthria and academic performance have since improved. Vital signs are normal. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1669,7 +1755,42 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Six months prior",
+            "Today"
+          ],
+          "rows": [
+            [
+              "24-hr urine copper excretion (normal: <40 mcg)",
+              "500 mcg/24 hr",
+              "300 mcg/24 hr"
+            ],
+            [
+              "Urinalysis",
+              "normal",
+              "protein 3+; otherwise normal"
+            ],
+            [
+              "Alanine aminotransferase (SGPT)",
+              "240 U/L",
+              "140 U/L"
+            ],
+            [
+              "Aspartate aminotransferase (SGOT)",
+              "200 U/L",
+              "110 U/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely explanation for this patient's laboratory findings?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -1705,7 +1826,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "e764e10d812078e0dd6e7a72517422f92c52033cb4508dca749665a5a4029048"
+      "source_record_sha256": "77f5c2f317629fe3c1ae4889bd90364ce199e44d43d685dae3069926fc246975"
     },
     {
       "id": "UWORLD_2008",
@@ -2166,7 +2287,7 @@
         252,
         253
       ],
-      "question": "A 2-week-old boy is brought to the clinic by his parents for evaluation of his umbilicus. The parents report that since the umbilical cord stump separated 2 days ago, there has been drainage from the umbilicus that increases when the patient cries. He is exclusively breastfed and continues to have normal wet diapers and stool output. The patient was born at term, and the pregnancy and delivery were uncomplicated. Vital signs are normal. Physical examination of the abdomen shows clear to pale yellow fluid leaking from the umbilical stump site with mucosal tissue at the base of the umbilicus. Samples are obtained for complete blood count. Laboratory results are as follows:\nHemoglobin 14 g/dL\nPlatelets 240,000/mm³\nLeukocytes 11,000/mm³\nNeutrophils 60%\nLymphocytes 32%\nWhich of the following is the most likely cause of this patient's umbilical findings?",
+      "question": "A 2-week-old boy is brought to the clinic by his parents for evaluation of his umbilicus. The parents report that since the umbilical cord stump separated 2 days ago, there has been drainage from the umbilicus that increases when the patient cries. He is exclusively breastfed and continues to have normal wet diapers and stool output. The patient was born at term, and the pregnancy and delivery were uncomplicated. Vital signs are normal. Physical examination of the abdomen shows clear to pale yellow fluid leaking from the umbilical stump site with mucosal tissue at the base of the umbilicus. Samples are obtained for complete blood count. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -2195,7 +2316,41 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "14 g/dL"
+            ],
+            [
+              "Platelets",
+              "240,000/mm³"
+            ],
+            [
+              "Leukocytes",
+              "11,000/mm³"
+            ],
+            [
+              "Neutrophils",
+              "60%"
+            ],
+            [
+              "Lymphocytes",
+              "32%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely cause of this patient's umbilical findings?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -2250,7 +2405,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "0b3e0386186820765a6fc765f375cb7169b1d3a79a12444935a82011c2df6515"
+      "source_record_sha256": "86ea893a830c79f921dca12e327c20285b635213409c2570d573b76a9056ab58"
     },
     {
       "id": "UWORLD_981",
@@ -2977,7 +3132,7 @@
         740,
         741
       ],
-      "question": "A 50-year-old man with polycystic kidney disease comes to the office due to constant, deep pain in his shoulders, arms, and legs. Medical history includes long-standing hypertension treated with ramipril. Blood pressure is 150/85 mm Hg and pulse is 78/min. Cardiopulmonary examination is normal. Abdominal examination shows large, palpable renal masses. Trace bilateral lower-extremity edema is present. Laboratory results from 2 years ago showed a blood urea nitrogen level of 25 mg/dL and a creatinine level of 2.3 mg/dL. Current laboratory results are as follows:\nSodium 136 mEq/L\nPotassium 4.8 mEq/L\nChloride 104 mEq/L\nBicarbonate 22 mEq/L\nBlood urea nitrogen 66 mg/dL\nCreatinine 5.5 mg/dL\nCalcium 7.5 mg/dL\nWhich of the following metabolic states is most likely present in this patient?",
+      "question": "A 50-year-old man with polycystic kidney disease comes to the office due to constant, deep pain in his shoulders, arms, and legs. Medical history includes long-standing hypertension treated with ramipril. Blood pressure is 150/85 mm Hg and pulse is 78/min. Cardiopulmonary examination is normal. Abdominal examination shows large, palpable renal masses. Trace bilateral lower-extremity edema is present. Laboratory results from 2 years ago showed a blood urea nitrogen level of 25 mg/dL and a creatinine level of 2.3 mg/dL. Current laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3006,7 +3161,49 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "136 mEq/L"
+            ],
+            [
+              "Potassium",
+              "4.8 mEq/L"
+            ],
+            [
+              "Chloride",
+              "104 mEq/L"
+            ],
+            [
+              "Bicarbonate",
+              "22 mEq/L"
+            ],
+            [
+              "Blood urea nitrogen",
+              "66 mg/dL"
+            ],
+            [
+              "Creatinine",
+              "5.5 mg/dL"
+            ],
+            [
+              "Calcium",
+              "7.5 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following metabolic states is most likely present in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -3068,7 +3265,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e541380cfde5107d654f6a113bcb0722f4ad61d90df9b226d505af0094454cfb"
+      "source_record_sha256": "bfdc16a4a5a1a1d86c09c7c8764063bdc72e995044396929065799fea7e4b058"
     },
     {
       "id": "UWORLD_16598",
@@ -3080,7 +3277,7 @@
         746,
         747
       ],
-      "question": "A 42-year-old man comes to the office due to a 2-week history of reddish-brown urine, fatigue, joint pain, and a lower extremity rash. The patient has no medical history, and family history is unremarkable. He has had multiple sexual partners and only uses protection intermittently. Temperature is 37.7 C (99.9 F), blood pressure is 146/94 mm Hg, and pulse is 75/min. Palpable purpura and pitting edema are present in bilateral lower extremities. Laboratory results are as follows:\nSerum chemistry\nCreatinine 3.2 mg/dL\nLiver function studies\nAspartate aminotransferase (SGOT) 78 U/L\nAlanine aminotransferase (SGPT) 96 U/L\nImmunologic studies\nC3 low\nC4 low\nUrinalysis\nProtein 3+\nWhite blood cells 2-3/hpf\nRed blood cells many/hpf\nCasts several RBC casts\nWhich of the following immunologic mechanisms is most likely responsible for this patient's renal injury?",
+      "question": "A 42-year-old man comes to the office due to a 2-week history of reddish-brown urine, fatigue, joint pain, and a lower extremity rash. The patient has no medical history, and family history is unremarkable. He has had multiple sexual partners and only uses protection intermittently. Temperature is 37.7 C (99.9 F), blood pressure is 146/94 mm Hg, and pulse is 75/min. Palpable purpura and pitting edema are present in bilateral lower extremities. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3109,7 +3306,67 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Serum chemistry",
+              "Creatinine",
+              "3.2 mg/dL"
+            ],
+            [
+              "Liver function studies",
+              "Aspartate aminotransferase (SGOT)",
+              "78 U/L"
+            ],
+            [
+              "Liver function studies",
+              "Alanine aminotransferase (SGPT)",
+              "96 U/L"
+            ],
+            [
+              "Immunologic studies",
+              "C3",
+              "low"
+            ],
+            [
+              "Immunologic studies",
+              "C4",
+              "low"
+            ],
+            [
+              "Urinalysis",
+              "Protein",
+              "3+"
+            ],
+            [
+              "Urinalysis",
+              "White blood cells",
+              "2-3/hpf"
+            ],
+            [
+              "Urinalysis",
+              "Red blood cells",
+              "many/hpf"
+            ],
+            [
+              "Urinalysis",
+              "Casts",
+              "several RBC casts"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following immunologic mechanisms is most likely responsible for this patient's renal injury?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -3168,7 +3425,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "5430059c7f0eb9b995365a15b212fd43eb1a8310d28b683189ebc355fa75bf11"
+      "source_record_sha256": "2a0309710ee9bb5aeb94ab71e37229724d12f478b45d2e4600f10f6558820917"
     },
     {
       "id": "UWORLD_1054",
@@ -3180,7 +3437,7 @@
         782,
         783
       ],
-      "question": "A 64-year-old man comes to the office due to persistent back pain, constipation, and easy fatigability for the last several months. Blood pressure is 115/75 mm Hg and pulse is 88/min. The patient has dry mucous membranes. Laboratory results are as follows:\nHemoglobin 8.6 g/dL\nMean corpuscular volume 92 fL\nBlood urea nitrogen 68 mg/dL\nCreatinine 3.8 mg/dL\nTotal protein 8.9 g/dL\nAlbumin 3.5 g/dL\nRenal biopsy is performed and light microscopy shows atrophic tubules, many of which contain large, obstructing, waxy casts that stain intensely with eosin. Which of the following is the most likely diagnosis in this patient?",
+      "question": "A 64-year-old man comes to the office due to persistent back pain, constipation, and easy fatigability for the last several months. Blood pressure is 115/75 mm Hg and pulse is 88/min. The patient has dry mucous membranes. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3229,7 +3486,45 @@
         }
       ],
       "correct_label": "F",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "8.6 g/dL"
+            ],
+            [
+              "Mean corpuscular volume",
+              "92 fL"
+            ],
+            [
+              "Blood urea nitrogen",
+              "68 mg/dL"
+            ],
+            [
+              "Creatinine",
+              "3.8 mg/dL"
+            ],
+            [
+              "Total protein",
+              "8.9 g/dL"
+            ],
+            [
+              "Albumin",
+              "3.5 g/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Renal biopsy is performed and light microscopy shows atrophic tubules, many of which contain large, obstructing, waxy casts that stain intensely with eosin. Which of the following is the most likely diagnosis in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -3292,7 +3587,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "a46d88e83b4bae909940b5b32eae63300b64870027ff673cb0514a832dd7b5ea"
+      "source_record_sha256": "fc3acbf7b68a18522db3a80dd6dfa19b02c2462f00d0b71a02e87bba824d9885"
     },
     {
       "id": "UWORLD_18940",
@@ -3783,7 +4078,7 @@
         860,
         861
       ],
-      "question": "A 72-year-old woman is evaluated due to a month of fatigue and shortness of breath on exertion. The patient has also had lower back pain but no fever or cough. She takes valsartan for hypertension. Temperature is 37.2 C (99 F), blood pressure is 130/80 mm Hg, pulse is 84/min, and respirations are 14/min. On physical examination, the conjunctivae are pale. The remainder of the examination is normal. Laboratory results are as follows:\nHemoglobin 8.2 g/dL\nCreatinine 2.1 mg/dL\nCalcium 11.2 mg/dL\nTotal protein 8.5 g/dL\nAlbumin 3.7 g/dL\nX-rays of the lower back demonstrate multiple areas of radiolucency in the L4 and L5 vertebrae. Serum protein electrophoresis reveals a monoclonal gamma globulin spike. Further studies are most likely to show which of the following?",
+      "question": "A 72-year-old woman is evaluated due to a month of fatigue and shortness of breath on exertion. The patient has also had lower back pain but no fever or cough. She takes valsartan for hypertension. Temperature is 37.2 C (99 F), blood pressure is 130/80 mm Hg, pulse is 84/min, and respirations are 14/min. On physical examination, the conjunctivae are pale. The remainder of the examination is normal. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3817,7 +4112,41 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "8.2 g/dL"
+            ],
+            [
+              "Creatinine",
+              "2.1 mg/dL"
+            ],
+            [
+              "Calcium",
+              "11.2 mg/dL"
+            ],
+            [
+              "Total protein",
+              "8.5 g/dL"
+            ],
+            [
+              "Albumin",
+              "3.7 g/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "X-rays of the lower back demonstrate multiple areas of radiolucency in the L4 and L5 vertebrae. Serum protein electrophoresis reveals a monoclonal gamma globulin spike. Further studies are most likely to show which of the following?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -3907,7 +4236,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "347325b3ac69d2f61360f30c46769f5d74335b359cb4c2d03df1361be3acab98"
+      "source_record_sha256": "1077d8e8759b6a10ccbb0f2da96dbe678d60ea0eacd16aabc5b1327a61b5928a"
     },
     {
       "id": "UWORLD_18873",
@@ -4200,7 +4529,7 @@
         1036,
         1037
       ],
-      "question": "A 34-year-old woman comes to the hospital with a 4-day history of abdominal cramps, nausea, and watery diarrhea. Today she developed dizziness on standing. Her child has had similar symptoms recently. The patient has no prior medical conditions and takes no medications on a regular basis. Blood pressure is 124/82 mm Hg while supine and 100/70 on standing; pulse is 98/min. Examination shows dry mucous membranes. The abdomen is soft and nontender. Laboratory results are as follows:\nSerum chemistry\nSodium 144 mEq/L\nBlood urea nitrogen 50 mg/dL\nCreatinine 1.8 mg/dL\nUrinalysis\nProtein negative\nRed blood cells 0/hpf\nWhite blood cells 0-1/hpf\nMicroscopy few hyaline casts\nUrine sodium 8 mEq/L\nWhich of the following changes are most likely to be seen in this patient?",
+      "question": "A 34-year-old woman comes to the hospital with a 4-day history of abdominal cramps, nausea, and watery diarrhea. Today she developed dizziness on standing. Her child has had similar symptoms recently. The patient has no prior medical conditions and takes no medications on a regular basis. Blood pressure is 124/82 mm Hg while supine and 100/70 on standing; pulse is 98/min. Examination shows dry mucous membranes. The abdomen is soft and nontender. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -4234,7 +4563,62 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Serum chemistry",
+              "Sodium",
+              "144 mEq/L"
+            ],
+            [
+              "Serum chemistry",
+              "Blood urea nitrogen",
+              "50 mg/dL"
+            ],
+            [
+              "Serum chemistry",
+              "Creatinine",
+              "1.8 mg/dL"
+            ],
+            [
+              "Urinalysis",
+              "Protein",
+              "negative"
+            ],
+            [
+              "Urinalysis",
+              "Red blood cells",
+              "0/hpf"
+            ],
+            [
+              "Urinalysis",
+              "White blood cells",
+              "0-1/hpf"
+            ],
+            [
+              "Urinalysis",
+              "Microscopy",
+              "few hyaline casts"
+            ],
+            [
+              "Urinalysis",
+              "Urine sodium",
+              "8 mEq/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following changes are most likely to be seen in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -4282,7 +4666,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "a1c0d13e308c71c1169bd0ed475d29e0fa1b671b5780f35826f6a36b22330604"
+      "source_record_sha256": "b704538dc1559fbfccc1a0911d82f01c4e768846d6fc13d772b3af2bb9dfce95"
     },
     {
       "id": "UWORLD_6792",
@@ -4656,7 +5040,7 @@
         1255,
         1256
       ],
-      "question": "A 64-year-old man comes to the office with fatigue.  He has hypertension and poorly controlled diabetes complicated by nephropathy and peripheral neuropathy.  His renal function has declined steadily over the last few years.  On examination, his conjunctivae are pale and he has bilateral 1+ peripheral edema.  Laboratory results are as follows:\nSerum chemistry\nSodium 133 mEq/L\nPotassium 4.4 mEq/L\nChloride 98 mEq/L\nBicarbonate 22 mEq/L\nBlood urea nitrogen 76 mg/dL\nCreatinine 5.8 mg/dL\nOn the graph below, area \"C\" shows the normal relationship between serum concentrations of free calcium and parathyroid hormone.  Which of the following areas most likely represents this patient's current metabolic state?",
+      "question": "A 64-year-old man comes to the office with fatigue.  He has hypertension and poorly controlled diabetes complicated by nephropathy and peripheral neuropathy.  His renal function has declined steadily over the last few years.  On examination, his conjunctivae are pale and he has bilateral 1+ peripheral edema.  Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -4687,6 +5071,39 @@
       "correct_label": "A",
       "question_blocks": [
         {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "133 mEq/L"
+            ],
+            [
+              "Potassium",
+              "4.4 mEq/L"
+            ],
+            [
+              "Chloride",
+              "98 mEq/L"
+            ],
+            [
+              "Bicarbonate",
+              "22 mEq/L"
+            ],
+            [
+              "Blood urea nitrogen",
+              "76 mg/dL"
+            ],
+            [
+              "Creatinine",
+              "5.8 mg/dL"
+            ]
+          ]
+        },
+        {
           "type": "figure",
           "page": 1251,
           "bbox": [
@@ -4707,6 +5124,10 @@
             476
           ],
           "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "On the graph below, area \"C\" shows the normal relationship between serum concentrations of free calcium and parathyroid hormone.  Which of the following areas most likely represents this patient's current metabolic state?"
         }
       ],
       "explanation": [
@@ -4775,7 +5196,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "26bd11fae845f9030280ef17a233d5f9b560f9651fc1aa44e153e58d359668f4"
+      "source_record_sha256": "2a352892c4220fc6dddfdecc131a8c828c362b31af47d145ef771ae602ef7356"
     },
     {
       "id": "UWORLD_6707",

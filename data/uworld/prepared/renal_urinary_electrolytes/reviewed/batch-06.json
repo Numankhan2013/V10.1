@@ -476,7 +476,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has a rash, fever, acute kidney injury, and pyuria following the introduction of indomethacin, which is consistent with acute interstitial nephritis (AlN). AIN is a common cause of renal dysfunction and is characterized by an inflammatory infiltration of the renal interstitium, likely due to IgE- and T-cell--mediated hypersensitivity reactions. Up to 75% of AIN cases are due to medications, particularly nonsteroidal anti-inflammatory drugs (eg, indomethacin), antibiotics (eg, penicillins, rifampin), diuretics, and proton pump inhibitors. Clinical features of AIN resemble an allergic response and include fever, rash, and eosinophilia. Urinalysis typically demonstrates sterile pyuria; white blood cell casts, hematuria, and mild proteinuria may also be seen. The presence of urine eosinophils is a supportive but nonspecific finding as eosinophiluria can occur in other diseases (eg, transplant rejection, prostatitis). Symptoms typically resolve with withdrawal of the offending agent."
+          "text": "This patient has a rash, fever, acute kidney injury, and pyuria following the introduction of indomethacin, which is consistent with acute interstitial nephritis (AIN). AIN is a common cause of renal dysfunction and is characterized by an inflammatory infiltration of the renal interstitium, likely due to IgE- and T-cell--mediated hypersensitivity reactions. Up to 75% of AIN cases are due to medications, particularly nonsteroidal anti-inflammatory drugs (eg, indomethacin), antibiotics (eg, penicillins, rifampin), diuretics, and proton pump inhibitors. Clinical features of AIN resemble an allergic response and include fever, rash, and eosinophilia. Urinalysis typically demonstrates sterile pyuria; white blood cell casts, hematuria, and mild proteinuria may also be seen. The presence of urine eosinophils is a supportive but nonspecific finding as eosinophiluria can occur in other diseases (eg, transplant rejection, prostatitis). Symptoms typically resolve with withdrawal of the offending agent."
         },
         {
           "type": "paragraph",
@@ -508,7 +508,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "81970f45e107a332c8a40d7d3ba6353c225fa3d244548e4dc8a3a20b446868b5"
+      "source_record_sha256": "033457a65fadd92f279e33eec23f574921aea8d60498fef6656dad4c12a78001"
     },
     {
       "id": "UWORLD_2003",
@@ -867,7 +867,7 @@
         1066,
         1067
       ],
-      "question": "A 35-year-old woman comes to the office due to frequent urination. She describes drinking excessive amounts of water due to unquenchable thirst. She does not take any medications. Her blood glucose level is 86 mg/dL. A standard water deprivation test is performed. The results of urine osmolality during 4 hours of dehydration are presented in the table below. The patient's plasma osmolality after 3 hours of water deprivation was found to be 298 mOsm/L, and vasopressin was then administered subcutaneously. Time (hours) Urine osmolality (mOsm/L) Which of the following is the most likely diagnosis in this patient?",
+      "question": "A 35-year-old woman comes to the office due to frequent urination. She describes drinking excessive amounts of water due to unquenchable thirst. She does not take any medications. Her blood glucose level is 86 mg/dL. A standard water deprivation test is performed. The results of urine osmolality during 4 hours of dehydration are presented in the table below. The patient's plasma osmolality after 3 hours of water deprivation was found to be 298 mOsm/L, and vasopressin was then administered subcutaneously.",
       "options": [
         {
           "letter": "A",
@@ -896,7 +896,31 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Time (hours)",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "Urine osmolality (mOsm/L)",
+              "90",
+              "100",
+              "100",
+              "790"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely diagnosis in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -933,11 +957,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The collecting duct is impermeable to water in the absence of vasopressin (antidiuretic hormone [ADH]). ADH activates G protein-coupled V2 receptors on the basolateral tubular cell membrane, stimulating phosphorylation of intracellular proteins. This causes fusion of vesicles containing aquaporin 2 to the luminal membrane, where aquaporin serves as a water channel and allows water reabsorption in the collecting duct. Diabetes insipidus (DI) is caused by either ADH deficiency (central DI) or complete/partial unresponsiveness of the kidneys to ADH (nephrogenic DI). The end result is free water loss in the urine with production of dilute urine (low specific gravity and urine osmolality) and dehydration that causes excessive thirst. A water deprivation test with desmopressin (DDAVP) administration can differentiate between central and nephrogenic DI. In patients with central DI and complete nephrogenic DI, the urine osmolality is persistently low despite an increase in serum osmolality with water deprivation. When desmopressin is administered, patients with central DI show a rapid increase in urine osmolality and reduction in urine volume, whereas those with complete nephrogenic DI do not"
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choice B)."
+          "text": "The collecting duct is impermeable to water in the absence of vasopressin (antidiuretic hormone [ADH]). ADH activates G protein-coupled V2 receptors on the basolateral tubular cell membrane, stimulating phosphorylation of intracellular proteins. This causes fusion of vesicles containing aquaporin 2 to the luminal membrane, where aquaporin serves as a water channel and allows water reabsorption in the collecting duct. Diabetes insipidus (DI) is caused by either ADH deficiency (central DI) or complete/partial unresponsiveness of the kidneys to ADH (nephrogenic DI). The end result is free water loss in the urine with production of dilute urine (low specific gravity and urine osmolality) and dehydration that causes excessive thirst. A water deprivation test with desmopressin (DDAVP) administration can differentiate between central and nephrogenic DI. In patients with central DI and complete nephrogenic DI, the urine osmolality is persistently low despite an increase in serum osmolality with water deprivation. When desmopressin is administered, patients with central DI show a rapid increase in urine osmolality and reduction in urine volume, whereas those with complete nephrogenic DI do not (Choice B)."
         },
         {
           "type": "paragraph",
@@ -952,7 +972,7 @@
           "text": "(Choice E) Patients with primary polydipsia exhibit an increase in serum and urine osmolality on water deprivation that is similar to partial nephrogenic DI. However, the correction in primary polydipsia is more rapid, and the urine osmolality returns to a level closer to normal (but still submaximal due to washout of the medullary osmotic gradient). A history of psychiatric disorders or medication-induced xerostomia is usually present."
         }
       ],
-      "educational_objective": "Patients with diabetes insipidus (Dl) are unable to concentrate their urine in response to dehydration. Following desmopressin administration during the water deprivation test, urine osmolality increases to normal levels in central DI but does not change in complete nephrogenic DI.",
+      "educational_objective": "Patients with diabetes insipidus (DI) are unable to concentrate their urine in response to dehydration. Following desmopressin administration during the water deprivation test, urine osmolality increases to normal levels in central DI but does not change in complete nephrogenic DI.",
       "statistics": {
         "answered_correctly_percent": 78,
         "selection_percent": {
@@ -963,11 +983,9 @@
           "E": 9
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem has water-deprivation table header without rows or figure. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "86273089d68969141d217cb94cdff30227296613b944df68e63ccae5f8385d62"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "0a9f0b1bc2beef280b1c72a91ac7d1c8b37107fd16a3abc48b12e140746a23b4"
     },
     {
       "id": "UWORLD_13",
@@ -1228,11 +1246,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Acute hypoparathyroidism results in decreased calcium and phosphate release from bone (Choice B) and decreased calcium reabsorption by the kidneys. Inadequate PTH also reduces phosphate excretion by the kidneys and decreases the hydroxylation of 25-hydroxyvitamin D to 1,25-dihydroxyvitamin D (the more active form) in the renal tubular cells (Choice C). This, in turn, decreases intestinal absorption of calcium and phosphate"
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choice D)."
+          "text": "Acute hypoparathyroidism results in decreased calcium and phosphate release from bone (Choice B) and decreased calcium reabsorption by the kidneys. Inadequate PTH also reduces phosphate excretion by the kidneys and decreases the hydroxylation of 25-hydroxyvitamin D to 1,25-dihydroxyvitamin D (the more active form) in the renal tubular cells (Choice C). This, in turn, decreases intestinal absorption of calcium and phosphate (Choice D)."
         },
         {
           "type": "paragraph",
@@ -1252,7 +1266,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "9bfd57967920e47b0a57aa8a52cbdcb51efdac988dd4073d5c6c43732bd7aac6"
+      "source_record_sha256": "1c4ddf73c2eafad18512e9475a32c72d5f89eec2aef1513e23d7cf38b1c3aac0"
     },
     {
       "id": "UWORLD_106038",
@@ -1376,7 +1390,7 @@
         1123,
         1124
       ],
-      "question": "A 24-year-old woman with a medical history of bronchial asthma comes to the office due to shortness of breath and wheezing for the past 2-3 days. She developed a cold 4 days ago and is not feeling well. The patient has a nebulizer at home and used multiple doses of albuterol with little response prior to arriving. She takes no other medications. The patient is diaphoretic and in moderate respiratory distress. Respiratory examination shows bilateral wheezing, diffusely decreased breath sounds, and increased use of accessory muscles of respiration. Laboratory results reveal a serum potassium of 3 mEqlL. Which of the following mechanisms is the most likely cause of this patient's hypokalemia?",
+      "question": "A 24-year-old woman with a medical history of bronchial asthma comes to the office due to shortness of breath and wheezing for the past 2-3 days. She developed a cold 4 days ago and is not feeling well. The patient has a nebulizer at home and used multiple doses of albuterol with little response prior to arriving. She takes no other medications. The patient is diaphoretic and in moderate respiratory distress. Respiratory examination shows bilateral wheezing, diffusely decreased breath sounds, and increased use of accessory muscles of respiration. Laboratory results reveal a serum potassium of 3 mEq/L. Which of the following mechanisms is the most likely cause of this patient's hypokalemia?",
       "options": [
         {
           "letter": "A",
@@ -1452,7 +1466,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f8c248f81a31b08cea866943de2c7d91a8ffcc7e888c6522910a74ad63af2b9b"
+      "source_record_sha256": "f77deb2cc43a8e141179e6169a7e725fb9edab40d83329859c3caf21eb524703"
     },
     {
       "id": "UWORLD_152",
@@ -1739,7 +1753,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Para-amino hippuric (PAH) acid is filtered in the glomerulus and nearly completely secreted by the proximal tubules without significant tubular reabsorption. PAH clearance depends on renal plasma flow. Unlike vasopressin, desmopressin selectively activates V- receptors and does not cause vasoconstriction (mediated by V, receptors)."
+          "text": "(Choice D) Para-amino hippuric (PAH) acid is filtered in the glomerulus and nearly completely secreted by the proximal tubules without significant tubular reabsorption. PAH clearance depends on renal plasma flow. Unlike vasopressin, desmopressin selectively activates V- receptors and does not cause vasoconstriction (mediated by V₁ receptors)."
         }
       ],
       "educational_objective": "Vasopressin and desmopressin cause a V receptor-mediated increase in water and urea permeability at the inner medullary collecting duct. The resulting rise in urea reabsorption (decreased urea clearance) enhances the medullary osmotic gradient, allowing the production of maximally concentrated urine.",
@@ -1755,7 +1769,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f888751359dcd3eb6c65a391029700a37b95bbb9d8924fd1707de8fc8020d490"
+      "source_record_sha256": "3859700a5221f44e2a2fab362a1dc647db0d48cc6d0ace2cb03e97a7c3281180"
     },
     {
       "id": "UWORLD_887",
@@ -2395,18 +2409,18 @@
         },
         {
           "type": "paragraph",
-          "text": "Point B on the graph above shows that this patient has a decreased pH compared to his baseline physiologic state, which indicates acidosis. The next step is to determine whether the acidosis is driven by a metabolic or respiratory disturbance. Acidosis can be caused by either a decrease in serum bicarbonate (metabolic) or an increase in PaCO, (respiratory). This patient demonstrates decreased serum bicarbonate, indicating metabolic acidosis as the primary disturbance. The decreased PaCO, represents respiratory compensation (via hyperventilation to breathe off CO,) to help normalize the pH."
+          "text": "Point B on the graph above shows that this patient has a decreased pH compared to his baseline physiologic state, which indicates acidosis. The next step is to determine whether the acidosis is driven by a metabolic or respiratory disturbance. Acidosis can be caused by either a decrease in serum bicarbonate (metabolic) or an increase in PaCO₂ (respiratory). This patient demonstrates decreased serum bicarbonate, indicating metabolic acidosis as the primary disturbance. The decreased PaCO₂ represents respiratory compensation (via hyperventilation to breathe off CO,) to help normalize the pH."
         },
         {
           "type": "paragraph",
-          "text": "(Choice B) Metabolic alkalosis would be characterized by increased pH and serum bicarbonate. The PaCO, would also increase due to respiratory compensation."
+          "text": "(Choice B) Metabolic alkalosis would be characterized by increased pH and serum bicarbonate. The PaCO₂ would also increase due to respiratory compensation."
         },
         {
           "type": "paragraph",
-          "text": "(Choices C and D) Respiratory acidosis involves decreased pH and increased PaCO,. Respiratory alkalosis is recognized by increased pH and decreased PaCO,. Plasma bicarbonate gradually increases or decreases to compensate for the primary respiratory disturbance (renal compensation). However, unlike respiratory compensation, these responses are delayed and take place over -72 hours."
+          "text": "(Choices C and D) Respiratory acidosis involves decreased pH and increased PaCO₂. Respiratory alkalosis is recognized by increased pH and decreased PaCO₂. Plasma bicarbonate gradually increases or decreases to compensate for the primary respiratory disturbance (renal compensation). However, unlike respiratory compensation, these responses are delayed and take place over -72 hours."
         }
       ],
-      "educational_objective": "Metabolic acidosis is characterized by a decrease in serum pH and serum bicarbonate. PaCO, will also decrease due to respiratory compensation for the primary metabolic acidosis.",
+      "educational_objective": "Metabolic acidosis is characterized by a decrease in serum pH and serum bicarbonate. PaCO₂ will also decrease due to respiratory compensation for the primary metabolic acidosis.",
       "statistics": {
         "answered_correctly_percent": 91,
         "selection_percent": {
@@ -2418,7 +2432,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "8139c3a5d8270e294ce4ab394e38f806e0e192a5135082f8cacd29ed87f30ae6"
+      "source_record_sha256": "8bc6631af9179e37ecd33681d7cd12eba1f2266d47e6515ff4e265512f4c1510"
     },
     {
       "id": "UWORLD_2073",
@@ -2541,7 +2555,7 @@
         1013,
         1014
       ],
-      "question": "A 12-year-old boy is brought to the clinic because of facial puffiness. Examination shows periorbital edema. Urinalysis reveals: Protein Blood trace White blood cells 3-5/hpf Red blood cells 20-30/hpf Casts red blood oel Is Crystals none A biopsy image representative of this patient's disease process is shown below. Which of the following additional findings is most likely to be present in this patient?",
+      "question": "A 12-year-old boy is brought to the clinic because of facial puffiness. Examination shows periorbital edema. Urinalysis reveals: Protein Blood trace White blood cells 3-5/hpf Red blood cells 20-30/hpf Casts red blood cells Crystals none A biopsy image representative of this patient's disease process is shown below. Which of the following additional findings is most likely to be present in this patient?",
       "options": [
         {
           "letter": "A",
@@ -2647,7 +2661,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "c056756551fd7847afcea296fa695fc005526cf0388f7afc4a69213c7f6f352e"
+      "source_record_sha256": "891239f7d072058def9ab3465c826d434395a3225f6a86ef551320568d1b903c"
     },
     {
       "id": "UWORLD_18553",
@@ -2659,7 +2673,7 @@
         1072,
         1073
       ],
-      "question": "A 6-week-old term boy is brought to the office due to increased fussiness and poor weight gain. The patient has several wet diapers per day. His anterior fontanelle is flat and mucous membranes are dry. Laboratory results include the following: Sodium 148 mEq/L Potassium 3.5 mEq/L Antidiu retie hormone increased Urinalysis shows a specific gravity of 1.002. Which of the following is the most appropriate treatment for this patient's condition?",
+      "question": "A 6-week-old term boy is brought to the office due to increased fussiness and poor weight gain. The patient has several wet diapers per day. His anterior fontanelle is flat and mucous membranes are dry. Laboratory results include the following:",
       "options": [
         {
           "letter": "A",
@@ -2688,7 +2702,33 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "148 mEq/L"
+            ],
+            [
+              "Potassium",
+              "3.5 mEq/L"
+            ],
+            [
+              "Antidiuretic hormone",
+              "increased"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Urinalysis shows a specific gravity of 1.002. Which of the following is the most appropriate treatment for this patient's condition?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -2746,7 +2786,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "d5de93804d1d5d51b84e2b5d9b69ed65c9601ddf747fdc95c729de986eb9fd07"
+      "source_record_sha256": "725ed79193bb664d8f6e44bdab398575a072e34e1816c21005aa6f901e1af555"
     },
     {
       "id": "UWORLD_2113",
@@ -2757,7 +2797,7 @@
         1094,
         1095
       ],
-      "question": "A 35-year-old woman who is being treated for bipolar disorder complains of excessive thirst and frequent urination. She awakens 3-4 times nightly to void. A urinalysis performed after 8 hours of nothing to eat or drink shows the following:\nSpecific gravity 1.005 (normal: 1.003-1.030)\nGlucose Negative\nProtein Negative\nKetones Trace\nWhich of the following parts of the nephron is most likely impaired in this patient?",
+      "question": "A 35-year-old woman who is being treated for bipolar disorder complains of excessive thirst and frequent urination. She awakens 3-4 times nightly to void. A urinalysis performed after 8 hours of nothing to eat or drink shows the following:",
       "options": [
         {
           "letter": "A",
@@ -2793,6 +2833,31 @@
       "correct_label": "F",
       "question_blocks": [
         {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Specific gravity",
+              "1.005 (normal: 1.003-1.030)"
+            ],
+            [
+              "Glucose",
+              "Negative"
+            ],
+            [
+              "Protein",
+              "Negative"
+            ],
+            [
+              "Ketones",
+              "Trace"
+            ]
+          ]
+        },
+        {
           "type": "figure",
           "page": 1092,
           "bbox": [
@@ -2802,6 +2867,10 @@
             585
           ],
           "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following parts of the nephron is most likely impaired in this patient?"
         }
       ],
       "explanation": [
@@ -2840,7 +2909,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "8ebef24dbba2bb788ce6c61f1f361c5a793910adc821fe12f566c1f1bbd59250"
+      "source_record_sha256": "52606395c8b22fbad2052b2220070ff6fd25b1375d664e0237d5f9b0a05b3db7"
     }
   ]
 }

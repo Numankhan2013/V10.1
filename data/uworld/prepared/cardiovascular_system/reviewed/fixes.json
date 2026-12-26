@@ -687,10 +687,10 @@
         "type": "figure",
         "page": 117,
         "bbox": [
-          64,
-          131,
-          1214,
-          594
+          370,
+          170,
+          910,
+          556
         ],
         "role": "explanation"
       },
@@ -698,10 +698,10 @@
         "type": "figure",
         "page": 118,
         "bbox": [
-          64,
-          132,
-          1214,
-          594
+          368,
+          168,
+          908,
+          560
         ],
         "role": "explanation"
       },
@@ -742,7 +742,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_11832": {
     "question": "A 71-year-old man comes to the emergency department due to sudden-onset vision loss in his left eye for one hour. He has a history of coronary artery disease, hypertension, and type 2 diabetes mellitus. Blood pressure is 145/80 mm Hg and pulse is 72/min. On examination, the patient can see only hand motions through the left eye. Funduscopic evaluation of the eye shows a cherry-red spot in the macula with surrounding retinal whitening. Cranial nerve examination is otherwise unremarkable. There is a left-sided neck bruit on cardiovascular examination. Which of the following is the most likely path of the embolus causing this patient's symptoms?",
@@ -2605,7 +2606,7 @@
     "issues": []
   },
   "UWORLD_1513": {
-    "question": "Physiologists conducting research on the electrical properties of the heart measure action potential conduction velocity at 4 different points within normal cardiac tissue. The results, expressed in terms of speed of conduction (meters per second), are as follows: Point 1 – 0.05 m/sec Point 2 – 0.3 m/sec Point 3 – 1.1 m/sec Point 4 – 2.2 m/sec From the following list of locations, which most likely corresponds to the order of points 1-2-3-4 (AV = atrioventricular)?",
+    "question": "Physiologists conducting research on the electrical properties of the heart measure action potential conduction velocity at 4 different points within normal cardiac tissue. The results, expressed in terms of speed of conduction (meters per second), are as follows:",
     "options": [
       {
         "letter": "A",
@@ -2679,7 +2680,38 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Location",
+          "Conduction velocity"
+        ],
+        "rows": [
+          [
+            "Point 1",
+            "0.05 m/sec"
+          ],
+          [
+            "Point 2",
+            "0.3 m/sec"
+          ],
+          [
+            "Point 3",
+            "1.1 m/sec"
+          ],
+          [
+            "Point 4",
+            "2.2 m/sec"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "From the following list of locations, which most likely corresponds to the order of points 1-2-3-4 (AV = atrioventricular)?"
+      }
+    ]
   },
   "UWORLD_15196": {
     "question": "A 64-year-old man dies suddenly while playing tennis. In the preceding months, he experienced fatigue and some exertional dyspnea. Autopsy is performed. The heart examination shows left ventricular septal thickness of 1.6 cm (normal: <1.1), posterior wall thickness of 1.6 cm (normal: <1.1), and an internal left ventricular diameter of 3.2 cm (normal: 3.5-5.9). No focal myocardial scarring is seen. Which of the following is the most likely cause of the cardiac findings seen in this individual?",
@@ -2763,7 +2795,7 @@
     "issues": []
   },
   "UWORLD_8333": {
-    "question": "Item 2 of 2 In the same midesophageal position, the probe is rotated so that it now faces posteriorly. Which of the following structures will be best visualized with the probe's new orientation?",
+    "question": "A 52-year-old man is brought to the emergency department for evaluation of fever, chills, and malaise. Cardiopulmonary examination reveals a new holosystolic heart murmur that radiates toward the axilla. Blood cultures are obtained, and the patient undergoes transesophageal echocardiography. The ultrasound probe is placed in the midesophagus facing anteriorly, and the cardiac chambers are interrogated. Item 2 of 2 In the same midesophageal position, the probe is rotated so that it now faces posteriorly. Which of the following structures will be best visualized with the probe's new orientation?",
     "options": [
       {
         "letter": "A",
@@ -2863,7 +2895,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_188": {
     "question": "A 5-week-old boy is being evaluated for a week-long history of rapid breathing and tiring with feeds. The infant was born at home after an uneventful pregnancy. The mother declined all prenatal testing and ultrasound evaluations. His temperature is 36.7 C (98 F), blood pressure is 76/38 mm Hg, pulse is 124/min, and respirations are 66/min. The patient's cardiovascular examination is notable for a hyperdynamic precordium, a mid-diastolic rumble at the left sternal border, and a 3/6 holosystolic murmur in the apex that radiates to the left axilla. An echocardiogram shows defects in the lower part of the interatrial septum and the interventricular septum. This patient's condition is most likely associated with which of the following genetic conditions?",
@@ -5562,7 +5595,7 @@
     "issues": []
   },
   "UWORLD_11844": {
-    "question": "A 36-year-old man comes to the office after he was found to have an abnormal lipid panel during employee wellness testing at his company. He has no prior medical problems and takes no medications. The patient is a software technician and has a sedentary lifestyle. He eats mostly fast foods, rarely exercises, and drinks 2-3 cans of beer daily. His BMI is 31 kg/m². Physical examination is unremarkable. Results of laboratory studies performed in the office are as follows: Total cholesterol 290 mg/dL; High-density lipoprotein 45 mg/dL; Low-density lipoprotein 110 mg/dL; Triglycerides 675 mg/dL. Lifestyle modification with a balanced diet, regular exercise, and reduced alcohol intake is advised. He is also started on fenofibrate therapy. This medication is most likely to help the patient by which of the following mechanisms?",
+    "question": "A 36-year-old man comes to the office after he was found to have an abnormal lipid panel during employee wellness testing at his company. He has no prior medical problems and takes no medications. The patient is a software technician and has a sedentary lifestyle. He eats mostly fast foods, rarely exercises, and drinks 2-3 cans of beer daily. His BMI is 31 kg/m². Physical examination is unremarkable. Results of laboratory studies performed in the office are as follows:",
     "options": [
       {
         "letter": "A",
@@ -5632,7 +5665,38 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Total cholesterol",
+            "290 mg/dL"
+          ],
+          [
+            "High-density lipoprotein",
+            "45 mg/dL"
+          ],
+          [
+            "Low-density lipoprotein",
+            "110 mg/dL"
+          ],
+          [
+            "Triglycerides",
+            "675 mg/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Lifestyle modification with a balanced diet, regular exercise, and reduced alcohol intake is advised. He is also started on fenofibrate therapy. This medication is most likely to help the patient by which of the following mechanisms?"
+      }
+    ]
   },
   "UWORLD_19533": {
     "question": "A 6-week-old infant is brought to the office due to difficulty feeding. The patient was born at 39 weeks gestation via spontaneous vaginal delivery. He is breastfeeding for 5 minutes per side every 3 hours. The patient has profuse sweating and difficulty breathing with feeds. Weight is at the 5th percentile. On examination, the patient is tachypneic. Cardiac examination shows a holosystolic murmur at the left lower sternal border; a palpable thrill is present at the left sternal border. Compared to a healthy infant, this patient likely has which of the following intracardiac pressure changes?",
@@ -7348,7 +7412,7 @@
     "issues": []
   },
   "UWORLD_2105": {
-    "question": "This item has associated media that may require the use of headphones. Please ensure your system/speaker volume is set to an audible level. A 52-year-old man comes to the physician because of increasing fatigue over the last 2 weeks. He has also been experiencing exertional dyspnea and occasional headaches. Cardiac auscultation findings at the left sternal border are shown below. Which of the following is most consistent with this patient's auscultatory findings?",
+    "question": "A 52-year-old man comes to the physician because of increasing fatigue over the last 2 weeks. He has also been experiencing exertional dyspnea and occasional headaches. Cardiac auscultation at the left sternal border reveals a high-pitched, blowing, early diastolic murmur with a decrescendo pattern. Which of the following is most consistent with this patient's auscultatory findings?",
     "options": [
       {
         "letter": "A",
@@ -7437,7 +7501,9 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [],
+    "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation."
   },
   "UWORLD_947": {
     "question": "An 18-year-old woman is referred to a cardiologist after a heart murmur is discovered during a routine checkup. The patient is healthy and has no symptoms. Medical history is unremarkable. She runs daily and wants to start actively training for a half marathon. The patient is concerned that the murmur is a sign of heart disease. She has no family history of sudden cardiac death. Auscultation reveals a midsystolic click followed by a short late-systolic murmur at the cardiac apex. The murmur disappears with squatting. This patient's condition is most likely related to an abnormality involving which of the following tissues?",
@@ -7793,7 +7859,7 @@
     "issues": []
   },
   "UWORLD_2109": {
-    "question": "This item has associated media that may require the use of headphones. Please ensure your system/speaker volume is set to an audible level. A 12-month-old boy is brought to the pediatrician by his parents for an upper respiratory infection. Temperature is 38.3 C (101 F), blood pressure is 92/45 mm Hg, pulse is 110/min, and respirations are 25/min. Physical examination shows erythema and swelling of the nasal mucosa and nasal discharge. Cardiac auscultation findings at the left sternal border are given below. Pulses are equal in all 4 extremities. The remainder of the examination is unremarkable. Which of the following is the most likely diagnosis?",
+    "question": "A 12-month-old boy is brought to the pediatrician by his parents for an upper respiratory infection. Temperature is 38.3 C (101 F), blood pressure is 92/45 mm Hg, pulse is 110/min, and respirations are 25/min. Physical examination shows erythema and swelling of the nasal mucosa and nasal discharge. Cardiac auscultation at the left sternal border reveals a continuous murmur that is loudest at S2. Pulses are equal in all 4 extremities. The remainder of the examination is unremarkable. Which of the following is the most likely diagnosis?",
     "options": [
       {
         "letter": "A",
@@ -7878,7 +7944,9 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [],
+    "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation."
   },
   "UWORLD_1342": {
     "question": "A 66-year-old man comes to the emergency department due to several episodes of lightheadedness and a recent fall. The symptoms are especially pronounced in the morning when he gets up from bed. The patient takes medications for hypertension, stable angina pectoris, gout, and benign prostate hyperplasia. He also has osteoarthritis of the right knee and takes occasional nonsteroidal anti-inflammatory drugs. His blood pressure is 120/80 mm Hg and pulse is 70/min in the supine position, and 90/60 mm Hg and 87/min on standing, respectively. Cardiopulmonary examination is normal. Blockade of which of the following receptors is most likely contributing to this patient's current condition?",
@@ -9088,7 +9156,7 @@
     "issues": []
   },
   "UWORLD_2096": {
-    "question": "A 23-year-old woman comes to the office due to exertional dyspnea. She occasionally has a dry cough but has had no chest pain, palpitations, or syncope. The patient emigrated from Cambodia 3 years ago. She had bilateral knee swelling as a child. Cardiac auscultation findings over the cardiac apex are given below. Which of the following is the most likely cause of this patient's symptoms?",
+    "question": "A 23-year-old woman comes to the office due to exertional dyspnea. She occasionally has a dry cough but has had no chest pain, palpitations, or syncope. The patient emigrated from Cambodia 3 years ago. She had bilateral knee swelling as a child. Cardiac auscultation over the cardiac apex reveals a blowing holosystolic murmur that radiates to the axilla. Which of the following is the most likely cause of this patient's symptoms?",
     "options": [
       {
         "letter": "A",
@@ -9177,7 +9245,9 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [],
+    "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation."
   },
   "UWORLD_98": {
     "question": "A 54-year-old man comes to the emergency department due to severe fatigue and dyspnea. He has a long history of progressively worsening heart failure that has been resistant to treatment with medications, including diuretics. He was treated with chest radiation 10 years ago for non-Hodgkin lymphoma and has been in remission since then. The patient is admitted to the hospital, but his condition continues to deteriorate despite aggressive therapy. He dies 3 days later, and an autopsy is performed. Gross inspection of the heart shows dense, thick, fibrous tissue in the pericardial space between the visceral and parietal pericardium. Which of the following signs would most likely have been detected during a physical examination of this patient just prior to his death?",
@@ -9387,10 +9457,10 @@
         "type": "figure",
         "page": 2056,
         "bbox": [
-          64,
-          127,
-          1214,
-          556
+          366,
+          146,
+          911,
+          535
         ],
         "role": "question"
       },
@@ -9398,9 +9468,9 @@
         "type": "figure",
         "page": 2057,
         "bbox": [
-          64,
+          391,
           127,
-          1214,
+          886,
           556
         ],
         "role": "question"
@@ -12085,7 +12155,7 @@
     "issues": []
   },
   "UWORLD_980": {
-    "question": "A 55-year-old man comes to the office for follow-up of abnormal serum chemistries found on routine laboratory testing. He has a history of hypertension, for which he is being treated with pharmacologic therapy, weight loss, and dietary salt restriction. Blood pressure is 130/80 mm Hg and pulse is 80/min. BMI is 27 kg/m². Physical examination reveals no abnormalities. Laboratory studies are as follows:\nSerum chemistry\nSodium 134 mEq/L\nPotassium 3.8 mEq/L\nBlood urea nitrogen 18 mg/dL\nCreatinine 0.8 mg/dL\nCalcium 11.0 mg/dL\nGlucose 98 mg/dL\nAlbumin 4 g/dL\nParathyroid hormone decreased\nWhich of the following is most likely responsible for these findings?",
+    "question": "A 55-year-old man comes to the office for follow-up of abnormal serum chemistries found on routine laboratory testing. He has a history of hypertension, for which he is being treated with pharmacologic therapy, weight loss, and dietary salt restriction. Blood pressure is 130/80 mm Hg and pulse is 80/min. BMI is 27 kg/m². Physical examination reveals no abnormalities. Laboratory studies are as follows:",
     "options": [
       {
         "letter": "A",
@@ -12160,7 +12230,54 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Sodium",
+            "134 mEq/L"
+          ],
+          [
+            "Potassium",
+            "3.8 mEq/L"
+          ],
+          [
+            "Blood urea nitrogen",
+            "18 mg/dL"
+          ],
+          [
+            "Creatinine",
+            "0.8 mg/dL"
+          ],
+          [
+            "Calcium",
+            "11.0 mg/dL"
+          ],
+          [
+            "Glucose",
+            "98 mg/dL"
+          ],
+          [
+            "Albumin",
+            "4 g/dL"
+          ],
+          [
+            "Parathyroid hormone",
+            "decreased"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is most likely responsible for these findings?"
+      }
+    ]
   },
   "UWORLD_11640": {
     "question": "A 42-year-old woman comes to the emergency department for evaluation of chest pain. She was moving furniture in her summer house 2 days ago when she experienced sharp pain in the left side of the sternum that quickly subsided. Since then, the patient has had episodic pain with deep inspiration or trunk movement. She has no fever or cough. The patient has a history of hypertension. Her father died of myocardial infarction at age 67. She does not use tobacco or illicit drugs. Blood pressure is 146/85 mm Hg in the right arm and 142/80 mm Hg in the left arm, pulse is 86/min, and respirations are 12/min. She has localized tenderness to palpation at the left sternal border. Lungs are clear to auscultation, and cardiac examination reveals normal heart sounds without gallops or murmurs. The abdomen is soft and nontender. There is no peripheral edema. Which of the following is the most likely cause of this patient's symptoms?",
@@ -12849,7 +12966,7 @@
     ]
   },
   "UWORLD_6445": {
-    "question": "A 35-year-old previously healthy woman comes to the hospital due to increasing shortness of breath and cough. Over the past few months, she has had arthralgias, fatigue, low-grade fever, and weight loss. Laboratory results are as follows:\nComplete blood count\nHemoglobin 10.4 g/dL\nLeukocytes 8,000/mm³\nSerum chemistry\nBlood urea nitrogen 28 mg/dL\nCreatinine 2.7 mg/dL\nUrinalysis\nNitrites negative\nBacteria none\nRed blood cells 20-30/hpf\nCT scan of chest is shown in the exhibit. Histologic examination of the lung would most likely reveal which of the following findings?",
+    "question": "A 35-year-old previously healthy woman comes to the hospital due to increasing shortness of breath and cough. Over the past few months, she has had arthralgias, fatigue, low-grade fever, and weight loss. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -12936,6 +13053,51 @@
     "issues": [],
     "question_blocks": [
       {
+        "type": "table",
+        "columns": [
+          "Group",
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Complete blood count",
+            "Hemoglobin",
+            "10.4 g/dL"
+          ],
+          [
+            "Complete blood count",
+            "Leukocytes",
+            "8,000/mm³"
+          ],
+          [
+            "Serum chemistry",
+            "Blood urea nitrogen",
+            "28 mg/dL"
+          ],
+          [
+            "Serum chemistry",
+            "Creatinine",
+            "2.7 mg/dL"
+          ],
+          [
+            "Urinalysis",
+            "Nitrites",
+            "negative"
+          ],
+          [
+            "Urinalysis",
+            "Bacteria",
+            "none"
+          ],
+          [
+            "Urinalysis",
+            "Red blood cells",
+            "20-30/hpf"
+          ]
+        ]
+      },
+      {
         "type": "figure",
         "page": 710,
         "bbox": [
@@ -12945,6 +13107,10 @@
           594
         ],
         "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "CT scan of chest is shown in the exhibit. Histologic examination of the lung would most likely reveal which of the following findings?"
       }
     ]
   },
@@ -13558,7 +13724,7 @@
     "question_blocks": []
   },
   "UWORLD_147": {
-    "question": "A 76-year-old woman is brought to the emergency department by her son due to lethargy and confusion over the past 2 days. The patient has persistent atrial fibrillation and congestive heart failure and is on multiple medications. Recently, she has had nausea and decreased appetite. Today, she had 3 episodes of vomiting. The patient also reports vision difficulties. Temperature is 36.7 C (98 F) and blood pressure is 133/80 mm Hg. Laboratory results are as follows:\nSodium 140 mEq/L\nPotassium 5.7 mEq/L\nCalcium 9.3 mg/dL\nCreatinine 1.2 mg/dL\nGlucose 85 mg/dL\nECG shows junctional escape rhythm at a rate of 48/min with occasional ventricular premature beats. Increased blood level of which of the following medications is most likely responsible for her symptoms?",
+    "question": "A 76-year-old woman is brought to the emergency department by her son due to lethargy and confusion over the past 2 days. The patient has persistent atrial fibrillation and congestive heart failure and is on multiple medications. Recently, she has had nausea and decreased appetite. Today, she had 3 episodes of vomiting. The patient also reports vision difficulties. Temperature is 36.7 C (98 F) and blood pressure is 133/80 mm Hg. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -13682,7 +13848,41 @@
     },
     "status": "verified",
     "issues": [],
-    "question_blocks": []
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Sodium",
+            "140 mEq/L"
+          ],
+          [
+            "Potassium",
+            "5.7 mEq/L"
+          ],
+          [
+            "Calcium",
+            "9.3 mg/dL"
+          ],
+          [
+            "Creatinine",
+            "1.2 mg/dL"
+          ],
+          [
+            "Glucose",
+            "85 mg/dL"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "ECG shows junctional escape rhythm at a rate of 48/min with occasional ventricular premature beats. Increased blood level of which of the following medications is most likely responsible for her symptoms?"
+      }
+    ]
   },
   "UWORLD_15528": {
     "question": "A 55-year-old man comes to the office for follow-up. The patient was diagnosed with hypertension 3 weeks ago, and an ECG performed at that time showed features of left ventricular hypertrophy. He was subsequently referred for echocardiography. The patient feels well and has had no shortness of breath, fatigue, or leg swelling. He has no other medical conditions, takes no medications, and does not use tobacco, alcohol, or illicit drugs. Blood pressure is 155/90 mm Hg and pulse is 80/min. BMI is 35 kg/m². Physical examination shows normal jugular venous pressure. There are no lung crackles, heart gallops, or lower extremity edema. Echocardiography reveals a left ventricular ejection fraction of 30%. Which of the following patterns of chemical mediators is most likely present in this patient?",
@@ -17747,10 +17947,8 @@
   "UWORLD_19531": {
     "question": "A 4-year-old boy is brought to the office for routine evaluation of a heart murmur. The patient has no fatigue, shortness of breath, or exercise intolerance. He has no other medical conditions and has had no surgeries. Vital signs are within normal limits. On examination, the patient has no cyanosis or clubbing of the fingers. There is a harsh, 3/6 holosystolic murmur best heard at the left lower sternal border. There are no rubs or gallops. Pulses are 2+ in the upper and lower extremities. Compared to an unaffected child, which of the following changes in oxygen saturation would be expected in this patient?",
     "question_blocks": [],
-    "status": "blocked",
-    "issues": [
-      "P0 wave-2 hold: option A contains column header text and rows shifted across letters. Repair from source PDF before re-enabling."
-    ],
+    "status": "verified",
+    "issues": [],
     "explanation": [
       {
         "type": "figure",
@@ -17808,17 +18006,6 @@
         "role": "explanation"
       },
       {
-        "type": "figure",
-        "page": 2162,
-        "bbox": [
-          23,
-          198,
-          620,
-          420
-        ],
-        "role": "explanation"
-      },
-      {
         "type": "paragraph",
         "text": "This patient with a harsh, holosystolic murmur along the lower left sternal border most likely has a ventricular septal defect (VSD), an abnormal connection between the right ventricle (RV) and the left ventricle (LV). Deoxygenated blood is normally delivered to the right atrium (RA) from the systemic circulation, and oxygenated blood is delivered to the left atrium (LA) via the pulmonary circulation. Because of increased pressure on the left side of the heart compared to the right, a VSD allows for left-to-right shunting of blood. The delivery of oxygenated blood to the RV via a VSD results in increased RV oxygen saturation (SaO2) compared to that of a patient with an anatomically normal heart. The SaO2 in the other cardiac chambers and systemic circulation remains unchanged, and patients are often asymptomatic (eg, no shortness of breath, cyanosis, or clubbing)."
       },
@@ -17842,27 +18029,27 @@
     "options": [
       {
         "letter": "A",
-        "text": "ight Systemic Left atrium Right atrium Left ventricle ventricle circulation @ A. Decreased Increased Decreased Decreased Decreased",
+        "text": "Right atrium: Decreased; Right ventricle: Increased; Left atrium: Decreased; Left ventricle: Decreased; Systemic circulation: Decreased",
         "selection_percent": 6
       },
       {
         "letter": "B",
-        "text": "Increased Increased",
+        "text": "Right atrium: Increased; Right ventricle: Increased; Left atrium: Decreased; Left ventricle: Decreased; Systemic circulation: Decreased",
         "selection_percent": 12
       },
       {
         "letter": "C",
-        "text": "ecreased Decreased Decreased 0 C. Increased Increased Normal Normal Normal",
+        "text": "Right atrium: Increased; Right ventricle: Increased; Left atrium: Normal; Left ventricle: Normal; Systemic circulation: Normal",
         "selection_percent": 12
       },
       {
         "letter": "D",
-        "text": "Normal Increased Normal Normal Normal",
+        "text": "Right atrium: Normal; Right ventricle: Increased; Left atrium: Normal; Left ventricle: Normal; Systemic circulation: Normal",
         "selection_percent": 58
       },
       {
         "letter": "E",
-        "text": "Normal Normal Normal Decreased Decreased",
+        "text": "Right atrium: Normal; Right ventricle: Normal; Left atrium: Normal; Left ventricle: Decreased; Systemic circulation: Decreased",
         "selection_percent": 9
       }
     ],
@@ -18268,7 +18455,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in theV wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
+        "text": "(Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in the V wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
       },
       {
         "type": "paragraph",
@@ -18446,11 +18633,11 @@
       },
       {
         "type": "paragraph",
-        "text": "Number of chromosomes in gametes During normal meiosis, homologous chromosomes separate to pass on individual chromatids to daughter cells. In meiotic nondisjunction, the chromosomes fail to separate, allowing one or more daughter cells to pass on with an extra copy of a chromosome. Increasing maternal age, particularly age >35, is associated with an elevated risk of nondisjunction that is likely due to cumulative oxidative stress, depletion of available mature oocytes, and shortening of oocyte telomeres. From highest to lowest prevalence, the most common consequences of maternal nondisjunction are trisomies 21 (Down syndrome), 18 (Edwards syndrome), and 13 (Patau syndrome). Less than 5% of Down syndrome cases are caused by a Robertsonian translocation (Choice B), which results from a break near the centromeres of 2 chromosomes (eg, chromosomes 14 and 21) and subsequent transfer of genetic material between these chromosomes. This translocation results in 46 chromosomes in the fetus with 3 effective copies of chromosome 21 . Classic features of Down syndrome include a flat facial profile, epicanthal folds, upslanting palpebral fissures, protruding tongue, and small ears. Congenital heart defects (eg, complete atrioventricular defect, ventricular or atrial septal defect) are seen in 50% of patients."
+        "text": "During normal meiosis, homologous chromosomes separate to pass on individual chromatids to daughter cells. In meiotic nondisjunction, the chromosomes fail to separate, allowing one or more daughter cells to pass on with an extra copy of a chromosome. Increasing maternal age, particularly age >35, is associated with an elevated risk of nondisjunction that is likely due to cumulative oxidative stress, depletion of available mature oocytes, and shortening of oocyte telomeres. From highest to lowest prevalence, the most common consequences of maternal nondisjunction are trisomies 21 (Down syndrome), 18 (Edwards syndrome), and 13 (Patau syndrome). Less than 5% of Down syndrome cases are caused by a Robertsonian translocation (Choice B), which results from a break near the centromeres of 2 chromosomes (eg, chromosomes 14 and 21) and subsequent transfer of genetic material between these chromosomes. This translocation results in 46 chromosomes in the fetus with 3 effective copies of chromosome 21. Classic features of Down syndrome include a flat facial profile, epicanthal folds, upslanting palpebral fissures, protruding tongue, and small ears. Congenital heart defects (eg, complete atrioventricular defect, ventricular or atrial septal defect) are seen in 50% of patients."
       },
       {
         "type": "paragraph",
-        "text": "maternal age."
+        "text": "(Choice A) Chromosomal deletions are associated with cri-du-chat syndrome (5p deletion), DiGeorge syndrome (22q11 microdeletion), and Prader-Willi syndrome (15q deletion). Deletions are not associated with increased maternal age."
       },
       {
         "type": "paragraph",
@@ -18460,7 +18647,37 @@
         "type": "paragraph",
         "text": "(Choice E) Trinucleotide repeat expansions within DNA can dysregulate protein production, causing disorders such as Huntington disease, myotonic dystrophy, and fragile X syndrome."
       }
-    ]
+    ],
+    "question": "A 1-day-old infant in the newborn nursery is found to have a harsh, holosystolic murmur on physical examination. The neonate was born at 39 weeks gestation to a 36-year-old woman who opted to defer prenatal screening. Review of medical records shows no family history of genetic or chromosomal disorders. The infant's vital signs are appropriate for his age. The rest of the physical examination shows a flat facial profile, protruding tongue, and small ears. Which of the following most likely occurred prior to conception?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chromosomal deletion",
+        "selection_percent": 5
+      },
+      {
+        "letter": "B",
+        "text": "Chromosomal translocation",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Gene inactivation",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Meiotic nondisjunction",
+        "selection_percent": 84
+      },
+      {
+        "letter": "E",
+        "text": "Trinucleotide repeat expansion",
+        "selection_percent": 3
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Down syndrome is most commonly caused by maternal meiotic nondisjunction, a process by which the fetus receives 3 full copies of chromosome 21. Dysmorphic features (eg, flat facial profile, protruding tongue, small ears, upslanting palpebral fissures) and cardiac defects (eg, endocardial cushion defects) are characteristic."
   },
   "UWORLD_1751": {
     "educational_objective": "The ductus arteriosus is derived from the sixth embryonic aortic arch. A patent ductus arteriosus (PDA) causes left-to-right shunting of blood that can be heard as a continuous murmur over the left infraclavicular region. Indomethacin (a PGE2 synthesis inhibitor) can be used to close a PDA in premature infants, but surgical ligation is often necessary in older patients.",
@@ -18526,9 +18743,9 @@
         "type": "figure",
         "page": 797,
         "bbox": [
-          64,
-          131,
-          1214,
+          368,
+          136,
+          906,
           594
         ],
         "role": "explanation"
@@ -18537,9 +18754,9 @@
         "type": "figure",
         "page": 798,
         "bbox": [
-          64,
+          376,
           132,
-          1214,
+          898,
           594
         ],
         "role": "explanation"
@@ -19346,7 +19563,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Development of venous blanching along with induration and pallor of the tissues surrounding the norepinephrine infusion site are signs of norepinephrine extravasation. The norepinephrine leak causes intense a, receptor mediated vasoconstriction which can lead to local tissue necrosis. Such necrosis can be prevented by infiltration (using a syringe with a fine hypodermic needle) throughout the affected area with phentolamine, an a receptor blocker leading to vasodilatation (thus counteracting the vasoconstrictive effects of norepinephrine). This antidote must be given within 12 hours of extravasation to be effective."
+        "text": "Development of venous blanching along with induration and pallor of the tissues surrounding the norepinephrine infusion site are signs of norepinephrine extravasation. The norepinephrine leak causes intense α₁ receptor mediated vasoconstriction which can lead to local tissue necrosis. Such necrosis can be prevented by infiltration (using a syringe with a fine hypodermic needle) throughout the affected area with phentolamine, an a receptor blocker leading to vasodilatation (thus counteracting the vasoconstrictive effects of norepinephrine). This antidote must be given within 12 hours of extravasation to be effective."
       },
       {
         "type": "paragraph",
@@ -19358,7 +19575,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Isoproterenol can mediate vasodilation via r3 2 receptor activation, particularly in striated muscle, renal, and mesenteric vascular beds, leading to decreased peripheral vascular resistance with increased cardiac output. Subcutaneous tissue blood vessels have a relatively low r3 2 receptor density compared to a1 receptors, thus, an alpha blocker would likely be more effective in reversing a, receptor mediated vasoconstriction."
+        "text": "(Choice D) Isoproterenol can mediate vasodilation via r3 2 receptor activation, particularly in striated muscle, renal, and mesenteric vascular beds, leading to decreased peripheral vascular resistance with increased cardiac output. Subcutaneous tissue blood vessels have a relatively low r3 2 receptor density compared to a1 receptors, thus, an alpha blocker would likely be more effective in reversing α₁ receptor mediated vasoconstriction."
       },
       {
         "type": "paragraph",
@@ -20250,14 +20467,77 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood O2 content= (O2-binding capacity x % saturation)+ dissolved 0 2 Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
+        "text": "(Choices B and C) The oxygen-binding capacity of hemoglobin and percentage of hemoglobin saturation can be used to calculate blood oxygen content using the following equation: Blood O2 content= (O2-binding capacity x % saturation)+ dissolved O₂ Dissolved oxygen is the amount of oxygen unbound to hemoglobin and typically makes up a small fraction of the total blood oxygen content."
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) The respiratory quotient is the ratio of CO 2 to 0 2 across the alveolar membrane, and is used to estimate the metabolic rate. The normal value is typically 0.8."
+        "text": "(Choice E) The respiratory quotient is the ratio of CO 2 to O₂ across the alveolar membrane, and is used to estimate the metabolic rate. The normal value is typically 0.8."
       }
     ],
-    "educational_objective": "The Fick principle can be applied to calculate cardiac output using the rate of oxygen consumption and the arteriovenous oxygen content difference: Cardiac output = rate of O2 consumption / arteriovenous O2 content difference"
+    "educational_objective": "The Fick principle can be applied to calculate cardiac output using the rate of oxygen consumption and the arteriovenous oxygen content difference: Cardiac output = rate of O2 consumption / arteriovenous O2 content difference",
+    "question": "A 54-year-old man is being evaluated for exertional dyspnea that started 6 months ago. The patient has no associated cough or wheezing. There is no known history of heart disease in his family. ECG, chest x-ray, exercise stress test, and echocardiogram are obtained to evaluate his symptoms. He subsequently undergoes right and left cardiac catheterization, and the results are as follows:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Arteriovenous difference in oxygen content",
+        "selection_percent": 10
+      },
+      {
+        "letter": "B",
+        "text": "Oxygen-binding capacity of hemoglobin",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Percentage of hemoglobin saturation",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Rate of oxygen consumption",
+        "selection_percent": 73
+      },
+      {
+        "letter": "E",
+        "text": "Respiratory quotient",
+        "selection_percent": 6
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Measurement",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Arterial blood oxygen content",
+            "20 mL O₂/100 mL blood"
+          ],
+          [
+            "Pulmonary artery diastolic pressure",
+            "12 mm Hg"
+          ],
+          [
+            "Left ventricular diastolic pressure",
+            "10 mm Hg"
+          ],
+          [
+            "Mean right atrial pressure",
+            "4 mm Hg"
+          ],
+          [
+            "Venous blood oxygen content",
+            "15 mL O₂/100 mL blood"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "What additional information is necessary to calculate cardiac output in this patient?"
+      }
+    ]
   },
   "UWORLD_233": {
     "explanation": [
@@ -20469,23 +20749,12 @@
     "explanation": [
       {
         "type": "figure",
-        "page": 1358,
-        "bbox": [
-          134.0,
-          559.0,
-          626.0,
-          590.0
-        ],
-        "role": "explanation"
-      },
-      {
-        "type": "figure",
         "page": 1359,
         "bbox": [
-          134.0,
-          63.0,
-          626.0,
-          581.0
+          132,
+          40,
+          632,
+          588
         ],
         "role": "explanation"
       },
@@ -20743,7 +21012,47 @@
         "type": "paragraph",
         "text": "(Choice G) Although selective arteriolar vasodilators trigger reflex sympathetic activation, this does not raise blood pressure above baseline unless they are discontinued abruptly."
       }
-    ]
+    ],
+    "question": "A 46-year-old man is diagnosed with resistant hypertension. He had a comprehensive workup for secondary hypertension, which was unrevealing. The patient has tried multiple antihypertensive medications without significant effect. Past medical history is otherwise unremarkable. He agrees to enroll in a trial of a new long-acting medication that causes selective direct relaxation of the smooth muscle of arterioles but does not affect the veins. Which of the following adverse effects is most likely to be caused by the drug during the clinical trial?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Angioedema",
+        "selection_percent": 18
+      },
+      {
+        "letter": "B",
+        "text": "Bradycardia",
+        "selection_percent": 9
+      },
+      {
+        "letter": "C",
+        "text": "Cold extremities",
+        "selection_percent": 8
+      },
+      {
+        "letter": "D",
+        "text": "Decreased cardiac output",
+        "selection_percent": 14
+      },
+      {
+        "letter": "E",
+        "text": "Persistent cough",
+        "selection_percent": 6
+      },
+      {
+        "letter": "F",
+        "text": "Sodium and fluid retention",
+        "selection_percent": 33
+      },
+      {
+        "letter": "G",
+        "text": "Transient hypertension",
+        "selection_percent": 9
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Direct arteriolar vasodilators lower blood pressure but trigger reflex sympathetic activation and stimulate the renin- angiotensin-aldosterone axis. This results in tachycardia and edema. To counteract such compensatory effects, these agents are often given in combination with sympatholytics and diuretics."
   },
   "UWORLD_145": {
     "explanation": [
@@ -20895,11 +21204,9 @@
         "text": "(Choices C and E) Monomorphic ventricular tachycardia most commonly originates from areas of ischemic myocardium; however, it can sometimes originate from nonischemic sites in the papillary muscles or right ventricular outflow tract. ECG of ventricular tachycardia typically demonstrates regular R-R intervals and wide QRS complexes."
       }
     ],
-    "status": "blocked",
-    "issues": [
-      "P0 wave-2 hold: stem refers to an exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
-    ],
-    "question": "A 50-year-old man comes to the emergency department due to intermittent palpitations over the last 6 months. The patient describes them as \"very uncomfortable\" and says the episodes occur randomly, last for several hours, and resolve spontaneously or with sleep. The current episode started an hour ago and has been accompanied by lightheadedness. He has no medical history. Temperature is normal and blood pressure is 122/75 mmHg. BMI is 30 kg/m². Chest examination reveals no murmurs and the lungs are clear on auscultation. There is trace peripheral edema. Cardiac rhythm strip obtained in the emergency department is shown in the exhibit. Aberrant electrical activity in which of the following anatomic structures is the most likely trigger for this patient's current condition?",
+    "status": "verified",
+    "issues": [],
+    "question": "A 50-year-old man comes to the emergency department due to intermittent palpitations over the last 6 months. The patient describes them as \"very uncomfortable\" and says the episodes occur randomly, last for several hours, and resolve spontaneously or with sleep. The current episode started an hour ago and has been accompanied by lightheadedness. He has no medical history. Temperature is normal and blood pressure is 122/75 mmHg. BMI is 30 kg/m². Chest examination reveals no murmurs and the lungs are clear on auscultation. There is trace peripheral edema. Cardiac rhythm strip obtained in the emergency department shows an irregularly irregular rhythm with narrow QRS complexes and no discernible P waves. Aberrant electrical activity in which of the following anatomic structures is the most likely trigger for this patient's current condition?",
     "options": [
       {
         "letter": "A",
@@ -20933,7 +21240,8 @@
       }
     ],
     "question_blocks": [],
-    "educational_objective": "Atrial fibrillation is recognized by an irregularly irregular rhythm with variable R-R intervals and absence of P waves on ECG. The development of AF most commonly involves ectopic electrical foci in the pulmonary veins that trigger fibrillatory conduction in abnormal (remodeled) atrial tissue."
+    "educational_objective": "Atrial fibrillation is recognized by an irregularly irregular rhythm with variable R-R intervals and absence of P waves on ECG. The development of AF most commonly involves ectopic electrical foci in the pulmonary veins that trigger fibrillatory conduction in abnormal (remodeled) atrial tissue.",
+    "reconstructed": "The exhibit is not in the source. The finding is described in words, based on the source's explanation."
   },
   "UWORLD_315": {
     "explanation": [
@@ -21238,7 +21546,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Oofetilide is a class III antiarrhythmic drug that blocks the outward potassium current during repolarization. As a result, it increases the QT interval duration but does not affect QRS duration. Class III agents demonstrate reverse use-dependence (the slower the heart rate, the more the QT interval is prolonged)."
+        "text": "(Choice C) Dofetilide is a class III antiarrhythmic drug that blocks the outward potassium current during repolarization. As a result, it increases the QT interval duration but does not affect QRS duration. Class III agents demonstrate reverse use-dependence (the slower the heart rate, the more the QT interval is prolonged)."
       },
       {
         "type": "paragraph",
@@ -21729,7 +22037,60 @@
         "type": "paragraph",
         "text": "(Choice C) Although homocystinuria is also associated with a marfanoid body habitus, distinguishing features of homocystinuria include intellectual disability and increased risk of thrombotic events (eg, myocardial infarction, stroke). However, this patient has no intellectual dysfunction."
       }
-    ]
+    ],
+    "question": "A 19-year-old man comes to the office due to difficulty seeing and blurred vision, which have worsened slowly over the past year. He is a second-year college student pursuing a degree in biochemistry. His grades are excellent, but he is concerned about the effect his poor vision has had on his classes this semester. The patient is also an avid swimmer. He weighs 71 kg (156.5 lb) and is 195 cm (6 ft 5 in) tall. Physical examination shows the findings seen in the exhibits. This patient is most likely to die from which of the following conditions?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aortic disease",
+        "selection_percent": 88
+      },
+      {
+        "letter": "B",
+        "text": "Liver disease",
+        "selection_percent": 2
+      },
+      {
+        "letter": "C",
+        "text": "Myocardial infarction",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Overwhelming infection",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Renal failure",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 1737,
+        "bbox": [
+          474,
+          131,
+          802,
+          594
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 1738,
+        "bbox": [
+          474,
+          132,
+          802,
+          595
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Cardiovascular lesions are the most life-threatening complications associated with Marfan syndrome. Early-onset cystic medial degeneration of the aorta predisposes to aortic dissection, the most common cause of death in these patients."
   },
   "UWORLD_939": {
     "explanation": [
@@ -22091,7 +22452,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Hypertrophic cardiomyopathy can cause dynamic LV outflow obstruction, producing a crescendodecrescendo ejection systolic murmur. The outflow obstruction can also cause systolic anterior motion of the mitral valve, resulting in mitral regurgitation (holosystolic murmur)."
+        "text": "(Choice C) Hypertrophic cardiomyopathy can cause dynamic LV outflow obstruction, producing a crescendo-decrescendo ejection systolic murmur. The outflow obstruction can also cause systolic anterior motion of the mitral valve, resulting in mitral regurgitation (holosystolic murmur)."
       },
       {
         "type": "paragraph",
@@ -22099,7 +22460,7 @@
       }
     ],
     "educational_objective": "An S3 is a low-frequency sound that occurs just after S2 and is typically associated with ventricular volume overload. It is commonly heard in patients with mitral or aortic regurgitation or heart failure with reduced ejection fraction (eg, dilated cardiomyopathy).",
-    "question": "This item has associated media that may require the use of headphones. Please ensure your system/speaker volume is set to an audible level. A 71-year-old man comes to the office due to a 2-month history of progressive exertional dyspnea. The patient is unable to walk half a block without resting and can no longer climb stairs without stopping every few steps. He also has had difficulty sleeping due to repeatedly waking up at night feeling like he is suffocating. Physical examination shows bilateral lower extremity edema and distended neck veins. Cardiac auscultation findings over the apex are given below. This patient's auscultatory findings most likely reflect which of the following?",
+    "question": "A 71-year-old man comes to the office due to a 2-month history of progressive exertional dyspnea. The patient is unable to walk half a block without resting and can no longer climb stairs without stopping every few steps. He also has had difficulty sleeping due to repeatedly waking up at night feeling like he is suffocating. Physical examination shows bilateral lower extremity edema and distended neck veins. Cardiac auscultation over the apex reveals a low-pitched extra heart sound just after S2. This patient's auscultatory findings most likely reflect which of the following?",
     "options": [
       {
         "letter": "A",
@@ -22127,7 +22488,10 @@
         "selection_percent": 38
       }
     ],
-    "question_blocks": []
+    "question_blocks": [],
+    "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation.",
+    "status": "verified",
+    "issues": []
   },
   "UWORLD_1871": {
     "explanation": [
@@ -22273,7 +22637,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's presentation is most consistent with aortic dissection, which is characterized by severe retrosternal chest pain radiating to the mid-to-upper back that can move downward as the dissection progresses. It is initiated by a tear in the aortic intima that typically extends for about 1-5 cm in a transverse or oblique direction. The dissection can progress both proximally and distally as blood is forced through the tear, bisecting through the aortic media. Dissections involving any portion of the ascending aorta are classified as type A; those confined to the descending aorta are classified as typeB. As the dissecting intramural hematoma spreads along the aortic wall, it can compress major arterial branches. This patient's brachial blood pressure discrepancy suggests compromise of the brachiocephalic trunk servicing his right arm. Hypertension is the primary risk factor for aortic dissection. In many patients with longstanding hypertension, there is medial hypertrophy of the aortic vasa vasorum and, consequently, reduced blood flow to the aortic media. This can cause medial degeneration with a loss of smooth muscle cells, leading to aortic enlargement and increased wall stiffness. Both of these changes exacerbate aortic wall stress, which is already increased due to the hypertension itself. This synergistic increase in aortic wall stress greatly increases the risk of intimal tearing and subsequent development of aortic dissection."
+        "text": "This patient's presentation is most consistent with aortic dissection, which is characterized by severe retrosternal chest pain radiating to the mid-to-upper back that can move downward as the dissection progresses. It is initiated by a tear in the aortic intima that typically extends for about 1-5 cm in a transverse or oblique direction. The dissection can progress both proximally and distally as blood is forced through the tear, bisecting through the aortic media. Dissections involving any portion of the ascending aorta are classified as type A; those confined to the descending aorta are classified as type B. As the dissecting intramural hematoma spreads along the aortic wall, it can compress major arterial branches. This patient's brachial blood pressure discrepancy suggests compromise of the brachiocephalic trunk servicing his right arm. Hypertension is the primary risk factor for aortic dissection. In many patients with longstanding hypertension, there is medial hypertrophy of the aortic vasa vasorum and, consequently, reduced blood flow to the aortic media. This can cause medial degeneration with a loss of smooth muscle cells, leading to aortic enlargement and increased wall stiffness. Both of these changes exacerbate aortic wall stress, which is already increased due to the hypertension itself. This synergistic increase in aortic wall stress greatly increases the risk of intimal tearing and subsequent development of aortic dissection."
       },
       {
         "type": "paragraph",
@@ -22287,7 +22651,37 @@
         "type": "paragraph",
         "text": "(Choices D and E) Aortitis with medial inflammation can be caused by autoimmune conditions such as Takayasu and giant cell arteritis. Tertiary syphilis can also cause a form of aortitis characterized by obliterative endarteritis of the vasa vasorum. These conditions weaken the aortic wall and can predispose to aortic aneurysms and, rarely, dissections. However, hypertension is a more important risk factor for the development of intimal tearing, the primary triggering event of an aortic dissection."
       }
-    ]
+    ],
+    "question": "A 58-year-old man comes to the emergency department with abrupt-onset, severe chest pain that radiates to his back. His blood pressure is 220/130 mmHg in the left arm and 180/ 100 mmHg in the right. His heart rate is 100/min. Initial laboratory studies show normal serum troponin levels. Electrocardiogram is negative for STsegment changes. This patient's acute condition was most likely triggered by which of the following events?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Intimal fatty streak formation",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Intimal tearing",
+        "selection_percent": 85
+      },
+      {
+        "letter": "C",
+        "text": "Medial calcification",
+        "selection_percent": 2
+      },
+      {
+        "letter": "D",
+        "text": "Medial inflammation",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Vasa vasorum obliteration",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Aortic dissection classically presents with severe retrosternal pain that radiates to the back. This condition develops when overwhelming hemodynamic stress leads to tearing of the aortic intima with blood subsequently dissecting through the aortic media. The resulting intramural hematoma can extend both proximally and distally and can compress major arterial branches and impair blood flow."
   },
   "UWORLD_1047": {
     "explanation": [
@@ -22630,7 +23024,7 @@
     ]
   },
   "UWORLD_2107": {
-    "educational_objective": "An S4 is a low frequency, extra heart sound that occurs at the end of diastole Uust before S 1). It is caused by blood striking a stiff ventricular wall during atrial contraction; it can be a normal finding in elderly patients (eg, age >70), but typically indicates pathologic ventricular wall stiffening in younger patients (most commonly due to concentric left ventricular hypertrophy in response to chronic hypertension).",
+    "educational_objective": "An S4 is a low frequency, extra heart sound that occurs at the end of diastole (just before S1). It is caused by blood striking a stiff ventricular wall during atrial contraction; it can be a normal finding in elderly patients (eg, age >70), but typically indicates pathologic ventricular wall stiffening in younger patients (most commonly due to concentric left ventricular hypertrophy in response to chronic hypertension).",
     "explanation": [
       {
         "type": "figure",
@@ -22675,7 +23069,7 @@
         "text": "(Choice E) Pericardial effusion commonly occurs as a complication of acute pericarditis, which may be recognized by a triphasic pericardial friction rub best heard at the left lower sternal border with the patient leaning forward."
       }
     ],
-    "question": "This item has associated media that may require the use of headphones. Please ensure your system/speaker volume is set to an audible level. A 65-year-old man with a long history of hypertension and type 2 diabetes mellitus comes to the office for a routine checkup. The patient is a former smoker with a 15-pack-year history. He jogs 3 miles per day. BMI is 28.5 kg/m². Family history is unremarkable. Auscultation findings over the cardiac apex are given below. The auscultation findings are best explained by which of the following?",
+    "question": "A 65-year-old man with a long history of hypertension and type 2 diabetes mellitus comes to the office for a routine checkup. The patient is a former smoker with a 15-pack-year history. He jogs 3 miles per day. BMI is 28.5 kg/m². Family history is unremarkable. Auscultation over the cardiac apex reveals a low-pitched extra heart sound just before S1. The auscultation findings are best explained by which of the following?",
     "options": [
       {
         "letter": "A",
@@ -22703,7 +23097,10 @@
         "selection_percent": 5
       }
     ],
-    "question_blocks": []
+    "question_blocks": [],
+    "reconstructed": "This question uses a heart sound recording that is not in the source. The finding is described in words, based on the source's explanation.",
+    "status": "verified",
+    "issues": []
   },
   "UWORLD_20911": {
     "explanation": [
@@ -22746,7 +23143,7 @@
       },
       {
         "type": "paragraph",
-        "text": "The parallel (ie, separate) circulations in TGA are incompatible with life unless a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale, ventricular septal defect) is present to provide a path for partially oxygenated blood to enter the systemic circulation. Therefore, initial management of TGA involves ensuring adequate mixing of oxygenated and deoxygenated blood. For example, administration of prostaglandin E, to maintain patency of the ductus arteriosus or surgical procedures to open or widen the foramen ovale."
+        "text": "The parallel (ie, separate) circulations in TGA are incompatible with life unless a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale, ventricular septal defect) is present to provide a path for partially oxygenated blood to enter the systemic circulation. Therefore, initial management of TGA involves ensuring adequate mixing of oxygenated and deoxygenated blood. For example, administration of prostaglandin E₁ to maintain patency of the ductus arteriosus or surgical procedures to open or widen the foramen ovale."
       },
       {
         "type": "paragraph",
@@ -22764,7 +23161,37 @@
         "type": "paragraph",
         "text": "(Choice E) Ligating a patent ductus arteriosus in a patient with TGA would decrease mixing of blood between the parallel systemic and pulmonary circulations, worsening hypoxemia and cyanosis."
       }
-    ]
+    ],
+    "question": "A fu ll-term newborn is evaluated in the delivery room due to mild tachypnea and cyanosis immediately after birth. Fetal ultrasonography performed during pregnancy revealed transposition of the great arteries. Heart rate and blood pressure are normal. Oxygen saturation is 72%. Cyanosis is apparent in the hands, feet, lips, and tongue. Peripheral pulses are strong. Bedside echocardiography confirms the prenatal diagnosis; there is also a small patent foramen ovale and a small patent ductus arteriosus. Definitive surgical correction of the main congenital abnormality is planned. Pending definitive repair, which of the following temporary measures would be most likely to improve this patient's condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ablating the sinoatrial node",
+        "selection_percent": 0
+      },
+      {
+        "letter": "B",
+        "text": "Administering 100% oxygen",
+        "selection_percent": 15
+      },
+      {
+        "letter": "C",
+        "text": "Administering digoxin",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Enlarging the patent foramen ovale",
+        "selection_percent": 74
+      },
+      {
+        "letter": "E",
+        "text": "Ligating the patent ductus arteriosus",
+        "selection_percent": 8
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Transposition of the great arteries is characterized by parallel circulations of deoxygenated and oxygenated blood. Initial management includes maintaining a mixing shunt (eg, patent ductus arteriosus, patent foramen ovale) to provide the systemic circulation with partially oxygenated blood."
   },
   "UWORLD_1040": {
     "explanation": [
@@ -23023,13 +23450,43 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) Ouchenne muscular dystrophy is an X-linked disorder caused by mutations in dystrophin, a structural membrane protein that stabilizes the plasma membrane of myocytes. Patients typically present with progressive proximal muscle degeneration and weakness. Additional features may include cardiomyopathy and conduction abnormalities."
+        "text": "(Choice B) Duchenne muscular dystrophy is an X-linked disorder caused by mutations in dystrophin, a structural membrane protein that stabilizes the plasma membrane of myocytes. Patients typically present with progressive proximal muscle degeneration and weakness. Additional features may include cardiomyopathy and conduction abnormalities."
       },
       {
         "type": "paragraph",
         "text": "(Choice E) Genetic defects in the sodium-potassium ATPase pump typically are not associated with long QT syndrome. Cardiac glycosides (eg, digoxin) inhibit the sodium-potassium ATPase in myocardial cells, resulting in a mild increase in intracellular sodium and subsequent inhibition of the sodium-calcium exchanger. This leads to increased intracellular calcium and cardiac contractility, which can help reduce symptoms in patients with advanced systolic heart failure."
       }
-    ]
+    ],
+    "question": "A 6-year-old boy is evaluated in the office for difficulty hearing. The patient has no ear pain, discharge, or upper respiratory symptoms. Initial testing suggests that he has bilateral sensorineural hearing loss. He has no motor deficits or cerebellar signs. His paternal uncle died suddenly at age 12. Examination of the ears, nose, and throat is normal. ECG shows normal sinus rhythm with a prolonged QT interval (520 msec). Echocardiogram shows normal left and right ventricular function with no significant valvular disease. A genetic defect affecting which of the following is most likely present in this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Calcium channels",
+        "selection_percent": 8
+      },
+      {
+        "letter": "B",
+        "text": "Membrane anchoring protein",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Potassium channels",
+        "selection_percent": 70
+      },
+      {
+        "letter": "D",
+        "text": "Sodium channels",
+        "selection_percent": 8
+      },
+      {
+        "letter": "E",
+        "text": "Sodium-potassium ATPase",
+        "selection_percent": 6
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Jervell and Lange-Nielsen syndrome is an autosomal recessive disorder characterized by profound bilateral sensorineural hearing loss and congenital long QT syndrome, which predisposes to ventricular arrhythmias and sudden cardiac death. This condition occurs secondary to mutations in genes that encode voltage-gated potassium channels."
   },
   "UWORLD_21156": {
     "question": "A 17-year-old boy is brought to the emergency department after passing out. The patient was standing behind the dugout watching his friends play baseball when he suddenly felt warm and light-headed. Then he remembers awakening on the ground. Bystanders reported that the patient was unresponsive for approximately 2 minutes. He feels fatigued but does not have chest pain or shortness of breath. The patient has no significant medical history and does not use alcohol or drugs. Temperature is 36.7 C (98.1 F), supine blood pressure is 105/60 mmHg and standing blood pressure is 110/65 mmHg, pulse is 84/min, and respirations are 16/min. Pulse oximetry is 100% on room air. The patient is awake and alert. Pupils are equal and reactive. Heart and lung examinations are normal. The abdomen is soft and nontender. Neurologic examination is normal. ECG is unremarkable. Which of the following is the most likely cause of this patient's syncope?",
@@ -23322,7 +23779,7 @@
         "text": "(Choice E) Subendocardial replacement fibrosis can occur following viral myocarditis and can lead to dilated cardiomyopathy. LV contractile function is disrupted, causing increased LV cavity size and reduced LVejection fraction."
       }
     ],
-    "question": "A 22-year-old man comes to the office for an exercise evaluation. He is an avid long-distance runner. One of his team members was disqualified recently due to health issues, which made him worried about his own health. He has no medical history and takes no medications or recreational drugs. Blood pressure is 125/75 mmHg and pulse is 55/min. Examination shows no abnormalities. Transthoracic echocardiogram results are as follows: Left atrium mildly enlarged Left ventricular (LV) cavity size small LV septal thickness increased LV posterior wall thickness normal LV mass increased LVejection fraction The right ventricle appears normal, and there are no valvular lesions. Which of the following pathologic findings are most likely to be present within this patient's heart?",
+    "question": "A 22-year-old man comes to the office for an exercise evaluation. He is an avid long-distance runner. One of his team members was disqualified recently due to health issues, which made him worried about his own health. He has no medical history and takes no medications or recreational drugs. Blood pressure is 125/75 mmHg and pulse is 55/min. Examination shows no abnormalities. Transthoracic echocardiogram results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -23350,7 +23807,45 @@
         "selection_percent": 2
       }
     ],
-    "question_blocks": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Finding",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Left atrium",
+            "mildly enlarged"
+          ],
+          [
+            "Left ventricular (LV) cavity size",
+            "small"
+          ],
+          [
+            "LV septal thickness",
+            "increased"
+          ],
+          [
+            "LV posterior wall thickness",
+            "normal"
+          ],
+          [
+            "LV mass",
+            "increased"
+          ],
+          [
+            "LV ejection fraction",
+            "70%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The right ventricle appears normal, and there are no valvular lesions. Which of the following pathologic findings are most likely to be present within this patient's heart?"
+      }
+    ],
     "educational_objective": "Patients with hypertrophic cardiomyopathy (HCM) may be asymptomatic. Echocardiographic findings consistent with HCM include an overall increase in left ventricular (LV) mass, reduced LV cavity size with impaired diastolic function, LV hypertrophy predominantly affecting the septum, and normal or increased LVejection fraction."
   },
   "UWORLD_11851": {
@@ -23537,10 +24032,71 @@
     ]
   },
   "UWORLD_36": {
-    "status": "blocked",
-    "issues": [
-      "P1 wave-2 hold: option C is unreadable OCR (\"RuptuFecl ati'leFoseleFotie plaeiue\"). Repair from source PDF before re-enabling."
-    ]
+    "status": "verified",
+    "issues": [],
+    "question": "A 52-year-old man comes to the office due to periodic substernal chest heaviness. The pain is precipitated by fast walking, especially uphill and against the wind, and remits after 5 minutes of rest. The patient has a history of hypertension and smokes a pack of cigarettes a day. Blood pressure is 140/80 mmHg and pulse is 80/min. The lungs are clear to auscultation, and no heart murmurs are heard. There is no peripheral edema. Which of the following pathologic states is most likely to be present in this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Atherosclerotic plaque obstructing 50% of the coronary artery lumen, no thrombus",
+        "selection_percent": 16
+      },
+      {
+        "letter": "B",
+        "text": "Atherosclerotic plaque obstructing 80% of the coronary artery lumen, no thrombus",
+        "selection_percent": 78
+      },
+      {
+        "letter": "C",
+        "text": "Ruptured atherosclerotic plaque with fully obstructive thrombus",
+        "selection_percent": 0
+      },
+      {
+        "letter": "D",
+        "text": "Significant coronary artery vasospasm causing flow obstruction",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Ulcerated atherosclerotic plaque with partially obstructive thrombus",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 306,
+        "bbox": [
+          376,
+          138,
+          893,
+          576
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with multiple risk factors for coronary artery disease (eg, age, hypertension, smoking) has intermittent substernal chest heaviness consistent with stable angina pectoris. Stable angina is characterized by substernal or left-sided chest pressure, tightness, or pain that is reliably produced by exertion and relieved by rest. It occurs due to temporary myocardial ischemia resulting from demand-supply mismatch of oxygen-rich blood to the myocardium. Myocardial oxygen demand is determined by heart rate, blood pressure (afterload), left-ventricular end-diastolic volume (preload), and cardiac contractility, whereas myocardial oxygen supply is determined by coronary blood flow. The demand-supply mismatch of stable angina results from restricted coronary blood flow due to a fixed atherosclerotic lesion that obstructs >70% of the coronary artery lumen. These lesions allow sufficient blood flow to the myocardium during rest but insufficient blood flow to meet myocardial oxygen demands during exertion."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) An atherosclerotic plaque obstructing 50% of the lumen is unlikely to produce symptomatic myocardial ischemia. Symptoms of stable angina do not become prominent until approximately 70% of the cross-sectional area of the coronary artery lumen is occluded."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Ruptured atherosclerotic plaque with overlying fully obstructive thrombus describes the pathophysiology of ST elevation myocardial infarction. The abrupt cessation of myocardial blood flow leads to transmural infarction and presents with persistent chest pain that is not relieved by rest."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Coronary artery vasospasm (vasospastic angina or Prinzmetal angina) results from hyperactivity of vascular smooth muscle, usually in the absence of significant atherosclerotic coronary artery disease. Transient anginal chest pain is typical; however, the pain is not precipitated by exertion or relieved by rest."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Ulcerated atherosclerotic plaque with overlying partially obstructive thrombus is likely to produce acute coronary syndrome in the form of non-ST elevation (partial-thickness) myocardial infarction or unstable angina. Unstable angina describes anginal pain occurring at rest or with markedly increased frequency, intensity, or duration compared to the patient's baseline stable angina."
+      }
+    ],
+    "educational_objective": "Stable angina pectoris results from myocardial oxygen demand-supply mismatch and manifests as chest pressure, tightness, or pain that is reliably produced by exertion and relieved by rest. It most commonly occurs due to a fixed atherosclerotic plaque obstructing >70% of the coronary artery lumen that limits blood flow during exertion."
   },
   "UWORLD_73": {
     "question": "A 38-year-old woman suddenly collapses at home after experiencing severe chest pain and dies before reaching a hospital. Postmortem examination reveals an occluding thrombus overlying a ruptured atherosclerotic plaque on the left anterior descending artery. The patient is also found to have thickened mitral valve leaflets with multiple small vegetations on both valvular surfaces and fibrinoid necrosis of arterioles. Other findings include glomerular capillary basement membrane thickening with wire-loop changes. This patient was most likely suffering from which of the following conditions?"
@@ -23552,7 +24108,7 @@
     "explanation": [
       {
         "type": "paragraph",
-        "text": "This patient with increased heart rate, cardiac output, and unchanged partial pressures of arterial oxygen (PaO 2) and carbon dioxide (PaCO2) is likely undergoing an exercise test. Heart rate and cardiac output increase to meet increased tissue oxygen demands, and the respiratory rate increases to eliminate the additional carbon dioxide produced. Changes in the partial pressures of oxygen and carbon dioxide during exercise occur predominantly in the venous blood as muscle tissue extracts a higher portion of oxygen and produces greater amounts of carbon dioxide. The PaO2 and PaC02 remain relatively close to resting values at most levels of exercise due to a number of adaptations in the lungs and pulmonary circulation, such as hyperventilation and improved ventilation-perfusion (V/Q) matching."
+        "text": "This patient with increased heart rate, cardiac output, and unchanged partial pressures of arterial oxygen (PaO 2) and carbon dioxide (PaCO2) is likely undergoing an exercise test. Heart rate and cardiac output increase to meet increased tissue oxygen demands, and the respiratory rate increases to eliminate the additional carbon dioxide produced. Changes in the partial pressures of oxygen and carbon dioxide during exercise occur predominantly in the venous blood as muscle tissue extracts a higher portion of oxygen and produces greater amounts of carbon dioxide. The PaO2 and PaCO₂ remain relatively close to resting values at most levels of exercise due to a number of adaptations in the lungs and pulmonary circulation, such as hyperventilation and improved ventilation-perfusion (V/Q) matching."
       },
       {
         "type": "paragraph",
@@ -23564,13 +24120,43 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) A panic attack can increase heart rate and cardiac output via sympathetic stimulation of the heart; however, there is usually associated hyperventilation without a significant increase in muscle activity and therefore a fall in the PaC02,"
+        "text": "(Choice D) A panic attack can increase heart rate and cardiac output via sympathetic stimulation of the heart; however, there is usually associated hyperventilation without a significant increase in muscle activity and therefore a fall in the PaCO₂."
       },
       {
         "type": "paragraph",
         "text": "(Choice E) Pulmonary artery occlusion as seen in pulmonary embolism (PE) results in increased pulmonary vascular resistance, right ventricular strain, and frequently decreased left ventricular stroke volume. Reflex tachycardia can result to maintain (not increase) cardiac output. Additionally, PE often causes hypoxemia (low PaO2) due to acute V/Q mismatching in the affected lung."
       }
-    ]
+    ],
+    "question": "A 32-year-old woman is recruited for a research study. She is evaluated in the hospital as part of the study protocol. Her medical history includes an uncomplicated appendectomy, and medications include oral contraceptive pills and a multivitamin. During the evaluation, increases in heart rate and cardiac output are observed, and an arterial blood gas study taken at the same time shows normal partial pressures of arterial oxygen (PaO2) and carbon dioxide (PaCO2). These changes are most likely part of an integrated response to which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Carotid sinus massage",
+        "selection_percent": 9
+      },
+      {
+        "letter": "B",
+        "text": "Exercise",
+        "selection_percent": 76
+      },
+      {
+        "letter": "C",
+        "text": "High altitude exposure",
+        "selection_percent": 2
+      },
+      {
+        "letter": "D",
+        "text": "Panic attack",
+        "selection_percent": 9
+      },
+      {
+        "letter": "E",
+        "text": "Pulmonary artery occlusion",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "The cardiorespiratory response to exercise includes increased heart rate, cardiac output, and respiratory rate in order to balance the increased total tissue oxygen consumption and carbon dioxide production. These coordinated adaptations result in relatively constant arterial blood gas values whereas venous oxygen is decreased and venous carbon dioxide is increased."
   },
   "UWORLD_7618": {
     "question": "A 64-year-old man presents to the office with chest discomfort and mild shortness of breath that started one hour ago after an argument with his wife. He has a long history of hypertension and diabetes mellitus. His blood pressure is 180/1 00 mmHg and his heart rate is 100/min. An EKG taken in the emergency department shows no signs of acute ischemia. Cardiac auscultation in the left decubitus position on full expiration reveals a presystolic sound. Which of the following best explains this physical examination finding?",
@@ -23864,6 +24450,101 @@
       }
     ],
     "educational_objective": "Type I collagen is the primary collagen in mature scars (eg, remote myocardial infarction). It is the most prevalent type of collagen and provides strength and support throughout the human body, particularly in bones, tendons, ligaments, and skin."
+  },
+  "UWORLD_15269": {
+    "question": "A 24-year-old man comes to the office for an exercise evaluation. He is an avid long-distance runner. One of his team members recently died suddenly in his sleep, which made the patient worried about his health. He has no medical history, takes no medications, and does not use illicit drugs. His maternal grandfather had a heart attack at age 40 and underwent coronary artery bypass surgery. Blood pressure is 122/70 mmHg and pulse is 49/min. Transthoracic echocardiogram shows the following:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anabolic steroid abuse",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Cardiac adaptation",
+        "selection_percent": 81
+      },
+      {
+        "letter": "C",
+        "text": "Hypertrophic cardiomyopathy",
+        "selection_percent": 14
+      },
+      {
+        "letter": "D",
+        "text": "Premature coronary artery disease",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Subclinical viral myocarditis",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Finding",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Left atrium",
+            "mildly enlarged"
+          ],
+          [
+            "Left ventricular (LV) cavity size",
+            "increased"
+          ],
+          [
+            "LV wall thickness",
+            "borderline increased uniformly"
+          ],
+          [
+            "LV mass",
+            "increased"
+          ],
+          [
+            "LV ejection fraction",
+            "64%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The right ventricular cavity is slightly enlarged and there are no valvular lesions. Which of the following best explains this patient's echocardiogram findings?"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 271,
+        "bbox": [
+          413,
+          118,
+          863,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's echocardiogram findings are consistent with athlete's heart (ie, the physiologic cardiac adaptations that occur in highly trained athletes). Endurance exercise (eg, long-distance running) mostly increases the volume load on the heart (increased cardiac output) with a small component of increased pressure load (increased afterload). As a result, the left ventricle predominantly undergoes eccentric hypertrophy (cavity enlargement improves diastolic function) with a small amount of concentric hypertrophy (wall thickening increases systolic function). The right ventricular cavity also slightly enlarges to support an increase in cardiac output, and there is enhanced coronary capillary development and a decreased resting heart rate due to improved efficiency of cardiac pumping. Because these physiologic changes improve cardiac function, athlete's heart is not associated with an increased risk of cardiovascular morbidity or mortality. However, it is imperative that the changes of athlete's heart are differentiated from similar cardiac anomalies that may reflect serious underlying pathology that could increase the risk of sudden cardiac death (eg, hypertrophic cardiomyopathy). Findings that favor the presence of hypertrophic cardiomyopathy (Choice C) include left ventricular (LV) hypertrophy predominantly affecting the septum, LV hypertrophy with reduced LV cavity size, impaired diastolic function, and a poorly developed coronary capillary network."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Anabolic steroid abuse can cause pathologic concentric LV hypertrophy, characterized by reduced diastolic function and poor coronary vascularization."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Severe coronary artery disease can lead to ischemic cardiomyopathy, which typically manifests as dilated cardiomyopathy with an enlarged LV cavity but thin LV walls with impaired systolic function."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Viral myocarditis may sometimes lead to dilated cardiomyopathy with eccentric hypertrophy and impaired LV systolic function. Subclinical disease is typically quite mild and resolves without sequelae."
+      }
+    ],
+    "educational_objective": "Athlete's heart refers to physiologic cardiac adaptations that improve cardiac function in response to high-level endurance training. There is predominant left ventricular (LV) eccentric hypertrophy with a small component of concentric hypertrophy, leading to an overall increase in LV mass, enlarged LV cavity size, slightly increased LV wall thickness, and decreased resting heart rate."
   },
   "UWORLD_463": {
     "question": "A 66-year-old man comes to the office for a routine visit. He has a history of hypertension and osteoarthritis. The patient has smoked a pack of cigarettes daily for 40 years and occasionally drinks 1 or 2 glasses of wine but does not use illicit drugs. Blood pressure is 142/82 mmHg and pulse is 80/min. Cardiopulmonary examination is normal. There is a pulsating, central abdominal mass on physical examination. Which of the following pathologic conditions is the most likely underlying cause of this patient's abnormal findings?",
@@ -24267,6 +24948,94 @@
       }
     ],
     "educational_objective": "Dofetilide and ibutilide are class III antiarrhythmics that treat atrial fibrillation by blocking the rapid component of the delayed-rectifier potassium current to slow repolarization and increase the effective refractory period. As a result, the QT interval is prolonged, creating an increased risk of polymorphic ventricular tachycardia (torsade de pointes)."
+  },
+  "UWORLD_15693": {
+    "question": "A 17-year-old girl is brought to the emergency department after an episode of syncope. The patient was sitting on the couch watching television when she suddenly passed out. She had no symptoms prior to the event and regained consciousness spontaneously after approximately 2 minutes. Her family noticed a brief twitching while the patient was unconscious, but she had no tongue biting or bowel or bladder incontinence. The patient is taking an antimicrobial agent for a recent infection but has no other chronic medical conditions. Her uncle died suddenly 2 years ago. A detailed evaluation reveals a decrease-in-function mutation in the KCNH2 gene, which codes for a voltage-gated potassium channel that is active during the repolarization phase of cardiomyocyte action potential. The patient's medication was causing further impairment of the ion channel function, leading to the incident of syncope. This patient was most likely taking which of the following medications?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acyclovir",
+        "selection_percent": 4
+      },
+      {
+        "letter": "B",
+        "text": "Amoxicillin",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Cephalexin",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Doxycycline",
+        "selection_percent": 15
+      },
+      {
+        "letter": "E",
+        "text": "Erythromycin",
+        "selection_percent": 63
+      },
+      {
+        "letter": "F",
+        "text": "Terbinafine",
+        "selection_percent": 9
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 694,
+        "bbox": [
+          439,
+          103,
+          841,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 695,
+        "bbox": [
+          377,
+          287,
+          897,
+          423
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 691,
+        "bbox": [
+          148,
+          71,
+          612,
+          442
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A decrease-in-function mutation affecting the KCNH2 gene is one of the most common causes of congenital long QT syndrome (LQTS); it can be inherited in autosomal dominant (Romano-Ward syndrome) or autosomal recessive (Jervell and Lange-Nielsen syndrome) fashion. The mutation impairs the function of the voltagegated potassium channels controlling the delayed rectifier potassium current that allows repolarization of the cardiomyocyte action potential. Delayed repolarization manifests as a prolonged QT interval on ECG and predisposes to the development of torsades de pointes (TdP) (a form of polymorphic ventricular tachycardia), which can cause syncope or sudden cardiac death. Most patients with underlying congenital LQTS do not develop TdP unless exposed to an external influence. Medications are the most common cause of acquired LQTS and the most important exacerbating factor in patients with congenital LQTS. Most medications that prolong the QT interval do so by delaying the repolarizing potassium current via blockade of the same voltage-gated potassium channels affected by the KCNH2 gene mutation. Macrolide antibiotics (eg, erythromycin, azithromycin) prolong the QT interval and increase the risk of TdP, especially in patients with underlying congenital LQTS. Other medications that prolong the QT interval include fluoroquinolone antibiotics (eg, ciprofloxacin, moxifloxacin) and many antipsychotics (eg, haloperidol, risperidone) and antiemetics (eg, ondansetron, metoclopramide). The coadministration of multiple QT-prolonging medications may precipitate TdP in patients without congenital LQTS."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Some antiviral medications may prolong the QT interval- including protease inhibitors used in the treatment of HIV (eg, saquinavir, atazanavir)-however, acyclovir does not."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices B, C, and D) Penicillins (eg, amoxicillin), cephalosporins (eg, cephalexin), and tetracyclines (eg, doxycycline) have not been shown to prolong the QT interval."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Azoles (eg, fluconazole, voriconazole) prolong the QT interval; however, most other antifungal medications, including terbinafine (a squalene epoxidase inhibitor), do not."
+      }
+    ],
+    "educational_objective": "Congenital long QT syndrome is commonly caused by a mutation that slows the delayed rectifier potassium current that repolarizes the cardiomyocyte action potential. Certain medications (eg, macrolide antibiotics, antipsychotics, antiemetics) also slow the potassium repolarization current and prolong the QT interval. Excessive QT prolongation can trigger serious card iac arrhythmia (ie, torsades de pointes), resulting in syncope or sudden cardiac death."
   },
   "UWORLD_625": {
     "question": "A 54-year-old man is transferred to the hospital from his cardiologist's office due to atrial fibrillation with rapid ventricular response. His symptoms began 24 hours earlier with palpitations, lightheadedness, and chest tightness. The patient has had similar episodes several times during the last year. Past history is notable for mitral valve repair 3 years ago for severe symptomatic mitral regurgitation. The patient undergoes direct current cardioversion due to worsening hemodynamic instability, with resolution of the arrhythmia and all associated symptoms. He is considered for long-term amiodarone therapy to prevent future arrhythmic episodes. Which of the following should be tested before initiating this medication?",
@@ -24713,6 +25482,74 @@
     ],
     "educational_objective": "Anthracycline chemotherapeutic agents (eg, doxorubicin, daunorubicin) cause cardiotoxicity mainly through the formation of anthracycline–topoisomerase II DNA cleavage complexes that affect healthy cardiomyocytes. The cardiotoxicity is dependent on the cumulative dose of anthracycline received, and it manifests as dilated cardiomyopathy."
   },
+  "UWORLD_1828": {
+    "question": "A 64-year-old man comes to the office due to exertional chest pain over the last 6 months. He is a lifelong 1 pack per day cigarette smoker and has a history of type 2 diabetes mellitus and peripheral artery disease. The patient undergoes treadmill exercise stress testing and develops substernal chest pain on moderate exertion accompanied by ECG changes that resolve immediately upon rest. He refuses invasive cardiac testing. The patient is started on low-dose aspirin therapy for secondary prevention of cardiovascular disease but experiences shortness of breath and wheezing with the medication. Which of the following is the best alternate therapy for this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Apixaban",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Cilostazol",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Clopidogrel",
+        "selection_percent": 70
+      },
+      {
+        "letter": "D",
+        "text": "Enoxaparin",
+        "selection_percent": 5
+      },
+      {
+        "letter": "E",
+        "text": "Eptifibatide",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Naproxen",
+        "selection_percent": 5
+      },
+      {
+        "letter": "G",
+        "text": "Warfarin",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient's clinical history is consistent with stable angina (angina pectoris) due to underlying coronary heart disease (CHO). Patients with stable angina should be started on aspirin to decrease the risk of adverse cardiovascular events. Aspirin impairs prostaglandin synthesis by irreversibly inhibiting cyclooxygenase (COX). Inhibition of COX-1 in platelets prevents synthesis of thromboxane A2, a potent stimulator of platelet aggregation and vasoconstriction. This helps reduce the risk of occlusive thrombus formation and subsequent myocardial infarction. Some patients are unable to tolerate aspirin due to exacerbation of preexisting respiratory symptoms (eg, rhinitis, asthma) or development of allergic reactions (eg, urticaria, angioedema, anaphylaxis). In these patients, alternate antiplatelet agents should be used for prevention of cardiovascular events. Clopidogrel irreversibly blocks the P2Y, 2 component of ADP receptors on the platelet surface and prevents platelet aggregation. Clopidogrel is as effective as aspirin for prevention of cardiovascular events and should be used in patients with aspirin allergy."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choices A and G) Apixaban is a direct factor Xa inhibitor that prevents platelet activation and fibrin clot formation. Warfarin inhibits an enzyme required for synthesis of active vitamin K, resulting in decreased synthesis of vitamin K-dependent clotting factors (11, VII, IX, and X). Both apixaban and warfarin are typically used for prevention and/or treatment of thromboembolic events, not coronary artery disease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Cilostazol is a phosphodiesterase inhibitor that is occasionally used in patients with symptomatic peripheral vascular disease (ie, claudication)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Low molecular weight heparins (LMWHs; enoxaparin, dalteparin) are indirect thrombin inhibitors that bind with antithrombin and convert it from a slow to a rapid inactivator of thrombin and factor Xa. They are used in patients with acute coronary syndrome (unstable angina or myocardial infarction) but have no role in the management of patients with stable angina."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Eptifibatide is a platelet glycoprotein lib/I lla inhibitor that inhibits the final common pathway of platelet aggregation. Eptifibatide is occasionally used in some patients with acute coronary syndrome, but it is not used for patients with stable CHO."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Naproxen is a nonsteroidal anti-inflammatory drug (NSAID) that is used for pain management in patients with osteoarthritis. Use of both nonselective and selective COX-2 NSAIDs increases the risk of adverse cardiovascular events."
+      }
+    ],
+    "educational_objective": "Clopidogrel irreversibly blocks the P2Y 12 component of ADP receptors on the platelet surface and prevents platelet aggregation. Clopidogrel is as effective as aspirin in the prevention of cardiovascular events in patients with coronary heart disease."
+  },
   "UWORLD_31": {
     "question": "A 32-year-old man comes to the emergency room due to severe headaches and vomiting. Soon after, he becomes comatose and expires despite extensive resuscitation efforts. Autopsy shows a ruptured cerebral aneurysm with extensive intracranial hemorrhage and a congenital heart defect. This patient's presentation is most likely associated with which of the following abnormalities?",
     "options": [
@@ -25141,6 +25978,71 @@
       }
     ],
     "educational_objective": "Nitrates (via conversion to nitric oxide) activate guanylate cyclase and increase intracellular levels of cyclic guanosine monophosphate (cGMP). Increased levels of cGMP lead to myosin light-chain dephosphorylation, resulting in vascular smooth muscle relaxation."
+  },
+  "UWORLD_15306": {
+    "question": "A 65-year-old man comes to the emergency department due to substernal chest discomfort and intermittent palpitations that began this morning. The patient has a history of coronary artery disease and stable angina that is managed medically. He takes high-dose metoprolol, atorvastatin, and low-dose aspirin. The patient reports that he has been traveling for the past week and ran out of his medications 2 days ago. Temperature is 37 C (98.6 F), blood pressure is 148/82 mmHg, and pulse is 112/min. ECG reveals sinus tachycardia with a 1-mm ST segment depression in the lateral leads. Which of the following is most likely responsible for this patient's presentation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased levels of circulating catecholamines",
+        "selection_percent": 14
+      },
+      {
+        "letter": "B",
+        "text": "Predominant activation of alpha-adrenergic receptors",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Reduced activity of cyclic AMP- mediated messaging",
+        "selection_percent": 6
+      },
+      {
+        "letter": "D",
+        "text": "Reduced cellular sensitivity to circulating catecholamines",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Upregulation of beta-adrenergic receptors",
+        "selection_percent": 72
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1230,
+        "bbox": [
+          379,
+          111,
+          898,
+          456
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient with elevated blood pressure, tachycardia, palpitations, and anginal pain following recent discontinuation of metoprolol is most likely experiencing beta blocker withdrawal syndrome. With changes in environmental stimulus, the feedback mechanisms in cells adjust the density of cell surface membrane receptors to regulate sensitivity to the stimulus. Prolonged beta-adrenergic blockade, for example, stimulates an increase in surface membrane expression of beta-adrenergic receptors, a process called upregulation. When betaadrenergic blockade is abruptly withdrawn, the increased density of beta-adrenergic receptors creates an amplified response to circulating catecholamines (ie, increased sensitivity). Because metoprolol is cardioselective and primarily blocks beta-1 receptors, abrupt cessation stimulates beta-1 receptor- mediated increased heart rate and cardiac contractility. There is also increased blood pressure due to increased cardiac output. These changes create increased oxygen demand that may cause ischemia (evidenced by ST depression on ECG) and trigger angina in patients with underlying coronary artery disease."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Beta blocker withdrawal symptoms result from an increase in the density of beta-adrenergic receptors, leading to an amplified response to circulating catecholamines. The level of circulating catecholamines is unchanged from baseline."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Alpha-adrenergic receptors are predominantly activated in the setting of beta blockade. On cessation of beta blocker therapy, there is redistribution of catecholamines to beta-adrenergic receptors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Beta-adrenergic receptors function via cyclic AMP second messaging. The increased stimulation of beta-adrenergic receptors following beta blocker cessation leads to increased cyclic AMP activity."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Downregulation of surface membrane receptors occurs when cells are exposed to frequent agonist activity. For example, prolonged use of an alpha-1 agonist nasal spray (eg, phenylephrine) causes downregulation of alpha-1 receptors and reduced sensitivity to endogenous catecholamines. This is opposite to what is occurring in this patient."
+      }
+    ],
+    "educational_objective": "When exposed to a prolonged environmental stimulus, cells can adjust their sensitivity to the stimulus by upregulating or downregulating surface membrane receptors. Prolonged beta blockade leads to upregulation of beta-adrenergic receptors and increased sensitivity to circulating catecholamines, causing an enhanced beta- adrenergic response on abrupt beta blocker cessation (ie, beta blocker withdrawal syndrome)."
   },
   "UWORLD_14984": {
     "question": "A 68-year-old man comes to the office to establish care. He has type 2 diabetes mellitus complicated by chronic kidney disease and peripheral sensory neuropathy. Medical history is notable for hypertension and coronary artery disease. The patient works for an agricultural supply company and spends most of his day walking and standing on a warehouse floor. Vital signs are normal. BMI is 34 kg/m². Examination of the lower extremities shows decreased sensation to monofilament testing below the knees bilaterally, with 2+ pitting edema, varicosities, and extensive skin discoloration, as shown below. Which of the following is the most likely cause of the discoloration in this patient's skin?",
@@ -26451,6 +27353,93 @@
     ],
     "educational_objective": "Reperfusion injury is thought to occur secondary to oxygen free radical generation, mitochondrial damage, and inflammation."
   },
+  "UWORLD_15559": {
+    "question": "A 36-year-old man comes to the emergency department after briefly losing consciousness while watching television half an hour ago. The patient had no preceding chest pain or shortness of breath, but he has been having recurrent palpitations over the past several days. One month ago, he noticed a non-itchy rash on his thigh that he treated with an over-the-counter steroid cream. Medical history is otherwise unremarkable. There is no family history of heart disease or sudden cardiac death. The patient recently began working as a forest ranger in Pennsylvania. He does not use tobacco, alcohol, or illicit drugs. Blood pressure is 130/80 mmHg and pulse is 46/min. The lungs are clear on auscultation and heart sounds are normal. The remainder of the examination shows no abnormalities. ECG reveals complete atrioventricular block. Echocardiography shows normal ventricular function with no major valvular disease. Which of the following is the most likely underlying cause of this patient's current condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Disseminated spirochetal infection",
+        "selection_percent": 80
+      },
+      {
+        "letter": "B",
+        "text": "Granulomatous myocardial inflammation",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Missense mutation of a sarcomere protein",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Myocyte potassium channel mutation",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Viral infection- induced cardiac injury",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1924,
+        "bbox": [
+          439,
+          113,
+          844,
+          555
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1925,
+        "bbox": [
+          418,
+          112,
+          860,
+          557
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1926,
+        "bbox": [
+          192,
+          202,
+          1079,
+          475
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient most likely has early disseminated Lyme disease. Lyme disease is caused by the bacterial spirochete Borrelia burgdorferi, which is transmitted by the Ixodes tick that is endemic to the northeastern and parts of the midwestern United States. Most cases initially present with a non-itchy, bull's-eye-shaped rash, known as erythema migrans, at the site of infection. Left untreated for several weeks or more, a small percentage of those infected will develop cardiac involvement (Lyme carditis). Lyme carditis most commonly manifests with varying degrees of atrioventricular (AV) conduction block. Many patients remain asymptomatic; however, patients who develop complete AV block are likely to have symptoms of dyspnea, lightheadedness, or syncope. Treatment for symptomatic AV block due to Lyme carditis typically requires hospitalization with temporary pacing and the administration of intravenous antibiotics (ceftriaxone is the drug of choice)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Granulomatous myocardial inflammation occurs in cardiac sarcoidosis, and AV conduction block is the most common disease manifestation. However, this patient's recent rash and residence in an endemic area make Lyme carditis more likely."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) A missense mutation affecting the cardiac sarcomere protein beta-myosin heavy chain is a common cause of hypertrophic cardiomyopathy. Myocardial disarray creates a propensity for ventricular arrhythmias, but AV conduction block is not typical."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Congenital long QT syndrome results from a mutation affecting cardiomyocyte potassium channels. It can cause syncope or sudden cardiac death, typically via the triggering of torsades de pointes (polymorphic ventricular tachycardia). AV conduction block would be an unusual manifestation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Viral infection of the heart typically manifests as myocarditis. The most common symptomatic presentation is decompensated heart failure due to dilated cardiomyopathy. AV conduction block is not typical."
+      }
+    ],
+    "educational_objective": "Early disseminated Lyme disease can have cardiac involvement (Lyme carditis) that most commonly manifests with varying degrees of atrioventricular (AV) conduction block. Patients may be asymptomatic, but those with complete AV conduction block are likely to have dyspnea, lightheadedness, or syncope."
+  },
   "UWORLD_14966": {
     "question": "A 62-year-old man comes to the office due to chest pain over the last 6 months. He describes pressure-like pain in the substernal area when walking fast or climbing stairs that gradually subsides when he stops. The patient does not smoke cigarettes or use illicit drugs. He has no family history of heart disease or sudden death. Physical examination shows a mid-systolic murmur at the upper sternum and slow-rising carotid pulses. After initial evaluation, cardiac catheterization is performed and reveals 30% stenosis of the mid-left anterior descending artery. A 50 mmHg pressure gradient is seen when a catheter is passed across the aortic valve. Which of the following is the most important contributor to this patient's presenting symptoms?",
     "options": [
@@ -26818,6 +27807,60 @@
     ],
     "educational_objective": "In patients with mitral regurgitation, left ventricular afterload is determined by the balance of resistance between forward flow (aortic pressure) and regurgitant flow (left atrial pressure). A reduction in systemic vascular resistance increases the ratio of forward to regurgitant blood flow and improves cardiac output."
   },
+  "UWORLD_160": {
+    "question": "A 57-year-old man is seen in the office after an episode of acute pancreatitis. Hospital evaluation found no evidence of gallstones. The patient does not consume alcohol, but he does have a history of severe hypertriglyceridemia. He was treated with a fibrate medication in the past but could not tolerate it due to liver toxicity. He has no history of diabetes mellitus or hypertension. On examination, the patient has no abdominal tenderness. Laboratory studies show normal hepatic and pancreatic enzyme levels, but the patient again has a severely elevated triglyceride level. The physician prescribes the appropriate medications and explains that the patient is likely to experience skin flushing and warmth after taking the pills. Which of the following is the primary agent mediating these side effects?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Histamine",
+        "selection_percent": 26
+      },
+      {
+        "letter": "B",
+        "text": "Platelet-activating factor",
+        "selection_percent": 1
+      },
+      {
+        "letter": "C",
+        "text": "Prostaglandin",
+        "selection_percent": 49
+      },
+      {
+        "letter": "D",
+        "text": "Serotonin",
+        "selection_percent": 17
+      },
+      {
+        "letter": "E",
+        "text": "Substance P",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "Nicotinic acid, or niacin, has been used in the treatment of hyperlipidemia for almost 4 decades. It is effective in raising HDL cholesterol levels, as well as lowering triglycerides and LDL levels. Niacin's main side effects are cutaneous flushing, warmth, and itching; these are primarily mediated by release of prostaglandins (particularly PGD2 and PGE2). Aspirin, which inhibits prostaglandin synthesis, can significantly reduce these side effects if given 30-60 minutes before niacin administration. The side effects are also reduced with slow-release preparations or if niacin is taken with meals. They are worst when niacin is first initiated and tend to fade over time due to tachyphylaxis."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Vancomycin infusion reaction is mediated by histamine release due to non-IgE- mediated mast cell degranulation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Platelet-activating factor is a powerful phospholipid activator produced by a number of cells, including neutrophils, basophils, platelets, and endothelial cells. It is a mediator of platelet aggregation."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Serotonin syndrome is a potential side effect of selective serotonin reuptake inhibitors. It is characterized by abnormal mental status, autonomic hyperactivity, and muscular rigidity with hyperreflexia."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Substance P is a polypeptide neurotransmitter involved in mediating pain signals in the peripheral and central nervous systems. Topical capsaicin causes release of substance P, resulting in burning pain in the area of application. Prolonged use causes depletion of substance P, and the pain diminishes with time."
+      }
+    ],
+    "educational_objective": "Niacin is used in the treatment of hyperlipidemia. It increases HDL levels and decreases LDL levels and triglycerides. Niacin causes cutaneous flushing, which is mediated by prostaglandins and can be diminished by pretreatment with aspirin."
+  },
   "UWORLD_230": {
     "question": "A 36-year-old woman is brought to the emergency department with sudden-onset right side weakness and speech difficulty. During the last 3 weeks, the patient has experienced progressive fatigue, malaise, and low-grade fevers. Despite the symptoms, she did not seek medical attention and did not take any medications. She had a dental extraction 5 weeks ago, which was uncomplicated. The patient has never previously been significantly ill or hospitalized. She works as a receptionist at a legal firm and has never traveled outside the United States. She does not use tobacco, alcohol, or illicit drugs. The patient is admitted to the hospital, but despite adequate resuscitative measures, she dies 2 hours later. Gross autopsy shows large, friable irregular masses attached to the atrial surface of a valve. Which of the following underlying conditions most likely predisposed this patient to developing these cardiac changes?",
     "options": [
@@ -27065,6 +28108,69 @@
     ],
     "educational_objective": "Patients with severe mitral regurgitation develop left-sided volume overload with an S3 gallop due to the large volume of regurgitant flow reentering the ventricle during mid-diastole. The absence of an S3 gallop excludes severe chronic MR."
   },
+  "UWORLD_143": {
+    "question": "A 50-year-old man is brought to the ER with severe dizziness and confusion. He states that he had an episode of chest pain and took several tablets of nitroglycerin. His current medications include a daily aspirin for heart attack prevention, an occasional acetaminophen for headaches and occasionally tadalafil for erectile dysfunction. His blood pressure is 50/ 20 mmHg and his heart rate is 120 beats/min. Which of the following cellular changes is most likely responsible for this patient's symptoms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Receptor downregulation",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Gs protein phosphorylation",
+        "selection_percent": 4
+      },
+      {
+        "letter": "C",
+        "text": "Cyclic GMP accumulation",
+        "selection_percent": 87
+      },
+      {
+        "letter": "D",
+        "text": "Tyrosine kinase overactivity",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Enhanced phospholipid metabolism",
+        "selection_percent": 1
+      },
+      {
+        "letter": "F",
+        "text": "Tolerance development",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "The interaction between nitrates and phosphodiesterase inhibitors used in erectile dysfunction (tadalafi l, sildenafil, vardenafil) is well known and very important to understand. Nitrates are converted to nitric oxide by vascular smooth muscle cells, and nitric oxide causes increased intracellular cGMP as a second-messenger. Increased cGMP concentration leads to vascular smooth muscle relaxation. Additionally, cGMP is metabolized within the cells by phosphodiesterase, and phosphodiesterase inhibitors will lead to increased intracellular cGMP. cGMP accumulation in vascular smooth muscle cells due to both enhanced synthesis (nitrates) and inhibited degradation (PDE inhibitors) is responsible for profound hypotension due to extreme vasodilatation when these drugs are used together."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Receptor downregulation or tachyphylaxis occurs with many drug classes including topical glucocorticoids, opiates, L-dopa and more. It is one mechanism by which the body develops tolerance to drugs on a cellular level, but it is not the cause of hypotension in this patient who took nitrates together with a PDE inhibitor."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) G. protein phosphorylation leads to activation of the Gs protein, a stimulatory protein which acts as a part of the adenylate cyclase second messenger system. It has no role in cGMP pathways that are affected by nitrates and PDE inhibitors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Tyrosine kinase overactivity would lead to an exaggeration of the effects of insulin or insulin-like growth factor. Tyrosine kinase has no role in the effect of nitrates or PDE inhibitors on vascular smooth muscle."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Enhanced phospholipid metabolism would lead to an increase in the production of prostaglandins (via diacylglycerol) and inositol triphosphate (leading to calcium release from the endoplasmic reticulum). This is the inositol triphosphate second-messenger system, and it mediates the effects of alpha-1 adrenergic receptors, angiotensin II receptors, oxytocin receptors and vascular vasopressin receptors. It is not involved in the action of nitrates or PDE inhibitors."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) Tolerance refers to the need for a larger dose of drug to achieve the same clinical effect achieved previously with a smaller dose of drug. Development of tolerance can occur by multiple mechanisms such as a change in cellular response to drug (decreased receptors, decreased response to receptor stimulation), as well as increased rate of drug elimination by the body. Tolerance is not the reason for this patient to experience hypotension with this drug combination."
+      }
+    ],
+    "educational_objective": "Using nitrates together with phosphodiesterase (PDE) inhibitors used for erectile dysfunction and pulmonary hypertension causes a profound systemic hypotension because they both increase intracellular cGMP which causes vascular smooth muscle relaxation. Their use together is absolutely contraindicated."
+  },
   "UWORLD_14844": {
     "question": "A 52-year-old woman with a history of locally advanced breast cancer comes to the office for follow-up. The patient is undergoing trastuzumab-based chemotherapy but has not received radiation therapy. She has no symptoms except mild fatigue. Blood pressure is 120/72 mmHg and pulse is 85/min and regular. The patient is afebrile. Transthoracic echocardiography reveals a left ventricular ejection fraction of 40% with no evidence of valvular disease. Cardiac assessment prior to chemotherapy initiation was normal. Which of the following pathologic findings is most likely to be present in this patient's heart?",
     "options": [
@@ -27179,28 +28285,6 @@
           139,
           690,
           387
-        ],
-        "role": "explanation"
-      },
-      {
-        "type": "figure",
-        "page": 2352,
-        "bbox": [
-          297,
-          139,
-          690,
-          386
-        ],
-        "role": "explanation"
-      },
-      {
-        "type": "figure",
-        "page": 2352,
-        "bbox": [
-          70,
-          139,
-          298,
-          386
         ],
         "role": "explanation"
       },

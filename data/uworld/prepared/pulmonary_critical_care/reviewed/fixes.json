@@ -487,7 +487,7 @@
     "issues": []
   },
   "UWORLD_550": {
-    "question": "A 23-year-old woman, gravida 2 para 1, with poorly controlled type 1 diabetes and hypothyroidism comes to the hospital with preterm, premature rupture of membrane at 30 weeks' gestation. Her medications include prenatal vitamins and insulin. Vital signs are normal and examination shows clear vaginal discharge. The patient's cervix is closed and she has no uterine contractions. Laboratory results are as follows: Hemoglobin 11.8 g/dL; Glucose 200 mg/dL; Hemoglobin A1c 7.2%. Which of the following medications has the greatest positive impact on fetal survival?",
+    "question": "A 23-year-old woman, gravida 2 para 1, with poorly controlled type 1 diabetes and hypothyroidism comes to the hospital with preterm, premature rupture of membrane at 30 weeks' gestation. Her medications include prenatal vitamins and insulin. Vital signs are normal and examination shows clear vaginal discharge. The patient's cervix is closed and she has no uterine contractions. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -554,7 +554,34 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Hemoglobin",
+            "11.8 g/dL"
+          ],
+          [
+            "Glucose",
+            "200 mg/dL"
+          ],
+          [
+            "Hemoglobin A1c",
+            "7.2%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following medications has the greatest positive impact on fetal survival?"
+      }
+    ]
   },
   "UWORLD_1942": {
     "question": "A 61-year-old man comes to the office due to worsening cough for the past several months. He initially had a morning cough productive of minimal sputum, but now the cough occurs throughout the day with large amounts of yellowish sputum. The patient also has breathlessness on moderate exertion. He has had 3 hospitalizations over the past year for respiratory infections. The patient has smoked a pack of cigarettes daily for the past 30 years and has had multiple unsuccessful attempts to quit. Oxygen saturation is 88% at rest and decreases to 84% with moderate exertion. Which of the following additional findings is most likely to be seen in this patient?",
@@ -795,17 +822,6 @@
         "role": "explanation"
       },
       {
-        "type": "figure",
-        "page": 296,
-        "bbox": [
-          401,
-          112,
-          876,
-          394
-        ],
-        "role": "explanation"
-      },
-      {
         "type": "paragraph",
         "text": "This patient's several-month history of nonproductive cough, shortness of breath, and weight loss combined with a large left-sided pleural effusion on chest x-ray raises suspicion for malignancy. Thoracentesis yielding a high erythrocyte concentration (a common finding in malignant effusions) and atypical mucin cells is consistent with adenocarcinoma; lung adenocarcinoma and breast adenocarcinoma are 2 of the most common causes of malignant pleural effusion."
       },
@@ -846,7 +862,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_1249": {
     "question": "A 44-year-old man is evaluated due to progressive dyspnea over the past several years. The patient has no associated chest pain or palpitations. Physical examination shows a prolonged expiratory phase without wheezes or rhonchi. CT scan of the chest demonstrates bilateral lower lobe–predominant emphysema. Further testing reveals that the patient has a protease inhibitor deficiency, which has led to increased elastin fiber breakdown. Elastin fibers within alveolar walls normally allow the lung to stretch during active inspiration and recoil during passive expiration. Which of the following most likely contributes to this property of elastin?",
@@ -894,10 +911,10 @@
         "type": "figure",
         "page": 343,
         "bbox": [
-          63,
-          131,
-          1214,
-          594
+          441,
+          151,
+          834,
+          573
         ],
         "role": "explanation"
       },
@@ -905,10 +922,10 @@
         "type": "figure",
         "page": 344,
         "bbox": [
-          63,
-          132,
-          1214,
-          594
+          430,
+          202,
+          846,
+          522
         ],
         "role": "explanation"
       },
@@ -941,7 +958,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_11741": {
     "question": "A 66-year-old man hospitalized 3 days ago for left lower lobe pneumonia is evaluated for persistent fever. He has been receiving the appropriate intravenous antibiotics as determined by antibiotic susceptibility testing of his sputum cultures. The patient has a history of diabetes mellitus and hypertension. His temperature is 38 C (100.4 F) and pulse is 87/min. Examination shows dullness to percussion and decreased breath sounds over the left lower lung. Imaging studies reveal a loculated, left-sided pleural effusion. A tube is placed to drain the fluid via an incision at the 5th intercostal space in the midaxillary line. Which of the following muscles is most likely to be dissected during the procedure?",
@@ -1139,7 +1157,7 @@
     "issues": []
   },
   "UWORLD_1357": {
-    "question": "A 43-year-old man is brought to the emergency department after being found unresponsive by his wife. She says he was in his usual state of health when she left home a few hours ago. The patient has a history of depression and type 2 diabetes mellitus. He was recently laid off from work. Blood pressure is 100/60 mm Hg and pulse is 64/min. On physical examination, the patient is responsive to deep sternal rub and has mildly dry mucous membranes. Arterial blood gas analysis reveals the following: pH 7.22, PaCO2 60 mm Hg, HCO3- 24 mEq/L. Which of the following is the most likely current acid-base status in this patient?",
+    "question": "A 43-year-old man is brought to the emergency department after being found unresponsive by his wife. She says he was in his usual state of health when she left home a few hours ago. The patient has a history of depression and type 2 diabetes mellitus. He was recently laid off from work. Blood pressure is 100/60 mm Hg and pulse is 64/min. On physical examination, the patient is responsive to deep sternal rub and has mildly dry mucous membranes. Arterial blood gas analysis reveals the following:",
     "options": [
       {
         "letter": "A",
@@ -1258,7 +1276,34 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Arterial blood gas",
+          "Result"
+        ],
+        "rows": [
+          [
+            "pH",
+            "7.22"
+          ],
+          [
+            "PaCO₂",
+            "60 mm Hg"
+          ],
+          [
+            "HCO₃⁻",
+            "24 mEq/L"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is the most likely current acid-base status in this patient?"
+      }
+    ]
   },
   "UWORLD_1217": {
     "question": "A 63-year-old man comes to the emergency department due to fever and cough. A medical student interviews and examines the patient and notes that he has had 3 months of fevers, night sweats, and productive cough. Chest x-ray reveals a right apical lung lesion, and the patient is subsequently placed in respiratory isolation. The medical student was in close contact with the patient during the initial interview and the patient coughed frequently during their interaction. The student had a negative tuberculin skin test prior to beginning the rotation. If this patient's infectious disease is transmitted to the student, which of the following processes is most likely to occur during the first week after exposure?",
@@ -4647,7 +4692,7 @@
     "issues": []
   },
   "UWORLD_399": {
-    "question": "A 47-year-old man comes to the office due to worsening shortness of breath for several months. The patient has no fever, weight loss, or cough. He has no other medical conditions and takes no medications. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Pulmonary examination demonstrates wheezing and poor air movement. Laboratory results are as follows:\nPlatelets 160,000/mm³\nLeukocytes 6,500/mm³\nCreatinine 0.8 mg/dL\nTotal bilirubin 1.3 mg/dL\nAspartate aminotransferase (SGOT) 112 U/L\nAlanine aminotransferase (SGPT) 124 U/L\nA liver biopsy is subsequently performed. Light microscopy of the tissue specimen after treatment with diastase and periodic acid–Schiff staining is shown in the exhibit. Given these findings, which of the following is the most likely cause of this patient's shortness of breath?",
+    "question": "A 47-year-old man comes to the office due to worsening shortness of breath for several months. The patient has no fever, weight loss, or cough. He has no other medical conditions and takes no medications. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Pulmonary examination demonstrates wheezing and poor air movement. Laboratory results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -4742,6 +4787,39 @@
     "issues": [],
     "question_blocks": [
       {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Platelets",
+            "160,000/mm³"
+          ],
+          [
+            "Leukocytes",
+            "6,500/mm³"
+          ],
+          [
+            "Creatinine",
+            "0.8 mg/dL"
+          ],
+          [
+            "Total bilirubin",
+            "1.3 mg/dL"
+          ],
+          [
+            "Aspartate aminotransferase (SGOT)",
+            "112 U/L"
+          ],
+          [
+            "Alanine aminotransferase (SGPT)",
+            "124 U/L"
+          ]
+        ]
+      },
+      {
         "type": "figure",
         "page": 257,
         "bbox": [
@@ -4751,6 +4829,10 @@
           550
         ],
         "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "A liver biopsy is subsequently performed. Light microscopy of the tissue specimen after treatment with diastase and periodic acid–Schiff staining is shown in the exhibit. Given these findings, which of the following is the most likely cause of this patient's shortness of breath?"
       }
     ]
   },
@@ -4811,10 +4893,10 @@
         "type": "figure",
         "page": 313,
         "bbox": [
-          63,
-          131,
-          1214,
-          595
+          370,
+          142,
+          907,
+          592
         ],
         "role": "explanation"
       },
@@ -4822,10 +4904,10 @@
         "type": "figure",
         "page": 314,
         "bbox": [
-          63,
-          132,
-          1214,
-          594
+          369,
+          144,
+          908,
+          592
         ],
         "role": "explanation"
       },
@@ -7432,10 +7514,10 @@
         "type": "figure",
         "page": 595,
         "bbox": [
-          64,
-          131,
-          1214,
-          594
+          373,
+          198,
+          908,
+          540
         ],
         "role": "explanation"
       },
@@ -7493,7 +7575,8 @@
       }
     },
     "status": "verified",
-    "issues": []
+    "issues": [],
+    "question_blocks": []
   },
   "UWORLD_666": {
     "question": "A 62-year-old man is evaluated for persistent dry cough and exertional dyspnea that has progressed over the past year. He has had difficulty accomplishing normal daily activities. The patient has no significant medical history and takes no medications. He smoked cigarettes for 10 years and quit 25 years ago. The patient works as an investment banker and does not use alcohol or illicit drugs. Vital signs are normal. Physical examination shows bilateral inspiratory crackles and digital clubbing. CT scan of the chest is shown in the exhibit. Which of the following changes are most likely present in this patient's lung tissue?",
@@ -8488,7 +8571,69 @@
         "type": "paragraph",
         "text": "(Choice I) Small cell carcinoma is a highly malignant lung cancer that is strongly associated with smoking. Histopathologic features include small cells with scant cytoplasm, granular nuclear chromatin (salt and pepper pattern), and indistinct nucleoli."
       }
-    ]
+    ],
+    "question": "A 35-year-old woman comes to the office due to 3 months of progressive dyspnea on exertion, nonproductive cough, and fatigue. She has a history of seasonal allergies for which she takes over-the-counter antihistamines. The patient ascribes her symptoms to smoking cigarettes and has cut down from a pack to 3 or 4 cigarettes daily. Her mother has rheumatoid arthritis. CT-guided lung biopsy is performed; findings are shown in the image below. This patient most likely has which of the following conditions?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bronchopulmonary aspergillosis",
+        "selection_percent": 2
+      },
+      {
+        "letter": "B",
+        "text": "Churg-Strauss syndrome",
+        "selection_percent": 9
+      },
+      {
+        "letter": "C",
+        "text": "Oesquamative interstitial pneumonia",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Hodgkin lymphoma",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Idiopathic pulmonary fibrosis",
+        "selection_percent": 5
+      },
+      {
+        "letter": "F",
+        "text": "Progressive systemic sclerosis",
+        "selection_percent": 2
+      },
+      {
+        "letter": "G",
+        "text": "Pulmonary alveolar proteinosis",
+        "selection_percent": 1
+      },
+      {
+        "letter": "H",
+        "text": "Sarcoidosis",
+        "selection_percent": 74
+      },
+      {
+        "letter": "I",
+        "text": "Small cell lung carcinoma",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 996,
+        "bbox": [
+          371,
+          128,
+          906,
+          532
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Sarcoidosis often presents in young women with the insidious onset of respiratory symptoms (eg, cough, dyspnea, chest pain) accompanied by fatigue, fever, and weight loss. The characteristic histopathologic feature is noncaseating granulomas, which consist of aggregates of epithelioid macrophages, frequently with multinucleated giant cells."
   },
   "UWORLD_12141": {
     "explanation": [
@@ -8788,10 +8933,55 @@
         "text": "(Choice F) Rhonchi are coarse rattling or wheezing sounds that are caused by mucus secretions in the airways and may be heard in patients with chronic obstructive pulmonary disease or bronchiectasis. Rhonchi will often clear with coughing. They are not an expected finding with pleural effusion."
       }
     ],
-    "status": "blocked",
-    "issues": [
-      "P0 wave-2 hold: stem missing findings (\"takes no medications. He Which of the following\"); note duplicate p1147 crop shows the missing smoking/vitals text. Repair from source PDF before re-enabling."
-    ]
+    "status": "verified",
+    "issues": [],
+    "question": "A 66-year-old man comes to the office due to increasing shortness of breath over the past 3 weeks. He has had a nonproductive cough for several months, which he attributes to allergies, but also notes a 9-kg (20-lb), unintentional weight loss over this time. The patient has no prior medical conditions and takes no medications. He has a 50-pack-year smoking history. Temperature is 36.7 C (98 F), blood pressure is 120/80 mm Hg, pulse is 72/min, and respirations are 18/min. Chest x-ray is shown below. Which of the following would be the expected physical examination finding over the right lower chest?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bronchial breath sounds",
+        "selection_percent": 12
+      },
+      {
+        "letter": "B",
+        "text": "Decreased tactile fremitus",
+        "selection_percent": 54
+      },
+      {
+        "letter": "C",
+        "text": "Fine inspiratory crackles",
+        "selection_percent": 13
+      },
+      {
+        "letter": "D",
+        "text": "Focal, monophasic wheeze",
+        "selection_percent": 3
+      },
+      {
+        "letter": "E",
+        "text": "Increased resonance on percussion",
+        "selection_percent": 14
+      },
+      {
+        "letter": "F",
+        "text": "Rhonchi that clear with cough",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 1148,
+        "bbox": [
+          372,
+          118,
+          903,
+          586
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "A pleural effusion is a collection of fluid between the visceral pleura that lines the lungs and the parietal pleura that lines the thoracic cavity. The fluid acts to insulate vibrations and sounds that originate in the airways of the lung; therefore, tactile fremitus and breath sounds are decreased over a pleural effusion. Dullness to percussion is also present."
   },
   "UWORLD_267": {
     "educational_objective": "Histoplasma capsulatum is a dimorphic fungus that exists as a small, ovoid yeast at tissue temperatures. It replicates within macrophages and spreads through the lymphatic and reticuloendothelial system. Immunocompetent patients usually have an asymptomatic pulmonary infection, but those who are immunocompromised (eg, advanced AIDS) can develop disseminated disease to the liver, spleen, and bone marrow.",
@@ -9322,7 +9512,7 @@
       },
       {
         "letter": "D",
-        "text": "lntraalveolar hemorrhage",
+        "text": "Intraalveolar hemorrhage",
         "selection_percent": 0
       },
       {
@@ -9335,7 +9525,70 @@
         "text": "Thromboembolic disease",
         "selection_percent": 1
       }
-    ]
+    ],
+    "question": "A 57-year-old man is being evaluated for progressive shortness of breath. His respiratory flow-volume curve is shown in red below. Lung volume (L) Which of the following pathologic findings is most likely to be present in this patient?",
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 1673,
+        "bbox": [
+          460,
+          205,
+          800,
+          496
+        ],
+        "role": "question"
+      }
+    ],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1676,
+        "bbox": [
+          415,
+          129,
+          831,
+          587
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 1679,
+        "bbox": [
+          412,
+          202,
+          988,
+          523
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "Flow-volume loops plot air velocity in relation to lung volume during a cycle of maximal inspiration and expiration. This patient's flow-volume loop exhibits a leftward shift indicating increased total lung capacity and residual volume. In addition, there is a characteristic \"scooped-out\" expiratory pattern consistent with the reduced expiratory flow rates seen in obstructive lung disease. This hyperinflation and expiratory airflow obstruction occur in chronic obstructive pulmonary disease (COPD). Airflow obstruction in COPD is partially due to anatomic narrowing of the bronchi (chronic bronchitis). In addition, decreased lung elasticity resulting from destruction of interalveolar walls (emphysema) promotes dynamic compression of the airways during expiration (intrapleural pressure becomes greater than airway pressure), further contributing to expiratory airflow obstruction. Hyperinflation in COPD also reduces the inspiratory reserve volume, limiting the maximal tidal volume. This is especially true during exercise, when expiration time is limited. Because patients with COPD require extra time for exhalation, increasing amounts of air can become trapped in the lungs during rapid breathing, leading to further reduction in tidal volume. This is known as dynamic hyperinflation and is believed to be a major cause of dyspnea and exercise limitation in COPD."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Alveolar hyaline membranes are seen in acute respiratory distress syndrome. The pulmonary edema tends to reduce lung compliance, causing a restrictive flow-volume pattern (purple curve)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Atelectasis due to extrinsic pulmonary compression may occur when the pleural cavity fills with air (ie, pneumothorax) or fluid (eg, exudate, blood). Lung volumes and total lung compliance are likely reduced under such conditions, producing a restrictive flow-volume pattern."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Diffuse intraalveolar hemorrhage tends to dilute alveolar surfactant, increasing alveolar surface tension and promoting alveolar atelectasis. These changes would reduce lung volumes and lung compliance, resulting in a restrictive flow-volume pattern."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Pulmonary fibrosis tends to decrease lung volume and compliance, producing a restrictive pattern. In restrictive diseases, total lung capacity and residual volume are reduced. The expiratory flow rate is increased relative to the low lung volumes but is reduced compared to normal peak expiratory flow rates."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice F) In pulmonary thromboembolism there is decreased perfusion but minimal effect on ventilation. Therefore, the flow-volume curve will remain mostly normal."
+      }
+    ],
+    "educational_objective": "The flow-volume loop for chronic obstructive pulmonary disease is characterized by increased residual volume and total lung capacity, as well as a \"scooped-out\" expiratory pattern due to reduced expiratory flow rates. Both airway narrowing due to chronic bronchitis and decreased elasticity due to emphysematous destruction of interalveolar walls are responsible for the hyperinflation and airflow limitation."
   },
   "UWORLD_15106": {
     "explanation": [
@@ -9409,7 +9662,7 @@
         "text": "(Choices C and G) lpratropium bromide is a muscarinic cholinergic antagonist used for asthma and chronic obstructive pulmonary disease, and theophylline is a phosphodiesterase-3 inhibitor sometimes used for refractory asthma. These medications can treat asthma but are not used for diagnostic purposes."
       }
     ],
-    "question": "A 43-year-old man comes to the office due to occasional dyspnea that awakens him at night. This symptom started approximately a year ago after a severe upper respiratory tract infection, and since then he has also had an episodic cough. The patient has no other medical problems and takes no medications. He has no drug allergies and does not use tobacco, alcohol, or illicit drugs. His older brother has atopic dermatitis. Vital signs are normal. Lung auscultation reveals bilateral normal breath sounds with no wheezing or crackles. Heart sounds are normal, and there is no extremity edema. Pulmonary function tests are as follows: FEV1 88% of predicted FEV1/FVC Diffusion capacity for carbon monoxide 95% of predicted Administration of which of the following medications would be most useful during further diagnostic evaluation of this patient?",
+    "question": "A 43-year-old man comes to the office due to occasional dyspnea that awakens him at night. This symptom started approximately a year ago after a severe upper respiratory tract infection, and since then he has also had an episodic cough. The patient has no other medical problems and takes no medications. He has no drug allergies and does not use tobacco, alcohol, or illicit drugs. His older brother has atopic dermatitis. Vital signs are normal. Lung auscultation reveals bilateral normal breath sounds with no wheezing or crackles. Heart sounds are normal, and there is no extremity edema. Pulmonary function tests are as follows:",
     "options": [
       {
         "letter": "A",
@@ -9447,7 +9700,33 @@
         "selection_percent": 1
       }
     ],
-    "question_blocks": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "FEV₁",
+            "88% of predicted"
+          ],
+          [
+            "FEV₁/FVC",
+            "84%"
+          ],
+          [
+            "Diffusion capacity for carbon monoxide",
+            "95% of predicted"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Administration of which of the following medications would be most useful during further diagnostic evaluation of this patient?"
+      }
+    ],
     "educational_objective": "Asthma is characterized by reversible airway obstruction, and lung function tests may be normal between exacerbations. Bronchoprovocation can be used to aid diagnosis in patients with normal spirometry; methacholine is administered and followed by serial spirometry. Patients with asthma demonstrate hyperresponsivity to the stimulus, leading to FEV1 reductions at lower doses than in those without asthma."
   },
   "UWORLD_11845": {
@@ -9485,7 +9764,7 @@
     "explanation": [
       {
         "type": "paragraph",
-        "text": "This patient with cough, dyspnea, obstructive findings on spirometry, and fibrotic destruction of the small airways likely has chronic transplant rejection. Lung transplantation may be complicated by both acute and chronic rejection. Chronic rejection is a major cause of morbidity and mortality and occurs in almost half of all patients within 5 years of transplantation. These patients commonly present with dyspnea and a dry cough. Spirometry shows an airflow limitation with a drop in both the forced expiratory volume in 1 second (FEV,) and the FEV, to forced vital capacity (FVC) ratio. Chronic rejection affects the small bronchioli producing the obstructive lung disease known as bronchiolitis obliterans. Initially, histopathology shows lymphocytic inflammation and destruction of the epithelium of the small airways. Subsequently, fibrinopurulent exudate and granulation tissue are found in the lumen of the bronchioli, which ultimately results in fibrosis, scarring, and the progressive obliteration of small airways."
+        "text": "This patient with cough, dyspnea, obstructive findings on spirometry, and fibrotic destruction of the small airways likely has chronic transplant rejection. Lung transplantation may be complicated by both acute and chronic rejection. Chronic rejection is a major cause of morbidity and mortality and occurs in almost half of all patients within 5 years of transplantation. These patients commonly present with dyspnea and a dry cough. Spirometry shows an airflow limitation with a drop in both the forced expiratory volume in 1 second (FEV₁) and the FEV₁ to forced vital capacity (FVC) ratio. Chronic rejection affects the small bronchioli producing the obstructive lung disease known as bronchiolitis obliterans. Initially, histopathology shows lymphocytic inflammation and destruction of the epithelium of the small airways. Subsequently, fibrinopurulent exudate and granulation tissue are found in the lumen of the bronchioli, which ultimately results in fibrosis, scarring, and the progressive obliteration of small airways."
       },
       {
         "type": "paragraph",
@@ -9503,7 +9782,42 @@
         "type": "paragraph",
         "text": "(Choice E) Infection is a leading cause of death in lung transplant recipients. Cytomegalovirus causes the most significant opportunistic infection in transplant recipients. Infected cells have a characteristic intranuclear inclusion surrounded by a clear halo (owl's eye inclusion)."
       }
-    ]
+    ],
+    "question": "A 42-year-old woman comes to the office with a nonproductive cough and worsening shortness of breath with exertion. The patient has a history of primary pulmonary hypertension and underwent lung transplantation 8 months ago. She states that she has not missed any doses of her transplant medications. A chest x-ray reveals surgical evidence of her transplant but clear lung fields. Pulmonary function testing demonstrates a forced expiratory volume in 1 second (FEV₁), 67% of her best posttransplant FEV 1 . Her forced vital capacity remains largely unchanged. A lung biopsy shows areas of total fibrotic obstruction in the terminal bronchioles. This patient's condition is most likely caused by which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acute transplant rejection",
+        "selection_percent": 4
+      },
+      {
+        "letter": "B",
+        "text": "Chronic obstructive pulmonary disease",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Chronic transplant rejection",
+        "selection_percent": 77
+      },
+      {
+        "letter": "D",
+        "text": "Ischemia-reperfusion injury",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Opportunistic infection",
+        "selection_percent": 2
+      },
+      {
+        "letter": "F",
+        "text": "Recurrence of pulmonary hypertension",
+        "selection_percent": 6
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Chronic rejection is a major problem in lung transplant recipients; it affects small airways, causing bronchiolitis obliterans. It is characterized by lymphocytic inflammation, fibrosis, and, ultimately, destruction of the bronchioles."
   },
   "UWORLD_16285": {
     "explanation": [
@@ -9555,10 +9869,10 @@
         "type": "figure",
         "page": 216,
         "bbox": [
-          63,
-          131,
-          1213,
-          595
+          370,
+          226,
+          906,
+          510
         ],
         "role": "explanation"
       },
@@ -9566,10 +9880,10 @@
         "type": "figure",
         "page": 217,
         "bbox": [
-          63,
-          132,
-          1213,
-          594
+          372,
+          188,
+          902,
+          550
         ],
         "role": "explanation"
       },
@@ -9585,7 +9899,60 @@
         "type": "paragraph",
         "text": "(Choices B and D) In an upright chest x-ray, large accumulations of fluid in the pleural space (eg, pleural effusion) can blunt the costophrenic angles and spread across lung fissures to involve the area around more than one lung lobe."
       }
-    ]
+    ],
+    "question": "A 13-year-old girl is admitted for fever, cough, and malaise for the past two days. She has no history of sick contacts and all her immunizations are up to date. Her leukocyte count is 21,000/mm³ with 7% band forms. Upright chest x-ray findings are shown in the image below: Which of the following is the most likely location of the pathologic process in this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Left lower lung lobe",
+        "selection_percent": 11
+      },
+      {
+        "letter": "B",
+        "text": "Left pleural space",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Right middle lung lobe",
+        "selection_percent": 34
+      },
+      {
+        "letter": "D",
+        "text": "Right pleural space",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Right upper lung lobe",
+        "selection_percent": 45
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 208,
+        "bbox": [
+          459,
+          131,
+          817,
+          569
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 207,
+        "bbox": [
+          192,
+          121,
+          560,
+          569
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Pulmonary consolidation is caused by the accumulation of material (eg, fluid, cellular debris) in the alveoli, which can be visualized on radiographs as an area of opacification with indistinct borders. A sharply defined horizontal or oblique line indicates that the consolidation abuts one of the lung fissures. Consolidation that is sharply defined inferiorly by the horizontal fissure is consistent with right upper lobe pneumonia."
   },
   "UWORLD_19809": {
     "explanation": [
@@ -9677,11 +10044,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Asbestos is a fiber composed of hydrated magnesium silicates commonly used in the shipbuilding, construction, and textile industries. Inhalation of fine asbestos fibers causes epithelial cell injury, activation of macrophages, and chronic interstitial inflammation and fibrosis. The major clinical manifestations of asbestos exposure include the following: • Pleural disease includes pleural effusions and pleural plaques. Pleural plaques are a hallmark of asbestos exposure that typically affect the parietal pleura along the lower lungs and diaphragm. The plaques are composed of discrete circumscribed areas of dense collagen that frequently become calcified. • Asbestosis is characterized by progressive pulmonary fibrosis that is most predominant in the lower lobes and by the presence of asbestos bodies (golden-brown beaded rods with translucent centers). • Bronchogenic carcinoma is the most common malignancy associated with asbestos exposure. Smoking and asbestos exposure have a synergistic effect on the development of lung carcinoma, increasing the risk from 6-fold in nonsmoking patients with asbestos exposure to 60-fold in asbestos-exposed patients who smoke regularly. • Malignant mesothelioma is a rare malignancy of the pleura for which asbestos is the only known environmental risk factor. It is less common than bronchogenic carcinoma in asbestos-exposed patients"
-      },
-      {
-        "type": "paragraph",
-        "text": "(Choice F). However, mesothelioma is more specific for heavy asbestos exposure."
+        "text": "Asbestos is a fiber composed of hydrated magnesium silicates commonly used in the shipbuilding, construction, and textile industries. Inhalation of fine asbestos fibers causes epithelial cell injury, activation of macrophages, and chronic interstitial inflammation and fibrosis. The major clinical manifestations of asbestos exposure include the following: • Pleural disease includes pleural effusions and pleural plaques. Pleural plaques are a hallmark of asbestos exposure that typically affect the parietal pleura along the lower lungs and diaphragm. The plaques are composed of discrete circumscribed areas of dense collagen that frequently become calcified. • Asbestosis is characterized by progressive pulmonary fibrosis that is most predominant in the lower lobes and by the presence of asbestos bodies (golden-brown beaded rods with translucent centers). • Bronchogenic carcinoma is the most common malignancy associated with asbestos exposure. Smoking and asbestos exposure have a synergistic effect on the development of lung carcinoma, increasing the risk from 6-fold in nonsmoking patients with asbestos exposure to 60-fold in asbestos-exposed patients who smoke regularly. • Malignant mesothelioma is a rare malignancy of the pleura for which asbestos is the only known environmental risk factor. It is less common than bronchogenic carcinoma in asbestos-exposed patients (Choice F). However, mesothelioma is more specific for heavy asbestos exposure."
       },
       {
         "type": "paragraph",
@@ -9703,7 +10066,47 @@
         "type": "paragraph",
         "text": "(Choice G) Beta-naphthylamine is used in aniline dyes and the rubber industry; it is associated with increased incidence of bladder carcinoma."
       }
-    ]
+    ],
+    "question": "A 56-year-old construction worker comes to the office after receiving a letter from his employer advising him of significant exposure to asbestos during a building project 25 years ago. He is currently asymptomatic and feels well. Medical conditions include hypertension and osteoarthritis, for which he takes amlodipine daily and ibuprofen as needed. The patient quit smoking 10 years ago and does not use alcohol or illicit drugs. Physical examination is within normal limits. Chest imaging is normal. He is concerned about his risk of developing cancer. Due to his occupational exposure, this patient is at greatest risk of malignancy arising from which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bronchial epithelium",
+        "selection_percent": 61
+      },
+      {
+        "letter": "B",
+        "text": "Hematopoietic stem cells",
+        "selection_percent": 0
+      },
+      {
+        "letter": "C",
+        "text": "Liver parenchyma",
+        "selection_percent": 1
+      },
+      {
+        "letter": "D",
+        "text": "Nasopharyngeal epithelium",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Pancreatic ductal cells",
+        "selection_percent": 0
+      },
+      {
+        "letter": "F",
+        "text": "Pleura mesothelium",
+        "selection_percent": 36
+      },
+      {
+        "letter": "G",
+        "text": "Urinary bladder epithelium",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Patients with a long history of asbestos exposure are at risk for developing asbestosis, pleural disease, and malignancies such as bronchogenic carcinoma and mesothelioma. Bronchogenic carcinoma is the most common malignancy in this population, although mesothelioma is more specific for asbestos exposure."
   },
   "UWORLD_19339": {
     "explanation": [
@@ -9731,7 +10134,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient with pyelonephritis (eg, flank pain, pyuria) has likely developed sepsis (eg, fever, peripheral blood leukocytosis). Sepsis is a florid host inflammatory response to an infectious pathogen that can lead to widespread dysfunction of multiple organ systems. Cardiovascular manifestations include profound vasodilation resulting in low systemic vascular resistance and hypotension. Refractory hypotension (ie, vasoplegia) despite adequate intravascular volume (ie, normal jugular venous pressure), as in this patient, indicates progression to septic shock. Septic shock is an extreme manifestation of sepsis, in which vasodilatory mediators overwhelm endogenous vasoconstrictor mechanisms. Key vasodilators include nitric oxide and prostaglandins; their production is upregulated by acute-phase cytokines such as tumor necrosis factor-α, IL-1, and IL-6 released from innate immune cells and endothelium exposed to bacterial cell wall glycoproteins and endotoxins (Choices C and D). The normal physiologic response to hypotension is compensatory secretion of vasopressin (antidiuretic hormone) by the posterior pituitary. In addition to promoting water retention (via renal collecting duct V 2 receptors), vasopressin is one of the most potent vasoconstrictors (via arteriolar smooth muscle V, receptors). In septic shock, however, vasopressin is suppressed, possibly due to impaired baroreceptor reflexes and/or depletion of endogenous stores. For this reason, infusion of vasopressin can be helpful during treatment of septic shock, often decreasing the need for other pharmacologic vasoconstrictor agents (eg, norepinephrine)."
+        "text": "This patient with pyelonephritis (eg, flank pain, pyuria) has likely developed sepsis (eg, fever, peripheral blood leukocytosis). Sepsis is a florid host inflammatory response to an infectious pathogen that can lead to widespread dysfunction of multiple organ systems. Cardiovascular manifestations include profound vasodilation resulting in low systemic vascular resistance and hypotension. Refractory hypotension (ie, vasoplegia) despite adequate intravascular volume (ie, normal jugular venous pressure), as in this patient, indicates progression to septic shock. Septic shock is an extreme manifestation of sepsis, in which vasodilatory mediators overwhelm endogenous vasoconstrictor mechanisms. Key vasodilators include nitric oxide and prostaglandins; their production is upregulated by acute-phase cytokines such as tumor necrosis factor-α, IL-1, and IL-6 released from innate immune cells and endothelium exposed to bacterial cell wall glycoproteins and endotoxins (Choices C and D). The normal physiologic response to hypotension is compensatory secretion of vasopressin (antidiuretic hormone) by the posterior pituitary. In addition to promoting water retention (via renal collecting duct V 2 receptors), vasopressin is one of the most potent vasoconstrictors (via arteriolar smooth muscle V₁ receptors). In septic shock, however, vasopressin is suppressed, possibly due to impaired baroreceptor reflexes and/or depletion of endogenous stores. For this reason, infusion of vasopressin can be helpful during treatment of septic shock, often decreasing the need for other pharmacologic vasoconstrictor agents (eg, norepinephrine)."
       },
       {
         "type": "paragraph",
@@ -9854,7 +10257,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Legionellosis can be divided into Pontiac fever (an acute, flu -like, self-limited disease) and the more common Legionnaires' disease. Legionnaires' disease should be suspected in patients with recent exposure to contaminated water (sporadic cases or common-source outbreaks in cruise ships, spas, hospitals, or airconditioned hotels), radiographic evidence of pneumonia (typically patchy infiltrates that may progress to consolidation), high fever (>39 C (102.2 F]) sometimes associated with relative bradycardia, neurologic symptoms (eg, confusion, headache), and gastrointestinal (GI) symptoms (eg, diarrhea). Risk groups include the elderly or immunocompromised, smokers, and patients with chronic obstructive pulmonary disease. Because Legionella pneumophila is a faintly staining gram-negative bacillus that is facu ltatively intracellular, Gram stain typically shows many neutrophils but few or no organisms. Legionella is often diagnosed by urinary antigen testing; it grows on selective medium (buffered charcoal yeast extract [BCYE]). The most common laboratory abnormality is hyponatremia, frequently associated with Legionella but not other causes of pneumonia. The hyponatremia may be related to inappropriate antidiuretic hormone secretion and/or renal tubulointerstitial disease impairing sodium reabsorption (possibly due to either direct effect of Legionel/a, cytokines, or natriuretic peptides). Elevated transaminases are also common."
+        "text": "Legionellosis can be divided into Pontiac fever (an acute, flu -like, self-limited disease) and the more common Legionnaires' disease. Legionnaires' disease should be suspected in patients with recent exposure to contaminated water (sporadic cases or common-source outbreaks in cruise ships, spas, hospitals, or airconditioned hotels), radiographic evidence of pneumonia (typically patchy infiltrates that may progress to consolidation), high fever (>39 C (102.2 F]) sometimes associated with relative bradycardia, neurologic symptoms (eg, confusion, headache), and gastrointestinal (GI) symptoms (eg, diarrhea). Risk groups include the elderly or immunocompromised, smokers, and patients with chronic obstructive pulmonary disease. Because Legionella pneumophila is a faintly staining gram-negative bacillus that is facu ltatively intracellular, Gram stain typically shows many neutrophils but few or no organisms. Legionella is often diagnosed by urinary antigen testing; it grows on selective medium (buffered charcoal yeast extract [BCYE]). The most common laboratory abnormality is hyponatremia, frequently associated with Legionella but not other causes of pneumonia. The hyponatremia may be related to inappropriate antidiuretic hormone secretion and/or renal tubulointerstitial disease impairing sodium reabsorption (possibly due to either direct effect of Legionella, cytokines, or natriuretic peptides). Elevated transaminases are also common."
       },
       {
         "type": "paragraph",
@@ -9868,7 +10271,37 @@
         "type": "paragraph",
         "text": "(Choice E) Mycoplasma pneumoniae infection can result in cold agglutinin formation. However, M pneumoniae predominantly affects young adults and is more likely to cause tracheobronchitis than pneumonia. Clinical presentation is typically mild with bilateral infiltrates on chest x-ray appearing more severe than expected based on clinical findings."
       }
-    ]
+    ],
+    "question": "A 56-year-old woman is brought to the emergency department due to a 2-day history of high fever, headache, mild confusion, and dry cough. She also has mild abdominal discomfort and watery diarrhea. The patient recently returned from a cruise to Hawaii. Her other medical problems include hypertension and hyperlipidemia. She has smoked 1 pack of cigarettes daily for over 20 years. Her temperature is 40 C (104 F), blood pressure is 104/63 mm Hg, pulse is 85/min, and respirations are 24/min. Lung examination reveals lower lobe crackles with no wheezing. Her abdomen is soft, non-distended, and non-tender. Chest x-ray shows bilateral lower lobe interstitial infiltrates. Which of the following additional findings is most likely to be present in this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated circulating eosinophil count",
+        "selection_percent": 11
+      },
+      {
+        "letter": "B",
+        "text": "Gram-positive diplococci on sputum Gram stain",
+        "selection_percent": 13
+      },
+      {
+        "letter": "C",
+        "text": "Low serum sodium",
+        "selection_percent": 47
+      },
+      {
+        "letter": "D",
+        "text": "Positive polymerase chain reaction assay for influenza A RNA",
+        "selection_percent": 10
+      },
+      {
+        "letter": "E",
+        "text": "Presence of cold agglutinins",
+        "selection_percent": 17
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Legionella pneumophila is a facultative intracellular gram-negative bacillus that can cause a systemic infection. Symptoms frequently include high fever, cough, confusion, and diarrhea. The most common laboratory abnormality seen with Legionella pneumonia is hyponatremia, and sputum Gram stain often shows many neutrophils but few or no organisms."
   },
   "UWORLD_1494": {
     "explanation": [
@@ -9885,11 +10318,11 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient most likely had a panic attack while trapped in the elevator. Panic attacks are typically accompanied by hyperventilation with a resulting decrease in arterial partial pressure of CO2 (PaC02). This hypocapnia can cause decreased cerebral perfusion with consequent neurologic sequelae, including generalized weakness, blurred vision, presyncope (ie, dizziness, lightheadedness), and syncope. Cerebral blood flow (CBF) remains relatively constant over a wide range of perfusion pressures (cerebrovascular autoregulation) and is mainly influenced by arterial blood gas levels, particularly changes in PaC0 2. Hypercapnia triggers an increase in CBF (to aid in removal of toxins), and hypocapnia triggers a decrease in CBF. In fact, because hypocapnia decreases CBF, mechanically ventilated patients with cerebral edema are often hyperventilated to decrease intracranial pressure and help prevent brain herniation. CBF is less sensitive to the arterial partial pressure of oxygen (PaO2). PaO2 has little influence on CBF until the level drops below 50 mm Hg, at which point a rapid increase in CBF is triggered."
+        "text": "This patient most likely had a panic attack while trapped in the elevator. Panic attacks are typically accompanied by hyperventilation with a resulting decrease in arterial partial pressure of CO2 (PaCO₂). This hypocapnia can cause decreased cerebral perfusion with consequent neurologic sequelae, including generalized weakness, blurred vision, presyncope (ie, dizziness, lightheadedness), and syncope. Cerebral blood flow (CBF) remains relatively constant over a wide range of perfusion pressures (cerebrovascular autoregulation) and is mainly influenced by arterial blood gas levels, particularly changes in PaCO₂. Hypercapnia triggers an increase in CBF (to aid in removal of toxins), and hypocapnia triggers a decrease in CBF. In fact, because hypocapnia decreases CBF, mechanically ventilated patients with cerebral edema are often hyperventilated to decrease intracranial pressure and help prevent brain herniation. CBF is less sensitive to the arterial partial pressure of oxygen (PaO2). PaO2 has little influence on CBF until the level drops below 50 mm Hg, at which point a rapid increase in CBF is triggered."
       },
       {
         "type": "paragraph",
-        "text": "(Choices B and D) The total blood O2 content is predominantly made up of hemoglobin-bound 0 2 (determined by the blood hemoglobin level and PaO2) plus a small contribution of dissolved 0 2. Hyperventilation increases the alveolar partial pressure of 0 2 and should somewhat increase (rather than decrease) both PaO2 and total blood O2 content."
+        "text": "(Choices B and D) The total blood O2 content is predominantly made up of hemoglobin-bound O₂ (determined by the blood hemoglobin level and PaO2) plus a small contribution of dissolved O₂. Hyperventilation increases the alveolar partial pressure of O₂ and should somewhat increase (rather than decrease) both PaO2 and total blood O2 content."
       },
       {
         "type": "paragraph",
@@ -9897,7 +10330,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Disturbances that increase the alveolar-arterial 0 2 gradient include V/Q mismatch (eg, pulmonary embolism), diffusion limitation, and right-to-left shunting (eg, Eisenmenger syndrome). Changes in ventilation rate (ie, hypo- or hyperventilation) have no effect on the alveolar-arterial 0 2 gradient."
+        "text": "(Choice E) Disturbances that increase the alveolar-arterial O₂ gradient include V/Q mismatch (eg, pulmonary embolism), diffusion limitation, and right-to-left shunting (eg, Eisenmenger syndrome). Changes in ventilation rate (ie, hypo- or hyperventilation) have no effect on the alveolar-arterial O₂ gradient."
       },
       {
         "type": "paragraph",
@@ -9927,7 +10360,7 @@
       },
       {
         "letter": "E",
-        "text": "Increased alveolar-arterial 0 2 gradient",
+        "text": "Increased alveolar-arterial O₂ gradient",
         "selection_percent": 2
       },
       {
@@ -9935,7 +10368,10 @@
         "text": "Increased arterial lactic acid content",
         "selection_percent": 1
       }
-    ]
+    ],
+    "question": "A 32-year-old woman is brought to the emergency department after being stuck in a malfunction ing elevator for 45 minutes. The patient says she felt extremely anxious in the closed space of the elevator and experienced dizziness, shortness of breath, generalized weakness, and blurred vision. She has no other medical conditions and takes no medications. She does not use tobacco, alcohol, or illicit drugs. Which of the following is the most likely cause of this patient's symptoms?",
+    "question_blocks": [],
+    "educational_objective": "Panic attacks are typically accompanied by hyperventilation, leading to hypocapnia. Cerebral blood flow is directly related to the arterial partial pressure of CO2; therefore, hypocapnia can lead to reduced cerebral blood flow and symptoms of cerebral hypoperfusion (eg, blurred vision, dizziness, lightheadedness)."
   },
   "UWORLD_14949": {
     "explanation": [
@@ -10067,7 +10503,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient with acute-onset dyspnea and chest discomfort likely has an acute pulmonary embolism (PE). PE leads to increased dead-space ventilation with a consequent ventilation/perfusion (V/Q) mismatch that causes hypoxemia. The acute hypoxemia along with pulmonary parenchymal inflammation triggers an increase in respiratory drive and hyperventilation. Because the rate of CO2 removal is closely tied to ventilation rate, alveolar hyperventilation leads to increased expiration of CO2 with resulting hypocapnia (low arterial partial pressure of carbon dioxide [PaCO2]) and respiratory alkalosis. In contrast, the rate of 0 2 absorption becomes capped once hemoglobin is saturated, which occurs at relatively low arterial partial pressure of oxygen (PaO2) levels (eg, hemoglobin is 85% saturated at PaO2 50 mm Hg). Therefore, the blood in highly ventilated lung regions cannot absorb extra 0 2 to compensate for poorly ventilated regions, and hyperventilation does not significantly increase PaO2. It follows that patients with an acute V/Q mismatch (eg, due to PE or pneumonia) typically have hypocapnia with respiratory alkalosis and persistent hypoxemia. Without treatment, prolonged hyperventilation can lead to respiratory muscle fatigue (Choice E) with consequent respiratory failure; these patients will have hypoventilation with hypercapnia and respiratory acidosis."
+        "text": "This patient with acute-onset dyspnea and chest discomfort likely has an acute pulmonary embolism (PE). PE leads to increased dead-space ventilation with a consequent ventilation/perfusion (V/Q) mismatch that causes hypoxemia. The acute hypoxemia along with pulmonary parenchymal inflammation triggers an increase in respiratory drive and hyperventilation. Because the rate of CO2 removal is closely tied to ventilation rate, alveolar hyperventilation leads to increased expiration of CO2 with resulting hypocapnia (low arterial partial pressure of carbon dioxide [PaCO2]) and respiratory alkalosis. In contrast, the rate of O₂ absorption becomes capped once hemoglobin is saturated, which occurs at relatively low arterial partial pressure of oxygen (PaO2) levels (eg, hemoglobin is 85% saturated at PaO2 50 mm Hg). Therefore, the blood in highly ventilated lung regions cannot absorb extra O₂ to compensate for poorly ventilated regions, and hyperventilation does not significantly increase PaO2. It follows that patients with an acute V/Q mismatch (eg, due to PE or pneumonia) typically have hypocapnia with respiratory alkalosis and persistent hypoxemia. Without treatment, prolonged hyperventilation can lead to respiratory muscle fatigue (Choice E) with consequent respiratory failure; these patients will have hypoventilation with hypercapnia and respiratory acidosis."
       },
       {
         "type": "paragraph",
@@ -10277,17 +10713,47 @@
       },
       {
         "type": "paragraph",
-        "text": "The reduced partial pressure of inspired oxygen at high altitude leads to hypoxemia (ie, reduced partial pressure of arterial oxygen [PaO2]). Hyperventilation is the most immediate and important physiologic adjustment to high altitude; peripheral chemoreceptors stimulate increased minute ventilation (via both increased tidal volume and respiratory rate) to help increase PaO2 and minimize the symptoms of hypoxemia (eg, headache, dyspnea). In older individuals (eg, age >65), the body is less able to compensate for the hypoxemia at high altitude due to a number of age-related changes to the respiratory system. These changes include the following: • Decreased chest wall compliance: Calcification of the intercostal joints and tendon insertion sites, as well as degeneration of the spine (eg, kyphosis), reduces chest wall expansion and limits the potential increase in tidal volume. • Decreased alveolar elastic recoil: Degeneration of elastin causes increased alveolar compliance with alveolar enlargement and increased air trapping. This increases residual volume and decreases forced vital capacity, further limiting the achievable increase in tidal volume (Choices D and E). • Increased alveolar-arterial 0 2 gradient: The alveolar enlargement increases ventilation-perfusion mismatch and decreases the efficiency of 02 exchange in 2 ways. First, it decreases the percentage of alveolar surface area in contact with alveolar capillaries, effectively increasing dead space (Choice B). Second, the increased air trapping decreases ventilation of highly perfused alveoli at the base of the lungs."
+        "text": "The reduced partial pressure of inspired oxygen at high altitude leads to hypoxemia (ie, reduced partial pressure of arterial oxygen [PaO2]). Hyperventilation is the most immediate and important physiologic adjustment to high altitude; peripheral chemoreceptors stimulate increased minute ventilation (via both increased tidal volume and respiratory rate) to help increase PaO2 and minimize the symptoms of hypoxemia (eg, headache, dyspnea). In older individuals (eg, age >65), the body is less able to compensate for the hypoxemia at high altitude due to a number of age-related changes to the respiratory system. These changes include the following: • Decreased chest wall compliance: Calcification of the intercostal joints and tendon insertion sites, as well as degeneration of the spine (eg, kyphosis), reduces chest wall expansion and limits the potential increase in tidal volume. • Decreased alveolar elastic recoil: Degeneration of elastin causes increased alveolar compliance with alveolar enlargement and increased air trapping. This increases residual volume and decreases forced vital capacity, further limiting the achievable increase in tidal volume (Choices D and E). • Increased alveolar-arterial O₂ gradient: The alveolar enlargement increases ventilation-perfusion mismatch and decreases the efficiency of 02 exchange in 2 ways. First, it decreases the percentage of alveolar surface area in contact with alveolar capillaries, effectively increasing dead space (Choice B). Second, the increased air trapping decreases ventilation of highly perfused alveoli at the base of the lungs."
       },
       {
         "type": "paragraph",
-        "text": "In this elderly patient, the body's ability to maintain PaO2 at high altitude has likely been reduced, and, given her underlying coronary artery disease, she is likely experiencing angina (eg, exertional chest pain) due to inadequate 0 2 supply to the myocardium."
+        "text": "In this elderly patient, the body's ability to maintain PaO2 at high altitude has likely been reduced, and, given her underlying coronary artery disease, she is likely experiencing angina (eg, exertional chest pain) due to inadequate O₂ supply to the myocardium."
       },
       {
         "type": "paragraph",
         "text": "(Choice C) Aging appears to have minimal effect on chemoreceptor responsiveness; therefore, respiratory drive is appropriately increased at high altitude. Age-related changes that reduce the mechanical efficiency of the respiratory system (ie, ability to respond to increased respiratory drive) are primarily responsible for reduced compensation for hypoxemia at high altitude."
       }
-    ]
+    ],
+    "question": "A 72-year-old woman is brought to the emergency department due to exertional chest pain. The patient is on vacation with her family and her symptoms began after arriving in the Colorado mountains. She has a history of coronary artery disease but has had no ischemic symptoms over the past several years. The patient is a lifetime nonsmoker and has no history of lung disease. Physical examination shows mild hypoxemia, clear lungs, an S4, and no extremity edema. ECG shows T-wave inversion in the lateral leads. Serum troponin and D-dimer levels are within normal limits. It is determined that decreased oxygen levels at high altitude in combination with an agerelated decline in pulmonary function resulted in exacerbation of this patient's preexisting heart disease. Which of the following most likely contributed to this patient's current condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased chest wall mobility",
+        "selection_percent": 61
+      },
+      {
+        "letter": "B",
+        "text": "Decreased dead space ventilation",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Increased chemoreceptor responsiveness",
+        "selection_percent": 16
+      },
+      {
+        "letter": "D",
+        "text": "Increased forced vital capacity",
+        "selection_percent": 4
+      },
+      {
+        "letter": "E",
+        "text": "Increased lung elastic recoil",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Age-related changes to the respiratory system include decreased chest wall compliance and decreased alveolar elastic recoil with resulting alveolar enlargement and air trapping. These changes limit the potential increase in tidal volume and also increase the alveolar-arterial O₂ gradient (ie, decrease the efficiency of alveolar-capillary gas exchange), reducing the ability to compensate for hypoxemia."
   },
   "UWORLD_1221": {
     "explanation": [
@@ -10432,7 +10898,7 @@
       },
       {
         "type": "paragraph",
-        "text": "The partial pressure of oxygen in the alveoli (PAO2) is normally 104 mm Hg, and due to the high rate of 0 2 diffusion across the alveolar-capillary membrane, the O2 level in the alveolar capillary blood rapidly equilibrates with the PAO 2. However, the blood O2 level then drops slightly due to the addition of deoxygenated blood from the bronchial circulation; therefore, the partial pressure of oxygen in arterial blood (PaO2) is normally around 100 mm Hg. This discrepancy between alveolar and arterial O2 concentration is termed the alveolar-arterial (A-a) gradient. In healthy individuals, a normal A-a gradient is typically between 4 and 15 mm Hg, with older individuals having higher normal values due to an age-related decline in Ordiffusing capacity. This patient has low PaO2 and PAO2 with a normal A-a gradient (68 - 60 = 8), indicating that his low PaO2 is directly due to low PAO2. Possible causes of hypoxemia in the setting of a normal A-a gradient include alveolar hypoventilation and low partial pressure of inspired oxygen (PiO2) (ie, high altitude). Common causes of alveolar hypoventilation include suppressed central respiratory drive (eg, sedative overdose) and diseases that decrease inspiratory capacity (eg, myasthenia gravis, obesity)."
+        "text": "The partial pressure of oxygen in the alveoli (PAO2) is normally 104 mm Hg, and due to the high rate of O₂ diffusion across the alveolar-capillary membrane, the O2 level in the alveolar capillary blood rapidly equilibrates with the PAO 2. However, the blood O2 level then drops slightly due to the addition of deoxygenated blood from the bronchial circulation; therefore, the partial pressure of oxygen in arterial blood (PaO2) is normally around 100 mm Hg. This discrepancy between alveolar and arterial O2 concentration is termed the alveolar-arterial (A-a) gradient. In healthy individuals, a normal A-a gradient is typically between 4 and 15 mm Hg, with older individuals having higher normal values due to an age-related decline in Ordiffusing capacity. This patient has low PaO2 and PAO2 with a normal A-a gradient (68 - 60 = 8), indicating that his low PaO2 is directly due to low PAO2. Possible causes of hypoxemia in the setting of a normal A-a gradient include alveolar hypoventilation and low partial pressure of inspired oxygen (PiO2) (ie, high altitude). Common causes of alveolar hypoventilation include suppressed central respiratory drive (eg, sedative overdose) and diseases that decrease inspiratory capacity (eg, myasthenia gravis, obesity)."
       },
       {
         "type": "paragraph",
@@ -10440,13 +10906,43 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Gas diffusion is impaired in diseases that disrupt the alveolar-capillary membrane, such as alveolar hyaline membrane disease (acutely) or emphysema (chronically). Diffusion impairment causes an elevated A-a gradient because 0 2 cannot be effectively transported into the blood."
+        "text": "(Choice C) Gas diffusion is impaired in diseases that disrupt the alveolar-capillary membrane, such as alveolar hyaline membrane disease (acutely) or emphysema (chronically). Diffusion impairment causes an elevated A-a gradient because O₂ cannot be effectively transported into the blood."
       },
       {
         "type": "paragraph",
         "text": "(Choice E) A left-to-right shunt occurs when oxygenated blood from the left side of the heart is shunted into the right side of the heart (eg, atrial or ventricular septal defect). Left-to-right shunts do not cause hypoxemia; however, if left untreated, they may progress into a right-to-left shunt (ie, Eisenmenger syndrome) with hypoxemia, cyanosis, and an elevated A-a gradient."
       }
-    ]
+    ],
+    "question": "A 52-year-old man is brought to the emergency department after being found unresponsive on the street. The patient's medical history is unknown. Temperature is 36.2 C (97.2 F), blood pressure is 108/62 mm Hg, and pulse is 72/min. On physical examination, he is unresponsive to verbal and tactile stimuli but moans to deep sternal rub. An arterial blood gas analysis on room air shows a partial pressure of oxygen of 60 mm Hg. The partial pressure of oxygen in his alveoli is calculated to be 68 mm Hg. Which of the following is the most likely cause of this patient's symptoms?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alveolar hypoventilation",
+        "selection_percent": 58
+      },
+      {
+        "letter": "B",
+        "text": "Dead space ventilation",
+        "selection_percent": 9
+      },
+      {
+        "letter": "C",
+        "text": "Diffusion impairment",
+        "selection_percent": 20
+      },
+      {
+        "letter": "D",
+        "text": "Intrapulmonary shunt",
+        "selection_percent": 8
+      },
+      {
+        "letter": "E",
+        "text": "Left-to-right shunt",
+        "selection_percent": 2
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "There are 5 major causes of hypoxemia (low arterial partial pressure of oxygen [PaO 2]): alveolar hypoventilation, low partial pressure of inspired oxygen, ventilation-perfusion mismatch, diffusion impairment, and right-to-left shunting. The A-a gradient is normal with alveolar hypoventilation and low partial pressure of inspired oxygen, which helps distinguish these causes from other causes of hypoxemia."
   },
   "UWORLD_670": {
     "explanation": [
@@ -10513,7 +11009,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient has hypercapnic and hypoxic respiratory failure (low pH, high CO 2, low 0 2) indicating global hypoventilation. In association with the ptosis, bulbar weakness, and low forced vital capacity, this presentation suggests myasthenic crisis (severe weakness and respiratory depression due to an exacerbation of myasthenia gravis [MG]). MG is characterized by autoantibodies against nicotinic acetylcholine receptors on the postsynaptic membrane of the neuromuscular junction, resulting in receptor degradation. This reduces the sensitivity of the postsynaptic membrane to acetylcholine stimulation, leading to reduced muscular response despite normal acetylcholine release. Muscle weakness worsens with repetition as acetylcholine stores within the presynaptic nerve terminal become progressively depleted. Patients with MG typically have extraocular (eg, ptosis, diplopia), bulbar (eg, dysphonia, difficulty chewing), and facial (eg, myasthenic snarl) weakness. In addition, neck and proximal muscle weakness may occur, and in severe cases the respiratory muscles may be affected, leading to respiratory failure (as in this patient). Acetylcholinesterase inhibitors (eg, pyridostigmine, neostigmine) are used for symptomatic treatment, and withdrawal can trigger a myasthenic crisis."
+        "text": "This patient has hypercapnic and hypoxic respiratory failure (low pH, high CO 2, low O₂) indicating global hypoventilation. In association with the ptosis, bulbar weakness, and low forced vital capacity, this presentation suggests myasthenic crisis (severe weakness and respiratory depression due to an exacerbation of myasthenia gravis [MG]). MG is characterized by autoantibodies against nicotinic acetylcholine receptors on the postsynaptic membrane of the neuromuscular junction, resulting in receptor degradation. This reduces the sensitivity of the postsynaptic membrane to acetylcholine stimulation, leading to reduced muscular response despite normal acetylcholine release. Muscle weakness worsens with repetition as acetylcholine stores within the presynaptic nerve terminal become progressively depleted. Patients with MG typically have extraocular (eg, ptosis, diplopia), bulbar (eg, dysphonia, difficulty chewing), and facial (eg, myasthenic snarl) weakness. In addition, neck and proximal muscle weakness may occur, and in severe cases the respiratory muscles may be affected, leading to respiratory failure (as in this patient). Acetylcholinesterase inhibitors (eg, pyridostigmine, neostigmine) are used for symptomatic treatment, and withdrawal can trigger a myasthenic crisis."
       },
       {
         "type": "paragraph",
@@ -10527,7 +11023,37 @@
         "type": "paragraph",
         "text": "(Choices D and E) Patients with diseases involving the terminal airways and alveoli (eg, pulmonary fibrosis, emphysema) and large airways (eg, asthma, chronic bronchitis) can present with respiratory failure subsequent to muscle fatigue. However, these diseases are not associated with non-respiratory muscle weakness (eg, dysphonia, bulbar weakness)."
       }
-    ]
+    ],
+    "question": "A 62-year-old woman is brought to the emergency department due to progressive weakness and dyspnea. The patient is visiting her niece, who says the patient forgot to bring her regular medications and has not been taking them for the past week. The patient began feeling weak and fatigued 3 days ago and has had shortness of breath since yesterday. Temperature is 37 C (98.6 F), blood pressure is 122/88 mm Hg, pulse is 90/min, and respirations are 24/min and shallow. On physical examination, the patient appears dyspneic with drooping at the eyelids and corners of the mouth. Her speech has a nasal quality. Arterial blood gas obtained on room air shows pH 7.32; PaCO 2 is 52 mm Hg, PaO 2 is 72 mm Hg, and HCO 3 is 26 mEq/L. Bedside spirometry demonstrates decreased forced vital capacity. A pathologic process involving which of the following structures is the most likely cause of this patient's shortness of breath?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Brain stem respiratory center",
+        "selection_percent": 15
+      },
+      {
+        "letter": "B",
+        "text": "Muscles of respiration",
+        "selection_percent": 58
+      },
+      {
+        "letter": "C",
+        "text": "Pulmonary arteries",
+        "selection_percent": 2
+      },
+      {
+        "letter": "D",
+        "text": "Terminal airways and alveoli",
+        "selection_percent": 16
+      },
+      {
+        "letter": "E",
+        "text": "Upper larger airways",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Myasthenia gravis is characterized by autoantibodies against postsynaptic nicotinic acetylcholine receptors at the neuromuscular junction, which result in receptor degradation. Patients typically have extraocular, bulbar, and facial weakness that worsens with activity. In severe cases, the respiratory muscles may be affected, leading to hypoventilation and respiratory failure."
   },
   "UWORLD_196": {
     "explanation": [
@@ -10793,7 +11319,70 @@
         "type": "paragraph",
         "text": "(Choice F) Tuberculosis can cause weight loss, cough, and night sweats, particularly in those with risk factors (eg, immunosuppression, imprisonment, immigrants, HIV positive). However, biopsy would typically show caseating granulomas and acid-fast bacilli."
       }
-    ]
+    ],
+    "question": "A 43-year-old man comes to the office due to malaise, night sweats, and cough for the past several weeks. He has also lost 4.5 kg (10 lb) over the past 4 months. The patient has no appreciable medical history and has not traveled recently. He has spent the last 10 years working as a respiratory therapist at an urban hospital. Chest xray is shown below. A palpable lymph node in the supraclavicular bed is biopsied and pathology reveals well-formed, noncaseating granulomas. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "HIV infection",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Hodgkin lymphoma",
+        "selection_percent": 7
+      },
+      {
+        "letter": "C",
+        "text": "Metastatic adenocarcinoma of the lung",
+        "selection_percent": 3
+      },
+      {
+        "letter": "D",
+        "text": "Metastatic squamous cell carcinoma of the lung",
+        "selection_percent": 1
+      },
+      {
+        "letter": "E",
+        "text": "Mycobacterium avium complex",
+        "selection_percent": 3
+      },
+      {
+        "letter": "F",
+        "text": "Mycobacterium tuberculosis",
+        "selection_percent": 13
+      },
+      {
+        "letter": "G",
+        "text": "Sarcoidosis",
+        "selection_percent": 69
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 797,
+        "bbox": [
+          372,
+          103,
+          906,
+          556
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 796,
+        "bbox": [
+          104,
+          145,
+          648,
+          609
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Sarcoidosis is an inflammatory disorder characterized histologically by noncaseating granulomas consisting of aggregates of epithelioid macrophages and multinucleated giant cells. Common manifestations include hilar adenopathy, pulmonary infiltrates, skin rash, ophthalmic findings, and constitutional symptoms."
   },
   "UWORLD_490": {
     "explanation": [
@@ -10918,7 +11507,49 @@
         "type": "paragraph",
         "text": "(Choice E) Tuberculosis is characterized on histopathology by caseating granulomas, with a necrotic center typically surrounded by multinucleated giant cells."
       }
-    ]
+    ],
+    "question": "A 55-year-old man comes to the office due to malaise and cough over the past 2 months. He describes yellow sputum production with occasional streaks of blood. The patient smokes a pack of cigarettes daily and has a history of alcohol use disorder with prior episodes of binge drinking. Temperature is 37.1 C (98.8 F). Examination shows poor dentition with dental caries, gingivitis, and enlarged submandibular lymph nodes. Coarse rhonchi are heard during auscultation of the right lung. Chest CT scan reveals an extensive right lung consolidative process with air bronchograms. Bronchoscopy is performed, and a lung biopsy specimen shows the findings in the image below. Which of the following is the most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Actinomycosis",
+        "selection_percent": 61
+      },
+      {
+        "letter": "B",
+        "text": "Adenocarcinoma",
+        "selection_percent": 12
+      },
+      {
+        "letter": "C",
+        "text": "Mucormycosis",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Sarcoidosis",
+        "selection_percent": 8
+      },
+      {
+        "letter": "E",
+        "text": "Tuberculosis",
+        "selection_percent": 10
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 1514,
+        "bbox": [
+          337,
+          128,
+          924,
+          572
+        ],
+        "role": "question"
+      }
+    ],
+    "educational_objective": "Pul monary actinomycosis develops most commonly following aspiration and can be confused with lung abscess, malignancy, or tuberculosis. Microscopic findings include filamentous, branching, gram-positive bacteria and sulfur granules."
   },
   "UWORLD_19617": {
     "explanation": [
@@ -11079,7 +11710,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Mycobacterium tuberculosis is transmitted by aerosolized droplets from a patient with active pulmonary tuberculosis. Initially, the pathogen replicates in an unchecked fashion due to virulence factors (eg, cord factor) that allow the bacteria to escape destruction within the phagolysosomes of alveolar macrophages. After a few weeks, antigen-presenting cells in the draining lymphatic system display mycobacterial antigens on major histocompatibility complex class II molecules and release interleukin-12, which differentiates na·1ve CD4 cells into T-helper subtype-1 (Th1) cells. Th1 cells migrate to the sites of infection and secrete interferon-gamma, resulting in the activation of macrophages. Activated macrophages are able to form fully mature phagolysosomes to destroy intracellular mycobacteria. They also differentiate into cells (eg, epithelioid, Langhans giant cells) that surround extracellular mycobacteria and form granulomas. Granulomas have an acidic, hypoxic central environment that limits the proliferation of mycobacteria but does not usually eliminate the infection. Because the cell-mediated response to M tuberculosis takes several weeks to form, recently exposed patients freq uently have a negative initial tuberculin skin test (as in this patient). Although most patients with primary tuberculosis have no symptoms and no chest x-ray findings, after several months, a Ranke complex (calcified lower lobe nodule and ipsilateral hilar lymph node) can often be seen on x-ray."
+        "text": "Mycobacterium tuberculosis is transmitted by aerosolized droplets from a patient with active pulmonary tuberculosis. Initially, the pathogen replicates in an unchecked fashion due to virulence factors (eg, cord factor) that allow the bacteria to escape destruction within the phagolysosomes of alveolar macrophages. After a few weeks, antigen-presenting cells in the draining lymphatic system display mycobacterial antigens on major histocompatibility complex class II molecules and release interleukin-12, which differentiates naive CD4 cells into T-helper subtype-1 (Th1) cells. Th1 cells migrate to the sites of infection and secrete interferon-gamma, resulting in the activation of macrophages. Activated macrophages are able to form fully mature phagolysosomes to destroy intracellular mycobacteria. They also differentiate into cells (eg, epithelioid, Langhans giant cells) that surround extracellular mycobacteria and form granulomas. Granulomas have an acidic, hypoxic central environment that limits the proliferation of mycobacteria but does not usually eliminate the infection. Because the cell-mediated response to M tuberculosis takes several weeks to form, recently exposed patients freq uently have a negative initial tuberculin skin test (as in this patient). Although most patients with primary tuberculosis have no symptoms and no chest x-ray findings, after several months, a Ranke complex (calcified lower lobe nodule and ipsilateral hilar lymph node) can often be seen on x-ray."
       },
       {
         "type": "paragraph",
@@ -11297,29 +11928,83 @@
       },
       {
         "type": "paragraph",
-        "text": "Under normal conditions, the PO2 of inspired ambient air is approximately 160 mm Hg. This value decreases to approximately 150 mm Hg in the trachea due to the partial pressure of water vapor. Normal alveolar PO 2 is 104 mm Hg, which lies between the tracheal (150 mm Hg) and systemic venous blood (40 mm Hg) PO2 concentrations. Likewise, normal alveolar PCO2 is 40 mm Hg, also between its respective tracheal (0 mm Hg) and systemic venous blood concentrations (45 mm Hg). Transfer of 0 2 and CO 2 between the blood and the alveoli depends on both perfusion and diffusion. Under normal resting conditions, diffusion of 0 2 and CO 2 is a quick process, with blood needing to traverse only one-third of the total pulmonary capillary length to completely equilibrate. In this setting, gas exchange is perfusion-limited (ie, diffusion is fast enough that the total gas exchange depends only on the amount of blood supplied to the alveoli). Diffusion-limited gas exchange takes place when diffusion across the alveolar membrane is relatively slow enough to become the major limitation to gas exchange. This can occur with exercise (due to extremely high perfusion volumes that the diffusion rate cannot keep up with) or with pathologic conditions that disrupt the alveolar membrane (eg, pulmonary fibrosis, emphysema) and slow diffusion. CO2 diffuses 20 times faster than 0 2, even when the alveolar membrane is somewhat disrupted; therefore, alveolar and capillary CO 2 concentrations typically fully equilibrate while alveolar and capillary O2 concentrations do not. In this experiment, there is a large PO2 gradient between the alveoli (104 mm Hg) and the pulmonary venous blood (70 mm Hg) but pulmonary venous PCO 2 is normal (40 mm Hg), indicating incomplete gas exchange most likely due to diffusion impairment."
+        "text": "Under normal conditions, the PO₂ of inspired ambient air is approximately 160 mm Hg. This value decreases to approximately 150 mm Hg in the trachea due to the partial pressure of water vapor. Normal alveolar PO₂ is 104 mm Hg, which lies between the tracheal (150 mm Hg) and systemic venous blood (40 mm Hg) PO₂ concentrations. Likewise, normal alveolar PCO₂ is 40 mm Hg, also between its respective tracheal (0 mm Hg) and systemic venous blood concentrations (45 mm Hg). Transfer of O₂ and CO₂ between the blood and the alveoli depends on both perfusion and diffusion. Under normal resting conditions, diffusion of O₂ and CO₂ is a quick process, with blood needing to traverse only one-third of the total pulmonary capillary length to completely equilibrate. In this setting, gas exchange is perfusion-limited (ie, diffusion is fast enough that the total gas exchange depends only on the amount of blood supplied to the alveoli). Diffusion-limited gas exchange takes place when diffusion across the alveolar membrane is relatively slow enough to become the major limitation to gas exchange. This can occur with exercise (due to extremely high perfusion volumes that the diffusion rate cannot keep up with) or with pathologic conditions that disrupt the alveolar membrane (eg, pulmonary fibrosis, emphysema) and slow diffusion. CO₂ diffuses 20 times faster than O₂, even when the alveolar membrane is somewhat disrupted; therefore, alveolar and capillary CO₂ concentrations typically fully equilibrate while alveolar and capillary O₂ concentrations do not. In this experiment, there is a large PO₂ gradient between the alveoli (104 mm Hg) and the pulmonary venous blood (70 mm Hg) but pulmonary venous PCO₂ is normal (40 mm Hg), indicating incomplete gas exchange most likely due to diffusion impairment."
       },
       {
         "type": "paragraph",
-        "text": "(Choice A) Bronchopulmonary shunting describes the normal small drop in PO2 and small increase in PCO2 that occurs due to the pulmonary veins receiving deoxygenated blood from the bronchial circulation. However, this normally only results in about a 4 mm Hg drop in PO2 within the pulmonary veins."
+        "text": "(Choice A) Bronchopulmonary shunting describes the normal small drop in PO₂ and small increase in PCO₂ that occurs due to the pulmonary veins receiving deoxygenated blood from the bronchial circulation. However, this normally only results in about a 4 mm Hg drop in PO₂ within the pulmonary veins."
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) In normal alveolar ventilation and perfusion, the alveolar and pulmonary capillary PO2 rapidly reach equilibrium at 104 mm Hg."
+        "text": "(Choice C) In normal alveolar ventilation and perfusion, the alveolar and pulmonary capillary PO₂ rapidly reach equilibrium at 104 mm Hg."
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Intrapulmonary shunting can occur when the alveoli fill with fluid (eg, pneumonia, pulmonary edema) or collapse (eg, atelectasis) and alveolar ventilation is essentially zero. This patient's alveolar PO 2 of 104 mm Hg is not consistent with shunting (alveolar PO 2 equilibrates with venous blood at 40 mm Hg when ventilation is zero)."
+        "text": "(Choice D) Intrapulmonary shunting can occur when the alveoli fill with fluid (eg, pneumonia, pulmonary edema) or collapse (eg, atelectasis) and alveolar ventilation is essentially zero. This patient's alveolar PO₂ of 104 mm Hg is not consistent with shunting (alveolar PO₂ equilibrates with venous blood at 40 mm Hg when ventilation is zero)."
       },
       {
         "type": "paragraph",
-        "text": "(Choice E) Poor alveolar ventilation (ie, hypoventilation) does not affect gas exchange between the alveoli and the blood; therefore, no 0 2 gradient is created."
+        "text": "(Choice E) Poor alveolar ventilation (ie, hypoventilation) does not affect gas exchange between the alveoli and the blood; therefore, no O₂ gradient is created."
       }
     ],
-    "status": "blocked",
-    "issues": [
-      "P0 wave-2 hold: stem gas labels missing numerical values. Repair from source PDF before re-enabling."
-    ]
+    "status": "verified",
+    "issues": [],
+    "question": "Researchers are studying pulmonary gas exchange in various physiological and pathological states using animal models. In one experiment, the partial pressure of oxygen (PO₂) in the upper airways is determined to be 150 mm Hg while breathing ambient air at rest. Analysis of the respiratory gases in a particular lung segment reveals the following:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bronchopulmonary shunting",
+        "selection_percent": 10
+      },
+      {
+        "letter": "B",
+        "text": "Diffusion impairment",
+        "selection_percent": 43
+      },
+      {
+        "letter": "C",
+        "text": "Normal alveolar ventilation and perfusion",
+        "selection_percent": 26
+      },
+      {
+        "letter": "D",
+        "text": "Intrapulmonary shunting",
+        "selection_percent": 11
+      },
+      {
+        "letter": "E",
+        "text": "Poor alveolar ventilation",
+        "selection_percent": 7
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Measurement",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Alveolar PO₂",
+            "104 mm Hg"
+          ],
+          [
+            "Pulmonary venous PO₂",
+            "70 mm Hg"
+          ],
+          [
+            "Pulmonary venous PCO₂",
+            "40 mm Hg"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following best explains these respiratory gas findings?"
+      }
+    ],
+    "educational_objective": "Gas exchange between the alveoli and pulmonary capillary blood depends on both perfusion and diffusion. The exchange of O₂ and CO₂ in a normal individual at rest is perfusion-limited, so alveolar and capillary partial pressures are equal. Situations in which O₂ exchange becomes diffusion-limited (eg, emphysema, pulmonary fibrosis) cause a large gradient between alveolar and capillary PO₂; PCO₂ is less affected due to the greater diffusing capacity of CO₂."
   },
   "UWORLD_796": {
     "explanation": [
@@ -11733,6 +12418,58 @@
         "type": "paragraph",
         "text": "On the above pressure-volume curve, collapsing pressure is positive and expanding pressure is negative. The lungs have a tendency to collapse at all lung volumes; therefore, the entire lung curve is located in the positive region. In contrast, the resting chest wall has a tendency to expand at all but very high lung volumes; therefore, most of the chest wall curve is located in the negative region. The point where the collapsing force of the lungs is equivalent to the expanding force of the chest wall is the resting equilibrium of the respiratory system (ie, endtidal expiration), represented by the black dot); the alveolar pressure at this point is equivalent to atmospheric pressure (ie, 0 cm H₂O) and the lung volume is the functional residual capacity (FRC). Compliance is defined as change in volume per change in pressure and is represented by the slope of the pressure-volume curve. A highly compliant container is able to stretch to accommodate large increases in volume with little change in pressure, demonstrating a steep compliance curve. Generally, lung compliance is greatest around the FRC and decreases at very high and very low lung volumes (note that surface tension causes compliance to differ during inspiration and expiration). The chest wall has low compliance at low lung volumes and becomes more compliant as lung volume increases with inspiration. The compliance of the respiratory system as a whole is the combined compliance of the lungs and chest wall (represented by the blue curve). Intrapleural pressures are not represented on the lung pressure-volume curve. The expanding force of the chest wall working in opposition to the collapsing force of the lungs creates negative intrapleural pressure throughout the respiratory cycle. Inspiration is driven by active expansion of the chest wall, which generates even greater intrapleural negative pressure and pulls the lungs outward. Intrapleural negative pressure peaks at maximal inspiration at a value of approximately -8 cm H₂O. During passive expiration the chest wall relaxes and the respiratory system returns to its equilibrium position, in which intrapleural pressure is approximately -5 cm H₂O."
       }
+    ],
+    "question": "The combined compliance of the lung and chest wall of a healthy individual is measured and plotted as shown below. It is noted that the intrapleural pressure at the end of maximal inspiration is -8 cm H₂O (marked x). - - Combined compliance compliance Which of the following is the best estimate of the intrapleural pressure at the point marked by the black dot?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "+ 10 cm H₂O",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "+ 5 cm H₂O",
+        "selection_percent": 18
+      },
+      {
+        "letter": "C",
+        "text": "0 cm H₂O",
+        "selection_percent": 28
+      },
+      {
+        "letter": "D",
+        "text": "- 5 cm H₂O",
+        "selection_percent": 45
+      },
+      {
+        "letter": "E",
+        "text": "-10 cm H₂O",
+        "selection_percent": 5
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 787,
+        "bbox": [
+          467,
+          164,
+          786,
+          502
+        ],
+        "role": "question"
+      },
+      {
+        "type": "figure",
+        "page": 786,
+        "bbox": [
+          200,
+          297,
+          560,
+          465
+        ],
+        "role": "question"
+      }
     ]
   },
   "UWORLD_20176": {
@@ -11790,11 +12527,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient's clinical findings are consistent with reactivation tuberculosis, given his nonresponse to routine pneumonia treatment, prior residence in an endemic region (ie, Southeast Asia), and CT scan showing calcified hilar adenopathy (representing granulomatous lymph node involvement). Reactivation tuberculosis typically affects the upper lobes of the lungs and is often associated with pleural effusion. Pulmonary infection causes pleural effusion primarily via an inflammatory increase in vascular and pleural membrane permeability, leading to relatively high pleural fluid protein and lactate dehydrogenase (LOH) concentration (Choice D). Such effusions are exudative by Light criteria, with pleural fluid/serum protein ratio"
-      },
-      {
-        "type": "paragraph",
-        "text": "likely in this patient."
+        "text": "This patient's clinical findings are consistent with reactivation tuberculosis, given his nonresponse to routine pneumonia treatment, prior residence in an endemic region (ie, Southeast Asia), and CT scan showing calcified hilar adenopathy (representing granulomatous lymph node involvement). Reactivation tuberculosis typically affects the upper lobes of the lungs and is often associated with pleural effusion. Pulmonary infection causes pleural effusion primarily via an inflammatory increase in vascular and pleural membrane permeability, leading to relatively high pleural fluid protein and lactate dehydrogenase (LDH) concentration (Choice D). Such effusions are exudative by Light criteria, with pleural fluid/serum protein ratio >0.5, pleural fluid/serum LDH ratio >0.6, and/or pleural fluid LDH >⅔ the upper limit of normal serum LDH. Normal serum total protein ranges from 6.0 g/dL to 7.8 g/dL; therefore, pleural fluid protein >4 g/dL (ratio >0.5) is most likely in this patient."
       },
       {
         "type": "paragraph",
@@ -11802,7 +12535,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) An elevated pleural flu id triglyceride level is diagnostic of a chylothorax, which results from disruption (eg, trauma, malignant invasion) of the thoracic duct leading to leakage of chylomicron-rich lymphatic fluid into the pleural space."
+        "text": "(Choice B) An elevated pleural fluid triglyceride level is diagnostic of a chylothorax, which results from disruption (eg, trauma, malignant invasion) of the thoracic duct leading to leakage of chylomicron-rich lymphatic fluid into the pleural space."
       },
       {
         "type": "paragraph",
@@ -11854,7 +12587,7 @@
     ]
   },
   "UWORLD_12082": {
-    "question": "A 63-year-old woman comes to the office due to slowly progressive dyspnea on exertion and cough productive of white-yellow sputum over the past several years. She has a history of rheumatoid arthritis and seasonal allergies. The patient has smoked a pack of cigarettes daily for 40 years. Blood pressure is 135/80 mm Hg and pulse is 76/min. Lung examination demonstrates bilateral expiratory wheezes, and chest x-ray reveals hyperinflated lungs. Pulmonary function test results are as follows: Forced expiratory volume in 1 second (FEV1) 58% of predicted (normal >80%) FEV1 /Forced vital capacity ratio (normal >75%) Diffusion capacity 67% of predicted (normal >80%) Which of the following cell types likely contributed the most to this patient's decline in pulmonary function?",
+    "question": "A 63-year-old woman comes to the office due to slowly progressive dyspnea on exertion and cough productive of white-yellow sputum over the past several years. She has a history of rheumatoid arthritis and seasonal allergies. The patient has smoked a pack of cigarettes daily for 40 years. Blood pressure is 135/80 mm Hg and pulse is 76/min. Lung examination demonstrates bilateral expiratory wheezes, and chest x-ray reveals hyperinflated lungs. Pulmonary function test results are as follows:",
     "explanation": [
       {
         "type": "figure",
@@ -11915,7 +12648,37 @@
         "selection_percent": 56
       }
     ],
-    "question_blocks": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result",
+          "Normal range"
+        ],
+        "rows": [
+          [
+            "Forced expiratory volume in 1 second (FEV₁)",
+            "58% of predicted",
+            ">80%"
+          ],
+          [
+            "FEV₁/Forced vital capacity ratio",
+            "62%",
+            ">75%"
+          ],
+          [
+            "Diffusion capacity",
+            "67% of predicted",
+            ">80%"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following cell types likely contributed the most to this patient's decline in pulmonary function?"
+      }
+    ],
     "educational_objective": "Neutrophils, macrophages, and CD8⁺ T lymphocytes are the primary mediators of disease in chronic obstructive pulmonary disease. They secrete enzymes and proteases that cause and perpetuate both the alveolar destruction of emphysema and the mucus hypersecretion found in chronic bronchitis."
   },
   "UWORLD_960": {
@@ -12032,7 +12795,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Legionella pneumophi/a is a gram-negative bacillus that causes atypical pneumonia, generally following aerosolization from a contaminated water supply. However, Legionella is not an encapsulated organism and does not produce mucoid colonies."
+        "text": "(Choice C) Legionella pneumophila is a gram-negative bacillus that causes atypical pneumonia, generally following aerosolization from a contaminated water supply. However, Legionella is not an encapsulated organism and does not produce mucoid colonies."
       },
       {
         "type": "paragraph",
@@ -12369,7 +13132,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) Candida a/bicans most commonly causes oropharyngeal, mucocutaneous, and esophageal disease. It rarely causes pneumonia. Microscopy typically shows budding yeast with pseudo-hyphae."
+        "text": "(Choice C) Candida albicans most commonly causes oropharyngeal, mucocutaneous, and esophageal disease. It rarely causes pneumonia. Microscopy typically shows budding yeast with pseudo-hyphae."
       },
       {
         "type": "paragraph",
@@ -12398,7 +13161,7 @@
       },
       {
         "letter": "C",
-        "text": "Candida a/bicans",
+        "text": "Candida albicans",
         "selection_percent": 0
       },
       {
@@ -12633,9 +13396,39 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice D) Penicillin is used to treat syphilis, but the rash associated with this disease is typically maculopapular and involves the palms and soles. Histopathology may demonstrate lymphoplasmacytic inflammation and granulomas, and Treponema pal/idum is visible on darkfield microscopy."
+        "text": "(Choice D) Penicillin is used to treat syphilis, but the rash associated with this disease is typically maculopapular and involves the palms and soles. Histopathology may demonstrate lymphoplasmacytic inflammation and granulomas, and Treponema pallidum is visible on darkfield microscopy."
       }
-    ]
+    ],
+    "question": "A 26-year-old woman is evaluated for joint pain affecting the elbows, knees, and ankles for the past month. She has also experienced a dry cough and mild shortness of breath over the last 6 months. She is sexually active and takes oral contraceptives. Temperature is 37.2 C (99 F), blood pressure is 120/70 mm Hg, pulse is 84/min, and respirations are 16/min. On physical examination, the lungs are clear to auscultation. There is mild swelling and tenderness of the elbows, knees, and ankles. The lower extremities are tender to palpation and have scattered erythematous nodules. Chest x-ray reveals lung nodules and hilar fullness. Transbronchial biopsy shows large epithelioid cells, occasional giant cells, and no areas of necrosis. Which of the following pharmacotherapies is most appropriate for the initial treatment of this patient?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ceftriaxone",
+        "selection_percent": 7
+      },
+      {
+        "letter": "B",
+        "text": "Doxycycline",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Etanercept",
+        "selection_percent": 7
+      },
+      {
+        "letter": "D",
+        "text": "Penicillin",
+        "selection_percent": 2
+      },
+      {
+        "letter": "E",
+        "text": "Prednisone",
+        "selection_percent": 76
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Sarcoidosis commonly presents with hilar adenopathy, pulmonary infiltrates, and skin findings (eg, erythema nodosum). Biopsy shows noncaseating granulomas composed of epithelioid cells (activated macrophages) and giant multinucleated cells. Oral glucocorticoids are the initial treatment of choice."
   },
   "UWORLD_532": {
     "question": "A 46-year-old man is brought to the emergency department 30 minutes after being found intoxicated in a park. The patient reports a 10-day history of fevers, night sweats, weight loss, and productive cough with foul-smelling sputum. He drinks 1 or 2 pints of vodka daily and has been hospitalized multiple times for intoxication. Temperature is 38.9 C (102 F), blood pressure is 110/65 mm Hg, pulse is 102/min, and respirations are 22/min. Lung auscultation reveals coarse crackles over the right lower lobe. Heart sounds are normal with no murmurs. Laboratory results show an elevated leukocyte count. Chest x-ray reveals a cavitary lesion with an air-fluid level in the superior segment of the right lower lobe of the lung. Which of the following is the most likely cause of this patient's lung findings?",
@@ -12847,7 +13640,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice A) Bisphosphoglycerate (BPG) mutase converts 1,3-BPG to 2,3-BPG. In RBCs, 2,3-BPG combines with hemoglobin to decrease its affinity for 0 2 and facilitate 0 2 unloading in the tissues."
+        "text": "(Choice A) Bisphosphoglycerate (BPG) mutase converts 1,3-BPG to 2,3-BPG. In RBCs, 2,3-BPG combines with hemoglobin to decrease its affinity for O₂ and facilitate O₂ unloading in the tissues."
       },
       {
         "type": "paragraph",
@@ -12887,10 +13680,10 @@
       }
     ],
     "question_blocks": [],
-    "educational_objective": "The majority of CO2 produced in the tissues is transported to the lungs as bicarbonate ion (HCO₃⁻). Within red blood cells (RBCs), the enzyme carbonic anhydrase forms HCQ3- from CO 2 and water. The excess HCO₃⁻ is then transferred out of RBCs into the plasma via exchange with chloride ions (Cl-). This exchange is known as \"chloride shift\" and is the principal cause of high RBC chloride content in venous blood."
+    "educational_objective": "The majority of CO2 produced in the tissues is transported to the lungs as bicarbonate ion (HCO₃⁻). Within red blood cells (RBCs), the enzyme carbonic anhydrase forms HCO₃⁻ from CO 2 and water. The excess HCO₃⁻ is then transferred out of RBCs into the plasma via exchange with chloride ions (Cl-). This exchange is known as \"chloride shift\" and is the principal cause of high RBC chloride content in venous blood."
   },
   "UWORLD_1590": {
-    "educational_objective": "During physical exercise, there is increased skeletal muscle CO 2 production that increases the CO 2 content of venous blood. Arterial 0 2 and CO 2 content remains constant via increases in alveolar ventilation and gas exchange efficiency. Venous O2 content remains constant or is decreased due to increased 0 2 extraction by the tissues that matches or exceeds the rate of oxygen delivery (ie, O2 consumption during exercise is limited by cardiac output).",
+    "educational_objective": "During physical exercise, there is increased skeletal muscle CO 2 production that increases the CO 2 content of venous blood. Arterial O₂ and CO 2 content remains constant via increases in alveolar ventilation and gas exchange efficiency. Venous O2 content remains constant or is decreased due to increased O₂ extraction by the tissues that matches or exceeds the rate of oxygen delivery (ie, O2 consumption during exercise is limited by cardiac output).",
     "options": [
       {
         "letter": "A",
@@ -12904,7 +13697,7 @@
       },
       {
         "letter": "C",
-        "text": "Hemoglobin affinity for 0 2",
+        "text": "Hemoglobin affinity for O₂",
         "selection_percent": 3
       },
       {
@@ -12935,11 +13728,11 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choices A and B) Mean values for arterial 0 2 and CO2 content remain essentially constant during exercise, even during periods of intense exertion. This is likely accomplished via tight regulation of increases in alveolar ventilation and gas exchange efficiency."
+        "text": "(Choices A and B) Mean values for arterial O₂ and CO2 content remain essentially constant during exercise, even during periods of intense exertion. This is likely accomplished via tight regulation of increases in alveolar ventilation and gas exchange efficiency."
       },
       {
         "type": "paragraph",
-        "text": "(Choices C and D) Tissue pH typically decreases during exercise due to production of carbonic and lactic acid in active skeletal muscle. The acidic pH causes a decrease in hemoglobin affinity for 0 2 (ie, right shift in the 02\" hemoglobin dissociation curve) to facilitate unloading of 0 2 in the tissues. Although venous pH may decrease significantly during moderate exercise, there is typically little change in arterial pH due to respiratory compensation."
+        "text": "(Choices C and D) Tissue pH typically decreases during exercise due to production of carbonic and lactic acid in active skeletal muscle. The acidic pH causes a decrease in hemoglobin affinity for O₂ (ie, right shift in the 02\" hemoglobin dissociation curve) to facilitate unloading of O₂ in the tissues. Although venous pH may decrease significantly during moderate exercise, there is typically little change in arterial pH due to respiratory compensation."
       },
       {
         "type": "paragraph",
@@ -12947,9 +13740,11 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice G) The mean O2 content of venous blood remains the same or decreases with exercise because the rate of 0 2 extraction by the tissues outpaces the rate of oxygen delivery (cardiac output). In most healthy individuals, cardiac output is the major limiting factor to O2 consumption during exercise."
+        "text": "(Choice G) The mean O2 content of venous blood remains the same or decreases with exercise because the rate of O₂ extraction by the tissues outpaces the rate of oxygen delivery (cardiac output). In most healthy individuals, cardiac output is the major limiting factor to O2 consumption during exercise."
       }
-    ]
+    ],
+    "question": "A 23-year-old man undergoes exercise physiology testing at sea level. He jogs on a treadmill to achieve a moderate-intensity physical activity level based on a target heart rate of 50%-70% of his estimated maximum heart rate. An increase in which of the following is expected at the peak of his exertion?",
+    "question_blocks": []
   },
   "UWORLD_15370": {
     "educational_objective": "Mesothelioma is a neoplasm arising from mesothelial cells and is strongly associated with asbestos exposure. In early mesothelioma, multiple nodules form on the parietal pleura and gradually encase the lung parenchyma. Immunohistochemistry is important for diagnosis; nearly all mesotheliomas stain positive for cytokeratins and many also stain positive for calretinin.",
@@ -12967,7 +13762,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This nonsmoking patient with dyspnea, cough, and weight loss has pleural thickening on imaging; gross pathology of the lungs demonstrates an encasement of the lungs in a rind-like, calcified mass. This presentation is consistent with mesothelioma, a rare, malignant neoplasm arising from the mesothelial cells that line body cavities (eg, pleural, peritoneal, pericardial). In early mesothelioma, multiple nodules form on the parietal pleura and gradually grow to encase the lung parenchyma (which is typically uninvolved). Pleural effusions are common and frequently hemorrhagic. Mesotheliomas typically present with slowly progressive dyspnea, cough, chest pain, and weight loss. Asbestos exposure is the primary risk factor; individuals with occupational exposure (eg, mining, shipbuilding, insulation installation) are at increased risk. Histologically, mesothelioma can appear as cuboidal or flattened cells (epithelium-like) or spindle cells (stromallike). Immunohistochemistry is an important diagnostic marker; nearly all cases of mesothelioma will stain positive for cytol<eratins and many will also typically stain positive for calretinin. Electron microscopy usually shows polygonal tumor cells with numerous long, slender microvilli and abundant tonofilaments."
+        "text": "This nonsmoking patient with dyspnea, cough, and weight loss has pleural thickening on imaging; gross pathology of the lungs demonstrates an encasement of the lungs in a rind-like, calcified mass. This presentation is consistent with mesothelioma, a rare, malignant neoplasm arising from the mesothelial cells that line body cavities (eg, pleural, peritoneal, pericardial). In early mesothelioma, multiple nodules form on the parietal pleura and gradually grow to encase the lung parenchyma (which is typically uninvolved). Pleural effusions are common and frequently hemorrhagic. Mesotheliomas typically present with slowly progressive dyspnea, cough, chest pain, and weight loss. Asbestos exposure is the primary risk factor; individuals with occupational exposure (eg, mining, shipbuilding, insulation installation) are at increased risk. Histologically, mesothelioma can appear as cuboidal or flattened cells (epithelium-like) or spindle cells (stromallike). Immunohistochemistry is an important diagnostic marker; nearly all cases of mesothelioma will stain positive for cytokeratins and many will also typically stain positive for calretinin. Electron microscopy usually shows polygonal tumor cells with numerous long, slender microvilli and abundant tonofilaments."
       },
       {
         "type": "paragraph",
@@ -12984,6 +13779,51 @@
       {
         "type": "paragraph",
         "text": "(Choice E) Empyema-composed of a thick, fibrinous exudate and pus- typically occurs when bacteria infect the pleural space (typically from an associated pneumonia). Patients often present with fever, chills, and (occasionally) sepsis, not months of weight loss and dyspnea."
+      }
+    ],
+    "question": "A 76-year-old man has had worsening shortness of breath, cough, and weight loss for the past several months. He is a lifelong nonsmoker. Chest imaging reveals irregular pleural thickening. A surgical biopsy is planned, but the patient refuses, choosing to receive hospice care instead. He dies several weeks later. Autopsy examination is performed, and a photograph of the cut lung section is shown below.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Caseating granulomas with giant cells",
+        "selection_percent": 6
+      },
+      {
+        "letter": "B",
+        "text": "Central areas of whorled collagen fibers",
+        "selection_percent": 30
+      },
+      {
+        "letter": "C",
+        "text": "Small round cells positive for chromogranin",
+        "selection_percent": 9
+      },
+      {
+        "letter": "D",
+        "text": "Spindle cells positive for cytokeratin",
+        "selection_percent": 37
+      },
+      {
+        "letter": "E",
+        "text": "Thick, fibrinous exudate and pus",
+        "selection_percent": 15
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "figure",
+        "page": 275,
+        "bbox": [
+          372,
+          149,
+          906,
+          552
+        ],
+        "role": "question"
+      },
+      {
+        "type": "paragraph",
+        "text": "Histopathological examination of the abnormal tissue is most likely to reveal which of the following findings?"
       }
     ]
   },
@@ -13162,7 +14002,7 @@
     "question_blocks": []
   },
   "UWORLD_1527": {
-    "question": "A 32-year-old woman is brought to the emergency department due to worsening shortness of breath. Pulse oximetry shows 99% on room air. Results from analysis of an arterial blood sample are as follows: Partial pressure of oxygen (PaO2) normal Oxygen saturation (SaO2) normal Total arterial oxygen content (Ca02) low Which of the following is the most likely cause of this patient's laboratory findings?",
+    "question": "A 32-year-old woman is brought to the emergency department due to worsening shortness of breath. Pulse oximetry shows 99% on room air. Results from analysis of an arterial blood sample are as follows:",
     "educational_objective": "The total oxygen content of blood (Ca02) is affected primarily by 2 variables: hemoglobin concentration and its percentage of oxygen saturation (SaO2) , which is directly affected by the arterial oxygen tension (PaO2). Anemia is characterized by decreased hemoglobin concentration in the setting of normal SaO2 and PaO2.",
     "explanation": [
       {
@@ -13189,11 +14029,11 @@
       },
       {
         "type": "paragraph",
-        "text": "Oxygen (02) is carried in the blood, both as a dissolved gas and in combination with hemoglobin. The total O2 content of the blood (Ca0 2) is determined primarily by the amount of hemoglobin in the blood and its percentage of O2 saturation (Sa0 which is directly influenced by changes in arterial 0 tension (Pa0 of the dissolved 0 2 according to the oxygen-hemoglobin dissociation curve. Freely dissolved 0 2 normally accounts for only a very small proportion of the total O2 content of blood due to its low solubility in plasma. This patient's low Ca02 in the arterial blood but normal PaO2 and SaO2 are suggestive of low hemoglobin (ie, anemia), which reduces the total O2 content in the blood despite a normal partial pressure and percentage of O2 saturation. A common cause of anemia in this patient's age group includes chronic blood loss (eg, heavy menses)."
+        "text": "Oxygen (02) is carried in the blood, both as a dissolved gas and in combination with hemoglobin. The total O2 content of the blood (Ca0 2) is determined primarily by the amount of hemoglobin in the blood and its percentage of O2 saturation (Sa0 which is directly influenced by changes in arterial 0 tension (Pa0 of the dissolved O₂ according to the oxygen-hemoglobin dissociation curve. Freely dissolved O₂ normally accounts for only a very small proportion of the total O2 content of blood due to its low solubility in plasma. This patient's low Ca02 in the arterial blood but normal PaO2 and SaO2 are suggestive of low hemoglobin (ie, anemia), which reduces the total O2 content in the blood despite a normal partial pressure and percentage of O2 saturation. A common cause of anemia in this patient's age group includes chronic blood loss (eg, heavy menses)."
       },
       {
         "type": "paragraph",
-        "text": "(Choice B) Cyanide inhibits oxidative phosphorylation by inhibiting ferric iron (Fe3•) in cytochrome c oxidase, in cytochrome c oxidase, lowering O2 consumption in peripheral tissue. Arterial PaO2, SaO2, and Ca0 2 remain unchanged, but venous O2 content rises and the arterial-venous 0 2 gradient falls. Cyanide may also bind to the ferrous (Fe2•) iron of hemoglobin to form cyanhemoglobin but typically only in small amounts that do not appreciably change arterial O2 content."
+        "text": "(Choice B) Cyanide inhibits oxidative phosphorylation by inhibiting ferric iron (Fe3•) in cytochrome c oxidase, in cytochrome c oxidase, lowering O2 consumption in peripheral tissue. Arterial PaO2, SaO2, and Ca0 2 remain unchanged, but venous O2 content rises and the arterial-venous O₂ gradient falls. Cyanide may also bind to the ferrous (Fe2•) iron of hemoglobin to form cyanhemoglobin but typically only in small amounts that do not appreciably change arterial O2 content."
       },
       {
         "type": "paragraph",
@@ -13206,6 +14046,60 @@
       {
         "type": "paragraph",
         "text": "(Choice E) Right to left intrapulmonary shunting occurs when venous blood flows through inadequately ventilated alveoli (eg, pulmonary edema). This blood remains deoxygenated as it reenters the systemic circulation. It has a low PaO2 and SaO2, with a corresponding decrease in Ca0 2."
+      }
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chronic blood loss",
+        "selection_percent": 40
+      },
+      {
+        "letter": "B",
+        "text": "Cyanide intoxication",
+        "selection_percent": 32
+      },
+      {
+        "letter": "C",
+        "text": "Primary overproduction of red blood cells",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Recent high-altitude exposure",
+        "selection_percent": 8
+      },
+      {
+        "letter": "E",
+        "text": "Right to left intrapulmonary shunting",
+        "selection_percent": 14
+      }
+    ],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Test",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Partial pressure of oxygen (PaO₂)",
+            "normal"
+          ],
+          [
+            "Oxygen saturation (SaO₂)",
+            "normal"
+          ],
+          [
+            "Total arterial oxygen content (CaO₂)",
+            "low"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Which of the following is the most likely cause of this patient's laboratory findings?"
       }
     ]
   },
@@ -13265,7 +14159,7 @@
         "text": "(Choice E) Pulmonic stenosis can lead to right-sided heart failure. However, right ventricular outflow obstruction leads to low pulmonary artery pressures, resulting in a soft P2. In addition, pulmonic stenosis (almost always a congenital lesion) does not explain the additional findings of CREST syndrome."
       }
     ],
-    "question": "A 47-year-old woman comes to the office due to progressive exertional dyspnea and fatigue. She also reports painful episodes of bluish discoloration of the fingers and toes that are triggered by cold exposure and improve with rewarming. Medical history is significant for severe gastroesophageal reflux disease. Physical examination shows skin tightening over the fingers. The oral aperture is small, and scattered telangiectasias are present over the lips. Cardiac examination demonstrates an increased intensity of S2 over the upper left sternal border. Lungs are clear to auscultation with normal air movement and no crackles. The abdomen is soft with mild hepatomegaly. There is bilateral lower extremity pitting edema. Chest x-ray reveals no abnormalities. Results of office spirometry are as follows: Forced vital capacity (FVC) Normal Forced expiratory volume in 1 second (FEV,) Normal FEV,/FVC ratio(%) Normal Which of the following is the most likely cause of this patient's dyspnea?",
+    "question": "A 47-year-old woman comes to the office due to progressive exertional dyspnea and fatigue. She also reports painful episodes of bluish discoloration of the fingers and toes that are triggered by cold exposure and improve with rewarming. Medical history is significant for severe gastroesophageal reflux disease. Physical examination shows skin tightening over the fingers. The oral aperture is small, and scattered telangiectasias are present over the lips. Cardiac examination demonstrates an increased intensity of S2 over the upper left sternal border. Lungs are clear to auscultation with normal air movement and no crackles. The abdomen is soft with mild hepatomegaly. There is bilateral lower extremity pitting edema. Chest x-ray reveals no abnormalities. Results of office spirometry are as follows: Forced vital capacity (FVC) Normal Forced expiratory volume in 1 second (FEV₁) Normal FEV₁/FVC ratio(%) Normal Which of the following is the most likely cause of this patient's dyspnea?",
     "options": [
       {
         "letter": "A",
@@ -13322,7 +14216,7 @@
       },
       {
         "type": "paragraph",
-        "text": "This patient has several features that suggest obstructive sleep apnea (OSA), including daytime somnolence, nonrestorative sleep, and elevated blood pressure in the setting of underlying obesity. OSA is caused by closure of the upper airway due to relaxation of pharyngeal muscle tone during sleep. Additional contributing factors include obesity, tonsillar hypertrophy, and hypothyroidism. When the airway is occluded, PO2 declines and PC02 rises until chemoreceptors in the carotid body and brainstem trigger arousal and pharyngeal tone returns. Sleep is repeatedly disrupted throughout the night, even in the absence of cortical awareness. Typical symptoms include excessive daytime sleepiness, morning headaches, cognitive impairment, and depression. Most patients also experience loud snoring due to partial closure of the airway. Chronic OSA can lead to systemic and pulmonary hypertension with right heart failure and an increased risk for cardiac arrhythmias."
+        "text": "This patient has several features that suggest obstructive sleep apnea (OSA), including daytime somnolence, nonrestorative sleep, and elevated blood pressure in the setting of underlying obesity. OSA is caused by closure of the upper airway due to relaxation of pharyngeal muscle tone during sleep. Additional contributing factors include obesity, tonsillar hypertrophy, and hypothyroidism. When the airway is occluded, PO2 declines and PCO₂ rises until chemoreceptors in the carotid body and brainstem trigger arousal and pharyngeal tone returns. Sleep is repeatedly disrupted throughout the night, even in the absence of cortical awareness. Typical symptoms include excessive daytime sleepiness, morning headaches, cognitive impairment, and depression. Most patients also experience loud snoring due to partial closure of the airway. Chronic OSA can lead to systemic and pulmonary hypertension with right heart failure and an increased risk for cardiac arrhythmias."
       },
       {
         "type": "paragraph",
@@ -13344,7 +14238,42 @@
         "type": "paragraph",
         "text": "(Choice F) Restless leg syndrome is characterized by vague discomfort in the limbs that is brought on when trying to sleep and relieved with movement. Symptoms may recur through the night and lead to nonrestorative sleep, but patients are usually aware of the symptoms."
       }
-    ]
+    ],
+    "question": "A 42-year-old man comes to his primary care physician due to daytime sleepiness. He often falls asleep during meetings and while watching television and has even fallen asleep while driving. The patient does not feel refreshed when waking and has occasional morning headaches. He has not had abnormal dreams or visual hallucinations when falling asleep or on waking. The patient has no significant past medical history and is a lifetime non-smoker. He drinks 2 or 3 beers on Friday nights. Blood pressure is 148/100 mm Hg and pulse is 78/min and regular; BMI is 32 kg/m². Cardiopulmonary examination shows no abnormalities. Arterial blood gas analysis is normal. What is this patient's most likely diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Central sleep apnea",
+        "selection_percent": 3
+      },
+      {
+        "letter": "B",
+        "text": "Narcolepsy",
+        "selection_percent": 14
+      },
+      {
+        "letter": "C",
+        "text": "Obesity hypoventilation syndrome",
+        "selection_percent": 8
+      },
+      {
+        "letter": "D",
+        "text": "Obstructive sleep apnea",
+        "selection_percent": 71
+      },
+      {
+        "letter": "E",
+        "text": "Primary insomnia",
+        "selection_percent": 2
+      },
+      {
+        "letter": "F",
+        "text": "Restless leg syndrome",
+        "selection_percent": 0
+      }
+    ],
+    "question_blocks": [],
+    "educational_objective": "Obstructive sleep apnea is due to relaxation of oropharyngeal muscle tone with occlusion of the upper airway. Symptoms include daytime sleepiness, headaches, and depression. Complications include systemic and pulmonary hypertension, right heart failure, and an increased risk for cardiac events."
   },
   "UWORLD_820": {
     "question": "A 66-year-old man is brought to the office by his daughter for medical evaluation. The patient reports no chronic medical conditions but has not seen a physician for many years. He takes no medications. The patient is a retired veteran and recently relocated to live closer to his daughter. He is an ex-smoker and does not use alcohol or recreational drugs. Oxygen saturation on room air is 98%. On physical examination, normal breath sounds are heard throughout both lungs. Hand examination findings are shown in the exhibit. The patient's hand findings are most suggestive of which of the following underlying conditions?",
@@ -13404,10 +14333,10 @@
         "type": "figure",
         "page": 80,
         "bbox": [
-          63,
-          131,
-          1213,
-          594
+          370,
+          246,
+          858,
+          490
         ],
         "role": "explanation"
       },
@@ -13415,10 +14344,10 @@
         "type": "figure",
         "page": 81,
         "bbox": [
-          63,
-          132,
-          1213,
-          594
+          370,
+          150,
+          902,
+          584
         ],
         "role": "explanation"
       },
@@ -13874,7 +14803,7 @@
     "educational_objective": "Viral and bacterial respiratory infections are the leading cause of acute exacerbations of chronic obstructive pulmonary disease. The most common bacterial pathogens include nontypeable Haemophilus influenzae, Streptococcus pneumoniae, and Moraxella catarrhalis."
   },
   "UWORLD_665": {
-    "question": "A 34-year-old woman comes to the office for evaluation of recurrent transient pulmonary infiltrates. The patient has a history of bronchial asthma and has had several exacerbations over the past few years, particularly during the winter months. She is currently asymptomatic. She has no other medical problems and has never traveled outside the United States. Her medications include albuterol as needed and medium-dose inhaled glucocorticoids. Temperature is 37 .1 C (98.8 F). Physical examination is unremarkable. Complete blood count shows eosinophilia. A chest CT scan reveals proximal bronchiectasis. This patient's condition is most likely related to colonization with which of the following?",
+    "question": "A 34-year-old woman comes to the office for evaluation of recurrent transient pulmonary infiltrates. The patient has a history of bronchial asthma and has had several exacerbations over the past few years, particularly during the winter months. She is currently asymptomatic. She has no other medical problems and has never traveled outside the United States. Her medications include albuterol as needed and medium-dose inhaled glucocorticoids. Temperature is 37.1 C (98.8 F). Physical examination is unremarkable. Complete blood count shows eosinophilia. A chest CT scan reveals proximal bronchiectasis. This patient's condition is most likely related to colonization with which of the following?",
     "options": [
       {
         "letter": "A",
@@ -14171,7 +15100,7 @@
       },
       {
         "type": "paragraph",
-        "text": "(Choice C) CD8+ T lymphocyte-mediated hypersensitivity is a delayed rather than immediate type of immune response. Type IV hypersensitivity is unique in that it is not cell- versus antibody-mediated (seen in types 1-11 1)."
+        "text": "(Choice C) CD8+ T lymphocyte-mediated hypersensitivity is a delayed rather than immediate type of immune response. Type IV hypersensitivity is unique in that it is not cell- versus antibody-mediated (seen in types I-III)."
       },
       {
         "type": "paragraph",
@@ -14224,7 +15153,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Legionella pneumophila is a thin, pleomorphic, gram-negative rod that stains poorly with Gram stain and does not grow in traditional agar. Detection of the pathogen is typically made with urine antigen testing, but the organism can also be visualized with silver stain and grown on buffered charcoal yeast extract agar supplemented with L-cysteine and iron (ground-glass colonies). L pneumophi/a has a strong affinity for the lung (hence the name pneumophi/a) and typically causes a multifocal pneumonia that is preceded by nonspecific symptoms (eg, high fever, myalgia, headache) and diarrhea. L pneumophila is a frequent contaminant of natural bodies of water, municipal water supplies, and water-based cooling systems found in commercial and hospital settings. Aerosolization and subsequent inhalation of contaminated water can lead to outbreaks of Legionella pneumonia. Common nosocomial sources of infection include showers/baths, cooling towers, nasogastric tubes, ventilators, nebulizers, and other respiratory therapy equipment. Cigarette smoking and chronic lung disease increase the risk for infection."
+        "text": "Legionella pneumophila is a thin, pleomorphic, gram-negative rod that stains poorly with Gram stain and does not grow in traditional agar. Detection of the pathogen is typically made with urine antigen testing, but the organism can also be visualized with silver stain and grown on buffered charcoal yeast extract agar supplemented with L-cysteine and iron (ground-glass colonies). L pneumophila has a strong affinity for the lung (hence the name pneumophila) and typically causes a multifocal pneumonia that is preceded by nonspecific symptoms (eg, high fever, myalgia, headache) and diarrhea. L pneumophila is a frequent contaminant of natural bodies of water, municipal water supplies, and water-based cooling systems found in commercial and hospital settings. Aerosolization and subsequent inhalation of contaminated water can lead to outbreaks of Legionella pneumonia. Common nosocomial sources of infection include showers/baths, cooling towers, nasogastric tubes, ventilators, nebulizers, and other respiratory therapy equipment. Cigarette smoking and chronic lung disease increase the risk for infection."
       },
       {
         "type": "paragraph",
@@ -14244,6 +15173,93 @@
       }
     ],
     "educational_objective": "Legionella pneumophila commonly contaminates natural bodies of water, municipal water supplies, and water- based cooling systems. The organism is inhaled in aerosolized water and establishes infection via the pulmonary route. Diagnosis is generally made by urine antigen testing, silver stain, or culture on buffered charcoal yeast extract agar supplemented with L-cysteine and iron."
+  },
+  "UWORLD_661": {
+    "question": "An 18-year-old man is evaluated for recurrent episodes of shortness of breath, wheezing, runny nose, and watery eyes. The patient reports that his symptoms have recently worsened since he started training outdoors for an upcoming marathon. He does not use tobacco, alcohol, or illicit drugs. Skin testing is performed to determine symptom triggers. A pricking device is used to apply allergen extract underneath the skin. After 15 minutes, the patient develops raised, erythematous plaques with surrounding erythema at the application site. Which of the following mediators is the first to be released during the pathogenesis of this patient's skin findings?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Histamine",
+        "selection_percent": 86
+      },
+      {
+        "letter": "B",
+        "text": "Leukotriene D4",
+        "selection_percent": 5
+      },
+      {
+        "letter": "C",
+        "text": "Major basic proteins",
+        "selection_percent": 4
+      },
+      {
+        "letter": "D",
+        "text": "Platelet-activating factor",
+        "selection_percent": 0
+      },
+      {
+        "letter": "E",
+        "text": "Prostaglandin D2",
+        "selection_percent": 1
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 857,
+        "bbox": [
+          407,
+          122,
+          867,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 860,
+        "bbox": [
+          451,
+          108,
+          826,
+          593
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "figure",
+        "page": 861,
+        "bbox": [
+          375,
+          144,
+          901,
+          525
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This patient's shortness of breath and wheezing are suggestive of asthma, and his rhinorrhea and watery eyes are suggestive of allergic rhinitis. Both of these conditions are examples of type I hypersensitivity, which involves the triggering of an allergic response via the binding of previously recognized antigen to IgE antibodies on mast cells. Many type I hypersensitivity reactions are composed of both an early and late phase. Histamine is housed in preformed granules of unactivated mast cells and plays an important role in the early phase of type I hypersensitivity. Upon activation, mast cells rapidly release histamine via degranulation, making histamine the first chemical mediator to take effect. Once released, histamine triggers smooth muscle contraction leading to bronchoconstriction, increases vascular permeability leading to edema, and increases mucus secretion from glandular tissue."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Leukotriene D4, along with the other cysteinyl leukotrienes (C4 and E4), are not preformed but require synthesis via the 5-lipoxygenase pathway of arachidonic acid metabolism. Therefore, these mediators are released by mast cells later than histamine. Once released, the cysteinyl leukotrienes are potent mediators of vasoconstriction, bronchoconstriction, and increased vascular permeability."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Major basic protein is released from eosinophils in the late stage of a type I hypersensitivity reaction and causes localized tissue damage."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) Platelet-activating factor is a secondary inflammatory mediator that must be synthesized from phospholipid prior to being released from activated mast cells and basophils. Once released, it stimulates bronchospasm and increased vascular permeability."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice E) Prostaglandin D2 is synthesized via the cyclooxygenase pathway of arachidonic acid metabolism prior to being released from mast cells. Once released, it causes bronchospasm and vasodilation."
+      }
+    ],
+    "educational_objective": "Type I hypersensitivity reactions are an allergic response triggered by the binding of previously recognized antigen to IgE antibodies on mast cells. In the early phase of the response, histamine, already stored in preformed granules in mast cells, is the first chemical mediator released. Once released, histamine stimulates smooth muscle contraction (bronchoconstriction), increases vascular permeability (edema), and increases mucus secretion."
   },
   "UWORLD_1695": {
     "question": "A 22-year-old man is brought to the emergency department after being involved in a fight at a nearby bar. The patient's respiratory rate is 28/min, blood pressure is 88/60 mm Hg, and heart rate is 114/min. Physical examination shows a penetrating right-sided stab wound along the upper surface of the clavicle between the lateral border of the sternum and the midclavicular line. Which of the following structures was most likely injured?",
@@ -14387,7 +15403,7 @@
     "educational_objective": "Patients with cystic fibrosis (CF) produce eccrine sweat with higher-than-normal concentrations of sodium and chloride. Exposure to high temperature or exercise can lead to hyponatremia and hypochloremia due to excessive sodium chloride loss through sweat; therefore, salt supplementation is recommended."
   },
   "UWORLD_14847": {
-    "question": "A 37-year-old woman is evaluated for exertional shortness of breath. The patient has had progressive dyspnea for the last year and for the last 2 months has been unable to walk half a block without stopping to rest. She also describes lightheadedness during exertion. Medical history is insignificant, and vital signs are within normal limits. BMI is 23 kg/m². Physical examination reveals a 2/6 holosystolic murmur at the lower sternal border, which increases with inspiration. Further evaluation indicates no evidence of obstructive or interstitial lung disease or venous thromboembolism. Cardiac catheterization results are as follows: Mean pulmonary artery pressure 43 mm Hg (normal: 8-20) Pulmonary capillary wedge pressure 9 mm Hg (normal: 6-12) Pharmacotherapy blocking the effects of which of the following substances is most likely to benefit this patient?",
+    "question": "A 37-year-old woman is evaluated for exertional shortness of breath. The patient has had progressive dyspnea for the last year and for the last 2 months has been unable to walk half a block without stopping to rest. She also describes lightheadedness during exertion. Medical history is insignificant, and vital signs are within normal limits. BMI is 23 kg/m². Physical examination reveals a 2/6 holosystolic murmur at the lower sternal border, which increases with inspiration. Further evaluation indicates no evidence of obstructive or interstitial lung disease or venous thromboembolism. Cardiac catheterization results are as follows:",
     "options": [
       {
         "letter": "A",
@@ -14415,7 +15431,32 @@
         "selection_percent": 1
       }
     ],
-    "question_blocks": [],
+    "question_blocks": [
+      {
+        "type": "table",
+        "columns": [
+          "Measurement",
+          "Value",
+          "Normal range"
+        ],
+        "rows": [
+          [
+            "Mean pulmonary artery pressure",
+            "43 mm Hg",
+            "8-20"
+          ],
+          [
+            "Pulmonary capillary wedge pressure",
+            "9 mm Hg",
+            "6-12"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Pharmacotherapy blocking the effects of which of the following substances is most likely to benefit this patient?"
+      }
+    ],
     "explanation": [
       {
         "type": "figure",
@@ -14595,7 +15636,7 @@
       },
       {
         "type": "paragraph",
-        "text": "It can cause lung disease in immunocompetent patients and disseminated disease in the immunocompromised. Coccidioides exists in the environment in the form of mold (hyphae); in humans, microscopic examination of affected tissues shows thick-walled spherules packed with endospores. As seen in the image above, some spherules may be rupturing and others may be empty. The spherules are larger than surrounding red blood cells (RBCs). Culture on Sabouraud agar and serology are also important in making the diagnosis."
+        "text": "Coccidioides immitis is a dimorphic fungus that is endemic to the desert areas of the United States and Mexico. It can cause lung disease in immunocompetent patients and disseminated disease in the immunocompromised. Coccidioides exists in the environment in the form of mold (hyphae); in humans, microscopic examination of affected tissues shows thick-walled spherules packed with endospores. As seen in the image above, some spherules may be rupturing and others may be empty. The spherules are larger than surrounding red blood cells (RBCs). Culture on Sabouraud agar and serology are also important in making the diagnosis."
       },
       {
         "type": "paragraph",
@@ -14686,7 +15727,7 @@
     "educational_objective": "Due to gravity, supine patients typically aspirate into the posterior segments of the upper lobes and superior segments of the lower lobes. Patients who are upright tend to aspirate into the basilar segments of the lower lobes. Aspirated material is more likely to travel down the right main bronchus."
   },
   "UWORLD_18938": {
-    "question": "A 28-year-old previously healthy man comes to the urgent care clinic due to shortness of breath. The patient is on a ski vacation in Breckenridge, Colorado, which is situated at an altitude of 2926 m (9600 ft). On arrival 4 days ago, he experienced mild headache and nausea that resolved spontaneously, but since yesterday, he has had worsening dyspnea and cough. The patient now feels short of breath even with minimal exertion. Temperature is 37 .3 C (99.1) F, blood pressure is 134/82 mm Hg, pulse is 98/min, and respirations are 22/min. Oxygen saturation is 86% on ambient air, which rapidly improves to 95% with supplemental oxygen. Physical examination shows pink mucous membranes, flat neck veins, bilateral inspiratory crackles, and no heart murmurs or pedal edema. Chest x-ray reveals patchy alveolar infiltrates. Which of the following is the most likely cause of this patient's current condition?",
+    "question": "A 28-year-old previously healthy man comes to the urgent care clinic due to shortness of breath. The patient is on a ski vacation in Breckenridge, Colorado, which is situated at an altitude of 2926 m (9600 ft). On arrival 4 days ago, he experienced mild headache and nausea that resolved spontaneously, but since yesterday, he has had worsening dyspnea and cough. The patient now feels short of breath even with minimal exertion. Temperature is 37.3 C (99.1 F), blood pressure is 134/82 mm Hg, pulse is 98/min, and respirations are 22/min. Oxygen saturation is 86% on ambient air, which rapidly improves to 95% with supplemental oxygen. Physical examination shows pink mucous membranes, flat neck veins, bilateral inspiratory crackles, and no heart murmurs or pedal edema. Chest x-ray reveals patchy alveolar infiltrates. Which of the following is the most likely cause of this patient's current condition?",
     "options": [
       {
         "letter": "A",
@@ -15030,6 +16071,125 @@
     ],
     "educational_objective": "T helper subtype 1 cells release interferon-gamma, leading to the activation of macrophages, a process critical for control of Mycobacterium tuberculosis infection. Activated macrophages form mature phagolysosomes that destroy phagocytosed mycobacteria and can differentiate into epithelioid and Langhans giant cells to wall off extracellular mycobacteria within caseating granulomas."
   },
+  "UWORLD_18733": {
+    "question": "A 24-year-old previously healthy man is brought to the emergency department after a motor vehicle collision in which he sustained trauma to the left side of the chest and the abdomen. On arrival, the patient is hypotensive and tachycardic. Evaluation reveals left-sided rib fractures and hemoperitoneum due to splenic laceration. Urgent exploratory laparotomy under general anesthesia is planned. In the operating room, etomidate is administered for rapid sequence induction. Which of the following characteristics best describes etomidate as compared to propofol?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Analgesic effect in addition to sedation",
+        "selection_percent": 10
+      },
+      {
+        "letter": "B",
+        "text": "Higher risk of lipid abnormalities",
+        "selection_percent": 3
+      },
+      {
+        "letter": "C",
+        "text": "Lower risk of adrenocortical suppression",
+        "selection_percent": 5
+      },
+      {
+        "letter": "D",
+        "text": "No cardiovascular depressant effect",
+        "selection_percent": 68
+      },
+      {
+        "letter": "E",
+        "text": "Possible use for maintenance anesthesia",
+        "selection_percent": 12
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "paragraph",
+        "text": "This patient is hemodynamically unstable (ie, hypotensive, tachycardic). Prior to operative intervention, anesthesia must be induced. Three medications are commonly used because of their rapid onset of action and short duration of effect: • Propofol: A highly lipophilic GABA agonist that has the advantage of reducing airway resistance. Disadvantages include vasodilation, which can result in hypotension and an increase in serum triglycerides and lipase (Choice B)."
+      },
+      {
+        "type": "paragraph",
+        "text": "• Etomidate: A GABA agonist that has the advantage of being the most hemodynamically neutral. It does not cause changes in heart rate, blood pressure, or cardiac output. However, it inhibits cortisol synthesis, which can lead to adrenocortical suppression that is typically reversible. Because of this, etomidate is often avoided in patients with septic shock, and it should not be used as maintenance of sedation after induction (Choices C and E)."
+      },
+      {
+        "type": "paragraph",
+        "text": "• Ketamine: An N-methyl-d-aspartate antagonist that is similar to PCP, it preserves the respiratory drive during induction of anesthesia. Ketamine also provides an analgesic effect. It stimulates the release of catecholamines, which can cause bronchodilation but also increase heart rate, myocardial contractility, and cerebral blood flow."
+      },
+      {
+        "type": "paragraph",
+        "text": "In hypotensive patients, anesthesia is often induced with either a hemodynamically neutral agent (etomidate) or one that may improve hemodynamics due to catecholamine release (ketamine)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) In contrast to ketamine, neither propofol nor etomidate provide an analgesic effect."
+      }
+    ],
+    "educational_objective": "Etomidate, a GABA agonist, is often used for anesthesia induction to provide sedation and amnesia. It is hemodynamically neutral, but it can result in transient adrenocortical suppression because it inhibits cortisol synthesis."
+  },
+  "UWORLD_999": {
+    "question": "A 2-day-old boy is evaluated in the neonatal intensive care unit for lethargy and respiratory distress. The patient was born at home via spontaneous vaginal delivery at term gestation to a mother who did not receive routine prenatal care. Temperature is 38.9 C (102 F) and pulse is 162/min. Physical examination shows tachypnea and grunting. Blood cultures grow beta-hemolytic, gram-positive cocci in chains that elicit a narrow zone of complete hemolysis on blood agar. Which of the following virulence factors most likely contributed to the development of this patient's current condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antigenic variation",
+        "selection_percent": 1
+      },
+      {
+        "letter": "B",
+        "text": "Endotoxin",
+        "selection_percent": 6
+      },
+      {
+        "letter": "C",
+        "text": "Exotoxin",
+        "selection_percent": 9
+      },
+      {
+        "letter": "D",
+        "text": "M protein",
+        "selection_percent": 17
+      },
+      {
+        "letter": "E",
+        "text": "Polysaccharide capsule",
+        "selection_percent": 64
+      }
+    ],
+    "question_blocks": [],
+    "explanation": [
+      {
+        "type": "figure",
+        "page": 1308,
+        "bbox": [
+          299,
+          124,
+          977,
+          595
+        ],
+        "role": "explanation"
+      },
+      {
+        "type": "paragraph",
+        "text": "This neonate has sepsis (eg, fever, lethargy, respiratory distress) due to group B Streptococcus (GBS), a grampositive coccus that forms chains and exhibits a narrow zone of complete hemolysis on blood agar (betahemolytic). GBS colonizes the gastrointestinal or genitourinary tract of approximately 50% of pregnant women. These women are treated with intrapartum antibiotic prophylaxis (eg, penicillin) as part of routine prenatal care to prevent vertical transmission during rupture of membranes or vaginal delivery. Women who are colonized and do not receive prophylaxis, like this patient's mother, are more likely to transmit the organism to the neonate, leading to increased risk for sepsis, pneumonia, or meningitis within hours to days after birth (ie, early-onset disease). The virulence of GBS stems from the presence of a thick polysaccharide capsule composed of galactose with terminal sialic acid (SA) residues. These residues are identical to SA epitopes on glycoproteins/glycolipids of host cells, allowing bacteria to evade host defenses via molecular mimicry. Bacterial SA residues are also recognized as \"self ' by phagocytes, which limits phagocytosis, oxidative burst generation, and production of neutrophil extracellular traps. In addition, SA residues inhibit binding of the opsonin C3b (limits opsonophagocytosis) and the generation of the anaphylatoxin C5a (limits immune cell recruitment)."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice A) Antigenic variation involves rapid mutation/recombination of surface antigens so that antibody formed during a previous infection is unable to prevent future infection. This is commonly seen with viruses (eg, influenza) and some bacteria (eg, Neisseria meningitidis) but not GBS."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice B) Endotoxin (lipopolysaccharide) is a major virulence factor of gram-negative bacteria (eg, Escherichia coli). Although E coli is a common cause of neonatal sepsis, gram-negative rods would be seen in the bloodstream."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice C) Listeriolysin 0, the primary virulence factor of Listeria monocytogenes, is an exotoxin that causes pores in the phagosome membrane. This allows the organisms to escape into the cytoplasm of phagocytic cells prior to phagolysosomal destruction. Although Listeria can cause neonatal infection (less commonly than GBS and E coli), it is a gram-positive rod, not a coccus."
+      },
+      {
+        "type": "paragraph",
+        "text": "(Choice D) M protein, a virulence factor of group A Streptococcus (GAS), prevents opsonization. Although GAS is a beta-hemolytic, gram-positive coccus in chains, it is not a common cause of neonatal sepsis."
+      }
+    ],
+    "educational_objective": "Group B Streptococcus is a major cause of neonatal sepsis. Its virulence factor is the polysaccharide capsule, which contains sialic acid residues that prevent phagocytosis via molecular mimicry."
+  },
   "UWORLD_20303": {
     "question": "A 45-year-old man comes to the office due to progressive dyspnea on exertion and cough for the past several weeks. He has had no fever, chills, chest pain, or leg swelling. The patient is a former smoker with 5-pack-year history. Temperature is 37.2 C (99 F), blood pressure is 120/70 mm Hg, pulse is 82/min, and respirations are 16/min. The patient is hypoxemic at rest, with an oxygen saturation of 88% on room air. Jugular venous pressure is normal. Lung auscultation shows scattered crackles. Heart sounds are normal. Chest x-ray reveals bilateral midalveolar and lower alveolar opacities. Transbronchial lung biopsy reveals lipoproteinaceous material that is positive on periodic acid- Schiff stain and fills up the terminal bronchioles and alveoli. Electron microscopy of the substance shows lamellar bodies. Impaired function of which of the following most likely caused excessive accumulation of the substance in this patient's alveoli?",
     "options": [
@@ -15107,7 +16267,7 @@
     "educational_objective": "Pulmonary alveolar proteinosis is a rare condition characterized by progressive respiratory dysfunction due to the accumulation of surfactant (periodic acid- Schiff positive material forming lamellar bodies) within the alveolar spaces. The condition occurs most often due to the impaired clearance of surfactant by alveolar macrophages (eg, decreased granulocyte-monocyte colony-stimulating factor signaling)."
   },
   "UWORLD_734": {
-    "question": "A 78-year-old man is brought to the emergency department due to fever, cough, and shortness of breath. The patient recently moved into an assisted living facil ity after living with his family that owned several pets. He has a 40-pack-year smoking history. Temperature is 39.4 C (103 F), blood pressure is 106/62 mm Hg, pulse is 11 2/min, and respirations are 28/min. There is dullness to percussion and bronchial breath sounds over the left lung. Chest x-ray reveals a left lower lobe consolidation. Sputum microscopy shows gram-positive diplococci. Which of the following would have been most helpful in preventing this patient's lung infection?",
+    "question": "A 78-year-old man is brought to the emergency department due to fever, cough, and shortness of breath. The patient recently moved into an assisted living facil ity after living with his family that owned several pets. He has a 40-pack-year smoking history. Temperature is 39.4 C (103 F), blood pressure is 106/62 mm Hg, pulse is 112/min, and respirations are 28/min. There is dullness to percussion and bronchial breath sounds over the left lung. Chest x-ray reveals a left lower lobe consolidation. Sputum microscopy shows gram-positive diplococci. Which of the following would have been most helpful in preventing this patient's lung infection?",
     "options": [
       {
         "letter": "A",
@@ -15325,7 +16485,7 @@
         "text": "(Choice E) SHS exposure in childhood increases the risk for atrial fibrillation in adulthood but is not associated with ventricular arrhythmias."
       }
     ],
-    "educational_objective": "Maternal tobacco use during pregnancy and secondhand smoke exposure are associated with an increased risk for sudden infant death syndrome (SI OS). Pathophysiology of the association between smoke exposure and SI OS may relate to impaired arousal and cardiovascular response to stimuli (eg, airflow obstruction)."
+    "educational_objective": "Maternal tobacco use during pregnancy and secondhand smoke exposure are associated with an increased risk for sudden infant death syndrome (SIDS). Pathophysiology of the association between smoke exposure and SIDS may relate to impaired arousal and cardiovascular response to stimuli (eg, airflow obstruction)."
   },
   "UWORLD_19244": {
     "question": "A 36-year-old woman comes to the clinic for evaluation of a 4-month history of nonproductive cough and exertional dyspnea. Her only other medical problem is frequent heartburn, for which she takes over-the-counter antacids. Temperature is 37.1 C (98.8 F), blood pressure is 126/74 mm Hg, pulse is 88/min, and respirations are 20/min. Examination shows bilateral crackles and normal heart sounds. The remainder of the examination is unremarkable. Chest imaging shows bilateral interstitial opacities. Bronchioalveolar lavage reveals >50% of cells being lymphocytes. Which of the following is the most likely diagnosis?",

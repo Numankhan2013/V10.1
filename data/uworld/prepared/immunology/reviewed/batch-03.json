@@ -266,7 +266,7 @@
         },
         {
           "type": "paragraph",
-          "text": "J,APC activity 1' Treg production J, Bcell proliferation J, Tcell activation FOXP3 encodes a transcriptional regulator that converts activated CD4 cells into regulatory T cells (Treg), a population of T lymphocytes that inhibit immune activation. Expression of FOXP3 drives the production of the following inhibitory cytokines and surface ligands: • IL-10 inhibits macrophage function, blocks inflammatory cytokine release by CD4+ T cells, and downregulates expression of major histocompatibility complex (MHC) class II on antigen-presenting cells (APCs)."
+          "text": "FOXP3 encodes a transcriptional regulator that converts activated CD4 cells into regulatory T cells (Treg), a population of T lymphocytes that inhibit immune activation. Expression of FOXP3 drives the production of the following inhibitory cytokines and surface ligands: • IL-10 inhibits macrophage function, blocks inflammatory cytokine release by CD4+ T cells, and downregulates expression of major histocompatibility complex (MHC) class II on antigen-presenting cells (APCs)."
         },
         {
           "type": "paragraph",
@@ -306,7 +306,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "ffda8dc9ba4fd704bdae06d3209b3e5716790467823681435c894d2302952dcb"
+      "source_record_sha256": "c9e095fa2860dd730d29bedc5e6a3cffeee75c27e7ded02d1c95bacfc478e94e"
     },
     {
       "id": "UWORLD_106668",
@@ -349,7 +349,19 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 317,
+          "bbox": [
+            430,
+            217,
+            845,
+            444
+          ],
+          "role": "question"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -438,10 +450,8 @@
           "E": 1
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem/question refers to rash appearance without a stem figure in question_blocks. Repair from source PDF before re-enabling."
-      ],
+      "status": "verified",
+      "issues": [],
       "source_record_sha256": "e2035e83de64d348a224865bb53975d4d43a1e749115e6ed90089101ec371888"
     },
     {
@@ -685,7 +695,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Severe combined immunodeficiency (SCID) is a group of X-linked and autosomal recessive genetic disorders marked by the impaired development and activity of both T-lymphocytes and B-lymphocytes. Loss of T-lymphocyte activity results in deficient cell-mediated immunity, leading to recurrent viral, fungal, and opportunistic (eg, Pneumocystis jirovecit) infections. Because T-lymphocytes are required for B-cells to produce IgG and IgA (T-cell-induced immunoglobulin class switching), patients with SCID also have a dramatic impairment in humoral immunity; this is typically marked by recurrent sinopulmonary bacterial infections (eg, pneumonia, otitis media) and chronic diarrhea due to the lack of IgG and IgA. Recurrent infections often cause failure to thrive. Laboratory findings of SCID include lymphopenia and hypogammaglobulinemia. Stem cell transplant is the only treatment."
+          "text": "Severe combined immunodeficiency (SCID) is a group of X-linked and autosomal recessive genetic disorders marked by the impaired development and activity of both T-lymphocytes and B-lymphocytes. Loss of T-lymphocyte activity results in deficient cell-mediated immunity, leading to recurrent viral, fungal, and opportunistic (eg, Pneumocystis jirovecii) infections. Because T-lymphocytes are required for B-cells to produce IgG and IgA (T-cell-induced immunoglobulin class switching), patients with SCID also have a dramatic impairment in humoral immunity; this is typically marked by recurrent sinopulmonary bacterial infections (eg, pneumonia, otitis media) and chronic diarrhea due to the lack of IgG and IgA. Recurrent infections often cause failure to thrive. Laboratory findings of SCID include lymphopenia and hypogammaglobulinemia. Stem cell transplant is the only treatment."
         },
         {
           "type": "paragraph",
@@ -722,7 +732,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "b54204383eb85e00dacb272ce5e2b953426fa96a8a584bdefad8e59217839e63"
+      "source_record_sha256": "b71b4ac9106dbf08a209830b8f890161cdc6c8e42d26877b14973c14b6029be2"
     },
     {
       "id": "UWORLD_21342",
@@ -732,7 +742,7 @@
         345,
         346
       ],
-      "question": "A 9-year-old girl is brought to the office due to persistent nasal drainage. Over the past 2 weeks, the patient has had increasing nasal congestion and drainage. The discharge was initially clear but has become dark and foul smelling over the past few days. The patient has a history of multiple skin abscesses that developed when she was an infant, but they typically do not cause discomfort. She has also had atopic dermatitis since infancy. Temperature is 37.1 C (98.8 F). On examination, the patient is interactive and talkative. Thick nasal discharge appears from both nares. Cardiopulmonary examination is normal. There are several diffuse areas of dry, excoriated skin along the trunk and upper extremities. Results of a complete blood count are as follows: Hemoglobin 11 g/dL Platelets 200,000/mm³ Leukocytes 7,500/mm³ Which of the following patterns of immunoglobulin production is most likely to be seen in this patient?",
+      "question": "A 9-year-old girl is brought to the office due to persistent nasal drainage. Over the past 2 weeks, the patient has had increasing nasal congestion and drainage. The discharge was initially clear but has become dark and foul smelling over the past few days. The patient has a history of multiple skin abscesses that developed when she was an infant, but they typically do not cause discomfort. She has also had atopic dermatitis since infancy. Temperature is 37.1 C (98.8 F). On examination, the patient is interactive and talkative. Thick nasal discharge appears from both nares. Cardiopulmonary examination is normal. There are several diffuse areas of dry, excoriated skin along the trunk and upper extremities. Results of a complete blood count are as follows:",
       "options": [
         {
           "letter": "A",
@@ -761,7 +771,33 @@
         }
       ],
       "correct_label": "D",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "11 g/dL"
+            ],
+            [
+              "Platelets",
+              "200,000/mm³"
+            ],
+            [
+              "Leukocytes",
+              "7,500/mm³"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following patterns of immunoglobulin production is most likely to be seen in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -823,7 +859,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "f57a10a2792ec552e8af730f209d013ffbde6f1b0978e998ae55f12413589a93"
+      "source_record_sha256": "5f295bf03f4de193aac0baf08c6d6f67ad3b7514818eb593eeff09dc0e5032b2"
     },
     {
       "id": "UWORLD_12048",
@@ -1032,7 +1068,7 @@
         363,
         364
       ],
-      "question": "An autopsy is performed on an 8-month-old infant after his unexpected death. Prior to death, the patient had a 1month history of poor feeding and intermittent fever, which progressed to severe lethargy and coma. The infant was adopted soon after birth, and there is limited information about his family history beyond documentation of an uncomplicated pregnancy and delivery at term gestation. Brain biopsy reveals leptomeningeal inflammation and is positive for Enterovirus by PCR. This patient would have been most likely to have which of the following laboratory findings?",
+      "question": "An autopsy is performed on an 8-month-old infant after his unexpected death. Prior to death, the patient had a 1-month history of poor feeding and intermittent fever, which progressed to severe lethargy and coma. The infant was adopted soon after birth, and there is limited information about his family history beyond documentation of an uncomplicated pregnancy and delivery at term gestation. Brain biopsy reveals leptomeningeal inflammation and is positive for Enterovirus by PCR. This patient would have been most likely to have which of the following laboratory findings?",
       "options": [
         {
           "letter": "A",
@@ -1151,7 +1187,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "a4cb1d36f8efb3b180dafee52a24b816cae6bca3a9729dfbab9f42161232d26d"
+      "source_record_sha256": "be38f264339ac7a38b1f0546796094d22d9be9f672675ca4130f26f1e8424fef"
     },
     {
       "id": "UWORLD_12299",
@@ -1302,7 +1338,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "This patient sustained a puncture wound and subsequently developed inflammatory lymphadenopathy in a draining lymph node, suggesting bacterial infection with lymphadenitis. Lymph nodes serve as sentinel sites for generation of the adaptive immune response. Large, unprocessed foreign antigens are displayed by follicular dendritic cells in the draining lymph node. B cells recognize, bind to, and process the large antigens into smaller peptides that can be displayed on major histocompatibility II receptors to na'i'v e T cells. T cells subsequently differentiate into T-helper cells and secrete cytokines that promote the survival and proliferation of the antigenspecific B cells, leading to the generation of germinal centers. Germinal centers are the sites where B cells compete for survival based upon the ability to bind with high affinity to a foreign antigen. Within these regions, B cells rapidly proliferate and undergo somatic hypermutation (immunoglobulin mutation); this dramatically expands the Bcell population capable of binding with high affinity to antigens from the infecting microorganism. Antigen -specifi c B cells eventually evolve into plasma cells that secrete high affinity antibodies against the invading pathogen. Because the formation of germinal centers results in significant cellular recruitment, patients generally develop lymph node swelling (lymphadenopathy) in the draining lymph node. In addition, the release of large quantities of cytokines frequently causes pain and inflammation in that area."
+          "text": "This patient sustained a puncture wound and subsequently developed inflammatory lymphadenopathy in a draining lymph node, suggesting bacterial infection with lymphadenitis. Lymph nodes serve as sentinel sites for generation of the adaptive immune response. Large, unprocessed foreign antigens are displayed by follicular dendritic cells in the draining lymph node. B cells recognize, bind to, and process the large antigens into smaller peptides that can be displayed on major histocompatibility II receptors to naive T cells. T cells subsequently differentiate into T-helper cells and secrete cytokines that promote the survival and proliferation of the antigenspecific B cells, leading to the generation of germinal centers. Germinal centers are the sites where B cells compete for survival based upon the ability to bind with high affinity to a foreign antigen. Within these regions, B cells rapidly proliferate and undergo somatic hypermutation (immunoglobulin mutation); this dramatically expands the Bcell population capable of binding with high affinity to antigens from the infecting microorganism. Antigen -specifi c B cells eventually evolve into plasma cells that secrete high affinity antibodies against the invading pathogen. Because the formation of germinal centers results in significant cellular recruitment, patients generally develop lymph node swelling (lymphadenopathy) in the draining lymph node. In addition, the release of large quantities of cytokines frequently causes pain and inflammation in that area."
         },
         {
           "type": "paragraph",
@@ -1334,7 +1370,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "1c56e5c643c05cb01b774977ae1a7131872d42c9d579fbeb3d141edaa3cea57f"
+      "source_record_sha256": "29d394d3605bb671e729f8aaa8d29b9c3dbd8b5ea5b4d7f72e79fa2c557acd98"
     },
     {
       "id": "UWORLD_537",
@@ -1420,7 +1456,7 @@
         },
         {
           "type": "paragraph",
-          "text": "infections due to an inability to mount a humoral immune response against organisms with a polysaccharide capsule (eg, Neisseria meningitidis, Haemophilus influenzae, Streptococcus pneumoniae). Patients also have Tcell deficiency, leading to infections with opportunistic pathogens (eg, Pneumocystis jiroveci). Severe recurrent infections develop after transplacental maternal IgG and maternal mucosal IgA are degraded around 6 months of age. Treatment is with HLA-matched bone marrow transplantation."
+          "text": "A deficiency in B cells results in recurrent pyogenic infections due to an inability to mount a humoral immune response against organisms with a polysaccharide capsule (eg, Neisseria meningitidis, Haemophilus influenzae, Streptococcus pneumoniae). Patients also have Tcell deficiency, leading to infections with opportunistic pathogens (eg, Pneumocystis jiroveci). Severe recurrent infections develop after transplacental maternal IgG and maternal mucosal IgA are degraded around 6 months of age. Treatment is with HLA-matched bone marrow transplantation."
         },
         {
           "type": "paragraph",
@@ -1457,7 +1493,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "78a48fe9d4d24cecafc9b3aa279b37069fbb426469e0ffdccfa40059edf94ff9"
+      "source_record_sha256": "14a7f764dc8070a6d5254e7d269d0e829f956d3c737b7e1549aa6511f46c137f"
     },
     {
       "id": "UWORLD_746",
@@ -1477,7 +1513,7 @@
         },
         {
           "letter": "B",
-          "text": "MHC class I heavy chain and 132-microglobulin",
+          "text": "MHC class I heavy chain and β2-microglobulin",
           "selection_percent": 65
         },
         {
@@ -1543,7 +1579,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "0d9a0435bf555125d3575c8c0d95ee4bc03230e658d8bbb3bca119dd2423f27e"
+      "source_record_sha256": "3a80c7ad495d7347e5526ef8673e5ba39ce5e13394ee170d528e3cadca5b7dac"
     },
     {
       "id": "UWORLD_20818",
@@ -1689,10 +1725,10 @@
           "type": "figure",
           "page": 395,
           "bbox": [
-            64,
-            131,
-            1214,
-            594
+            370,
+            188,
+            904,
+            540
           ],
           "role": "explanation"
         },
@@ -1827,7 +1863,7 @@
           "text": "(Choices B and C) The medulla of the lymph node consists of medullary cords (aggregates of reticular cells, plasma cells, and macrophages) and medullar sinuses."
         }
       ],
-      "educational_objective": "22q 11 .2 microdeletion syndromes (eg, DiGeorge syndrome) may present with thymic hypoplasia (eg, thymic shadow attenuation). Because the thymus is required for T-cell maturation, reservoirs that receive migrating mature T cells (eg, paracortex of lymph nodes) will be poorly developed. In contrast, x-linked agammaglobulinemia halts 8 -cell maturation in the bone marrow, preventing migration to lymph node cortical follicles.",
+      "educational_objective": "22q11.2 microdeletion syndromes (eg, DiGeorge syndrome) may present with thymic hypoplasia (eg, thymic shadow attenuation). Because the thymus is required for T-cell maturation, reservoirs that receive migrating mature T cells (eg, paracortex of lymph nodes) will be poorly developed. In contrast, x-linked agammaglobulinemia halts 8 -cell maturation in the bone marrow, preventing migration to lymph node cortical follicles.",
       "statistics": {
         "answered_correctly_percent": 60,
         "selection_percent": {
@@ -1840,7 +1876,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "1d42c48d1e8e72094ec6e0f942b6076aa71984055a9aa53381b4b8650cb78236"
+      "source_record_sha256": "df21d3c923bbe3fbfbd204917893bd370a25aa0a913f205613a05545e6c87b4c"
     },
     {
       "id": "UWORLD_759",

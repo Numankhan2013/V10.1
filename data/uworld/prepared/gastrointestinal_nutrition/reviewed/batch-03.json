@@ -508,8 +508,7 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
-      "explanation": [
+      "question_blocks": [
         {
           "type": "figure",
           "page": 401,
@@ -519,8 +518,10 @@
             905,
             532
           ],
-          "role": "explanation"
-        },
+          "role": "question"
+        }
+      ],
+      "explanation": [
         {
           "type": "figure",
           "page": 405,
@@ -619,11 +620,9 @@
           "E": 4
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem refers to a pathology exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "253f6cfa0f4d98a244e3e36fd514be5224118b28451111dbb69a037a269a62fb"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "321e064f70f07cb08ef862a6aa67ec7207dc17fafb30dec0fe95eb685b417576"
     },
     {
       "id": "UWORLD_396",
@@ -1060,7 +1059,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Adenocarcinoma is characterized by invasive patches of dysplastic, mucin-producing cells that form glands. It typically occurs as a consequence of chronic gastroesophageal reflux disease and is preceded by Barrett esophagus (replacement of the normal esophagus with nondysplastic columnar intestinal cells) (Choices A and"
+          "text": "Adenocarcinoma is characterized by invasive patches of dysplastic, mucin-producing cells that form glands. It typically occurs as a consequence of chronic gastroesophageal reflux disease and is preceded by Barrett esophagus (replacement of the normal esophagus with nondysplastic columnar intestinal cells) (Choices A and B)."
         },
         {
           "type": "paragraph",
@@ -1080,7 +1079,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "caade409e081cb74ac63e45373d3f792cf65c79690d47998ec700059a7d9ce9c"
+      "source_record_sha256": "700bdf14b6ab0c65a0a7c0d44f443ab145889ea7d7b548085e1df1a1b047ae51"
     },
     {
       "id": "UWORLD_432",
@@ -2095,19 +2094,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Biotin (vitamin B,) is an important cofactor for several carboxylase enzymes. It functions as a CO2 carrier and plays an essential role in carbohydrate, lipid, and amino acid metabolism. In the liver, the conversion of pyruvate to oxaloacetate for gluconeogenesis requires pyruvate carboxylase and biotin. Biotin deficiency is rare but can occur secondary to poor diet, excessive raw egg white consumption (due to high levels of biotin-binding avidin in egg whites), and congenital disorders of biotin metabolism. Patients with biotin deficiency present with nonspecific symptoms, including changes in mental status, myalgias, anorexia, and chronic dermatologic changes such as macular dermatitis. Biotin-deficient individuals can also develop metabolic acidosis as a result of increased conversion of pyruvate to lactic acid."
+          "text": "Biotin (vitamin B₇) is an important cofactor for several carboxylase enzymes. It functions as a CO2 carrier and plays an essential role in carbohydrate, lipid, and amino acid metabolism. In the liver, the conversion of pyruvate to oxaloacetate for gluconeogenesis requires pyruvate carboxylase and biotin. Biotin deficiency is rare but can occur secondary to poor diet, excessive raw egg white consumption (due to high levels of biotin-binding avidin in egg whites), and congenital disorders of biotin metabolism. Patients with biotin deficiency present with nonspecific symptoms, including changes in mental status, myalgias, anorexia, and chronic dermatologic changes such as macular dermatitis. Biotin-deficient individuals can also develop metabolic acidosis as a result of increased conversion of pyruvate to lactic acid."
         },
         {
           "type": "paragraph",
-          "text": "(Choice A) Niacin (vitamin 8 3), in the form of NADP•, is used to oxidize glucose-6-phosphate in the pentose phosphate pathway, generating ribose-5-phosphate and NADPH in the process. (Choice B) Thiamine (vitamin B1), riboflavin (vitamin B2), niacin (vitamin 8 3), pantothenic acid (vitamin 8 5), and lipoic acid are the 5 cofactors required by the mitochondrial enzyme complex pyruvate dehydrogenase. In their absence, the metabolism of pyruvate to acetyl-CoA is not possible."
+          "text": "(Choice A) Niacin (vitamin B3), in the form of NADP•, is used to oxidize glucose-6-phosphate in the pentose phosphate pathway, generating ribose-5-phosphate and NADPH in the process. (Choice B) Thiamine (vitamin B1), riboflavin (vitamin B2), niacin (vitamin B3), pantothenic acid (vitamin B5), and lipoic acid are the 5 cofactors required by the mitochondrial enzyme complex pyruvate dehydrogenase. In their absence, the metabolism of pyruvate to acetyl-CoA is not possible."
         },
         {
           "type": "paragraph",
-          "text": "(Choice C) Pyridoxal phosphate (vitamin 8 6) acts as a cofactor for alanine transaminase, which catalyzes the reversible reaction between pyruvate and glutamate to alanine and alpha-ketoglutarate in the liver and muscle tissue."
+          "text": "(Choice C) Pyridoxal phosphate (vitamin B6) acts as a cofactor for alanine transaminase, which catalyzes the reversible reaction between pyruvate and glutamate to alanine and alpha-ketoglutarate in the liver and muscle tissue."
         },
         {
           "type": "paragraph",
-          "text": "(Choice E) Production of oxaloacetate from succinate in the TCA cycle requires 2 enzymes (succinate dehydrogenase and malate dehydrogenase), along with riboflavin (vitamin B2) and niacin (vitamin 8 3) in the forms of cofactors FAD· and NAD⁺, respectively."
+          "text": "(Choice E) Production of oxaloacetate from succinate in the TCA cycle requires 2 enzymes (succinate dehydrogenase and malate dehydrogenase), along with riboflavin (vitamin B2) and niacin (vitamin B3) in the forms of cofactors FAD· and NAD⁺, respectively."
         }
       ],
       "educational_objective": "Biotin acts as a CO 2 carrier on the surface of carboxylase enzymes and is an essential cofactor for numerous reactions, including the conversion of pyruvate to oxaloacetate and fatty acid metabolism. Excess ingestion of avidin, found in egg whites, has been associated with biotin deficiency. This condition presents with mental status changes, myalgias, anorexia, macular dermatitis, and lactic acidosis.",
@@ -2123,7 +2122,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "381f1a7451ffb4d2972013044d215b88cfbf58bd97d86933a90b25211f2872dc"
+      "source_record_sha256": "d5c49025adfdb7815b481d1468419a98308b9c3473ce544338888dc0f67e9bb4"
     },
     {
       "id": "UWORLD_436",
@@ -2337,7 +2336,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choices A and C) Phosphate binders (eg, calcium acetate) lower serum phosphate in patients with end-stage renal disease. Sodium polystyrene resin (eg, sodium polystyrene sulfonate) exchanges intraluminal sodium for potassium ions and can lower serum potassium in patients with hyperkalemia. However, neither effectively treats"
+          "text": "(Choices A and C) Phosphate binders (eg, calcium acetate) lower serum phosphate in patients with end-stage renal disease. Sodium polystyrene resin (eg, sodium polystyrene sulfonate) exchanges intraluminal sodium for potassium ions and can lower serum potassium in patients with hyperkalemia. However, neither effectively treats HE."
         },
         {
           "type": "paragraph",
@@ -2357,7 +2356,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6d8c1ad79427d78fe309875b551870b7236094f67d4525c63f682e88142ab333"
+      "source_record_sha256": "ec0d657a0dd567d5a721c2f7bb16efa73ba6dbe427e93475e83d9a75e53723c5"
     },
     {
       "id": "UWORLD_323",

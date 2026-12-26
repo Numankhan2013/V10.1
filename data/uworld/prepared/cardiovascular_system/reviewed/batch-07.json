@@ -306,7 +306,7 @@
         1206,
         1207
       ],
-      "question": "A 36-year-old man comes to the office after he was found to have an abnormal lipid panel during employee wellness testing at his company. He has no prior medical problems and takes no medications. The patient is a software technician and has a sedentary lifestyle. He eats mostly fast foods, rarely exercises, and drinks 2-3 cans of beer daily. His BMI is 31 kg/m². Physical examination is unremarkable. Results of laboratory studies performed in the office are as follows: Total cholesterol 290 mg/dL; High-density lipoprotein 45 mg/dL; Low-density lipoprotein 110 mg/dL; Triglycerides 675 mg/dL. Lifestyle modification with a balanced diet, regular exercise, and reduced alcohol intake is advised. He is also started on fenofibrate therapy. This medication is most likely to help the patient by which of the following mechanisms?",
+      "question": "A 36-year-old man comes to the office after he was found to have an abnormal lipid panel during employee wellness testing at his company. He has no prior medical problems and takes no medications. The patient is a software technician and has a sedentary lifestyle. He eats mostly fast foods, rarely exercises, and drinks 2-3 cans of beer daily. His BMI is 31 kg/m². Physical examination is unremarkable. Results of laboratory studies performed in the office are as follows:",
       "options": [
         {
           "letter": "A",
@@ -335,7 +335,37 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Total cholesterol",
+              "290 mg/dL"
+            ],
+            [
+              "High-density lipoprotein",
+              "45 mg/dL"
+            ],
+            [
+              "Low-density lipoprotein",
+              "110 mg/dL"
+            ],
+            [
+              "Triglycerides",
+              "675 mg/dL"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Lifestyle modification with a balanced diet, regular exercise, and reduced alcohol intake is advised. He is also started on fenofibrate therapy. This medication is most likely to help the patient by which of the following mechanisms?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -378,7 +408,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "de47f86b7a6476b9e7f8e8ed7d2f8affc17e885905f97184f79d52ab1a519a37"
+      "source_record_sha256": "b6f3b94907cc42ff1eea5f4321b87d608d465929cd1edc5d47149231d9261891"
     },
     {
       "id": "UWORLD_136",
@@ -486,7 +516,7 @@
         1229,
         1230
       ],
-      "question": "A 65-year-old man comes to the emergency department due to substernal chest discomfort and intermittent palpitations that began this morning. The patient has a history of coronary artery disease and stable angina that is managed medically. He takes high-dose metoprolol, atorvastatin, and low-dose aspirin. The patient reports that he has been traveling for the past week and ran out of his medications 2 days ago. Temperature is 37 C (98.6 F), blood pressure is 148/82 mmHg, and pulse is 11 2/min. ECG reveals sinus tachycardia with a 1-mm ST segment depression in the lateral leads. Which of the following is most likely responsible for this patient's presentation?",
+      "question": "A 65-year-old man comes to the emergency department due to substernal chest discomfort and intermittent palpitations that began this morning. The patient has a history of coronary artery disease and stable angina that is managed medically. He takes high-dose metoprolol, atorvastatin, and low-dose aspirin. The patient reports that he has been traveling for the past week and ran out of his medications 2 days ago. Temperature is 37 C (98.6 F), blood pressure is 148/82 mmHg, and pulse is 112/min. ECG reveals sinus tachycardia with a 1-mm ST segment depression in the lateral leads. Which of the following is most likely responsible for this patient's presentation?",
       "options": [
         {
           "letter": "A",
@@ -546,7 +576,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) 0ownregulation of surface membrane receptors occurs when cells are exposed to frequent agonist activity. For example, prolonged use of an alpha-1 agonist nasal spray (eg, phenylephrine) causes downregulation of alpha-1 receptors and reduced sensitivity to endogenous catecholamines. This is opposite to what is occurring in this patient."
+          "text": "(Choice D) Downregulation of surface membrane receptors occurs when cells are exposed to frequent agonist activity. For example, prolonged use of an alpha-1 agonist nasal spray (eg, phenylephrine) causes downregulation of alpha-1 receptors and reduced sensitivity to endogenous catecholamines. This is opposite to what is occurring in this patient."
         }
       ],
       "educational_objective": "When exposed to a prolonged environmental stimulus, cells can adjust their sensitivity to the stimulus by upregulating or downregulating surface membrane receptors. Prolonged beta blockade leads to upregulation of beta-adrenergic receptors and increased sensitivity to circulating catecholamines, causing an enhanced beta- adrenergic response on abrupt beta blocker cessation (ie, beta blocker withdrawal syndrome).",
@@ -562,7 +592,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "da011ff70402cc5312d4609a7fc4f6e1ecbad96415821b10811a973120995641"
+      "source_record_sha256": "8ee6a5b1ee7da0ded9ef634ad02c390c5b5cdace2fb9a807feed9df0252f7c1b"
     },
     {
       "id": "UWORLD_18709",
@@ -2688,23 +2718,12 @@
       "explanation": [
         {
           "type": "figure",
-          "page": 1358,
-          "bbox": [
-            134.0,
-            559.0,
-            626.0,
-            590.0
-          ],
-          "role": "explanation"
-        },
-        {
-          "type": "figure",
           "page": 1359,
           "bbox": [
-            134.0,
-            63.0,
-            626.0,
-            581.0
+            132,
+            40,
+            632,
+            588
           ],
           "role": "explanation"
         },

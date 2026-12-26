@@ -133,10 +133,9 @@ def main():
                 expect(entry).to_have_count(1)
                 expect(page.locator('.nk-home-uworld .nk-uworld-collection')).to_have_count(0)
                 uw = {k: v for k, v in expected.items() if k[1] == 'UWorld'}
-                # The entry counts what can be answered: questions with a missing exhibit stay out.
+                # Every question is answerable since the 2026-12-26 source repairs: none may be held back.
                 shown = page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&__uworldTest.presentation(q.id).valid).length')
-                # 12 source-blocked plus 28 held on 2026-12-25 until repaired from the PDFs. Lower this as they return.
-                assert 0 < sum(uw.values()) - shown <= 40, (sum(uw.values()), shown)
+                assert shown == sum(uw.values()), (sum(uw.values()), shown)
                 assert f"{len(uw)} collections · {shown:,} questions" in entry.inner_text(), entry.inner_text()
                 assert entry.bounding_box()['height'] >= 44
                 # The entry chevron belongs on the row's right edge. Hiding the

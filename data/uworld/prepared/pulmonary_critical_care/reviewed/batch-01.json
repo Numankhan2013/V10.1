@@ -144,7 +144,7 @@
         13,
         14
       ],
-      "question": "A 43-year-old man comes to the office due to occasional dyspnea that awakens him at night. This symptom started approximately a year ago after a severe upper respiratory tract infection, and since then he has also had an episodic cough. The patient has no other medical problems and takes no medications. He has no drug allergies and does not use tobacco, alcohol, or illicit drugs. His older brother has atopic dermatitis. Vital signs are normal. Lung auscultation reveals bilateral normal breath sounds with no wheezing or crackles. Heart sounds are normal, and there is no extremity edema. Pulmonary function tests are as follows: FEV1 88% of predicted FEV1/FVC Diffusion capacity for carbon monoxide 95% of predicted Administration of which of the following medications would be most useful during further diagnostic evaluation of this patient?",
+      "question": "A 43-year-old man comes to the office due to occasional dyspnea that awakens him at night. This symptom started approximately a year ago after a severe upper respiratory tract infection, and since then he has also had an episodic cough. The patient has no other medical problems and takes no medications. He has no drug allergies and does not use tobacco, alcohol, or illicit drugs. His older brother has atopic dermatitis. Vital signs are normal. Lung auscultation reveals bilateral normal breath sounds with no wheezing or crackles. Heart sounds are normal, and there is no extremity edema. Pulmonary function tests are as follows:",
       "options": [
         {
           "letter": "A",
@@ -183,7 +183,33 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "FEV₁",
+              "88% of predicted"
+            ],
+            [
+              "FEV₁/FVC",
+              "84%"
+            ],
+            [
+              "Diffusion capacity for carbon monoxide",
+              "95% of predicted"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Administration of which of the following medications would be most useful during further diagnostic evaluation of this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -235,7 +261,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "348375ff7567d1e261ff20e942c22c7e11ab85e7dbf5099cf2a085a02705d411"
+      "source_record_sha256": "67c1a63d21eecc964cecccf7765fd1c592f29ff6eced8bdbdf48d07c9c372a91"
     },
     {
       "id": "UWORLD_806",
@@ -876,7 +902,7 @@
         64,
         65
       ],
-      "question": "A 42-year-old woman comes to the office with a nonproductive cough and worsening shortness of breath with exertion. The patient has a history of primary pulmonary hypertension and underwent lung transplantation 8 months ago. She states that she has not missed any doses of her transplant medications. A chest x-ray reveals surgical evidence of her transplant but clear lung fields. Pulmonary function testing demonstrates a forced expiratory volume in 1 second (FEV,), 67% of her best posttransplant FEV 1 . Her forced vital capacity remains largely unchanged. A lung biopsy shows areas of total fibrotic obstruction in the terminal bronchioles. This patient's condition is most likely caused by which of the following?",
+      "question": "A 42-year-old woman comes to the office with a nonproductive cough and worsening shortness of breath with exertion. The patient has a history of primary pulmonary hypertension and underwent lung transplantation 8 months ago. She states that she has not missed any doses of her transplant medications. A chest x-ray reveals surgical evidence of her transplant but clear lung fields. Pulmonary function testing demonstrates a forced expiratory volume in 1 second (FEV₁), 67% of her best posttransplant FEV 1 . Her forced vital capacity remains largely unchanged. A lung biopsy shows areas of total fibrotic obstruction in the terminal bronchioles. This patient's condition is most likely caused by which of the following?",
       "options": [
         {
           "letter": "A",
@@ -914,7 +940,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "This patient with cough, dyspnea, obstructive findings on spirometry, and fibrotic destruction of the small airways likely has chronic transplant rejection. Lung transplantation may be complicated by both acute and chronic rejection. Chronic rejection is a major cause of morbidity and mortality and occurs in almost half of all patients within 5 years of transplantation. These patients commonly present with dyspnea and a dry cough. Spirometry shows an airflow limitation with a drop in both the forced expiratory volume in 1 second (FEV,) and the FEV, to forced vital capacity (FVC) ratio. Chronic rejection affects the small bronchioli producing the obstructive lung disease known as bronchiolitis obliterans. Initially, histopathology shows lymphocytic inflammation and destruction of the epithelium of the small airways. Subsequently, fibrinopurulent exudate and granulation tissue are found in the lumen of the bronchioli, which ultimately results in fibrosis, scarring, and the progressive obliteration of small airways."
+          "text": "This patient with cough, dyspnea, obstructive findings on spirometry, and fibrotic destruction of the small airways likely has chronic transplant rejection. Lung transplantation may be complicated by both acute and chronic rejection. Chronic rejection is a major cause of morbidity and mortality and occurs in almost half of all patients within 5 years of transplantation. These patients commonly present with dyspnea and a dry cough. Spirometry shows an airflow limitation with a drop in both the forced expiratory volume in 1 second (FEV₁) and the FEV₁ to forced vital capacity (FVC) ratio. Chronic rejection affects the small bronchioli producing the obstructive lung disease known as bronchiolitis obliterans. Initially, histopathology shows lymphocytic inflammation and destruction of the epithelium of the small airways. Subsequently, fibrinopurulent exudate and granulation tissue are found in the lumen of the bronchioli, which ultimately results in fibrosis, scarring, and the progressive obliteration of small airways."
         },
         {
           "type": "paragraph",
@@ -947,7 +973,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "8a5dc73108074be19cdaa770dd3856b872f03efdb774f28abb770ff85cf98106"
+      "source_record_sha256": "f61bca6f796406334fd316f88b803a5d80cce7455802a3de6e4e219775fa6bb0"
     },
     {
       "id": "UWORLD_15199",
@@ -1145,10 +1171,10 @@
           "type": "figure",
           "page": 80,
           "bbox": [
-            63,
-            131,
-            1213,
-            594
+            370,
+            246,
+            858,
+            490
           ],
           "role": "explanation"
         },
@@ -1156,10 +1182,10 @@
           "type": "figure",
           "page": 81,
           "bbox": [
-            63,
-            132,
-            1213,
-            594
+            370,
+            150,
+            902,
+            584
           ],
           "role": "explanation"
         },
@@ -1678,7 +1704,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Mycobacterium tuberculosis is transmitted by aerosolized droplets from a patient with active pulmonary tuberculosis. Initially, the pathogen replicates in an unchecked fashion due to virulence factors (eg, cord factor) that allow the bacteria to escape destruction within the phagolysosomes of alveolar macrophages. After a few weeks, antigen-presenting cells in the draining lymphatic system display mycobacterial antigens on major histocompatibility complex class II molecules and release interleukin-12, which differentiates na·1ve CD4 cells into T-helper subtype-1 (Th1) cells. Th1 cells migrate to the sites of infection and secrete interferon-gamma, resulting in the activation of macrophages. Activated macrophages are able to form fully mature phagolysosomes to destroy intracellular mycobacteria. They also differentiate into cells (eg, epithelioid, Langhans giant cells) that surround extracellular mycobacteria and form granulomas. Granulomas have an acidic, hypoxic central environment that limits the proliferation of mycobacteria but does not usually eliminate the infection. Because the cell-mediated response to M tuberculosis takes several weeks to form, recently exposed patients freq uently have a negative initial tuberculin skin test (as in this patient). Although most patients with primary tuberculosis have no symptoms and no chest x-ray findings, after several months, a Ranke complex (calcified lower lobe nodule and ipsilateral hilar lymph node) can often be seen on x-ray."
+          "text": "Mycobacterium tuberculosis is transmitted by aerosolized droplets from a patient with active pulmonary tuberculosis. Initially, the pathogen replicates in an unchecked fashion due to virulence factors (eg, cord factor) that allow the bacteria to escape destruction within the phagolysosomes of alveolar macrophages. After a few weeks, antigen-presenting cells in the draining lymphatic system display mycobacterial antigens on major histocompatibility complex class II molecules and release interleukin-12, which differentiates naive CD4 cells into T-helper subtype-1 (Th1) cells. Th1 cells migrate to the sites of infection and secrete interferon-gamma, resulting in the activation of macrophages. Activated macrophages are able to form fully mature phagolysosomes to destroy intracellular mycobacteria. They also differentiate into cells (eg, epithelioid, Langhans giant cells) that surround extracellular mycobacteria and form granulomas. Granulomas have an acidic, hypoxic central environment that limits the proliferation of mycobacteria but does not usually eliminate the infection. Because the cell-mediated response to M tuberculosis takes several weeks to form, recently exposed patients freq uently have a negative initial tuberculin skin test (as in this patient). Although most patients with primary tuberculosis have no symptoms and no chest x-ray findings, after several months, a Ranke complex (calcified lower lobe nodule and ipsilateral hilar lymph node) can often be seen on x-ray."
         },
         {
           "type": "paragraph",
@@ -1710,7 +1736,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "b46e80f372b59659afbebf1ed56211878da2f65aed1f6a9eca0a015802fa667e"
+      "source_record_sha256": "9ef311ccef46c7f0d3579600a975297d595c9bc3a8904fc1ec5d64c8ef2f3bc2"
     },
     {
       "id": "UWORLD_1579",
@@ -2133,7 +2159,7 @@
         144,
         145
       ],
-      "question": "A 23-year-old woman, gravida 2 para 1, with poorly controlled type 1 diabetes and hypothyroidism comes to the hospital with preterm, premature rupture of membrane at 30 weeks' gestation. Her medications include prenatal vitamins and insulin. Vital signs are normal and examination shows clear vaginal discharge. The patient's cervix is closed and she has no uterine contractions. Laboratory results are as follows: Hemoglobin 11.8 g/dL; Glucose 200 mg/dL; Hemoglobin A1c 7.2%. Which of the following medications has the greatest positive impact on fetal survival?",
+      "question": "A 23-year-old woman, gravida 2 para 1, with poorly controlled type 1 diabetes and hypothyroidism comes to the hospital with preterm, premature rupture of membrane at 30 weeks' gestation. Her medications include prenatal vitamins and insulin. Vital signs are normal and examination shows clear vaginal discharge. The patient's cervix is closed and she has no uterine contractions. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -2162,7 +2188,33 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "11.8 g/dL"
+            ],
+            [
+              "Glucose",
+              "200 mg/dL"
+            ],
+            [
+              "Hemoglobin A1c",
+              "7.2%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following medications has the greatest positive impact on fetal survival?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -2202,7 +2254,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "9033e4a0cf9e30131ef431c966783a37dd6fb823e315da15dae71e4fe085ae86"
+      "source_record_sha256": "2e81fddef92e8b7b70c320a8e574a8f8bd95ae8fd25dad65501aaaeab82faffd"
     },
     {
       "id": "UWORLD_19294",

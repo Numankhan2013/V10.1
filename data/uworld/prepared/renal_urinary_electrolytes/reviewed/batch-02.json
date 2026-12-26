@@ -98,7 +98,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient with recurrent calcium nephrolithiasis and hypercalcemia most likely has primary hyperparathyroidism (PHPT). Besides kidney stones, classic manifestations include bone pain, gastrointestinal disturbances (eg, peptic ulcer disease), and psychiatric symptoms (ie, \"bones, stones, abdominal groans, and psychologic moans\"). However, asymptomatic hypercalcemia is the most common presentation. 85% of cases are caused by a parathyroid adenoma, but PHPT can also be due to parathyroid hyperplasia or, rarely, parathyroid cancer. Excess parathyroid hormone causes hypercalcemia via the following mechanisms: • Increased renal tubular Ca²⁺ reabsorption (although most patients have net hypercalciuria due to the increased filtered calcium load) • Increased renal production of 1,25-dihydroxyvitamin D (which in turn increases gastrointestinal Ca?° absorption) • Increased bone resorption (via osteoclast activation)"
+          "text": "This patient with recurrent calcium nephrolithiasis and hypercalcemia most likely has primary hyperparathyroidism (PHPT). Besides kidney stones, classic manifestations include bone pain, gastrointestinal disturbances (eg, peptic ulcer disease), and psychiatric symptoms (ie, \"bones, stones, abdominal groans, and psychologic moans\"). However, asymptomatic hypercalcemia is the most common presentation. 85% of cases are caused by a parathyroid adenoma, but PHPT can also be due to parathyroid hyperplasia or, rarely, parathyroid cancer. Excess parathyroid hormone causes hypercalcemia via the following mechanisms: • Increased renal tubular Ca²⁺ reabsorption (although most patients have net hypercalciuria due to the increased filtered calcium load) • Increased renal production of 1,25-dihydroxyvitamin D (which in turn increases gastrointestinal Ca²⁺ absorption) • Increased bone resorption (via osteoclast activation)"
         },
         {
           "type": "paragraph",
@@ -118,10 +118,10 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice E) Trabecular thinning with fewer interconnections is characteristic of postmenopausal osteoporosis. Although long-standing PHPT causes thinning of cortical bone, the trabecular architecture remains relatively preserved.,"
+          "text": "(Choice E) Trabecular thinning with fewer interconnections is characteristic of postmenopausal osteoporosis. Although long-standing PHPT causes thinning of cortical bone, the trabecular architecture remains relatively preserved."
         }
       ],
-      "educational_objective": "Increased bone resorption in primary hyperparathyroidism leads to osteoporosis primarily involving the cortical bone of the appendicular skeleton. The cortical thinning appears radiologically as subperiosteal erosions. More advanced disease can present as osteitis fibrosa cystica (ie, granular decalcification of the skull, os eolytic cysts, and brown tumors).",
+      "educational_objective": "Increased bone resorption in primary hyperparathyroidism leads to osteoporosis primarily involving the cortical bone of the appendicular skeleton. The cortical thinning appears radiologically as subperiosteal erosions. More advanced disease can present as osteitis fibrosa cystica (ie, granular decalcification of the skull, osteolytic cysts, and brown tumors).",
       "statistics": {
         "answered_correctly_percent": 61,
         "selection_percent": {
@@ -134,7 +134,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e391de08de18c971a2a47cb532a8123c1989e003cca97a55339daca4a829c3c8"
+      "source_record_sha256": "0b2e65f8bb6cf389a72b1974b66364f213eae4f2b343a90d252d952ec78ece67"
     },
     {
       "id": "UWORLD_7626",
@@ -1074,7 +1074,7 @@
         278,
         279
       ],
-      "question": "A 7-year-old boy is brought to the emergency department by his parents for arthralgias. He had a cough and runny nose last week but otherwise has been in good health. Temperature is 37 C (98.6 F), blood pressure is 95/65 mm Hg, pulse is 92/min, and respirations are 20/min. Physical examination shows raised, red-purple papules, some of which have coalesced, over the patient's buttocks and thighs. Auscultation of the lungs and heart is normal. The abdomen is soft with normal bowel sounds. The knees are tender but do not appear warm or swollen. Urinalysis results are as follows: Protein 2+; Blood moderate; Leukocyte esterase trace; Nitrites negative; White blood cells 1-2/hpf; Red blood cells (RBCs) many/hpf; Casts RBC casts. Which of the following mechanisms is the most likely underlying cause of this patient's renal findings?",
+      "question": "A 7-year-old boy is brought to the emergency department by his parents for arthralgias. He had a cough and runny nose last week but otherwise has been in good health. Temperature is 37 C (98.6 F), blood pressure is 95/65 mm Hg, pulse is 92/min, and respirations are 20/min. Physical examination shows raised, red-purple papules, some of which have coalesced, over the patient's buttocks and thighs. Auscultation of the lungs and heart is normal. The abdomen is soft with normal bowel sounds. The knees are tender but do not appear warm or swollen. Urinalysis results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1103,7 +1103,49 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Protein",
+              "2+"
+            ],
+            [
+              "Blood",
+              "moderate"
+            ],
+            [
+              "Leukocyte esterase",
+              "trace"
+            ],
+            [
+              "Nitrites",
+              "negative"
+            ],
+            [
+              "White blood cells",
+              "1-2/hpf"
+            ],
+            [
+              "Red blood cells (RBCs)",
+              "many/hpf"
+            ],
+            [
+              "Casts",
+              "RBC casts"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following mechanisms is the most likely underlying cause of this patient's renal findings?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1199,7 +1241,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "b870a877369fdfe189268c8d617a02f9dc626a74e3515efeb4b810410faf980a"
+      "source_record_sha256": "2b0d160335baf7600c9ec438179390fab5da7530f7059f4282f7ee0b0d86086b"
     },
     {
       "id": "UWORLD_1916",
@@ -1306,44 +1348,33 @@
       "options": [
         {
           "letter": "A",
-          "text": "erum Urine Urine sodium osmolality osmolality @ A. Normal High High",
+          "text": "Serum osmolality: High; Urine osmolality: High; Urine sodium: Normal",
           "selection_percent": 0
         },
         {
           "letter": "B",
-          "text": "High",
+          "text": "Serum osmolality: High; Urine osmolality: Low; Urine sodium: Normal",
           "selection_percent": 3
         },
         {
           "letter": "C",
-          "text": "ow Normal vO C.",
+          "text": "Serum osmolality: Low; Urine osmolality: High; Urine sodium: High",
           "selection_percent": 69
         },
         {
           "letter": "D",
-          "text": "ow High High 0 D.",
+          "text": "Serum osmolality: Low; Urine osmolality: High; Urine sodium: Low",
           "selection_percent": 22
         },
         {
           "letter": "E",
-          "text": "igh Low Low 0 E. Low Low Low",
+          "text": "Serum osmolality: Low; Urine osmolality: Low; Urine sodium: Low",
           "selection_percent": 3
         }
       ],
       "correct_label": "C",
       "question_blocks": [],
       "explanation": [
-        {
-          "type": "figure",
-          "page": 285,
-          "bbox": [
-            25,
-            291,
-            505,
-            534
-          ],
-          "role": "explanation"
-        },
         {
           "type": "figure",
           "page": 286,
@@ -1391,11 +1422,9 @@
           "E": 3
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: option rows shifted/merged (keyed C reads \"ow Normal vO C.\"). Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "b6837cc81d1541415068deb4a8892f9c310b22817cf96c679c48e6520500e532"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "e127548829f1630ad184f7f264d9fb7f3f38a3b306822b4fc2911330a3ad965c"
     },
     {
       "id": "UWORLD_10962",
@@ -1466,7 +1495,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choices A, B, and D) Bladder outlet obstruction (eg, tumor obstructing the urethra) and detrusor muscle inactivity (often secondary to diabetic autonomic neuropathy) both lead to urinary retention. In patients with urinary retention, urine slowly accumulates in the bladder until the intravesical pressure exceeds the urethral closing pressure, causing leakage. Because urine is constantly accumulating in the bladder, patients have persistent involuntary dribbling of urine (overflow incontinence) rather than urine leakage with cough. In addition, this patient's normal neurologic examination with no associated numbness or orthostatic hypotension makes diabe ic autonomic neuropathy unlikely."
+          "text": "(Choices A, B, and D) Bladder outlet obstruction (eg, tumor obstructing the urethra) and detrusor muscle inactivity (often secondary to diabetic autonomic neuropathy) both lead to urinary retention. In patients with urinary retention, urine slowly accumulates in the bladder until the intravesical pressure exceeds the urethral closing pressure, causing leakage. Because urine is constantly accumulating in the bladder, patients have persistent involuntary dribbling of urine (overflow incontinence) rather than urine leakage with cough. In addition, this patient's normal neurologic examination with no associated numbness or orthostatic hypotension makes diabetic autonomic neuropathy unlikely."
         },
         {
           "type": "paragraph",
@@ -1486,7 +1515,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e90c5b8454036472466e80bb293e3f1026c9db1fb2b7f6e656cef3aebdd0f7eb"
+      "source_record_sha256": "edf647de3970b7594b900b89848c77973368a7f19e31e0932afaa5368a9eeb5b"
     },
     {
       "id": "UWORLD_107624",
@@ -1723,7 +1752,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice B) Many antibiotics (eg, penicillins, cephalosporins) can cause acute interstitial nephritis (AIN), which often manifests as peritubular T-lymphocyte, macrophage, and eosinophilic infiltration. However, edema, significant hematuria, and proteinuria are uncommon, and AlN usually resolves when the offending agent is discontinued."
+          "text": "(Choice B) Many antibiotics (eg, penicillins, cephalosporins) can cause acute interstitial nephritis (AIN), which often manifests as peritubular T-lymphocyte, macrophage, and eosinophilic infiltration. However, edema, significant hematuria, and proteinuria are uncommon, and AIN usually resolves when the offending agent is discontinued."
         },
         {
           "type": "paragraph",
@@ -1757,7 +1786,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "84e22c039fdab3eb31cc94c654b2a970a3fb132d6897b6872025b155c829892b"
+      "source_record_sha256": "d3df0d95dddd96c5a2cf353a29cfa656a5393485b6553af15ee3683862317a72"
     },
     {
       "id": "UWORLD_18878",
@@ -1771,7 +1800,7 @@
         317,
         318
       ],
-      "question": "A 55-year-old man comes to the hospital due to progressive fatigue and weakness. Medical history includes type 2 diabetes mellitus and obesity. Laboratory results are as follows: Serum chemistry Sodium 138 mEq/L Chloride 110 mEq/L Bicarbonate 18 mEq/L Which of the following is the most likely diagnosis?",
+      "question": "A 55-year-old man comes to the hospital due to progressive fatigue and weakness. Medical history includes type 2 diabetes mellitus and obesity. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1800,7 +1829,33 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "138 mEq/L"
+            ],
+            [
+              "Chloride",
+              "110 mEq/L"
+            ],
+            [
+              "Bicarbonate",
+              "18 mEq/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the most likely diagnosis?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1848,22 +1903,22 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has low serum bicarbonate (HCO, ) (<24 mEq/L), consistent with metabolic acidosis. The anion gap is normal at 10 mEq/L; therefore, the most likely diagnosis is renal tubular acidosis, a common cause of nonanion gap metabolic acidosis (NAGMA). NAGMA results from loss of HCO,- (usually from the kidneys or gastrointestinal tract), leading to a relative increase in H. In renal tubular acidosis, there is either impaired proximal tubular HCO,- reabsorption (type 2) or impaired distal tubular H secretion (types 1 and 4) leading to net HCO,- loss. Severe diarrhea, involving loss of HCO, in the stool, is another common cause of NAGMA. NAGMA is also referred to as hyperchloremic acidosis because the decrease in serum HCO, is compensated for by an increase in serum CI to maintain electronegative balance."
+          "text": "This patient has low serum bicarbonate (HCO₃⁻) (<24 mEq/L), consistent with metabolic acidosis. The anion gap is normal at 10 mEq/L; therefore, the most likely diagnosis is renal tubular acidosis, a common cause of nonanion gap metabolic acidosis (NAGMA). NAGMA results from loss of HCO₃⁻ (usually from the kidneys or gastrointestinal tract), leading to a relative increase in H. In renal tubular acidosis, there is either impaired proximal tubular HCO₃⁻ reabsorption (type 2) or impaired distal tubular H secretion (types 1 and 4) leading to net HCO₃⁻ loss. Severe diarrhea, involving loss of HCO₃⁻ in the stool, is another common cause of NAGMA. NAGMA is also referred to as hyperchloremic acidosis because the decrease in serum HCO₃⁻ is compensated for by an increase in serum CI to maintain electronegative balance."
         },
         {
           "type": "paragraph",
-          "text": "(Choices A and B) Anion gap metabolic acidosis results from the addition of unmeasured acidic compounds to the blood. The compounds donate H to bind up serum HCO,, reducing buffering capacity and causing metabolic acidosis. The remaining anionic component increases the anion gap. Common etiologies of anion gap metabolic acidosis include increased production of ketones (eg, acetoacetate, beta-hydroxybutyrate), which occurs with diabetic ketoacidosis, and increased production of lactic acid, which occurs with reduced organ and tissue perfusion (eg, sepsis)."
+          "text": "(Choices A and B) Anion gap metabolic acidosis results from the addition of unmeasured acidic compounds to the blood. The compounds donate H to bind up serum HCO₃⁻, reducing buffering capacity and causing metabolic acidosis. The remaining anionic component increases the anion gap. Common etiologies of anion gap metabolic acidosis include increased production of ketones (eg, acetoacetate, beta-hydroxybutyrate), which occurs with diabetic ketoacidosis, and increased production of lactic acid, which occurs with reduced organ and tissue perfusion (eg, sepsis)."
         },
         {
           "type": "paragraph",
-          "text": "(Choice C) Hypoventilation causes retention of CO, and respiratory acidosis. A compensatory metabolic alkalosis with increased serum HCO,- (>24 mEq/L) is expected."
+          "text": "(Choice C) Hypoventilation causes retention of CO₂ and respiratory acidosis. A compensatory metabolic alkalosis with increased serum HCO₃⁻ (>24 mEq/L) is expected."
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Primary hyperaldosteronism causes excessive loss of H from the renal tubular collecting duct, leading to metabolic alkalosis with increased serum HCO,-."
+          "text": "(Choice D) Primary hyperaldosteronism causes excessive loss of H from the renal tubular collecting duct, leading to metabolic alkalosis with increased serum HCO₃⁻."
         }
       ],
-      "educational_objective": "Nonanion gap metabolic acidosis (NAGMA) results from the loss of bicarbonate (HCO, ) (usually from the kidneys or gastrointestinal tract), leading to a relative increase in H. Common causes include renal tubular acidosis and severe diarrhea. NAGMA is also referred to as hyperchloremic acidosis because the decrease in serum HCO,- is compensated for by an increase in serum chloride to maintain electronegative balance.",
+      "educational_objective": "Nonanion gap metabolic acidosis (NAGMA) results from the loss of bicarbonate (HCO₃⁻) (usually from the kidneys or gastrointestinal tract), leading to a relative increase in H. Common causes include renal tubular acidosis and severe diarrhea. NAGMA is also referred to as hyperchloremic acidosis because the decrease in serum HCO₃⁻ is compensated for by an increase in serum chloride to maintain electronegative balance.",
       "statistics": {
         "answered_correctly_percent": 59,
         "selection_percent": {
@@ -1876,7 +1931,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "6289dfadada4443c368458029dc271d54a7e7f3f1ca8018157bb688a45083311"
+      "source_record_sha256": "1623e6f16e188b27e637bbe53d1bdc9942ffeccc31fd39574e3bed5d6337f794"
     },
     {
       "id": "UWORLD_18667",
@@ -2555,7 +2610,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has nephritic syndrome (ie, glomerulonephritis), which is characterized by glomerular inflammation, resulting in hematuria and red blood cell casts on urinalysis. Patients may also have mild to moderate proteinuria, although typically less severe than in nephrotic syndrome. Acute kidney injury and hypertension may also be present. The most common cause of nephritic syndrome is immune complex deposition. Most immune complex related nephritic syndromes (eg, poststreptococcal or membranoproliferative glomerulonephritis, lupus nephritis) are associated with IgG and/or IgM complexes and have heavy glomerular complement deposition and subsequent serum hypocomplementemia (consumption). However, IgA nephropathy is characterized by normal serum complement levels, as seen in this patient, likely due to the weak complement-fixing activity of IgA compared to that of IgG and llgM. IgA nephropathy typically presents with gross, often recurrent, hematuria, as in this case. Although this condition classically presents within several days of an upper respiratory infection (synpharyngitic hematuria), a high degree of suspicion must be maintained because episodes may also be spontaneous, as in this patient."
+          "text": "This patient has nephritic syndrome (ie, glomerulonephritis), which is characterized by glomerular inflammation, resulting in hematuria and red blood cell casts on urinalysis. Patients may also have mild to moderate proteinuria, although typically less severe than in nephrotic syndrome. Acute kidney injury and hypertension may also be present. The most common cause of nephritic syndrome is immune complex deposition. Most immune complex related nephritic syndromes (eg, poststreptococcal or membranoproliferative glomerulonephritis, lupus nephritis) are associated with IgG and/or IgM complexes and have heavy glomerular complement deposition and subsequent serum hypocomplementemia (consumption). However, IgA nephropathy is characterized by normal serum complement levels, as seen in this patient, likely due to the weak complement-fixing activity of IgA compared to that of IgG and IgM. IgA nephropathy typically presents with gross, often recurrent, hematuria, as in this case. Although this condition classically presents within several days of an upper respiratory infection (synpharyngitic hematuria), a high degree of suspicion must be maintained because episodes may also be spontaneous, as in this patient."
         },
         {
           "type": "paragraph",
@@ -2579,7 +2634,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "4c33c469c03acb88f8c067b7a429da8093c03b346af6f97ae9dd6f0660b7ea1e"
+      "source_record_sha256": "514d238de3996903661c1d0a86ca0d405f873dd5fa764a4e05966badf182ff0b"
     },
     {
       "id": "UWORLD_15221",
@@ -2592,7 +2647,7 @@
         368,
         369
       ],
-      "question": "A 44-year-old man is brought to the emergency department with fatigue, shortness of breath, and lethargy. The patient had a brief upper respiratory illness about a month ago but began experiencing progressive dyspnea on exertion 2 weeks ago. He has no significant medical history and takes no medications. Blood pressure is 100/70 mm Hg and pulse is 95/min and regular. The apical impulse is palpated in the sixth intercostal space along the left anterior axillary line. An S3 is heard on cardiac auscultation. Bibasilar crackles are present. Distal extremities are cold, and there is 1+ peripheral edema. Laboratory results are as follows: Blood urea nitrogen 45 mg/dL; Serum creatinine 1.8 mg/dL; Urine microscopy: Red blood cells 0/hpf; White blood cells 0-1/hpf; Sediment none. Which of the following is most likely to be present in this patient compared to the normal state?",
+      "question": "A 44-year-old man is brought to the emergency department with fatigue, shortness of breath, and lethargy. The patient had a brief upper respiratory illness about a month ago but began experiencing progressive dyspnea on exertion 2 weeks ago. He has no significant medical history and takes no medications. Blood pressure is 100/70 mm Hg and pulse is 95/min and regular. The apical impulse is palpated in the sixth intercostal space along the left anterior axillary line. An S3 is heard on cardiac auscultation. Bibasilar crackles are present. Distal extremities are cold, and there is 1+ peripheral edema. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -2626,7 +2681,47 @@
         }
       ],
       "correct_label": "E",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Serum",
+              "Blood urea nitrogen",
+              "45 mg/dL"
+            ],
+            [
+              "Serum",
+              "Serum creatinine",
+              "1.8 mg/dL"
+            ],
+            [
+              "Urine microscopy",
+              "Red blood cells",
+              "0/hpf"
+            ],
+            [
+              "Urine microscopy",
+              "White blood cells",
+              "0-1/hpf"
+            ],
+            [
+              "Urine microscopy",
+              "Sediment",
+              "none"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is most likely to be present in this patient compared to the normal state?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -2692,7 +2787,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "3cb52c1f4e48df25e750055eaea1daa1726abcc1e0460c459a3081eb4782b53d"
+      "source_record_sha256": "8b4b40a3192b9d53ea82bd79046407235670d65ae801e9f48bae8e3874f22f75"
     },
     {
       "id": "UWORLD_22188",
@@ -2707,27 +2802,27 @@
       "options": [
         {
           "letter": "A",
-          "text": "25-dihydroxy 25- Calcium Phosphorus vitamin D hydroxyvitamin D @ A.",
+          "text": "Calcium: Decreased; Phosphorus: Decreased; 25-hydroxyvitamin D: Decreased; 1,25-dihydroxyvitamin D: Decreased",
           "selection_percent": 27
         },
         {
           "letter": "B",
-          "text": "ecreased Decreased Decreased Decreased 0 B. Decreased Decreased Decreased Normal",
+          "text": "Calcium: Decreased; Phosphorus: Decreased; 25-hydroxyvitamin D: Decreased; 1,25-dihydroxyvitamin D: Normal",
           "selection_percent": 6
         },
         {
           "letter": "C",
-          "text": "Decreased Decreased INlormal Increased",
+          "text": "Calcium: Decreased; Phosphorus: Decreased; 25-hydroxyvitamin D: Normal; 1,25-dihydroxyvitamin D: Increased",
           "selection_percent": 49
         },
         {
           "letter": "D",
-          "text": "Increased Decreased Normal Increased",
+          "text": "Calcium: Increased; Phosphorus: Decreased; 25-hydroxyvitamin D: Normal; 1,25-dihydroxyvitamin D: Increased",
           "selection_percent": 11
         },
         {
           "letter": "E",
-          "text": "Increased Increased INlormal Increased",
+          "text": "Calcium: Increased; Phosphorus: Increased; 25-hydroxyvitamin D: Normal; 1,25-dihydroxyvitamin D: Increased",
           "selection_percent": 4
         }
       ],
@@ -2746,23 +2841,12 @@
           "role": "explanation"
         },
         {
-          "type": "figure",
-          "page": 371,
-          "bbox": [
-            25,
-            216,
-            690,
-            469
-          ],
-          "role": "explanation"
+          "type": "paragraph",
+          "text": "This patient with bone pain and deformity (eg, frontal bossing, lower extremity bowing, abnormal mineralization of metaphyseal bone) has rickets. Dermal abnormalities (eg, alopecia) also are common due to keratinocyte dysfunction. The most common cause of rickets is vitamin D deficiency, but less common causes include hereditary vitamin D–resistant rickets (HVDRR), which is caused by inactivating mutations of the vitamin D receptor. Most vitamin D is stored in the form of 25-hydroxyvitamin D, which has only weak activity. In response to parathyroid hormone (PTH), it is converted to 1,25-dihydroxyvitamin D, the primary active form, by 1-alpha-hydroxylase in the kidneys. The action of 1,25-dihydroxyvitamin D is mediated by the vitamin D receptor; prominent effects include increases in intestinal calcium absorption, renal calcium and phosphate reabsorption, and bone mineralization. In patients with HVDRR, as in those with severe nutritional vitamin D deficiency, lack of vitamin D effect leads to hypocalcemia (decreased intestinal absorption); the compensatory rise in PTH causes increased bone resorption and renal calcium reabsorption to partially correct the circulating calcium deficit but causes renal phosphorus wasting as well. The high levels of PTH also induce greater 1-alpha-hydroxylase activity, leading to elevated 1,25-dihydroxyvitamin D levels."
         },
         {
           "type": "paragraph",
-          "text": "This patient with bone pain and deformity (eg, frontal bossing, lower extremity bowing, abnormal mineralization of metaphyseal bone) has rickets. Dermal abnormalities (eg, alopecia) also are common due to keratinocyte dysfunction. The most common cause of rickets is vitamin D deficiency, but less common causes include hereditary vitamin D--resistant rickets (HVDRR), which is caused by inactivating mutations of the vitamin D receptor. Most vitamin D is stored in the form of 25-hydroxyvitamin D, which has only weak activity. In response to parathyroid hormone (PTH), it is converted to 1,25-dihydroxyvitamin D, the primary active form, by 1-alphahydroxylase in the kidneys. The action of 1,25-dihydroxyvitamin D is mediated by the vitamin D receptor; prominent effects include increases in intestinal calcium absorption, renal calcium and phosphate reabsorption, and bone mineralization. In patients with HVDRR, as in those with severe nutritional vitamin D deficiency, lack of vitamin D effect leads to hypocalcemia (decreased intestinal absorption); the compensatory rise in PTH causes increased bone resorption and renal calcium reabsorption to partially correct the circulating calcium deficit but causes renal phosphorus wasting as well. The high levels of PTH also induce greater 1-alpha-hydroxylase activity, leading to elevated 1,25-dihydroxyvitamin D levels."
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choice A) Catabolism of vitamin D is initiated by CYP24A1 (ie, 24-hydroxylase), which inactivates both the 25and 1,25-hydroxylated vitamin D forms. Expression of this enzyme is induced by carbamazepine and other anticonvulsants (eg, phenytoin), increasing the risk of vitamin D deficiency."
+          "text": "(Choice A) Catabolism of vitamin D is initiated by CYP24A1 (ie, 24-hydroxylase), which inactivates both the 25- and 1,25-hydroxylated vitamin D forms. Expression of this enzyme is induced by carbamazepine and other anticonvulsants (eg, phenytoin), increasing the risk of vitamin D deficiency."
         },
         {
           "type": "paragraph",
@@ -2770,7 +2854,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Primary hyperparathyroidism presents with mild or moderate hypercalcemia. Serum phosphorus is low due to renal phosphate wasting, and 1,25-dihydroxyvitamin D is elevated due to increased activity of 1-alphahydroxylase. 25-hydroxyvitamin D levels are generally unaffected."
+          "text": "(Choice D) Primary hyperparathyroidism presents with mild or moderate hypercalcemia. Serum phosphorus is low due to renal phosphate wasting, and 1,25-dihydroxyvitamin D is elevated due to increased activity of 1-alpha-hydroxylase. 25-hydroxyvitamin D levels are generally unaffected."
         },
         {
           "type": "paragraph",
@@ -2788,11 +2872,9 @@
           "E": 4
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: option A contains column header text and rows shifted across letters. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "1c414d3cee5458249167e3155e41dddefe4a0dceea095e7686d616fb355daf99"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "93be168c3975b56eef6d3b1b8c6ae61cac2555033d03335884dabd53412b1557"
     }
   ]
 }

@@ -1295,7 +1295,7 @@
         1836,
         1837
       ],
-      "question": "A 20-year-old man is evaluated in the clinic due to intermittent episodes of self-resolving jaundice. His symptoms are not provoked by any particular circumstances or events. The patient otherwise feels healthy and has no other symptoms. He does not use tobacco, alcohol, or illicit drugs. Complete blood count is within normal limits. Liver function studies are as follows: Total protein 6.5 g/dL; Albumin 4 g/dL; Total bilirubin 2.8 mg/dL; Direct bilirubin 2.0 mg/dL; Alkaline phosphatase 90 U/L; Aspartate aminotransferase 28 U/L; Alanine aminotransferase 30 U/L. Liver biopsy shows abundant pigment inclusions in the lysosomes of the otherwise normal hepatocytes. Electron spin resonance spectroscopy reveals that the pigment is composed of polymers of epinephrine metabolites. Which of the following is the most likely cause of this patient's jaundice?",
+      "question": "A 20-year-old man is evaluated in the clinic due to intermittent episodes of self-resolving jaundice. His symptoms are not provoked by any particular circumstances or events. The patient otherwise feels healthy and has no other symptoms. He does not use tobacco, alcohol, or illicit drugs. Complete blood count is within normal limits. Liver function studies are as follows:",
       "options": [
         {
           "letter": "A",
@@ -1324,7 +1324,49 @@
         }
       ],
       "correct_label": "A",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Total protein",
+              "6.5 g/dL"
+            ],
+            [
+              "Albumin",
+              "4 g/dL"
+            ],
+            [
+              "Total bilirubin",
+              "2.8 mg/dL"
+            ],
+            [
+              "Direct bilirubin",
+              "2.0 mg/dL"
+            ],
+            [
+              "Alkaline phosphatase",
+              "90 U/L"
+            ],
+            [
+              "Aspartate aminotransferase",
+              "28 U/L"
+            ],
+            [
+              "Alanine aminotransferase",
+              "30 U/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Liver biopsy shows abundant pigment inclusions in the lysosomes of the otherwise normal hepatocytes. Electron spin resonance spectroscopy reveals that the pigment is composed of polymers of epinephrine metabolites. Which of the following is the most likely cause of this patient's jaundice?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -1375,7 +1417,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "a5f7a16b9ca07d8c9ea3246f18a81bf2b3877ea6ff77ac34a014776bf9442cd4"
+      "source_record_sha256": "060e52d9da6ece4d2c8327656c8161444ef1f11bab265d4d0eeb5270630199f5"
     },
     {
       "id": "UWORLD_14891",
@@ -1517,7 +1559,7 @@
         1848,
         1849
       ],
-      "question": "A 43-year-old man comes to the office with a several-month history of fatigue, rash, flushing, and abdominal cramps. His rash is worse with rubbing or scratching, and he has diffuse itching after hot showers. The patient is frequently dizzy and light-headed after prolonged standing and had an episode of syncope while working in the hot sun. He used to be healthy and physically active but has had to reduce his normal activity. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Skin examination shows a maculopapular rash. Skin biopsy shows large clusters of mast cells that are positive for KIT (CD 11 7). Which of the following additional findings are most likely present in this patient?",
+      "question": "A 43-year-old man comes to the office with a several-month history of fatigue, rash, flushing, and abdominal cramps. His rash is worse with rubbing or scratching, and he has diffuse itching after hot showers. The patient is frequently dizzy and light-headed after prolonged standing and had an episode of syncope while working in the hot sun. He used to be healthy and physically active but has had to reduce his normal activity. The patient does not use tobacco, alcohol, or illicit drugs. Vital signs are normal. Skin examination shows a maculopapular rash. Skin biopsy shows large clusters of mast cells that are positive for KIT (CD117). Which of the following additional findings are most likely present in this patient?",
       "options": [
         {
           "letter": "A",
@@ -1582,7 +1624,7 @@
         },
         {
           "type": "paragraph",
-          "text": "peptide (watery diarrhea, hypokalemia, achlorhydria). These disorders would not be associated with excess mast cells in the skin."
+          "text": "(Choice E) Pancreatic endocrine tumors may secrete gastrin (Zollinger-Ellison syndrome), insulin (hypoglycemia), glucagon (hyperglycemia, rash), somatostatin (diarrhea, cholelithiasis, hyperglycemia), or vasoactive intestinal peptide (watery diarrhea, hypokalemia, achlorhydria). These disorders would not be associated with excess mast cells in the skin."
         }
       ],
       "educational_objective": "Systemic mastocytosis is characterized by the abnormal proliferation of mast cells and increased histamine release. Histamine causes hypersecretion of gastric acid by parietal cells in the stomach as well as a variety of other symptoms (eg, hypotension, flushing, pruritus).",
@@ -1599,7 +1641,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "28c62d18b4cb1f734af6e56c8bd6f91546985ed66215889b706941488034cef1"
+      "source_record_sha256": "b51bcf3930dc32675f1e1293a1ec9faec69f52eb98c2723a39f45e62c430dd86"
     },
     {
       "id": "UWORLD_440",
@@ -3862,7 +3904,7 @@
         455,
         456
       ],
-      "question": "A 57-year-old man comes to the office due to anorexia, a 4.5 kg (9.9 lb) weight loss, and generalized weakness. Other medical conditions include psoriasis and cervical spondylosis. Two years ago, the patient emigrated from Taiwan, where he worked for many years on a maize (corn) farm. He does not use tobacco, alcohol, or recreational drugs. Vital signs are within normal limits. BMI is 23 kg/m². The patient appears cachectic. Examination shows a mass in the liver. There is no splenomegaly or ascites. Laboratory results are as follows:\nTotal bilirubin 1.8 mg/dL\nAlanine aminotransferase (SGPT) 70 U/L\nAspartate aminotransferase (SGOT) 105 U/L\nAlkaline phosphatase 280 U/L\nAnti–hepatitis C virus antibodies negative\nHepatitis B surface antigen negative\nAntibody to hepatitis B core antigen negative\nAntibody to hepatitis B surface antigen positive\nAbdominal ultrasound shows a 6-cm mass in the right lobe of the liver; the remainder of the liver appears normal. Biopsy of the mass shows plates of abnormal cells that are smaller than normal hepatocytes with a high nuclear/cytoplasmic ratio and nuclear pleomorphism. Which of the following is most likely responsible for this patient's current condition?",
+      "question": "A 57-year-old man comes to the office due to anorexia, a 4.5 kg (9.9 lb) weight loss, and generalized weakness. Other medical conditions include psoriasis and cervical spondylosis. Two years ago, the patient emigrated from Taiwan, where he worked for many years on a maize (corn) farm. He does not use tobacco, alcohol, or recreational drugs. Vital signs are within normal limits. BMI is 23 kg/m². The patient appears cachectic. Examination shows a mass in the liver. There is no splenomegaly or ascites. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -3896,7 +3938,53 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Total bilirubin",
+              "1.8 mg/dL"
+            ],
+            [
+              "Alanine aminotransferase (SGPT)",
+              "70 U/L"
+            ],
+            [
+              "Aspartate aminotransferase (SGOT)",
+              "105 U/L"
+            ],
+            [
+              "Alkaline phosphatase",
+              "280 U/L"
+            ],
+            [
+              "Anti–hepatitis C virus antibodies",
+              "negative"
+            ],
+            [
+              "Hepatitis B surface antigen",
+              "negative"
+            ],
+            [
+              "Antibody to hepatitis B core antigen",
+              "negative"
+            ],
+            [
+              "Antibody to hepatitis B surface antigen",
+              "positive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Abdominal ultrasound shows a 6-cm mass in the right lobe of the liver; the remainder of the liver appears normal. Biopsy of the mass shows plates of abnormal cells that are smaller than normal hepatocytes with a high nuclear/cytoplasmic ratio and nuclear pleomorphism. Which of the following is most likely responsible for this patient's current condition?"
+        }
+      ],
       "explanation": [
         {
           "type": "paragraph",
@@ -3945,7 +4033,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "95a1f4f85f33f6818003de0f909f3cd5b7564654cd7f66686020ea30a231251b"
+      "source_record_sha256": "11b96b348f1e85273151a8d5ff56b3071eb4bf5b95648593d367caffe3060b58"
     },
     {
       "id": "UWORLD_124",
@@ -4075,7 +4163,7 @@
         497,
         498
       ],
-      "question": "A 35-year-old woman comes to the office due to malaise and generalized weakness. The patient has type 1 diabetes mellitus and hypothyroidism for which she takes insulin and levothyroxine. She eats a balanced diabetic diet and exercises 5 times per week. Physical examination shows mild conjunctival pallor. Laboratory results are as follows:\nHemoglobin 10 g/dL\nMean corpuscular volume 118 µm³\nFolate, serum 9 ng/mL (normal: 2.5-20)\nVitamin B12, serum 60 pg/mL (normal: 200-800)\nWhich of the following changes are most likely to be present in this patient?",
+      "question": "A 35-year-old woman comes to the office due to malaise and generalized weakness. The patient has type 1 diabetes mellitus and hypothyroidism for which she takes insulin and levothyroxine. She eats a balanced diabetic diet and exercises 5 times per week. Physical examination shows mild conjunctival pallor. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -4104,7 +4192,37 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Hemoglobin",
+              "10 g/dL"
+            ],
+            [
+              "Mean corpuscular volume",
+              "118 µm³"
+            ],
+            [
+              "Folate, serum",
+              "9 ng/mL (normal: 2.5-20)"
+            ],
+            [
+              "Vitamin B12, serum",
+              "60 pg/mL (normal: 200-800)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following changes are most likely to be present in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -4177,7 +4295,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "1711ca09082570ca641ec018c2a69bf9296d229b864598092da5eb265a51d3b2"
+      "source_record_sha256": "29aff8296675a44c7fc7e355a09666ff92b145e1d564e9bba1d788e74c58ba5e"
     },
     {
       "id": "UWORLD_1848",
@@ -5965,7 +6083,7 @@
         1750,
         1751
       ],
-      "question": "A 32-year-old man comes to the office due to fever, jaundice, vomiting, and decreased appetite for the past 5 days. He recently returned home from South America and reports that a couple of his travel companions have had similar symptoms. The patient does not use alcohol, tobacco, or illicit drugs and has no relevant family history. Temperature is 38.8 C (101.8 F), blood pressure is 125/80 mm Hg, pulse is 85/min. Scleral icterus and hepatomegaly are present. Laboratory results are as follows:\nComplete blood count\nHemoglobin 14.9 g/dL\nPlatelets 389,000/mm³\nLeukocytes 15,000/mm³\nLiver function studies\nTotal bilirubin 3.9 mg/dL\nAlkaline phosphatase 185 U/L\nAspartate aminotransferase (SGOT) 2,410 U/L\nAlanine aminotransferase (SGPT) 3,500 U/L\nWhich of the following pathophysiologic events is most likely occurring in this patient?",
+      "question": "A 32-year-old man comes to the office due to fever, jaundice, vomiting, and decreased appetite for the past 5 days. He recently returned home from South America and reports that a couple of his travel companions have had similar symptoms. The patient does not use alcohol, tobacco, or illicit drugs and has no relevant family history. Temperature is 38.8 C (101.8 F), blood pressure is 125/80 mm Hg, pulse is 85/min. Scleral icterus and hepatomegaly are present. Laboratory results are as follows:",
       "options": [
         {
           "letter": "A",
@@ -5994,7 +6112,57 @@
         }
       ],
       "correct_label": "B",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Complete blood count",
+              "Hemoglobin",
+              "14.9 g/dL"
+            ],
+            [
+              "Complete blood count",
+              "Platelets",
+              "389,000/mm³"
+            ],
+            [
+              "Complete blood count",
+              "Leukocytes",
+              "15,000/mm³"
+            ],
+            [
+              "Liver function studies",
+              "Total bilirubin",
+              "3.9 mg/dL"
+            ],
+            [
+              "Liver function studies",
+              "Alkaline phosphatase",
+              "185 U/L"
+            ],
+            [
+              "Liver function studies",
+              "Aspartate aminotransferase (SGOT)",
+              "2,410 U/L"
+            ],
+            [
+              "Liver function studies",
+              "Alanine aminotransferase (SGPT)",
+              "3,500 U/L"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following pathophysiologic events is most likely occurring in this patient?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -6045,7 +6213,7 @@
       },
       "issues": [],
       "status": "verified",
-      "source_record_sha256": "44ad1dec63c1bd0786e1d4b302e28664c0ddf52c57669bdb3b5ea4813e2df982"
+      "source_record_sha256": "2b9739f2852f6fa7ebbd3e5eab029b5f8bf951644e20994de5dd9d0e47569031"
     },
     {
       "id": "UWORLD_14907",

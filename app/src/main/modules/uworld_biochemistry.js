@@ -215,7 +215,7 @@
     const doc=q.uworldDocument;
     if(!doc)return '<div class="nk-uworld-reading"><p class="nk-uworld-source-note">The source explanation is not available yet.</p></div>';
     const objective=doc.educational_objective;
-    return `<div class="nk-uworld-reading">${nkUworldNodes(doc.explanation,q,{proseFirst:true})}${objective?`<section class="nk-uworld-objective"><h3>Educational objective</h3><p>${nkScientificMarkup(objective)}</p></section>`:'<p class="nk-uworld-source-note">The educational objective is unavailable or clipped in the supplied source.</p>'}<details class="nk-uworld-original"><summary>Source details</summary><p class="nk-uworld-source-note">Source PDF · pages ${esc(doc.reviewed_pages.join(', '))}</p>${doc.issues?.length?`<p class="nk-uworld-source-note">${nkScientificMarkup(doc.issues.join(' '))}</p>`:''}</details></div>`;
+    return `<div class="nk-uworld-reading">${nkUworldNodes(doc.explanation,q,{proseFirst:true})}${doc.reconstructed?`<p class="nk-uworld-source-note">Partly reconstructed: ${nkScientificMarkup(doc.reconstructed)}</p>`:''}${objective?`<section class="nk-uworld-objective"><h3>Educational objective</h3><p>${nkScientificMarkup(objective)}</p></section>`:'<p class="nk-uworld-source-note">The educational objective is unavailable or clipped in the supplied source.</p>'}<details class="nk-uworld-original"><summary>Source details</summary><p class="nk-uworld-source-note">Source PDF · pages ${esc(doc.reviewed_pages.join(', '))}</p>${doc.issues?.length?`<p class="nk-uworld-source-note">${nkScientificMarkup(doc.issues.join(' '))}</p>`:''}</details></div>`;
   }
   const nkUworldOriginalStem=nkQuestionStemMarkup;
   nkQuestionStemMarkup=function(q){
@@ -229,7 +229,7 @@
   nkStudySupport=function(q,timeMs,unattempted=false,renderedSource=''){
     if(q?.bank!=='UWorld')return nkUworldOriginalSupport(q,timeMs,unattempted,renderedSource);
     const time=unattempted?'<span>Not answered in this test</span>':`<span>Answered in <strong>${esc(nkFormatQuestionTime(timeMs||0))}</strong></span>`;
-    return `<div class="nk-study-support is-uworld"><div class="nk-answer-time">${navIcon('clock',19)}${time}</div>${nkUworldStatistics(q)}<section class="nk-source-section nk-uworld-explanation"><header><div>${navIcon('book',19)}<strong>Explanation</strong></div><span>UWorld 2024${q.uworldDocument?' · Source reviewed':' · Source pending'}</span></header>${nkUworldReading(q)}</section></div>`;
+    return `<div class="nk-study-support is-uworld"><div class="nk-answer-time">${navIcon('clock',19)}${time}</div>${nkUworldStatistics(q)}<section class="nk-source-section nk-uworld-explanation"><header><div>${navIcon('book',19)}<strong>Explanation</strong></div><span>UWorld 2024${q.uworldDocument?(q.uworldDocument.reconstructed?' · Partly reconstructed':' · Source reviewed'):' · Source pending'}</span></header>${nkUworldReading(q)}</section></div>`;
   };
   function nkUworldRequiredAssets(q){return [...(q?.uworldDocument?.question_blocks||[]).filter(n=>n.type==='figure'&&n.role==='question'),...(q?.options||[]).map(o=>o.figure).filter(Boolean)].map(n=>n.asset);}
   function nkUworldImgAsset(img){

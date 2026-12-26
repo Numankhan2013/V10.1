@@ -2115,7 +2115,7 @@
         545,
         546
       ],
-      "question": "Physiologists conducting research on the electrical properties of the heart measure action potential conduction velocity at 4 different points within normal cardiac tissue. The results, expressed in terms of speed of conduction (meters per second), are as follows: Point 1 – 0.05 m/sec Point 2 – 0.3 m/sec Point 3 – 1.1 m/sec Point 4 – 2.2 m/sec From the following list of locations, which most likely corresponds to the order of points 1-2-3-4 (AV = atrioventricular)?",
+      "question": "Physiologists conducting research on the electrical properties of the heart measure action potential conduction velocity at 4 different points within normal cardiac tissue. The results, expressed in terms of speed of conduction (meters per second), are as follows:",
       "options": [
         {
           "letter": "A",
@@ -2144,7 +2144,37 @@
         }
       ],
       "correct_label": "C",
-      "question_blocks": [],
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Conduction velocity"
+          ],
+          "rows": [
+            [
+              "Point 1",
+              "0.05 m/sec"
+            ],
+            [
+              "Point 2",
+              "0.3 m/sec"
+            ],
+            [
+              "Point 3",
+              "1.1 m/sec"
+            ],
+            [
+              "Point 4",
+              "2.2 m/sec"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "From the following list of locations, which most likely corresponds to the order of points 1-2-3-4 (AV = atrioventricular)?"
+        }
+      ],
       "explanation": [
         {
           "type": "figure",
@@ -2191,7 +2221,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "49db36879fd283b08999291173808790e7e745856cd9dcff9f4aa225acf5e230"
+      "source_record_sha256": "a47439a94d4822b3ce5216a5ce9c880c0c1e06411536bfb7c1dc05e141b7aa94"
     },
     {
       "id": "UWORLD_1506",
@@ -2360,7 +2390,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in theV wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
+          "text": "(Choice C) against a closed tricuspid valve, which bulges into the right atrium. There is an ensuing decrease in pressure (x descent) as the emptied right atrium relaxes, followed by an uptrend as the right atrium refills with blood from the vena cava. This uptrend culminates in the V wave at the peak of right atrial filling. The pulmonic valve closes (indicated by S2) and the tricuspid valve opens (Choice E) to mark the beginning of passive right atrial emptying into the right ventricle (y descent). The A wave is absent in patients with atrial fibrillation because no organized atrial contraction takes place."
         },
         {
           "type": "paragraph",
@@ -2380,7 +2410,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "2a9a85ff5b1344933b83045184066b102d4de2f7aca3511c78572a204e384d96"
+      "source_record_sha256": "beaf4a27bad78c778f0c82a9e46efbcf5c11f7852450555b22a50c41246ad561"
     },
     {
       "id": "UWORLD_15196",
@@ -2483,7 +2513,7 @@
         597,
         598
       ],
-      "question": "Item 2 of 2 In the same midesophageal position, the probe is rotated so that it now faces posteriorly. Which of the following structures will be best visualized with the probe's new orientation?",
+      "question": "A 52-year-old man is brought to the emergency department for evaluation of fever, chills, and malaise. Cardiopulmonary examination reveals a new holosystolic heart murmur that radiates toward the axilla. Blood cultures are obtained, and the patient undergoes transesophageal echocardiography. The ultrasound probe is placed in the midesophagus facing anteriorly, and the cardiac chambers are interrogated. Item 2 of 2 In the same midesophageal position, the probe is rotated so that it now faces posteriorly. Which of the following structures will be best visualized with the probe's new orientation?",
       "options": [
         {
           "letter": "A",
@@ -2585,7 +2615,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "2689b1642b93c1e6e1e65c715b3700070d58f3c298210a3548c4a67fbc65ef97"
+      "source_record_sha256": "1375bc716a2da684d214a63ac31fc6c0ad33055a319f7acae75978bdb55d3d1f"
     }
   ]
 }

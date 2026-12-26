@@ -361,7 +361,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice C) Azithromycin is a macrolide antibiotic used for treatment and prophylaxis of Mycobactenum avium complex infections in patients with HIV."
+          "text": "(Choice C) Azithromycin is a macrolide antibiotic used for treatment and prophylaxis of Mycobacterium avium complex infections in patients with HIV."
         },
         {
           "type": "paragraph",
@@ -390,7 +390,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "d5c6523584a210daa273bac88293d3ef226313a681f088182c9c8a6b942cd0a1"
+      "source_record_sha256": "516d31fb4dca0cc9a77fffc33a1c13893901034adb841c3d0f90a8d78b100b6c"
     },
     {
       "id": "UWORLD_11633",
@@ -846,7 +846,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice D) Polymyxin binds to hpopolysaccharide, leading to disruption of the bacterial cytoplasmic membrane. It does not interfere with the bacterial cell wall."
+          "text": "(Choice D) Polymyxin binds to lipopolysaccharide, leading to disruption of the bacterial cytoplasmic membrane. It does not interfere with the bacterial cell wall."
         },
         {
           "type": "paragraph",
@@ -867,7 +867,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "e6e4abd4514d5618a6aa220337ad0c636de1c811f78712d996fdfd800cb26ecc"
+      "source_record_sha256": "436c6a573db020c5e804fa8d7bdc74fa9701a9c47279e626f078bbe863f4a515"
     },
     {
       "id": "UWORLD_15419",
@@ -879,7 +879,7 @@
         1109,
         1110
       ],
-      "question": "A 9-year-old boy is brought to the clinic by his mother for evaluation of rash and sore throat. Two days ago, the patient returned home from summer camp with a fever, sore throat, and rash on his extremities. The fever has resolved, but the rash has continued to spread. The patient has no chronic medical conditions and has received all routine vaccinations. Vital signs are normal. Oropharyngeal examination shows superficial ulcers on the buccal mucosa and soft palate but no tonsillar enlargement or exudates. Skin examination is shown in the exhibit. The infectious agent most likely responsible for this patient's condition is also associated with which of the following complications?",
+      "question": "A 9-year-old boy is brought to the clinic by his mother for evaluation of rash and sore throat. Two days ago, the patient returned home from summer camp with a fever, sore throat, and rash on his extremities. The fever has resolved, but the rash has continued to spread. The patient has no chronic medical conditions and has received all routine vaccinations. Vital signs are normal. Oropharyngeal examination shows superficial ulcers on the buccal mucosa and soft palate but no tonsillar enlargement or exudates. Skin examination shows maculopapular and vesicular lesions on the hands and feet, including the palms and soles. The infectious agent most likely responsible for this patient's condition is also associated with which of the following complications?",
       "options": [
         {
           "letter": "A",
@@ -971,11 +971,10 @@
           "E": 21
         }
       },
-      "status": "blocked",
-      "issues": [
-        "P0 wave-2 hold: stem refers to a skin examination exhibit that is missing from question_blocks. Repair from source PDF before re-enabling."
-      ],
-      "source_record_sha256": "afeb91b7300b94f6798d12143353810bf4e7d842288e412fe0493c1538e5a19a"
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "ab5875780fb9538c7336ac7b4b1274fa070b735724131d9a326a196d9cd13c4d",
+      "reconstructed": "The exhibit is not in the source. The finding is described in words, based on the source's explanation."
     },
     {
       "id": "UWORLD_15066",
@@ -1193,7 +1192,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Sporotrichosis is caused by Spororhrix schenckii, a dimorphic fungus found in soil and plant matter that may caused by Sporothrix schenckii, dimorphic fungus found soil plant matter that be traumatically inoculated into the skin (eg, thorn prick) during outdoor activities (eg, gardening, landscaping). A mildly pruritic, erythematous, ulcerated papule often forms at the inoculation site (eg, hand, forearm) within weeks. As the organism spreads, additional lesions may develop along the draining lymphatic chain (ie, nodular lymphangitis). Biopsy of the lesions reveals mixed inflammation, including granulomas and neutrophilic microabscesses in the dermis and subcutaneous tissue. Stains for fungal organisms may highlight rare, cigar-shaped yeast. The gold standard for definitive diagnosis is culture. Sporotrichosis is typically limited to the skin and soft tissue, but disseminated infection may develop in immunocompromised individuals. Itraconazole is the preferred treatment for lymphocutaneous sporotrichosis."
+          "text": "Sporotrichosis is caused by Sporothrix schenckii, a dimorphic fungus found in soil and plant matter that may caused by Sporothrix schenckii, dimorphic fungus found soil plant matter that be traumatically inoculated into the skin (eg, thorn prick) during outdoor activities (eg, gardening, landscaping). A mildly pruritic, erythematous, ulcerated papule often forms at the inoculation site (eg, hand, forearm) within weeks. As the organism spreads, additional lesions may develop along the draining lymphatic chain (ie, nodular lymphangitis). Biopsy of the lesions reveals mixed inflammation, including granulomas and neutrophilic microabscesses in the dermis and subcutaneous tissue. Stains for fungal organisms may highlight rare, cigar-shaped yeast. The gold standard for definitive diagnosis is culture. Sporotrichosis is typically limited to the skin and soft tissue, but disseminated infection may develop in immunocompromised individuals. Itraconazole is the preferred treatment for lymphocutaneous sporotrichosis."
         },
         {
           "type": "paragraph",
@@ -1225,7 +1224,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "efa8972dcb4a224108c567f651064da493edac54a7a550e06c6cbc5e7552f246"
+      "source_record_sha256": "afdbdfbe614c1d5c45758eafdc1db82d31e0bc781423f5ef46e544ec9226a7e8"
     },
     {
       "id": "UWORLD_1310",
@@ -1612,10 +1611,10 @@
           "type": "figure",
           "page": 1160,
           "bbox": [
-            61,
-            130,
-            1212,
-            576
+            363,
+            142,
+            908,
+            556
           ],
           "role": "explanation"
         },
@@ -1662,7 +1661,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice B) Human herpesvirus 8 in immunocompromised patients causes Kaposi sarcoma, which typically presents with nontender, discolored (eg, pink, purple, red) papules on the extremities, face, and genitalia. Biopsy shows whorls of spindle cell prohferation and extravasated red blood cells."
+          "text": "(Choice B) Human herpesvirus 8 in immunocompromised patients causes Kaposi sarcoma, which typically presents with nontender, discolored (eg, pink, purple, red) papules on the extremities, face, and genitalia. Biopsy shows whorls of spindle cell proliferation and extravasated red blood cells."
         },
         {
           "type": "paragraph",
@@ -1686,7 +1685,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "3898b38c19ac7adac3fe6e0b8ab20e74c7e8afe5dd3cc2d49220b2877315f44c"
+      "source_record_sha256": "ea7e6f02df3fbc16bc9012604a88bb2991793dbf5776fc3bb965df8a5e014af3"
     },
     {
       "id": "UWORLD_1316",
@@ -1752,11 +1751,11 @@
         },
         {
           "type": "paragraph",
-          "text": "This patient has fever, arthralgias, diffuse lymphadenopathy, elevated aminotransferases, and widespread maculopapular rash raising suspicion for secondary syphilis. Syphilis is a multistage infection caused by the spirochete Treponema pallidum. Diagnostic screening and confirmation rely primarily on serologic testing. Nontreponemal serologic tests (rapid plasma reagin, VDRL) mix a patient's serum with a cardiolipin-cholesterollecithin antigen. Aggregation or flocculation (clumping) indicates the presence of anticardiolipin antibodies in the patient's serum. These antibodies form in response to the release of lipids from cells damaged by T pallidum. However, anticardiolipin antibodies are nonspecific; they can also develop in other treponema (eg, yaws, pinta, bejel) and nontreponemal (eg, tuberculosis) infections and certain rheumatologic diseases (eg, lupus), which can lead to false-positive results. Positive nontreponemal screening requires diagnostic confirmation with treponemal serologic testing (eg, fluorescent treponemal antibody-absorption). Treponemal tests evaluate for antibodies that directly target T pallidum; patient serum is mixed with killed T pallidum to evaluate for antibody adherence using immunofluoresoonoo. Patients with positive nontreponemal and treponemal tests are considered infected with syphilis."
+          "text": "This patient has fever, arthralgias, diffuse lymphadenopathy, elevated aminotransferases, and widespread maculopapular rash raising suspicion for secondary syphilis. Syphilis is a multistage infection caused by the spirochete Treponema pallidum. Diagnostic screening and confirmation rely primarily on serologic testing. Nontreponemal serologic tests (rapid plasma reagin, VDRL) mix a patient's serum with a cardiolipin-cholesterollecithin antigen. Aggregation or flocculation (clumping) indicates the presence of anticardiolipin antibodies in the patient's serum. These antibodies form in response to the release of lipids from cells damaged by T pallidum. However, anticardiolipin antibodies are nonspecific; they can also develop in other treponema (eg, yaws, pinta, bejel) and nontreponemal (eg, tuberculosis) infections and certain rheumatologic diseases (eg, lupus), which can lead to false-positive results. Positive nontreponemal screening requires diagnostic confirmation with treponemal serologic testing (eg, fluorescent treponemal antibody-absorption). Treponemal tests evaluate for antibodies that directly target T pallidum; patient serum is mixed with killed T pallidum to evaluate for antibody adherence using immunofluorescence. Patients with positive nontreponemal and treponemal tests are considered infected with syphilis."
         },
         {
           "type": "paragraph",
-          "text": "(Choice A) Lyme disease is caused by the spirochete Borrelia burgdorferi. Patients with early Lyme disease often develop fluhke symptoms and a bull's-eye rash (not a diffuse maculopapular rash). Serologic testing for IgM/IgG against Borrelia can aid in the diagnosis as the disease progresses."
+          "text": "(Choice A) Lyme disease is caused by the spirochete Borrelia burgdorferi. Patients with early Lyme disease often develop flulike symptoms and a bull's-eye rash (not a diffuse maculopapular rash). Serologic testing for IgM/IgG against Borrelia can aid in the diagnosis as the disease progresses."
         },
         {
           "type": "paragraph",
@@ -1784,7 +1783,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "df091c1e198fe017f86a807a37bf2c890659767ba7957c79599217b93f7ffc89"
+      "source_record_sha256": "a9718b573656c4f5dc621d669e602c98df615c4230ab1817e1517e445c4068d0"
     },
     {
       "id": "UWORLD_7581",
@@ -2033,7 +2032,7 @@
         },
         {
           "type": "paragraph",
-          "text": "(Choice A) Borrelia burgdorferi is a spirochete that is the causative agent in Lyme disease, transmitted to humans through the bite of the bxodes tick. Manifestations include erythema migrans (target lesion), febrile illness with headaches and joint pains, and central nervous system or cardiac involvement. Pneumonia would be unusual."
+          "text": "(Choice A) Borrelia burgdorferi is a spirochete that is the causative agent in Lyme disease, transmitted to humans through the bite of the Ixodes tick. Manifestations include erythema migrans (target lesion), febrile illness with headaches and joint pains, and central nervous system or cardiac involvement. Pneumonia would be unusual."
         },
         {
           "type": "paragraph",
@@ -2061,7 +2060,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "ffc6e62fca1e02f7523d56bcef7bbf0dc0ac295234d93e0e148aaed8ab11f513"
+      "source_record_sha256": "de3efb6b9deb113f80739a52e4a2ca9fd4e138592b44f4714b6cc8e1de069f6d"
     },
     {
       "id": "UWORLD_105489",
@@ -2184,11 +2183,7 @@
       "explanation": [
         {
           "type": "paragraph",
-          "text": "This patient with low-grade fever, sore throat, persistent cough, and chest x-ray evidence of a bilateral patchy infiltrate likely has \"walking pneumonia\", a form of atypical pneumonia usually caused by Mycoplasma pneumoniae or Chlamydia pneumoniae. Unlike most bacteria, Mycoplasma and Chlamydia do not have cell walls composed of peptidoglycan. Mycoplasma completely lacks a cell wall, while Chlamydia has a cell wall composed of an alternate protein. Therefore, these pathogens cannot be seen on Gram stain (which stains peptidoglycan) and cannot be treated with antibacterial agents that target peptidoglycan such as penicillins, cephalosporins, vancomycin, or carbapenems"
-        },
-        {
-          "type": "paragraph",
-          "text": "(Choice B). Treatment requires a bacterial protein synthesis inhibitor such as a macrolide or tetracycline. Legionella pneumophila is another common cause of atypical pneumonia. However, this pathogen usually is associated with gastrointestinal symptoms (eg, diarrhea), more severe clinical illness (eg, high fever), and lobar infiltrate on chest x-ray."
+          "text": "This patient with low-grade fever, sore throat, persistent cough, and chest x-ray evidence of a bilateral patchy infiltrate likely has \"walking pneumonia\", a form of atypical pneumonia usually caused by Mycoplasma pneumoniae or Chlamydia pneumoniae. Unlike most bacteria, Mycoplasma and Chlamydia do not have cell walls composed of peptidoglycan. Mycoplasma completely lacks a cell wall, while Chlamydia has a cell wall composed of an alternate protein. Therefore, these pathogens cannot be seen on Gram stain (which stains peptidoglycan) and cannot be treated with antibacterial agents that target peptidoglycan such as penicillins, cephalosporins, vancomycin, or carbapenems (Choice B). Treatment requires a bacterial protein synthesis inhibitor such as a macrolide or tetracycline. Legionella pneumophila is another common cause of atypical pneumonia. However, this pathogen usually is associated with gastrointestinal symptoms (eg, diarrhea), more severe clinical illness (eg, high fever), and lobar infiltrate on chest x-ray."
         },
         {
           "type": "paragraph",
@@ -2216,7 +2211,7 @@
       },
       "status": "verified",
       "issues": [],
-      "source_record_sha256": "fe38fd965339c05e1a5a723d0294197a0b4850788a4cb7978efcf8bd31da54da"
+      "source_record_sha256": "27cde203cffe6106f48887699e5e043415d8e3cb39aaf12b6663a1be34c11fb0"
     },
     {
       "id": "UWORLD_1952",
