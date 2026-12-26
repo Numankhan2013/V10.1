@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 import json
+import re
 from uworld_collections import bank_records, COLLECTIONS
 from uworld_content_hygiene import validate_display, display_texts
 from uworld_reviewed_document import record_hash, figures
@@ -65,6 +66,10 @@ def main():
                 for d in json.loads(p.read_text())['records']}
     repairs = {r['id']: r.get('figures', []) for r in
                json.loads((ROOT / 'data/uworld/source_repairs_v1.json').read_text())['records']}
+    # A choice label opens the paragraph that explains it, or closes a sentence before its full stop.
+    stray = re.compile(r'[.!?]\s*\(Choices? [^)]*\)\.?$')
+    for qid, doc in raw_docs.items():
+        assert not any(stray.search(n['text']) for n in doc['explanation'] if n['type'] == 'paragraph'), 'Stray choice label: ' + qid
     ids = set()
     for entry in ledger['records']:
         qid = entry['question_id']; assert qid not in ids; ids.add(qid)
