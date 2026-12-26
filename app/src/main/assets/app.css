@@ -9028,3 +9028,6 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-cha
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.is-selected > small { padding: 4px 6px !important; margin: -4px -6px !important; border-radius: 6px; background: var(--nkg-active) !important; color: var(--nkg-fg) !important; }
 /* A tall picture in a question no longer pushes the choices a screen down; a tap opens it full size. */
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-v114-session.is-practice, .nk-v114-session.is-exam, .nk-v114-session.is-review) .question-card .nk-marrow-figure-button img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: min(44vh, 440px) !important; margin-inline: auto; }
+
+/* "Mark for review" is plain until it is on. */
+html[data-nk-ui="geist"]:not([data-nk-uw]) :is(body,#nkg-root) .nk-exam-review-row button.nk-exam-review-toggle:not(.is-marked) { color: var(--nkg-fg-2) !important; background: var(--nkg-bg) !important; border-color: var(--nkg-border-strong) !important; }

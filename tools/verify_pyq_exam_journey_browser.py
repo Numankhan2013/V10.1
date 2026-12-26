@@ -104,7 +104,7 @@ def main() -> None:
                 before_empty = page.locator('#nk-cbt-footer-count').inner_text()
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_be_disabled()
                 expect(page.locator('#nk-cbt-footer-count')).to_have_text(before_empty)
-                expect(page.locator('.nk-cbt-pyq-empty')).to_contain_text('Your draft is unchanged')
+                expect(page.locator('.nk-cbt-pyq-empty')).to_contain_text('no previous-year questions')
 
                 open_builder()
                 page.get_by_role('button', name='Continue to topics').click()

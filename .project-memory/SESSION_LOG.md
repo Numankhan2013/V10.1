@@ -3328,3 +3328,10 @@ Moved from STATE.md at the pause:
 - Any single script download that failed was never asked for again: without `nk-feel.js` the wordmark, tab pill and "Question X of N" are missing; without a picture list, all of a bank's pictures. `nk-file-rescue` (top of `index.html`) now fetches interface and picture files again, a failed question file reloads the page once, the worker retries a failed fetch once, and a late `nk-feel.js` redraws the page (`NKQ_UI.refresh`).
 - The first version listened on `window`, which script load events never reach, so it fetched every picture file twice and warned falsely. `healthy_open` in `verify_phys_final_images_browser.py` now requires each file once; `broken_file` and `failed_question_file` break them on purpose.
 - 34 Biochemistry explanations lost an importer line ("... remains preserved separately"); `ANAT_CH34_Q008` option A and `PHYSIO_CH32_Q028` reworded.
+
+## 2026-12-26 — Claude Code (parent agent): interface round (branch `fix/uworld-qbank-concrete`)
+- Owner asked for a glass bottom dock, a glass "continue" bar in Create Test and topics, and missed scheduled tests that can be moved. Blur is on the docks only, never on scrolling cards, with a plain fallback where it is unsupported or reduced. Tablets and desktop keep the side rail in the same glass.
+- Topic strip in Marrow and PrepLadder: the whole strip responds, resumes at the next unanswered question and skips finished sessions.
+- A missed scheduled test can be taken now, moved to another day or taken again with the same questions; it still counts as 0 in the average (owner's call). A booked test opens by itself on time.
+- Lists keep their place after going back; tall pictures are capped with tap to expand; numbered statements each get a line; "Mark for review" is plain until it is on.
+- Guards: `verify_glass_dock_browser.py`, `verify_study_flow_browser.py`. Left on purpose: topic line on Marrow and PrepLadder questions (it can give the answer away), one name for "study set" and "module".
