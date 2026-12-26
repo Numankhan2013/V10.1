@@ -3335,3 +3335,7 @@ Moved from STATE.md at the pause:
 - A missed scheduled test can be taken now, moved to another day or taken again with the same questions; it still counts as 0 in the average (owner's call). A booked test opens by itself on time.
 - Lists keep their place after going back; tall pictures are capped with tap to expand; numbered statements each get a line; "Mark for review" is plain until it is on.
 - Guards: `verify_glass_dock_browser.py`, `verify_study_flow_browser.py`. Left on purpose: topic line on Marrow and PrepLadder questions (it can give the answer away), one name for "study set" and "module".
+
+## 2026-12-26 — Claude Code (parent agent): learning release promoted
+- `409c6e8f` was judged ACCEPTABLE by the tester, fast-forwarded to `main` and promoted by run 52017927779 (deployed 22:49 UTC). Previous production commit, for a rollback: `b8ffc03c`.
+- The deployed copy's build stamp was checked; the production address itself sits behind a login. `main.nk-qbank.pages.dev` serves an old leftover page, not production.
