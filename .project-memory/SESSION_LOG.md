@@ -3255,3 +3255,12 @@ Moved from STATE.md at the pause:
 - Build `51931544310` (`316a7644`): first try failed only `verify_marrow_anatomy_ch07_q019_browser.py`, which read the explanation 0.12 s after answering, while the app still said "Loading explanation…". Reproduced by delaying the explanation packs; the failed job was re-run once and the build is green and deployed. Every verifier with that pattern now waits for the explanation (test-only change, made after that build).
 - Preview checked in a browser: 3,075 questions; all 107 new ones open with every picture loaded; tester bugs replayed; tutor (pause, reload, resume, submit) and timed (submit, review) blocks at 390/820/1440; workspace suite at 390/820/1194/1440. Not device-verified.
 - Held for the next major build (owner, 2026-12-26): top bar over a scrolled card, figure-loading flash, Minor group "4 +1", Home vs Insights study time.
+
+## 2026-12-26 — Claude Code (parent agent): round-2 tester report, stricter text sweep (pushed, NOT built)
+- Text: 619 more questions repaired through `source_repairs_v1.json` (1,692 records): split, glued and garbled words, "Band C" for "B and C", lost arrows, Greek letters, A1c, CN III, t½/Vd, B4/A2/B6/B12 options, junk before answer choices, duplicated fragments, figure captions inside stems, mismatched brackets. Only wording changed; keys, option letters, figures and pages are identical.
+- 11 of those questions read "vitamin B2" for B12 because of OUR earlier cleanup (`B,2` -> `B2`), not the source. That wrong text is in preview build `51931544310` until the next build.
+- `test_uworld_content_hygiene.py` now rejects these misreadings in the whole bank.
+- App: a quick second Enter after submitting is ignored for 0.4 s (the reported single-press skip was not reproduced); the Abandon sheet and history count submitted answers only (a timed choice still counts at once); Create Test restores the learner's subjects and count after any pool; "1 active day", "1 answer".
+- Not a bug: Shift+C strikes choice C only; Shift + the letter strikes that letter.
+- Verified locally: 136 local checks, all UWorld tests, biochemistry and workspace browser suites at 390/820/1194/1440, abandon, search, interaction and Insights suites. `verify_insights_focus_browser.py` fails locally: it is not in CI and expects a "Topics to revisit" section that Insights no longer shows. Not device-verified.
+- Next: owner plans the next build; it also takes the held cosmetics listed above and the study-time decision.

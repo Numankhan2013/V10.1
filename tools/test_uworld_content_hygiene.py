@@ -70,6 +70,31 @@ def main():
     stray = re.compile(r'[.!?]\s*\(Choices? [^)]*\)\.?$')
     for qid, doc in raw_docs.items():
         assert not any(stray.search(n['text']) for n in doc['explanation'] if n['type'] == 'paragraph'), 'Stray choice label: ' + qid
+    # Scanner misreadings that change or hide a word: none may return to any text a learner reads.
+    misread = [re.compile(p) for p in [
+        r'\b(?:[Hh]epatitis|tericin|[Vv]itamin) [A-Z](?:and|is|or|are)\b',         # "hepatitis Band C"
+        r'[Vv]itamins? B ?[,.%]|\bB2(?:[a-z]| \(cobal)',                          # "vitamin B2 (cobalamin)" is B12
+        r'(?<![Δ\w])F508|\bAF508|\bC[Oo0][03-9S]\d*\b',                        # ΔF508, CD4, CD80
+        r"(?<!['’])\bll[a-c]?\b|\blg[A-Z]?\b",                                   # II, IIa, IgE
+        r'[a-z]{2}½|\bt ?1 ?12\b',                                              # half-life
+        r'\b[a-z]*c\.[a-z]{4,}|~[a-z]|![a-z\d]|\b[A-Za-z]:[a-z]{2}',             # stray marks inside a word
+        r'[a-z]/(?:erae|eprae|uenzae|atum|lus|ostrid\w*|oides|obothrium)\b',     # italic l read as a slash
+        r'\b[A-Z](?:aureus|epidermidis|pneumoniae|pyogenes|agalactiae|bovis|ovale|mansoni|japonicum|whipplei)\b',
+        r'(?<=[a-z]) (?:ng|ity|ular|osis|tion|id|ical)\b(?! )(?<!the id)',       # a word broken before its ending
+        r'\bA 1 ?c\b|\bCN Ill\b|O157:H\?|\b(?:Pericardia|mucosa)\) (?:inflam|effus|tear|pallor)|B,,',   # A1c, CN III, H7, B12
+        r'\([^()\[\]]{1,30}\]|(?<!\.)\.\. [A-Z]|^[A-H]\.\.|\b[A-H]\. (?=Ask|Receiving)',      # "(preterm]", "E.. Suppressed"
+    ]]
+    def texts(doc):
+        yield doc['question']; yield doc.get('educational_objective') or ''
+        yield from (o['text'] for o in doc['options'])
+        for n in doc['explanation'] + doc.get('question_blocks', []):
+            if n['type'] == 'paragraph':
+                yield n['text']
+            elif n['type'] == 'table':
+                yield from (c for row in [n['columns']] + n['rows'] for c in row)
+    bad = [f'{qid}: {t[max(0, m.start() - 20):m.end() + 20]!r}' for qid, doc in raw_docs.items()
+           for t in texts(doc) for rx in misread for m in rx.finditer(t)]
+    assert not bad, 'Scanner misreading in the text:\n' + '\n'.join(bad[:20])
     ids = set()
     for entry in ledger['records']:
         qid = entry['question_id']; assert qid not in ids; ids.add(qid)

@@ -18,6 +18,8 @@
     count: 20,
     secondsPerQuestion: NK_UWT_DEFAULT_PACE,
     selected: [],         // array of collection record.subject strings
+    chosen: null,         // the learner's own subjects and count, kept while a pool cannot show them
+    chosenCount: null,
     initialized: false,
     search: '',
     sort: 'az',           // 'az' | 'available' | 'weakest'
@@ -704,6 +706,8 @@
         nkUwtDraft.pool = match.pools.unused.length ? 'unused' : (match.pools.incorrect.length ? 'incorrect' : 'all');
         nkUwtDraft.count = Math.min(20, Math.max(1, match.pools[nkUwtDraft.pool].length));
         nkUwtDraft.mixSeed = nkUwtFreshSeed();
+        nkUwtDraft.chosen = null;
+        nkUwtDraft.chosenCount = nkUwtDraft.count;
       }
     }
     navigate('uworld-create');
@@ -728,12 +732,14 @@
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     const { rows } = nkUwtEnsureDraft();
     const withItems = rows.filter(r => r.pools[pool].length > 0).map(r => r.subject);
-    // An empty pool keeps the chosen subjects and count, so switching back restores them.
-    if (withItems.length && nkUwtDraft.selected.every(s => !(rows.find(r => r.subject === s)?.pools[pool].length))) {
-      nkUwtDraft.selected = withItems;
-    }
+    // Every pool starts from the learner's own choice. A pool with none of those subjects shows all it
+    // has instead, and the choice comes back with the next pool that can hold it.
+    if (!nkUwtDraft.chosen) nkUwtDraft.chosen = [...nkUwtDraft.selected];
+    if (nkUwtDraft.chosenCount == null) nkUwtDraft.chosenCount = nkUwtDraft.count;
+    const chosen = nkUwtDraft.chosen.filter(s => rows.some(r => r.subject === s));
+    nkUwtDraft.selected = withItems.length && !chosen.some(s => withItems.includes(s)) ? withItems : chosen;
     const plan = nkUwtPlan(rows);
-    if (plan.maxCount > 0) nkUwtDraft.count = Math.min(Math.max(1, nkUwtDraft.count || 1), plan.maxCount);
+    if (plan.maxCount > 0) nkUwtDraft.count = Math.min(Math.max(1, nkUwtDraft.chosenCount || 1), plan.maxCount);
     nkUwtPatchCreate();
   }
 
@@ -751,6 +757,8 @@
     const plan = nkUwtPlan(rows);
     if (plan.maxCount <= 0) { nkUwtDraft.count = 0; nkUwtPatchCreate(); return; }
     nkUwtDraft.count = Math.max(1, Math.min(Math.floor(raw || 1), plan.maxCount));
+    // Leaving the box without a change is not a new choice.
+    if (nkUwtDraft.count !== plan.count) nkUwtDraft.chosenCount = nkUwtDraft.count;
     nkUwtPatchCreate();
   }
 
@@ -768,6 +776,7 @@
     if (idx >= 0) nkUwtDraft.selected.splice(idx, 1);
     else if (rec.pools[nkUwtDraft.pool].length > 0) nkUwtDraft.selected.push(subject);
     else { if (typeof showToast === 'function') showToast(`No ${nkUwtPoolLabel(nkUwtDraft.pool).toLowerCase()} questions in ${rec.label}.`); return; }
+    nkUwtDraft.chosen = null;
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     nkUwtPatchCreate();
   }
@@ -777,12 +786,14 @@
     const q = nkUwtDraft.search.trim().toLowerCase();
     const matches = rows.filter(r => (!q || r.label.toLowerCase().includes(q)) && r.pools[nkUwtDraft.pool].length > 0).map(r => r.subject);
     nkUwtDraft.selected = [...new Set([...nkUwtDraft.selected, ...matches])];
+    nkUwtDraft.chosen = null;
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     nkUwtPatchCreate();
   }
 
   function nkUwtClearAll() {
     nkUwtDraft.selected = [];
+    nkUwtDraft.chosen = null;
     nkUwtPatchCreate();
   }
 

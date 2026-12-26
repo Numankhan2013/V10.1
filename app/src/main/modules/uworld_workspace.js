@@ -245,14 +245,17 @@
     // A long press on touch opens the text menu instead.
     if(letter&&event.pointerType!=='touch'&&nkUwStrike(letter))event.preventDefault();
   });
+  // The press that submits is spent: an impatient second tap must not rate the question or skip the result.
+  let nkUwEnterSpentUntil=0;
   document.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&event.timeStamp<nkUwEnterSpentUntil&&nkUwCurrent()){nkUwEnterSpentUntil=performance.now()+400;event.preventDefault();event.stopImmediatePropagation();return;}
     if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey||!nkUwCurrent()||!nkControlsLive()||nkControlsBlocked(event.target))return;
     const {s,q}=nkUwCurrent(),key=event.key;
     if(key==='Escape'&&(nkUwCloseTools()||nkUwCloseCalc())){event.preventDefault();return;}
     // A held Enter submits once; its repeats must not rate the question or skip past the result.
     if(key==='Enter'&&event.repeat){event.preventDefault();event.stopImmediatePropagation();return;}
     if(event.target instanceof Element&&event.target.closest('.nk-uw-calc'))return;
-    if(key==='Enter'&&!event.repeat&&nkUwCanSubmit(s,q)&&!(event.target instanceof Element&&event.target.closest('button:not(.option):not(.nk-uw-submit),a,summary'))){event.preventDefault();nkUwSubmit();return;}
+    if(key==='Enter'&&!event.repeat&&nkUwCanSubmit(s,q)&&!(event.target instanceof Element&&event.target.closest('button:not(.option):not(.nk-uw-submit),a,summary'))){event.preventDefault();event.stopImmediatePropagation();if(nkUwSubmit()!==false)nkUwEnterSpentUntil=performance.now()+400;return;}
     if(key.length!==1||event.repeat)return;
     const index=/[a-l]/i.test(key)?key.toLowerCase().charCodeAt(0)-97:/[1-9]/.test(key)?Number(key)-1:-1,option=q.options[index];
     if(index<0||!option)return;

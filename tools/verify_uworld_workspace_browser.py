@@ -133,6 +133,9 @@ def check(page, width, output):
     for _ in range(4):
         page.keyboard.down('Enter')
     page.keyboard.up('Enter')
+    # Neither does an impatient second and third tap.
+    page.keyboard.press('Enter')
+    page.keyboard.press('Enter')
     expect(page.locator('.nk-uw-verdict')).to_be_visible()
     page.wait_for_timeout(150)
     now = page.evaluate(NOW)

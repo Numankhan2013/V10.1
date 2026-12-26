@@ -108,6 +108,11 @@ scenario('Skipped and unanswered questions leave no skip mark; a session with no
   reset();const base=effect();practice('s1',['q1','q2','q3'],0);look('q1',1000,40000);look('q2',2000,40000);abandon(3000);
   same(effect(),base);assert.deepStrictEqual(state.fsrsReviewEligible,{});assert.strictEqual(undoneBy('s1'),0);assert.strictEqual(state.abandonedSessions[0].answered,0);
 });
+scenario('A practice choice never submitted is not an answer, in the sheet or in the history',()=>{
+  reset();practice('s1',['q1','q2','q3'],0);ans('q1',2,1000);go('q2');S().answers.q2=1;
+  assert.strictEqual(nkAbCopy(S()).meta,'1 of 3 answered');abandon(3000);assert.strictEqual(state.abandonedSessions[0].answered,1);
+  exam('e1',['q1','q2'],4000);pick('q1',1,5000);assert.strictEqual(nkAbCopy(S()).meta,'1 of 2 answered','a timed choice counts at once');
+});
 scenario('Cancel keeps the session exactly as it was',()=>{
   reset();practice('s1',['q1','q2'],0);ans('q1',2,1000);const snap=JSON.stringify(state);
   assert.strictEqual(abandon(2000,false),false);assert.strictEqual(JSON.stringify(state),snap,'nothing changed');assert.strictEqual(S().id,'s1');
