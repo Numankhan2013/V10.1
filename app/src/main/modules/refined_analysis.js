@@ -31,7 +31,7 @@
   }
   function nkAnalysisRow(row){
     const outcomes=[['correct',row.correct,'Correct'],['incorrect',row.incorrect,'Incorrect'],['omitted',row.unattempted,'Unattempted']];
-    return `<article class="nk-cbt-analysis-row nk-na-row"><header><span><strong>${esc(row.title)}</strong>${row.bank?`<small>${esc(row.subject)} · ${esc(row.bank)}</small>`:''}</span><b>${row.correct}<small> / ${row.total} correct</small></b></header><div class="nk-na-row-bar" role="img" aria-label="${esc(row.title)}: ${row.correct} correct, ${row.incorrect} incorrect, ${row.unattempted} unattempted">${outcomes.filter(([,n])=>n>0).map(([tone,n])=>`<i class="is-${tone}" style="width:${row.total?n/row.total*100:0}%"></i>`).join('')}</div><div class="nk-na-row-counts">${outcomes.map(([tone,n,label])=>`<span class="is-${tone}"><i aria-hidden="true"></i><b>${n}</b> ${label}</span>`).join('')}</div></article>`;
+    return `<article class="nk-cbt-analysis-row nk-na-row"><header><span><strong>${esc(row.title)}</strong>${row.bank?`<small>${esc(String(row.subject||'').replace(/^UWorld · /,''))} · ${esc(row.bank)}</small>`:''}</span><b>${row.correct}<small> / ${row.total} correct</small></b></header><div class="nk-na-row-bar" role="img" aria-label="${esc(row.title)}: ${row.correct} correct, ${row.incorrect} incorrect, ${row.unattempted} unattempted">${outcomes.filter(([,n])=>n>0).map(([tone,n])=>`<i class="is-${tone}" style="width:${row.total?n/row.total*100:0}%"></i>`).join('')}</div><div class="nk-na-row-counts">${outcomes.map(([tone,n,label])=>`<span class="is-${tone}"><i aria-hidden="true"></i><b>${n}</b> ${label}</span>`).join('')}</div></article>`;
   }
   function nkAnalysisBreakdown(t){
     const analysis=nkAnalysisRows(t),focus=analysis.rows.filter(r=>r.incorrect+r.unattempted>0),rest=analysis.rows.filter(r=>r.incorrect+r.unattempted===0),ordered=[...focus,...rest],visible=ordered.slice(0,6),hidden=ordered.slice(6);
@@ -45,9 +45,20 @@
   }
   // Time on every question, in the order sat: bar height is the time, colour is the outcome, the line is the
   // per-question limit (or one minute in practice). One chart answers both "how long" and "within time".
+  // Practice keeps the time to answer apart from the time spent reading afterwards: pace is judged on the
+  // answer alone, the same figure the question screen shows. Timed tests have only the one clock.
+  function nkAnalysisAnswerTimes(t){
+    const times={...(t.questionTimes||{})},session=t.kind==='practice'&&String(t.sessionId||'');
+    if(session)for(const id of t.questionIds||[]){
+      const own=(typeof qAttempts==='function'?qAttempts(id):[]).find(a=>String(a.sessionId)===session&&!a.isUndo&&!a.isRatingRevision&&!a.learningRound);
+      if(own&&Number.isFinite(Number(own.timeSpent))&&Number(own.timeSpent)>0)times[id]=Number(own.timeSpent);
+    }
+    return times;
+  }
   function nkAnalysisTimeChart(t){
+    const spent=nkAnalysisAnswerTimes(t);
     const ids=[...new Set(t.questionIds||[])],limit=Number(t.secondsPerQuestion)||60;
-    const rows=ids.map((id,i)=>{const ms=t.questionTimes?.[id],sel=t.answers?.[id],q=(typeof nkBankQuestionById==='function'?nkBankQuestionById(id):BY_ID?.[id]),right=sel&&q&&Number(q.correctOption)===Number(sel);
+    const rows=ids.map((id,i)=>{const ms=spent[id],sel=t.answers?.[id],q=(typeof nkBankQuestionById==='function'?nkBankQuestionById(id):BY_ID?.[id]),right=sel&&q&&Number(q.correctOption)===Number(sel);
       return {id,i,s:typeof ms==='number'&&Number.isFinite(ms)&&ms>=0?ms/1000:null,tone:sel?(right?'correct':'incorrect'):t.expired?.[id]?'timeup':'omitted'};});
     const timed=rows.filter(r=>r.s!=null);
     if(!timed.length)return `<section class="nk-na-card nk-na-time nk-pace"><header><h2>Time per question</h2></header><p class="nk-na-note">Question timing was not recorded.</p></section>`;
@@ -74,7 +85,7 @@
   function nkAnalysisSetTime(mode,id){if(!['bins','cumulative'].includes(mode))return;nkAnalysisTimeMode=mode;const t=nkAnalysisTest(id),node=document.querySelector('.nk-na-time');if(t&&node){if(typeof nkPolishReplaceSurface==='function')nkPolishReplaceSurface(node,nkAnalysisTimeChart(t));else node.outerHTML=nkAnalysisTimeChart(t);}}
   function nkAnalysisFollowup(t){
     const analysis=nkCbtResultAnalysis(t),ids=typeof nkFsrsUnresolvedResultMisses==='function'?nkFsrsUnresolvedResultMisses(t,analysis.missedIds):analysis.missedIds,corrected=analysis.missedIds.length-ids.length;
-    return `<div class="nk-cbt-followup nk-na-followup"><strong>${ids.length?`${ids.length} questions to revisit`:corrected?'All original misses corrected':'No missed questions'}</strong>${ids.length?`<button onclick="window.QB.nkCbtPracticeMisses(this.getAttribute('data-test-id'),event)" data-test-id="${esc(t.id)}">Practise missed questions ${navIcon('chevron',16)}</button>`:''}</div>`;
+    return `<div class="nk-cbt-followup nk-na-followup"><strong>${ids.length?`${ids.length} question${ids.length===1?'':'s'} to revisit`:corrected?'All original misses corrected':'No missed questions'}</strong>${ids.length?`<button onclick="window.QB.nkCbtPracticeMisses(this.getAttribute('data-test-id'),event)" data-test-id="${esc(t.id)}">Practise missed questions ${navIcon('chevron',16)}</button>`:''}</div>`;
   }
   function nkAnalysisMarked(t){
     const ids=typeof nkMarkedTestIds==='function'?nkMarkedTestIds(t):[];
@@ -84,7 +95,7 @@
   function nkAnalysisAnsweredAverage(t,totalTime){
     const answered=[...new Set(t.questionIds||[])].filter(id=>t.answers?.[id]);
     if(!answered.length)return null;
-    const times=answered.map(id=>t.questionTimes?.[id]);
+    const spent=nkAnalysisAnswerTimes(t),times=answered.map(id=>spent[id]);
     if(times.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0))return times.reduce((a,b)=>a+b,0)/answered.length;
     return totalTime===null?null:totalTime/answered.length;
   }
@@ -121,7 +132,7 @@
     const practice=t.kind==='practice',attempted=Number(t.correct||0)+Number(t.incorrect||0),accuracy=attempted?fmtPct(t.correct/attempted*100):'—',score=t.total?fmtPct(t.correct/t.total*100):'0%',totalTime=typeof t.totalTimeMs==='number'?t.totalTimeMs:null;
     const chapterId=/^chapter\/(.+)$/.exec(String(t.originHash||''))?.[1];
     const origin=t.originRoute||(practice?'topics':'tests'),browse=/^revision-browse\/(wrong|bookmarks)$/.exec(origin);
-    const backLabel=browse?(browse[1]==='wrong'?'Mistakes':'Bookmarks'):chapterId?'topic':origin==='uworld'?'My UWorld':origin;
+    const backLabel=browse?(browse[1]==='wrong'?'Mistakes':'Bookmarks'):chapterId?'topic':({uworld:'My UWorld','question-search':'search',dashboard:'Home','study-library':'library','quick-revision':'Revision',fsrs:'Review','fsrs-insights':'review schedule',analytics:'Insights',wrong:'Mistakes',modules:'study sets',banks:'question banks'})[origin]||origin;
     const [backPage,backId]=browse?['revision-browse',browse[1]]:chapterId?['chapter',decodeURIComponent(chapterId)]:[String(origin),''];
     const backAction=`window.QB.nkResultBack(${esc(JSON.stringify(backPage))},${esc(JSON.stringify(backId))})`;
     const questionMap=new Map();(t.questionIds||[]).forEach(id=>{const q=nkBankQuestionById(id);if(q){questionMap.set(String(id),q);BY_ID[id]=q;}});
@@ -129,7 +140,7 @@
     const marks=!practice&&t.marking&&!nkExamIsPlain(t.marking)?nkExamMarks(t):null;
     return shell(`<main class="nk-app-v114 nk-result-v114 nk-refined-analysis"><header class="nk-na-head"><button class="nk-na-back" aria-label="Back to ${esc(backLabel)}" onclick="${backAction}">${navIcon('back',22)}</button><h1>${practice?'Practice':'Test'} analysis</h1></header><div class="nk-na-name"><span>${navIcon(practice?'book':'test',19)}</span><div><strong>${esc(t.title||'Untitled test')}</strong><small>${fmtDate(t.createdAt)}</small></div>${!practice?`<button aria-label="Rename test" onclick="document.getElementById('nk-na-rename').hidden=false;document.getElementById('nk-na-title').focus()">${nkAnalysisIcon('edit',18)}</button>`:''}</div>${!practice?`<form id="nk-na-rename" hidden novalidate onsubmit="event.preventDefault();window.QB.nkAnalysisRename(${esc(JSON.stringify(String(t.id)))})"><label for="nk-na-title">Test name</label><input id="nk-na-title" required maxlength="80" aria-describedby="nk-na-rename-status" oninput="if(this.value.trim()){this.removeAttribute('aria-invalid');document.getElementById('nk-na-rename-status').textContent='';}" value="${esc(t.title||'')}"><button type="submit">Save name</button><small id="nk-na-rename-status" role="status"></small></form>`:''}
       <section class="nk-na-card nk-na-summary nk-result-overview">${nkAnalysisRing(t,true,marks)}<div><div class="nk-result-percentages"><strong>${t.correct} / ${t.total}</strong><span>Correct answers</span><span class="nk-na-accuracy">Accuracy <b>${accuracy}</b></span><em class="nk-rs-verdict">${esc(nkResultVerdict(t))}</em><span class="nk-na-sr">Score: ${marks&&Number(marks.max)>0?`${fmtPct(Math.max(0,Number(marks.score)/Number(marks.max)*100))} of marks`:`all questions ${score}`}. Accuracy: answered questions ${accuracy}. ${attempted} answered.</span></div><div class="nk-na-outcome-counts nk-result-counts">${nkAnalysisOutcomes(t).map(([label,n,tone,icon])=>`<div class="is-${tone}"><span>${icon==='minus'?nkAnalysisIcon('minus',14):navIcon(icon,14)}</span><b>${n}</b><small>${label}</small></div>`).join('')}</div></div></section>
-      <div class="nk-na-metrics${marks?' has-marks':''}">${[...(marks?[['star','Marks',`${(typeof fmtMarks==='function'?fmtMarks:fmtNum)(marks.score)} / ${(typeof fmtMarks==='function'?fmtMarks:fmtNum)(marks.max)}`,nkMarkingLabel(marks)]]:[]),['clock','Time taken',nkAnalysisDuration(totalTime)],['stopwatch','Avg. time / Q',nkAnalysisDuration(nkAnalysisAnsweredAverage(t,totalTime))]].map(([icon,label,value,note])=>`<article><span>${icon==='stopwatch'?nkAnalysisIcon('stopwatch',21):navIcon(icon,21)}</span><div><small>${label}</small><b>${value}</b>${note?`<em>${esc(note)}</em>`:''}</div></article>`).join('')}</div>
+      <div class="nk-na-metrics${marks?' has-marks':''}">${[...(marks?[['star','Marks',`${(typeof fmtMarks==='function'?fmtMarks:fmtNum)(marks.score)} / ${(typeof fmtMarks==='function'?fmtMarks:fmtNum)(marks.max)}`,nkMarkingLabel(marks)]]:[]),['clock','Time taken',nkAnalysisDuration(totalTime),practice?'Reading included':''],['stopwatch','Avg. time / Q',nkAnalysisDuration(nkAnalysisAnsweredAverage(t,totalTime)),practice?'To answer':'']].map(([icon,label,value,note])=>`<article><span>${icon==='stopwatch'?nkAnalysisIcon('stopwatch',21):navIcon(icon,21)}</span><div><small>${label}</small><b>${value}</b>${note?`<em>${esc(note)}</em>`:''}</div></article>`).join('')}</div>
       ${nkResultStrip(t)}<div class="nk-na-analysis-grid">${!practice?nkAnalysisBreakdown(t):nkResultPracticeTopics(t)}<section class="nk-na-card nk-na-performance"><header><h2>Question performance</h2></header><div>${nkAnalysisRing(t)}<dl>${nkAnalysisOutcomes(t).map(([label,n,tone])=>`<div><dt><i class="is-${tone}"></i>${label}</dt><dd>${n}<small>${t.total?Math.round(n/t.total*100):0}%</small></dd></div>`).join('')}</dl></div></section>${nkAnalysisTimeChart(t)}</div>
       <div class="nk-na-actions"><button class="v102-review-action" data-v102-review-cta="1" data-review-test-id="${esc(t.id)}" onclick="return window.__QB_OPEN_REVIEW(this.getAttribute('data-review-test-id'))">Review Solutions</button>${!practice&&t.timerMode!=='per-question'?`<button class="is-secondary" data-test-id="${esc(t.id)}" onclick="window.QB.nkCbtRetake(this.getAttribute('data-test-id'),event)">Retry Test</button>`:''}</div>
       ${practice?nkCorrectionResultSection(t):nkAnalysisFollowup(t)+nkAnalysisMarked(t)}${!practice?nkCbtComparisonSection(t):''}${!practice?(nkMockFor(t)?nkMockSavedMarkup(nkMockFor(t)):`<button type="button" class="nk-na-save-mock" data-test-id="${esc(t.id)}" onclick="window.QB.nkMockSaveResult(this.getAttribute('data-test-id'))">${navIcon('bookmark',17)}<span>Save as mock</span></button>`):''}${module?`<section class="nk-na-card nk-module-result"><header><h2>${esc(module.name)}</h2></header><div class="nk-module-result-actions"><button onclick="window.QB.restartStudyModule(this.getAttribute('data-module-id'))" data-module-id="${esc(module.id)}">Restart module</button><button onclick="window.QB.nav('dashboard')">Return Home</button></div></section>`:''}
@@ -159,7 +170,7 @@
   nkCbtStart=function(){if(!nkCbtDraft?.name?.trim())return nkAnalysisOriginalCbtStart();let mock=nkMockList().find(m=>m.id===nkCbtDraft.savedMockId);if(!mock){const ids=nkMockPick();if(!ids.length)return nkAnalysisOriginalCbtStart();mock=nkMockStore(nkCbtDraft.name,ids);}if(mock){nkCbtDraft.savedMockId=mock.id;if(nkMockStart(mock.id)!==false){nkCbtDraft=null;return true;}return false;}return false;};
   function nkMockStart(id){
     const mock=nkMockList().find(m=>String(m.id)===String(id));if(!mock)return false;
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),ids=mock.questionIds||[];
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),ids=mock.questionIds||[];
     if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!map.has(String(id))||!nkMockEligible(map.get(String(id))))){showToast('Some saved questions are unavailable. This mock cannot start.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,map.get(String(id))]))};
     const initial=(state.tests||[]).filter(t=>!t.missed&&t.kind!=='practice'&&t.timerMode!=='per-question'&&nkCbtSameQuestions(t,{questionIds:ids})).sort((a,b)=>Number(a.createdAt)-Number(b.createdAt))[0];
@@ -232,7 +243,7 @@
     if(typeof document==='undefined'||!document.body?.insertAdjacentHTML)return false;
     const m=nkMockList().find(x=>String(x.id)===String(id));if(!m)return false;
     const opener=document.getElementById?.('nk-mock-sheet')?nkMockOpener:document.activeElement;nkMockClose();nkMockOpener=opener&&opener!==document.body?opener:null;
-    const map=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])),sum=nkMockSummary(m,map),arg=esc(JSON.stringify(String(m.id)));
+    const map=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])),sum=nkMockSummary(m,map),arg=esc(JSON.stringify(String(m.id)));
     const stack=sum.subjects.map(([name,n],i)=>`<i style="--nk-share:${n/sum.total*100}%;--nk-tone:${i}" title="${esc(name)} ${n}"></i>`).join('');
     const legend=sum.subjects.map(([name,n],i)=>`<li style="--nk-tone:${i}"><span class="nk-mock-dot"></span><span class="nk-mock-legend-name">${esc(name)}</span><b>${n}</b><small>${Math.round(n/sum.total*100)}%</small></li>`).join('');
     const topic=t=>`<li><span><strong>${esc(t.title)}</strong>${sum.subjects.length>1||sum.banks.length>1?`<small>${esc(sum.banks.length>1?`${t.subject} · ${t.bank}`:t.subject)}</small>`:''}</span><b>${t.count}</b></li>`;

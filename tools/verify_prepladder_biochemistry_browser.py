@@ -53,7 +53,7 @@ def open_practice(page, question_id: str) -> None:
 
 def answer(page) -> None:
     page.locator(".option-list button").first.click()
-    page.wait_for_selector(".nk-study-support", timeout=8000)
+    page.wait_for_selector(".nk-study-support:not([data-nk-details-pending])", timeout=30000)
 
 
 def main() -> None:
@@ -93,7 +93,8 @@ def main() -> None:
             # mixed PYQ set previously rendered 19px cells with the numbers
             # hidden, so the whole map looked like a field of blank dots.
             import prepladder_qbank_bank as web_export  # noqa: PLC0415
-            long_topic = next(x["questionCount"] for x in web_export.merged_record("biochemistry", web_export.existing_bank("biochemistry"))["topics"] if x["id"] == "biochemistry-19")
+            from question_repeats import offered
+            long_topic = next(x["questionCount"] for x in offered(web_export.merged_record("biochemistry", web_export.existing_bank("biochemistry")))["topics"] if x["id"] == "biochemistry-19")
             page.evaluate("window.QB.openChapter('biochemistry-19')")
             page.wait_for_function(f"() => document.querySelectorAll('.nk-topic-map .nk-topic-cell').length === {long_topic}", timeout=8000)
             cells = page.locator(".nk-topic-map .nk-topic-cell")

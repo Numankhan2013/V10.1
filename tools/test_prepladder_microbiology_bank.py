@@ -117,7 +117,7 @@ def main() -> None:
 
     page = assemble((ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8"))
     for marker in (
-        '<script defer src="prepladder_microbiology_visual_metadata.js"></script>',
+        '<script async src="prepladder_microbiology_visual_metadata.js"></script>',
         "function nkTextExplained(q)",
         "record.bank==='PrepLadder'&&record.subject&&!SUBJECT_BY_NAME[record.subject]",
         "if(b.type==='heading')return",

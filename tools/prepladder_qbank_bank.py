@@ -241,7 +241,8 @@ def app_records() -> list[dict]:
 
 def shipped_counts(slug: str) -> dict:
     """What a PDF bank shows once merged: questions, and questions in its Previous Year Questions lessons."""
-    record = merged_record(slug, existing_bank(slug))
+    from question_repeats import offered
+    record = offered(merged_record(slug, existing_bank(slug)))
     pyq = sum(t["questionCount"] for t in record["topics"] if "Previous Year" in t["title"])
     return {"questions": len(record["questions"]), "pyq": pyq}
 

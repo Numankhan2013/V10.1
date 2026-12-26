@@ -113,7 +113,7 @@
   }
 
   function nkSavedQuestionNotes(){
-    const questions=typeof nkAllBankQuestions==='function'?nkAllBankQuestions():nkAllStudyQuestions();
+    const questions=typeof nkEveryBankQuestion==='function'?nkEveryBankQuestion():typeof nkAllBankQuestions==='function'?nkAllBankQuestions():nkAllStudyQuestions();
     const byId=new Map(questions.map(q=>[String(q.id),q]));
     return Object.entries(state.questionNotes||{}).flatMap(([id,note])=>
       nkNoteBlocks(note).length?[{id,note,q:byId.get(id)||null}]:[]

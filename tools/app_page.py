@@ -69,3 +69,14 @@ def built_page(web: Path) -> str:
     if sheet.is_file() and link:
         page = page.replace(link.group(), "<style>\n" + sheet.read_text(encoding="utf-8") + "\n</style>", 1)
     return page
+
+
+# No shipped UWorld question is held any more, so the browser checks of the
+# unscored reference screen hold one themselves; the app still decides validity.
+UWORLD_HOLD = """window.__uworldHold=(id,on)=>{const q=BY_ID[id];if(on)q.__held=q.uworldPilot;q.uworldPilot=on?{status:'source-blocked',requiresVisual:true}:q.__held;delete q.__nkQuestionPresentation;return nkQuestionPresentationFor(q).valid;};\n"""
+
+
+def with_uworld_hold(page: str) -> str:
+    anchor = '  window.QB={'
+    assert page.count(anchor) == 1
+    return page.replace(anchor, UWORLD_HOLD + anchor, 1)

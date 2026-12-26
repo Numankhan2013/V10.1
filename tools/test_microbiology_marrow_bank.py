@@ -90,7 +90,7 @@ def main() -> None:
         "${time}${nkSourceCohort(q)}",
         "layout==='ordered-blocks'",
         "if(key.includes('microbiology')) return {key:'microbiology'",
-        '<script defer src="microbiology_visual_metadata.js"></script>',
+        '<script async src="microbiology_visual_metadata.js"></script>',
     ):
         assert page.count(marker) == 1, marker
     # A stem that points at a picture must have a released question figure, so

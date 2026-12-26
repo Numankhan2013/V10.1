@@ -68,17 +68,43 @@
 <script src="vendor/ts-fsrs/ts-fsrs-5.4.2.umd.js"></script>
 
 <!-- NK_MARROW_IMAGES_V1 -->
-<script defer src="marrow_visual_metadata.js"></script>
-<script defer src="microbiology_visual_metadata.js"></script>
-<script defer src="prepladder_microbiology_visual_metadata.js"></script>
-<script defer src="prepladder_pathology_visual_metadata.js"></script>
-<script defer src="prepladder_pharmacology_visual_metadata.js"></script>
-<script defer src="prepladder_biochemistry_visual_metadata.js"></script>
-<script defer src="prepladder_physiology_visual_metadata.js"></script>
-<script defer src="prepladder_anatomy_visual_metadata.js"></script>
-<script defer src="marrow_qbank_visual_metadata.js"></script>
-<script defer src="prepladder_qbank_visual_metadata.js"></script>
-<script defer src="marrow_visual_renderer.js"></script>
+<script id="nk-picture-rescue">
+/* Pictures load beside the app, so a slow or failed file never holds it up;
+   files that have not run are fetched again. Lists merge in any order. */
+(()=>{'use strict';
+  const lists={},ran=new Set(),file=src=>src.split('?')[0];
+  Object.defineProperty(window,'MARROW_VISUALS',{configurable:true,get:()=>lists,set:value=>{if(value&&value!==lists)Object.assign(lists,value);window.nkMountFigures?.();}});
+  window.addEventListener('load',event=>{const node=event.target;if(node?.tagName==='SCRIPT'&&node.src){ran.add(file(node.src));if(/visual/.test(node.src))window.nkMountFigures?.();}},true);
+  let round=0;
+  const rescue=()=>{
+    const late=[...new Set([...document.querySelectorAll('script[src*="_visual_metadata.js"],script[src*="_visual_renderer.js"]')].map(node=>file(node.src)))].filter(src=>!ran.has(src));
+    document.querySelector('.nk-picture-retry')?.remove();
+    if(!late.length)return;
+    if(round>2){
+      const again=document.createElement('button');again.type='button';again.className='nk-picture-retry';
+      again.textContent='Pictures did not load. Tap to retry';again.onclick=()=>{round=0;rescue();};
+      document.body.append(again);
+    }
+    round++;
+    late.forEach(src=>{const node=document.createElement('script');node.src=src+'?again='+round;document.head.append(node);});
+    if(round<6)setTimeout(rescue,4000*round);
+  };
+  const wait=()=>window.QB?.getState?setTimeout(rescue,4000):setTimeout(wait,500);
+  wait();
+  window.addEventListener('online',()=>{round=0;rescue();});
+})();
+</script>
+<script async src="marrow_visual_metadata.js"></script>
+<script async src="microbiology_visual_metadata.js"></script>
+<script async src="prepladder_microbiology_visual_metadata.js"></script>
+<script async src="prepladder_pathology_visual_metadata.js"></script>
+<script async src="prepladder_pharmacology_visual_metadata.js"></script>
+<script async src="prepladder_biochemistry_visual_metadata.js"></script>
+<script async src="prepladder_physiology_visual_metadata.js"></script>
+<script async src="prepladder_anatomy_visual_metadata.js"></script>
+<script async src="marrow_qbank_visual_metadata.js"></script>
+<script async src="prepladder_qbank_visual_metadata.js"></script>
+<script async src="marrow_visual_renderer.js"></script>
 </head>
 <body>
 <div id="app" class="app-shell"></div>
@@ -112,7 +138,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   ];
 /* @module question_content_hygiene.js */
   const SUBJECT_BY_NAME = Object.fromEntries(SUBJECTS.map(x=>[x.subject,x]));
-  SUBJECTS.forEach(record=>(record.questions||[]).forEach(question=>nkSanitizeMarrowQuestion(question)));
+  SUBJECTS.forEach(record=>[...(record.questions||[]),...(record.repeats||[])].forEach(question=>nkSanitizeMarrowQuestion(question)));
   const MARROW_RECORDS = (Array.isArray(MARROW_DATA.records) ? MARROW_DATA.records : [MARROW_DATA]).filter(record=>record&&record.bank!=='PrepLadder');
   // The PrepLadder text banks (Microbiology, Pathology, Pharmacology) were extracted
   // as structured text, not PDF pages, so they ship with the Marrow records and
@@ -183,29 +209,37 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     const sources=Object.values(BANKS_BY_SUBJECT).flatMap(records=>records),c=nkAllBankQuestionsCache;
     if(c&&c.sources.length===sources.length&&sources.every((r,i)=>r===c.sources[i]&&r.questions===c.lists[i]&&(r.questions||[]).length===c.lengths[i]))return c;
     const all=sources.flatMap(record=>(record.questions||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
-    return nkAllBankQuestionsCache={sources,lists:sources.map(r=>r.questions),lengths:sources.map(r=>(r.questions||[]).length),all,byId:null};
+    // Printed-twice questions (tools/question_repeats.py) are offered nowhere, but past work still opens them by ID.
+    const repeats=sources.flatMap(record=>(record.repeats||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
+    return nkAllBankQuestionsCache={sources,lists:sources.map(r=>r.questions),lengths:sources.map(r=>(r.questions||[]).length),all,repeats,byId:null};
   }
   function nkAllBankQuestions(){
     return nkAllBankQuestionsBuild().all.slice();
   }
+  // Every question that ships, repeats included: for looking up past work, never for choosing questions.
+  function nkEveryBankQuestion(){
+    const c=nkAllBankQuestionsBuild();return c.all.concat(c.repeats||[]);
+  }
   function nkBankQuestionById(id){
     const c=nkAllBankQuestionsBuild();
-    if(!c.byId){c.byId=new Map();c.all.forEach(q=>{const k=String(q.id);if(!c.byId.has(k))c.byId.set(k,q);});}
+    if(!c.byId){c.byId=new Map();c.all.concat(c.repeats||[]).forEach(q=>{const k=String(q.id);if(!c.byId.has(k))c.byId.set(k,q);});}
     return c.byId.get(String(id))||null;
   }
   /* NK_UWORLD_BANK_DATA_START */
   const NK_UWORLD_COLLECTIONS=(window.NK_UWORLD_DATA||[]).filter(Boolean);
-  const NK_UWORLD_BIOCHEMISTRY_BANK=NK_UWORLD_COLLECTIONS[0];
+  const NK_UWORLD_BIOCHEMISTRY_BANK=NK_UWORLD_COLLECTIONS[0]||null;
   // Collection namespace participates in the shared engines, never My Subjects.
-  BANKS_BY_SUBJECT[NK_UWORLD_BIOCHEMISTRY_BANK.subject]=[NK_UWORLD_BIOCHEMISTRY_BANK];
-  SUBJECT_BY_NAME[NK_UWORLD_BIOCHEMISTRY_BANK.subject]=NK_UWORLD_BIOCHEMISTRY_BANK;
-  for(const record of NK_UWORLD_COLLECTIONS.slice(1)){
-    BANKS_BY_SUBJECT[record.subject]=[record];
-    SUBJECT_BY_NAME[record.subject]=record;
+  if(NK_UWORLD_BIOCHEMISTRY_BANK){
+    BANKS_BY_SUBJECT[NK_UWORLD_BIOCHEMISTRY_BANK.subject]=[NK_UWORLD_BIOCHEMISTRY_BANK];
+    SUBJECT_BY_NAME[NK_UWORLD_BIOCHEMISTRY_BANK.subject]=NK_UWORLD_BIOCHEMISTRY_BANK;
+    for(const record of NK_UWORLD_COLLECTIONS.slice(1)){
+      BANKS_BY_SUBJECT[record.subject]=[record];
+      SUBJECT_BY_NAME[record.subject]=record;
+    }
   }
   const nkUworldOriginalBankRecord=nkBankRecord;
   nkBankRecord=function(name,bank){
-    return nkUworldOriginalBankRecord(name==='Biochemistry'&&bank==='UWorld'?NK_UWORLD_BIOCHEMISTRY_BANK.subject:name,bank);
+    return nkUworldOriginalBankRecord(NK_UWORLD_BIOCHEMISTRY_BANK&&name==='Biochemistry'&&bank==='UWorld'?NK_UWORLD_BIOCHEMISTRY_BANK.subject:name,bank);
   };
   /* NK_UWORLD_BANK_DATA_END */
   let activeSubject = localStorage.getItem('qbank_active_subject_v1') || 'Biochemistry';
@@ -224,7 +258,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     DATA={chapters:source.topics||[],questions:source.questions||[]};
     QUESTIONS=Array.isArray(source.questions)?source.questions.map(q=>({...q,subject:q.subject||source.subject,bank:q.bank||activeBank})):[];
     CHAPTERS=Array.isArray(source.topics)?source.topics.map((t,i)=>({...t,id:String(t.id),subject:t.subject||source.subject,bank:t.bank||activeBank,questionCount:Number(t.questionCount||0),startPage:t.startPage||null})):[];
-    BY_ID=Object.fromEntries(nkAllBankQuestions().map(q=>[String(q.id),q]));
+    BY_ID=Object.fromEntries(nkEveryBankQuestion().map(q=>[String(q.id),q]));
     CHAPTER_BY_ID=Object.fromEntries(CHAPTERS.map(c=>[String(c.id),c]));
   }
   applySubject(activeSubject,activeBank);
@@ -300,7 +334,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   function parseHash() {
     const h = location.hash.replace(/^#/, '') || 'dashboard';
     const [page, id] = h.split('/');
-    return { page: page || 'dashboard', id: id || null };
+    return { page: page==='insights'?'analytics':page || 'dashboard', id: id || null };
   }
 
   function resetScrollPosition(){
@@ -310,7 +344,12 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   // The page a session was opened from, so Results can sit in its place and Back lands there.
   let nkSessionEntry=null,nkResultBackable=null;
   // Results opened straight from a session step back through history, so the origin page is not stacked twice.
-  function nkResultBack(page,id=''){const t=nkResultBackable;nkResultBackable=null;if(t&&route.page==='result'&&String(route.id)===t){history.back();return;}navigate(page,id);}
+  function nkResultBack(page,id=''){const t=nkResultBackable;nkResultBackable=null;if(t&&route.page==='result'&&String(route.id)===t){
+    // The entry underneath is normally the origin page. After a reload or a paused session it can be the
+    // finished session's own entry instead, which would show Home under a #practice address: put that right.
+    const want=id?page+'/'+encodeURIComponent(id):page,settle=()=>{if(location.hash==='#'+want||parseHash().page===page)return;if(!['practice','exam','result'].includes(parseHash().page))return;history.replaceState(null,'','#'+want);route=parseHash();render();resetScrollPosition();};
+    window.addEventListener('popstate',()=>setTimeout(settle,0),{once:true});
+    history.back();return;}navigate(page,id);}
   function navigate(page, id = '') {
     // Leaving a session while its Back guard entry is on top: the guard is popped first
     // (session_abandon.js), then this navigation runs as if it had never been there.
@@ -344,6 +383,8 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     const forward=nkForwardNav;nkForwardNav=false;
     // The quick-test sheet lives on the body, outside the routed screen.
     if(typeof nkQuickTestClose==='function')nkQuickTestClose();
+    // Leaving a session by Back or a link skips navigate(): save the answer still waiting for its rating.
+    if(parseHash().page!=='practice'&&typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();
     route = parseHash();
     render();
     const y=forward?0:nkScrollByHash.get(location.hash);
@@ -735,6 +776,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     if(typeof nkAllQuestionBank==='function') return nkAllQuestionBank();
     return (SUBJECTS||[]).flatMap(r=>(r.questions||[]).map(q=>({...q,subject:q.subject||r.subject,bank:q.bank||r.bank||'PrepLadder'})));
   }
+  function nkEveryStudyQuestion(){return typeof nkEveryBankQuestion==='function'?nkEveryBankQuestion():nkAllStudyQuestions();}
   function nkFindStudyQuestion(qid){const hit=typeof nkBankQuestionById==='function'?nkBankQuestionById(qid):null;return hit||nkAllStudyQuestions().find(q=>String(q.id)===String(qid))||BY_ID?.[String(qid)]||null;}
   function nkPreferredRecord(subject){
     const records=typeof nkBankRecords==='function'?nkBankRecords(subject):[];
@@ -798,7 +840,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     return total;
   }
   function nkProfGroupStrip(subjects){
-    const shown=subjects.slice(0,4),extra=subjects.length-shown.length;
+    const shown=subjects.length<=5?subjects:subjects.slice(0,4),extra=subjects.length-shown.length;
     return `<span class="nk-prof-strip" aria-hidden="true">${shown.map((name,i)=>`<span class="nk-prof-strip-chip" style="z-index:${8-i}">${nkAppSubjectIcon(name,14)}</span>`).join('')}${extra>0?`<span class="nk-prof-strip-chip is-extra">+${extra}</span>`:''}</span>`;
   }
   function nkProfGroupMarkup(group){
@@ -829,7 +871,9 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     if(live?.mode==='practice'&&live.questionIds?.length){const q=nkFindStudyQuestion(live.questionIds[Math.max(0,Math.min(live.index||0,live.questionIds.length-1))]);if(q)return{q,topic:nkTopicTitleForQuestion(q),subject:q.subject||activeSubject,live:true};}
     // Withdrawn answers (FSRS undo, an abandoned session) never pick the topic to continue.
     const undone=new Set(),dropped=typeof nkAbIds==='function'?nkAbIds():null;for(const items of Object.values(state.attempts||{}))for(const a of items||[])if(a?.isUndo&&a.undoOf)undone.add(String(a.undoOf));
-    let latest=null;for(const [qid,items] of Object.entries(state.attempts||{}))for(const a of items||[]){if(!a||a.isUndo||a.isRatingRevision||a.source==='exam'||!a.at||undone.has(String(a.id))||(a.sessionId&&dropped?.has(String(a.sessionId))))continue;if(!latest||Number(a.at)>latest.at)latest={qid,at:Number(a.at)};}
+    // Nor does a finished test built from many topics, or one question opened from search: no topic was being worked through.
+    const mixed=new Set((state.tests||[]).filter(t=>t&&t.kind==='practice'&&t.sessionId&&!t.originHash&&['uworld','question-search'].includes(String(t.originRoute||''))).map(t=>String(t.sessionId)));
+    let latest=null;for(const [qid,items] of Object.entries(state.attempts||{}))for(const a of items||[]){if(!a||a.isUndo||a.isRatingRevision||a.source==='exam'||!a.at||undone.has(String(a.id))||mixed.has(String(a.sessionId||''))||(a.sessionId&&dropped?.has(String(a.sessionId))))continue;if(!latest||Number(a.at)>latest.at)latest={qid,at:Number(a.at)};}
     const q=latest?nkFindStudyQuestion(latest.qid):null;return q?{q,topic:nkTopicTitleForQuestion(q),subject:q.subject||activeSubject,live:false}:null;
   }
   function nkTopicQuestionIds(q){
@@ -848,7 +892,9 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   }
   function nkHomeFocusSection(focus,module){
     if(state.activeSession?.mode==='exam'&&typeof nkTimedFocusCard==='function')return nkTimedFocusCard();
-    const title=module?module.name:focus?.topic||'Choose what to learn today';
+    // "Block 1" alone does not say of what: a UWorld block carries its subject.
+    const topic=focus?.topic||'',block=focus?.q?.bank==='UWorld'&&/^Block \d+$/.test(topic)?`${String(focus.q.subject||'UWorld').replace(/^UWorld · /,'')} · `:'';
+    const title=module?module.name:topic?block+topic:'Choose what to learn today';
     const total=Number(focus?.total||0),index=Math.min(total,Math.max(1,Number(focus?.position||0)+1));
     const copy=module?`${nkModuleProgress(module).remaining} questions remain in this study set.`:focus?.savedCount?`${focus.savedCount} saved sessions. Choose the one you want to resume.`:focus?.live&&total?`Question ${index} of ${total}. Pick up where you left off.`:focus?.live?'Pick up exactly where you left off.':focus?.nextTopic?'Your previous topic is complete. Open the next topic when you’re ready.':focus?'Continue with the questions you haven’t answered in this topic.':'Pick a subject below and make today’s study session yours.';
     const action=module?`window.QB.startStudyModule(${esc(JSON.stringify(String(module.id)))})`:focus?'window.QB.nkContinueRecentPractice()':"window.QB.nkLearnOpen()";
@@ -886,7 +932,10 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
       if(a.learningRound)repeats.push(a);else attempts.push(a);qids.add(String(qid));
     }
     const correct=attempts.filter(a=>a.correct).length;
-    const practiceMs=[...attempts,...repeats].filter(a=>a.source!=='exam').reduce((n,a)=>n+Math.max(0,Number(a.timeSpent)||0),0);
+    // A saved practice session counts whole, reading included, as in Insights; its answers are not added again.
+    const practiceTests=(state.tests||[]).filter(t=>t&&t.kind==='practice'&&!t.isDeleted&&!t.noResult&&t.totalTimeMs!=null&&Number(t.createdAt)>=start&&Number(t.createdAt)<=end);
+    const saved=new Set(practiceTests.map(t=>String(t.sessionId||/^practice_(.+)$/.exec(String(t.id||''))?.[1]||'')).filter(Boolean));
+    const practiceMs=practiceTests.reduce((n,t)=>n+Math.max(0,Number(t.totalTimeMs)||0),0)+[...attempts,...repeats].filter(a=>a.source!=='exam'&&!saved.has(String(a.sessionId||''))).reduce((n,a)=>n+Math.max(0,Number(a.timeSpent)||0),0);
     const testMs=(state.tests||[]).filter(t=>t.kind!=='practice').reduce((n,t)=>{
       const completed=Number(t?.createdAt||0),duration=Math.max(0,Number(t?.totalTimeMs)||0);
       return n+(completed>0?Math.max(0,Math.min(completed,end)-Math.max(completed-duration,start)):0);
@@ -1006,7 +1055,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   function nkSetTestSource(source){if(['all','wrong','bookmarks'].includes(source)){nkTestSetup.source=source;render();}}
   function nkSetTestCount(count){const n=Math.floor(Number(count));nkTestSetup.count=n>=1&&n<=200?n:20;render();}
   function nkOpenCustomSource(){if(nkTestSetup.mode==='exam'){openMultiSubjectTestBuilder();return;}openStudyModuleBuilder();}
-  function nkConfiguredQueueIds(source){const all=nkAllStudyQuestions();if(source==='wrong')return all.filter(q=>qAttempts(q.id).at(-1)?.correct===false).map(q=>q.id);if(source==='bookmarks')return all.filter(q=>state.bookmarks?.[q.id]).map(q=>q.id);return[];}
+  function nkConfiguredQueueIds(source){const ok=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));const all=nkAllStudyQuestions().filter(ok);if(source==='wrong')return all.filter(q=>qAttempts(q.id).at(-1)?.correct===false).map(q=>q.id);if(source==='bookmarks')return all.filter(q=>state.bookmarks?.[q.id]).map(q=>q.id);return[];}
   function nkStartConfiguredIds(ids,title){
     const list=[...new Set((ids||[]).map(String))];if(!list.length){showToast('No questions available for this selection.','bad');return;}for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
     const count=Math.min(nkTestSetup.count,list.length),mode=nkTestSetup.mode==='exam'?'exam':'practice';BY_ID={...BY_ID,...Object.fromEntries(nkAllStudyQuestions().map(q=>[String(q.id),q]))};const before=state.activeSession,started=startSession(list.slice(0,count),mode,title);
@@ -1019,7 +1068,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   }
 
   function nkStartTopicTimedTest(cid){
-    const c=CHAPTER_BY_ID[String(cid)],ids=chapterQuestions(cid).map(q=>String(q.id));if(!ids.length){showToast('No questions are available for this topic.','bad');return;}
+    const c=CHAPTER_BY_ID[String(cid)],ids=chapterQuestions(cid).filter(q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q))).map(q=>String(q.id));if(!ids.length){showToast('No questions are available for this topic.','bad');return;}
     const started=startSession(ids,'exam',`${c?.title||'Topic'} · Timed Test`);const s=state.activeSession;if(started===false||s?.mode!=='exam')return;s.timerEnabled=true;s.timerMode='per-question';s.strictQuestionTime={};s.strictExpired={};s.strictQuestionStartedAt=Date.now();saveState();render();
   }
   function nkStrictSpent(s,id){const base=Math.min(60000,Math.max(0,Number(s?.strictQuestionTime?.[id]||0)));if(!s||s.timerMode!=='per-question'||s.strictExpired?.[id]||String(s.questionIds?.[s.index])!==String(id))return base;return Math.min(60000,base+Math.max(0,Date.now()-Number(s.strictQuestionStartedAt||s.questionEnteredAt||s.startedAt||Date.now())));}
@@ -1054,7 +1103,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
 
 function dashboard(){
     const progress=nkHomeProgressStats(),focus=nkLatestPracticeContext(),focusModule=nkHomeFocusModule(focus);
-    const accuracyPct=progress.accuracy===null?null:Math.min(100,Math.round(progress.accuracy)),mins=Math.floor(progress.studyMs/60000),studyText=progress.studyMs?`${Math.floor(mins/60)?Math.floor(mins/60)+'h ':''}${mins%60}m`:'—';
+    const accuracyPct=progress.accuracy===null?null:Math.min(100,Math.round(progress.accuracy)),mins=Math.floor(progress.studyMs/60000),studyText=progress.studyMs?mins<1?'<1m':`${Math.floor(mins/60)?Math.floor(mins/60)+'h ':''}${mins%60}m`:'—';
 
     const rangeLabels={today:'Today',week:'This Week',month:'This Month',year:'This Year'};
     return shell(`<div class="nk-home-approved-v1 nk-home-command-center" role="main" aria-label="Home"><header class="nk-home-brandbar"><div class="nk-home-brand"><span class="nk-home-brand-icon">${navIcon('book',22)}</span><span><strong>NK QBank</strong><small>Your Personal Study App</small></span></div></header><section class="nk-home-greeting"><h1>${greetingCopy()} <span>☀️</span></h1><p>Small steps every day lead to big results.</p></section>${nkHomeStreakMarkup()}${nkHomeFocusSection(focus,focusModule)}${nkStudySetsSection(focusModule?.id)}<section class="nk-v3-section nk-home-subjects"><div class="nk-v3-section-head"><div><small>STUDY LIBRARY</small><h2>My Subjects</h2></div><span>${SUBJECTS.length} subjects</span></div><div class="nk-prof-groups">${nkProfGroupsMarkup()}</div></section><section class="nk-home-progress"><div class="nk-home-progress-head"><h2>My Progress</h2><label class="nk-home-range"><select aria-label="Progress range" onchange="window.QB.nkSetHomeProgressRange(this.value)">${['today','week','month','year'].map(x=>`<option value="${x}" ${nkHomeProgressRange===x?'selected':''}>${rangeLabels[x]}</option>`).join('')}</select><span>⌄</span></label></div><div class="nk-home-progress-card"><div class="nk-home-progress-row"><span class="nk-home-progress-icon">${navIcon('chart',21)}</span><div><div class="nk-home-progress-copy"><strong>Unique questions answered</strong><b>${fmtNum(progress.attempted)}</b></div></div></div><div class="nk-home-progress-row"><span class="nk-home-progress-icon is-green">${navIcon('check',21)}</span><div><div class="nk-home-progress-copy"><strong>Answer accuracy</strong><b>${accuracyPct===null?'—':fmtPct(accuracyPct)}</b></div></div></div><div class="nk-home-progress-row"><span class="nk-home-progress-icon is-blue">${navIcon('clock',21)}</span><div><div class="nk-home-progress-copy"><strong>Study Time</strong><b>${studyText}</b></div></div></div></div></section></div>`,'dashboard');
@@ -1144,7 +1193,7 @@ function dashboard(){
     const pct=t=>t.total?Math.round(Number(t.correct||0)/Number(t.total)*100):0;
     // Saved mocks: a shelf of the newest five; "See all" turns it into a searchable list.
     const mocks=typeof nkMockList==='function'?nkMockList().slice().reverse():[],many=mocks.length>5;
-    const map=mocks.length?new Map(nkAllStudyQuestions().map(q=>[String(q.id),q])):null;
+    const map=mocks.length?new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q])):null;
     const sec=typeof nkExamSettings==='function'?Number(nkExamSettings().seconds)||60:60;
     const cards=mocks.map((m,i)=>{
       const sum=nkMockSummary(m,map),names=sum.subjects.map(([n])=>n),last=sum.attempts[0];
@@ -1214,7 +1263,8 @@ function dashboard(){
     // A reload or link can name a topic of another bank (another tab switched subject): open its bank when the id is unambiguous.
     if(!c&&typeof nkModuleBankRecords==='function'){const owners=nkModuleBankRecords().filter(r=>nkModuleTopics(r).some(t=>String(t.id)===String(cid)));if(owners.length===1){applySubject(owners[0].subject,nkModuleBankName(owners[0]));c=CHAPTER_BY_ID[String(cid)];}}
     if(!c)return topics();
-    const qs=chapterQuestions(c.id),s=chapterStats(c.id),total=s.total,now=Date.now();
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
+    const allQs=chapterQuestions(c.id),qs=allQs.filter(isOk),blockedQs=allQs.filter(q=>!isOk(q)),s=chapterStats(c.id),total=s.total,now=Date.now();
     // Per-question status from the latest answer; the overview never reports accuracy before an answer exists.
     // Skipped = left unanswered in a submitted session (moved past it, or worked on it 15 s+); unattempted = never reached.
     const skippedIds=state.fsrsReviewEligible||{};
@@ -1223,14 +1273,14 @@ function dashboard(){
     const due=qs.filter(q=>{const r=state.reviews&&state.reviews[q.id];return r&&r.nextReviewAt&&r.nextReviewAt<=now&&!(typeof nkNsIsFlagged==='function'&&nkNsIsFlagged(q.id));}).length;
     const cont=typeof nkTopicPracticeContinuation==='function'?nkTopicPracticeContinuation(activeSubject,activeBank):null,resume=cont&&cont.sessionId&&cont.total>1&&String(cont.topicId)===String(c.id)?cont:null;
     const phase=resume?'paused':!s.attempted?'new':s.attempted>=total?'done':'progress';
-    const pages=qs.map(q=>Number(q.sourcePage)).filter(Boolean),pageSpan=pages.length?(Math.min(...pages)===Math.max(...pages)?`PDF p.${Math.min(...pages)}`:`PDF p.${Math.min(...pages)}–${Math.max(...pages)}`):'';
+    const pages=allQs.map(q=>Number(q.sourcePage)).filter(Boolean),pageSpan=pages.length?(Math.min(...pages)===Math.max(...pages)?`PDF p.${Math.min(...pages)}`:`PDF p.${Math.min(...pages)}–${Math.max(...pages)}`):'';
     const status={new:'Not started',paused:'Paused',progress:'In progress',done:'Completed'}[phase];
     // Summary sentence instead of a metric wall: what is done, what is left, how it went.
     const summary=!s.attempted?`<span><b>${fmtNum(total)}</b> question${total===1?'':'s'}</span> · <span>about ${fmtNum(Math.max(1,total))} min</span>`
       :`<span><b>${fmtNum(s.attempted)}</b> of ${fmtNum(total)} answered</span> · <span><b>${fmtPct(s.accuracy)}</b> correct</span>${left?` · <span>${fmtNum(left)} to go</span>`:''}`;
     const label={c:'correct',w:'wrong',k:'skipped',u:'not attempted'};
     // The map is the question index: one numbered tile per question in source order, coloured by its latest answer.
-    const map=`<div class="nk-topic-map">${rows.map(({q,st,b},i)=>`<button class="nk-library-row nk-topic-cell is-${st}${b?' is-b':''}" data-s="${st}" aria-label="Question ${i+1}, ${label[st]}${b?', saved':''}" onclick="window.QB.practiceOne('${q.id}')">${i+1}</button>`).join('')}</div>`;
+    const map=`<div class="nk-topic-map">${rows.map(({q,st,b},i)=>`<button class="nk-library-row nk-topic-cell is-${st}${b?' is-b':''}" data-s="${st}" aria-label="Question ${i+1}, ${label[st]}${b?', saved':''}" onclick="window.QB.practiceOne('${q.id}')">${i+1}</button>`).join('')}</div>${blockedQs.length?`<p class="nk-uworld-source-note">Reference only (${blockedQs.length}): ${blockedQs.map((q,i)=>`<button type="button" class="ghost-btn" onclick="window.QB.practiceOne(${esc(JSON.stringify(String(q.id)))})">Item ${i+1}</button>`).join(' ')}</p>`:''}`;
     const legend=`<ul class="nk-topic-legend"><li class="is-c"><b>${fmtNum(correct)}</b> correct</li><li class="is-w"><b>${fmtNum(wrong)}</b> wrong</li>${skipped?`<li class="is-k"><b>${fmtNum(skipped)}</b> skipped</li>`:''}<li class="is-u"><b>${fmtNum(fresh)}</b> not attempted</li>${marked?`<li class="is-b"><b>${fmtNum(marked)}</b> saved</li>`:''}</ul>`;
     const primary=phase==='new'?['Start practice',`${fmtNum(total)} questions`]:phase==='done'?['Practice again',`All ${fmtNum(total)}`]:phase==='paused'?['Start a new practice session',`${fmtNum(total)} questions`]:['Continue practice',`${fmtNum(left)} of ${fmtNum(total)} left`];
     const resumeBtn=resume?`<button class="nk-topic-resume" onclick="window.QB.nkResumePracticeById(${esc(JSON.stringify(String(resume.sessionId)))})"><span><strong>Resume where you left off</strong><small>Question ${fmtNum(resume.index+1)} of ${fmtNum(resume.total)} · ${fmtNum(resume.answered)} answered</small></span>${navIcon('chevron',18)}</button>`:'';
@@ -1248,7 +1298,7 @@ function dashboard(){
   // One definition of a mistake everywhere: a practice or test miss not yet answered correctly since.
   function nkIsMistake(id){if(typeof nkFsrsPracticeMistake==='function')return nkFsrsPracticeMistake(String(id));const a=latestAttempt(id);return Boolean(a&&!a.correct);}
   function nkTopicPracticeSet(cid,kind){
-    const c=CHAPTER_BY_ID[String(cid)],qs=chapterQuestions(cid);
+    const c=CHAPTER_BY_ID[String(cid)],qs=chapterQuestions(cid).filter(q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q)));
     const ids=qs.filter(q=>{const a=latestAttempt(q.id);return kind==='wrong'?nkIsMistake(q.id):kind==='new'?!qAttempts(q.id).length:Boolean(state.bookmarks&&state.bookmarks[q.id]);}).map(q=>String(q.id));
     if(!ids.length){showToast('No questions match.','bad');return;}
     startSession(ids,'practice',`${c?.title||'Topic'} · ${kind==='wrong'?'Retry wrong':kind==='new'?'Unanswered':'Saved'}`);
@@ -1266,14 +1316,16 @@ function dashboard(){
 
   function examBuilderMarkup(cid) {
     const selectedId=cid?String(cid):null;
-    const rows=CHAPTERS.map(c=>`<label class="nk-builder-topic"><input type="checkbox" name="exam-chapter" value="${c.id}" ${(!selectedId||selectedId===String(c.id))?'checked':''} onchange="window.QB.updateExamPoolCount()"><span class="nk-builder-check">${navIcon('check',13)}</span><span><strong>${esc(c.title)}</strong><small>${fmtNum(c.questionCount)} questions</small></span></label>`).join('');
-    const selectedCount=selectedId?1:CHAPTERS.length,pool=selectedId?chapterQuestions(selectedId).length:QUESTIONS.length;
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
+    const rows=CHAPTERS.map(c=>`<label class="nk-builder-topic"><input type="checkbox" name="exam-chapter" value="${c.id}" ${(!selectedId||selectedId===String(c.id))?'checked':''} onchange="window.QB.updateExamPoolCount()"><span class="nk-builder-check">${navIcon('check',13)}</span><span><strong>${esc(c.title)}</strong><small>${fmtNum(chapterQuestions(c.id).filter(isOk).length)} questions</small></span></label>`).join('');
+    const selectedCount=selectedId?1:CHAPTERS.length,pool=(selectedId?chapterQuestions(selectedId):QUESTIONS).filter(isOk).length;
     const countOptions=[10,20,30,40,60,80].filter(n=>n<=pool).map(n=>`<option value="${n}" ${n===Math.min(20,pool)?'selected':''}>${n} questions</option>`).join('');
     return `<div class="exam-builder nk-exam-builder-v114"><div class="nk-builder-section"><div class="nk-builder-label">Test scope</div><div class="nk-scope-choice"><button id="scope-all" class="${selectedId?'':'active'}" onclick="window.QB.setExamScope('all')"><strong>All topics</strong><small>Random questions from the full ${esc(activeSubject)} bank.</small></button><button id="scope-selected" class="${selectedId?'active':''}" onclick="window.QB.setExamScope('selected')"><strong>Selected topics</strong><small>Build a CBT from chapters you choose.</small></button></div></div><div id="exam-topic-panel" class="nk-builder-section ${selectedId?'':'hidden'}"><div class="nk-builder-row"><div class="nk-builder-label">Topics <span id="exam-selected-count">${selectedCount} selected</span></div><button onclick="window.QB.selectAllExamTopics()">Select all</button></div><div class="nk-builder-topic-list">${rows}</div></div><div class="nk-builder-section"><label class="nk-builder-label" for="session-count">Number of questions</label><select id="session-count" onchange="window.QB.updateExamPoolCount()">${countOptions||'<option value="1">1 question</option>'}</select><div id="exam-pool-count" class="nk-builder-pool">Question pool: ${fmtNum(pool)}</div></div><div class="nk-builder-actions"><button onclick="window.QB.closeModal()">Cancel</button><button class="is-primary" onclick="window.QB.confirmSession('${selectedId||''}','exam',${pool})">Start Exam</button></div></div>`;
   }
 
   function openSessionBuilder(cid=null,forcedMode='practice') {
-    const qs=cid?chapterQuestions(cid):QUESTIONS,title=cid?(CHAPTER_BY_ID[String(cid)]?.title||'Chapter'):`Mixed ${activeSubject}`;
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
+    const qs=(cid?chapterQuestions(cid):QUESTIONS).filter(isOk),title=cid?(CHAPTER_BY_ID[String(cid)]?.title||'Chapter'):`Mixed ${activeSubject}`;
     const exam=forcedMode==='exam';
     // The topic page already shows the count and mode, so in Geist its practice button starts right away.
     if(!exam&&cid&&qs.length&&document.documentElement.dataset.nkUi==='geist'){confirmSession(cid,'practice',qs.length);return;}
@@ -1286,9 +1338,9 @@ function dashboard(){
   }
   function openModeBuilder() { openSessionBuilder(route.id,'practice'); }
 
-  function practiceOne(qid) { startSession([qid],'practice',BY_ID[qid]?.questionNumber!=null?`Question ${BY_ID[qid].questionNumber}`:'Question'); }
+  function practiceOne(qid) { startSession([qid],'practice',nkQuestionTitle(BY_ID[qid])); }
   function startLibrary(kind) { const list=kind==='bookmarks'?bookmarkedQuestions():kind==='wrong'?wrongQuestions():dueQuestions(); const context=kind==='wrong'?'wrong':kind==='review'?'spaced-review':'normal'; startSession(list.map(q=>q.id),'practice',kind==='bookmarks'?'Bookmarked Questions':kind==='wrong'?'Wrong Questions':'Due Review',context); }
-  function startAllPractice() { startSession(QUESTIONS.slice().sort(()=>Math.random()-.5).slice(0, Math.min(20,QUESTIONS.length)).map(q=>q.id),'practice',`Mixed ${activeSubject||''} Practice`.replace(/\s+/g,' ')); }
+  function startAllPractice() { const pool=QUESTIONS.filter(q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q))); if(!pool.length){showToast('No questions available for this selection.','bad');return;} startSession(pool.sort(()=>Math.random()-.5).slice(0, Math.min(20,pool.length)).map(q=>q.id),'practice',`Mixed ${activeSubject||''} Practice`.replace(/\s+/g,' ')); }
 
 
 
@@ -1297,7 +1349,8 @@ function dashboard(){
   }
 
   function startAllSubjectPractice() {
-    const pool=(typeof nkAllStudyQuestions==='function'?nkAllStudyQuestions():nkAllQuestionBank()).slice();
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
+    const pool=(typeof nkAllStudyQuestions==='function'?nkAllStudyQuestions():nkAllQuestionBank()).filter(isOk).slice();
     if(!pool.length){showToast('No questions available for this selection.','bad');return;}
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
     const picked=pool.slice(0,Math.min(20,pool.length));
@@ -1727,7 +1780,7 @@ function dashboard(){
     const blocks=(Array.isArray(data.blocks)?data.blocks:[]).filter(b=>b&&typeof b==='object');
     // The source opens by restating the answer, which the Key takeaway already shows
     // (kept when only references would follow).
-    const start=blocks[0]?.type==='paragraph'&&blocks.slice(1).some(b=>b.type!=='references')&&nkMarrowOrderedSame(blocks[0].text,nkMarrowTakeaway(q))?1:0;
+    const start=blocks[0]?.type==='paragraph'&&blocks.slice(1).some(b=>b.type!=='references')&&nkMarrowOrderedSame(blocks[0].text,nkShownTakeaway(q))?1:0;
     const item=it=>`<li>${nkMarrowRich(it?.text||'')}${Array.isArray(it?.items)&&it.items.length?`<ul>${it.items.map(c=>`<li>${nkMarrowRich(c?.text||'')}</li>`).join('')}</ul>`:''}</li>`;
     let pearlTitle='';
     // Heading levels from position: a heading that opens straight onto another
@@ -1868,7 +1921,7 @@ function dashboard(){
     });
     if(blocks.length>1){
       const first=blocks[0].replace(/\s+/g,' ').trim();
-      const takeaway=nkMarrowTakeaway(q);
+      const takeaway=nkShownTakeaway(q);
       if(first.length<=280&&takeaway&&nkGoldOverlap(first,takeaway)>=0.72)blocks.shift();
     }
     return blocks.join('\n\n');
@@ -1899,7 +1952,7 @@ function dashboard(){
       if(!reason)return'';
       return '<div class="nk-gold-wrong-row"><div class="nk-gold-wrong-option"><span>'+esc(String(o.letter||String.fromCharCode(64+n)).toUpperCase())+'</span><strong>'+nkScientificMarkup(o.text||'')+'</strong></div><p>'+nkScientificMarkup(reason)+'</p></div>';
     }).join('');
-    return rows?'<section class="nk-gold-wrong"><div class="nk-gold-wrong-title">Why the other options are wrong</div>'+rows+'</section>':'';
+    return rows?'<section class="nk-gold-wrong"><div class="nk-gold-wrong-title">'+(/\b(?:not|except|false|incorrect|untrue|least|cannot|wrong)\b/i.test(String(q.question||'').slice(-260))?'The other options':'Why the other options are wrong')+'</div>'+rows+'</section>':'';
   }
 
   function nkRenderMarrowExplanation(q){
@@ -1940,9 +1993,12 @@ function dashboard(){
     return answer?('Correct answer: '+answer+'.'):'';
   }
 
+  // The takeaway the page shows; an explanation leaves out its opening line only when this repeats it.
+  function nkShownTakeaway(q){return q.bank==='Marrow'?nkMarrowTakeaway(q):nkSourceTakeaway(q);}
+
   function nkStudySupport(q,timeMs,unattempted=false,renderedSource='') {
     if(!nkDetailsReady(q))return nkDetailsPending(q);
-    const takeaway=q.bank==='Marrow'?nkMarrowTakeaway(q):nkSourceTakeaway(q);
+    const takeaway=nkShownTakeaway(q);
     const time=unattempted
       ? `<div class="nk-answer-time is-empty">${navIcon('clock',19)}<span>Not answered in this test</span></div>`
       : `<div class="nk-answer-time">${navIcon('clock',19)}<span>Answered in <strong>${esc(nkFormatQuestionTime(timeMs||0))}</strong></span></div>`;
@@ -2074,7 +2130,8 @@ function dashboard(){
     const s=state.activeSession;
     if(!s || s.mode!=='practice') return;
     savePracticeElapsed();
-    const qt={...(s.questionTimes||{})}, answers={...(s.answers||{})};
+    // A choice picked but never submitted is not an answer.
+    const qt={...(s.questionTimes||{})}, answers=Object.fromEntries(Object.entries(s.answers||{}).filter(([id])=>s.submitted?.[id]));
     let correct=0, incorrect=0, attempted=0;
     Object.entries(answers).forEach(([id,sel])=>{
       if(!sel) return;
@@ -2089,6 +2146,7 @@ function dashboard(){
       id:`p_${Date.now()}_${Math.random().toString(16).slice(2)}`,
       title:s.title,
       kind:'practice', studyModuleId:s.studyModuleId||null, sessionId:s.id, originRoute:s.originRoute,
+      ...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{}),
       questionIds:[...s.questionIds],
       answers,
       questionTimes:qt,
@@ -2157,10 +2215,11 @@ function dashboard(){
   function closeModal(){ document.getElementById('modal')?.remove(); }
 
   function examPoolIds() {
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
     const scope=document.getElementById('scope-selected')?.classList.contains('active') ? 'selected' : 'all';
-    if(scope==='all') return QUESTIONS.map(q=>q.id);
+    if(scope==='all') return QUESTIONS.filter(isOk).map(q=>q.id);
     const chosen=[...document.querySelectorAll('input[name="exam-chapter"]:checked')].map(x=>String(x.value));
-    return QUESTIONS.filter(q=>chosen.includes(String(q.chapterId))).map(q=>q.id);
+    return QUESTIONS.filter(q=>chosen.includes(String(q.chapterId))&&isOk(q)).map(q=>q.id);
   }
   function setExamScope(scope) {
     document.getElementById('scope-all')?.classList.toggle('active',scope==='all');
@@ -2187,10 +2246,11 @@ function dashboard(){
     if(count){const chosen=document.querySelectorAll('input[name="exam-chapter"]:checked').length;count.textContent=`${chosen} selected`}
   }
   function confirmSession(cid,mode,total) {
-    let ids=cid?chapterQuestions(cid).map(q=>q.id):QUESTIONS.map(q=>q.id);
+    const isOk=q=>(typeof nkUworldEligible!=='function'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));
+    let ids=(cid?chapterQuestions(cid):QUESTIONS).filter(isOk).map(q=>q.id);
     let title=cid?(CHAPTER_BY_ID[String(cid)]?.title||'Chapter'):`Mixed ${activeSubject}`;
     if(mode==='exam'){
-      ids=cid ? chapterQuestions(cid).map(q=>q.id) : examPoolIds();
+      ids=cid ? chapterQuestions(cid).filter(isOk).map(q=>q.id) : examPoolIds();
       if(!ids.length){showToast('Select at least one topic.','bad');return;}
       const count=Math.min(Number(document.getElementById('session-count')?.value||20),ids.length);
       ids=ids.sort(()=>Math.random()-.5).slice(0,count);
@@ -2219,21 +2279,23 @@ function dashboard(){
     document.getElementById('nk-session-review')?.remove();
     const moduleSession=Boolean(s.studyModuleId);
     const total=s.questionIds.length;
-    const answered=s.questionIds.reduce((n,id)=>n+(s.answers[id]?1:0),0);
+    // Practice counts what was submitted; a choice still waiting for Submit is not an answer yet.
+    const done=id=>Boolean(s.answers[id])&&(s.mode==='exam'||Boolean(s.submitted?.[id]));
+    const answered=s.questionIds.reduce((n,id)=>n+(done(id)?1:0),0);
     const timeUp=s.questionIds.reduce((n,id)=>n+(!s.answers[id]&&nkStrictLocked(s,id)?1:0),0);
     const unanswered=total-answered-timeUp;
-    const heading=s.mode==='exam'?'Review before submitting':moduleSession?'Module progress':'Review before finishing';
+    const heading=s.mode==='exam'?'Review before submitting':moduleSession?'Module progress':'Review before submitting';
     const sub=s.mode==='exam'
       ? (s.timerMode==='per-question'?'Questions whose minute ran out are locked. You can still return to any open question.':'Check answered, skipped, and unanswered questions. You can jump back to any question before submitting the test.')
-      : moduleSession?'Your progress is saved after every answer. Continue later, or complete the module when you are ready.':'Check the questions you answered and jump back to any unanswered question before finishing the session.';
-    const actionLabel=s.mode==='exam'?'Submit Test':moduleSession?(unanswered?'Save & exit':'Complete module'):'Finish Session';
+      : moduleSession?'Your progress is saved after every answer. Continue later, or complete the module when you are ready.':'Check the questions you answered and jump back to any unanswered question before submitting.';
+    const actionLabel=s.mode==='exam'?'Submit Test':moduleSession?(unanswered?'Save & exit':'Complete module'):'Submit';
     const statusText=(unanswered?
       `${answered} answered · ${unanswered} unanswered`:
       `${answered} answered · all questions covered`)+(timeUp?` · ${timeUp} time up`:'');
     const cells=s.questionIds.map((id,i)=>{
-      const answeredQ=Boolean(s.answers[id]),locked=nkStrictLocked(s,id);
+      const answeredQ=done(id),picked=!answeredQ&&Boolean(s.answers[id]),locked=nkStrictLocked(s,id);
       if(locked)return `<button type="button" class="nk-session-review-q ${answeredQ?'answered':'expired'}" disabled aria-label="Question ${i+1}, locked, time up${answeredQ?', answered':''}"><span>${i+1}</span><small>Time up</small></button>`;
-      return `<button type="button" class="nk-session-review-q ${sessionReviewClass(answeredQ)} ${i===s.index?'active':''}" onclick="window.QB.__sessionReviewGo(${i})" aria-label="Question ${i+1}${answeredQ?' answered':' unanswered'}"><span>${i+1}</span><small>${answeredQ?'Answered':'Unanswered'}</small></button>`;
+      return `<button type="button" class="nk-session-review-q ${sessionReviewClass(answeredQ)} ${i===s.index?'active':''}" onclick="window.QB.__sessionReviewGo(${i})" aria-label="Question ${i+1}${answeredQ?' answered':picked?' selected, not submitted':' unanswered'}"><span>${i+1}</span><small>${answeredQ?'Answered':picked?'Not submitted':'Unanswered'}</small></button>`;
     }).join('');
     const unansweredBtn=unanswered
       ? `<button type="button" class="ghost-btn" onclick="window.QB.__sessionReviewFirstUnanswered()">Review unanswered</button>`
@@ -2257,7 +2319,7 @@ function dashboard(){
   }
   function closeSessionReview(){document.getElementById('nk-session-review')?.remove();}
   function sessionReviewGo(i){const s=state.activeSession;if(!s||i<0||i>=s.questionIds.length||nkStrictLocked(s,s.questionIds[i]))return;if(s.mode==='exam'&&s.timerMode==='per-question'){if(!nkStrictBeforeNavigation())return;}s.index=i;s.questionEnteredAt=Date.now();saveState();closeSessionReview();render();if(s.mode==='exam'&&s.timerMode==='per-question')nkStrictResetClock();}
-  function sessionReviewFirstUnanswered(){const s=state.activeSession;if(!s)return;const i=s.questionIds.findIndex(id=>!s.answers[id]&&!nkStrictLocked(s,id));if(i>=0)sessionReviewGo(i);}
+  function sessionReviewFirstUnanswered(){const s=state.activeSession;if(!s)return;const i=s.questionIds.findIndex(id=>!(s.answers[id]&&(s.mode==='exam'||s.submitted?.[id]))&&!nkStrictLocked(s,id));if(i>=0)sessionReviewGo(i);}
   function sessionReviewSubmit(){const s=state.activeSession;if(!s)return;closeSessionReview();if(s.mode==='exam')submitExam(false);else if(s.studyModuleId&&s.questionIds.some(id=>!s.submitted?.[id]))exitStudyModule();else endSession();}
   // Browser Back from Review Solutions returns to the result: drop the read-only review session on the way.
   window.addEventListener('hashchange',()=>{if(state.activeSession?.mode==='review'&&parseHash().page!=='review-test'){closeQuestionNavigator();state.activeSession=null;saveState();}});
@@ -2275,7 +2337,7 @@ function dashboard(){
   function prevQ(){ const s=state.activeSession;if(!s)return;if(s.mode==='practice')savePracticeElapsed();else if(s.mode==='exam')saveExamElapsed();if(s.index>0){s.index--;s.questionEnteredAt=Date.now();saveState();render();}}
   function selectExam(n){const s=state.activeSession;if(!s||s.mode!=='exam')return;const q=s.questionIds[s.index];s.answers[q]=n;haptic(7);saveState();render();}
   function toggleBookmark(qid){if(state.bookmarks[qid]){delete state.bookmarks[qid];showToast('Bookmark removed.');}else{state.bookmarks[qid]={addedAt:Date.now()};showToast('Bookmarked for later.','good');}saveState();render();}
-  function submitExam(auto=false){closeQuestionNavigator();const s=state.activeSession;if(!s||s.mode!=='exam')return;if(s.timerMode==='per-question')nkStrictCommitCurrent();saveExamElapsed();const qt=s.questionTimes||{},strict=s.timerMode==='per-question';let correct=0,incorrect=0,attempted=0;Object.entries(s.answers||{}).forEach(([id,sel])=>{if(!sel)return;attempted++;const q=BY_ID[id]||nkFindStudyQuestion(id),ok=q&&Number(q.correctOption)===Number(sel);if(ok)correct++;else incorrect++;recordAttempt(id,sel,qt[id]||0,'exam');});const unattempted=s.questionIds.length-attempted;nkMarkSkippedFromSession(s);const raw=Date.now()-s.startedAt,totalTimeMs=strict?s.questionIds.reduce((n,id)=>n+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,nkExamTotalSeconds(s)*1000);const test={id:`t_${Date.now()}_${Math.random().toString(16).slice(2)}`,title:s.title,sessionId:s.id,questionIds:[...s.questionIds],answers:{...s.answers},questionTimes:{...qt},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:Date.now(),autoSubmitted:auto,timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);state.tests.push(test);state.tests=state.tests.slice(-100);state.activeSession=null;saveState();document.querySelectorAll('#toast-root .toast').forEach(e=>e.remove());navigate('result',test.id);}
+  function submitExam(auto=false){closeQuestionNavigator();const s=state.activeSession;if(!s||s.mode!=='exam')return;if(s.timerMode==='per-question')nkStrictCommitCurrent();saveExamElapsed();const qt=s.questionTimes||{},strict=s.timerMode==='per-question';let correct=0,incorrect=0,attempted=0;Object.entries(s.answers||{}).forEach(([id,sel])=>{if(!sel)return;attempted++;const q=BY_ID[id]||nkFindStudyQuestion(id),ok=q&&Number(q.correctOption)===Number(sel);if(ok)correct++;else incorrect++;recordAttempt(id,sel,qt[id]||0,'exam');});const unattempted=s.questionIds.length-attempted;nkMarkSkippedFromSession(s);const raw=Date.now()-s.startedAt,totalTimeMs=strict?s.questionIds.reduce((n,id)=>n+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,nkExamTotalSeconds(s)*1000);const test={id:`t_${Date.now()}_${Math.random().toString(16).slice(2)}`,title:s.title,sessionId:s.id,questionIds:[...s.questionIds],answers:{...s.answers},questionTimes:{...qt},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:Date.now(),autoSubmitted:auto,timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{}),...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);state.tests.push(test);state.tests=state.tests.slice(-100);state.activeSession=null;saveState();document.querySelectorAll('#toast-root .toast').forEach(e=>e.remove());navigate('result',test.id);}
 
   function resetProgress(){return nkResetProgress();}
   function openTest(id){ navigate('result',id); }
@@ -2342,7 +2404,8 @@ function dashboard(){
   /* @module session_abandon.js */
   /* @module review_learning_queue.js */
   /* @module practice_submit_attempted.js */
-  window.QB={nkToggleNotStudied,nkPracticeNotStudied,nkFsrsSelectScheduleDay,nkFsrsScrubSchedule,nkRlqStudyNow,nkRlqFinish,nkReviewDoneDismiss,nkSubmitAttemptedPractice,nkContinueLeftOff,nkAbandonSession,nkAbandonAnswer,nkSessionBack,nkRevisionResolvePaused,nkReviewDuesOpen,nkLearningSetMetric,nkLearningScrub,nkMemoryScrub,nkReviewDuesStart,nkReviewDuesPage,nkLearnOpen,nkTodayGoalToggle,nkLearnSetGoal,nkMockInsightsOpen,nkMockInsightSet,nkResultReviewAt,nkSchedMakeupStart,nkSchedSaveMock,nkSearchSetScope,nkSearchRetry,nkSchedOpen,nkSchedClose,nkSchedPick,nkSchedConfirm,nkSchedStart,nkResultBack,nkTodayGo,nkExamSet,nkExamPreset,nkExamToggle,questionSubject:id=>{const q=BY_ID[String(id)];return q?(q.bank==='UWorld'?'My UWorld':String(q.subject||'')):'';},uworldFigure:nkUworldFigure,uworldRetryFigures:nkUworldRetryFigures,uworldReference:nkUworldReference,nkAnalysisSetTab,nkAnalysisSetTime,nkAnalysisRename,nkMockName,nkMockSaveDraft,nkMockStart,nkMockSaveResult,nkMockRemove,nkMockRenameInline,nkMockRename,nkMockOpen,nkMockClose,nkMockLaunch,nkMockSheetRename,nkMockAskDelete,nkMockUndo,nkMockFilter,nkMockShowAll,nkLearningSetPeriod,nkLearningMove,nkLearningSetScope,nkLearningSelectBin,nkLearningSetTopics,nkLearningOpenTopic,nkLearningSetHeatYear,nkLearningYearDetail,nkLearningFocus,nkFocusRevise,nkFocusOpen,nkMemorySetGroup,nkMemorySelectDay,nkMemoryReview,nkMemoryOpenQuestion,nkMemoryPractiseHardest,nkCorrectionStart,nkQuestionSearchQuery,nkQuestionSearchSetFilter,nkQuestionSearchMore,nkQuestionSearchOpen,nkQuestionSearchPracticeMatches,nkCoverageSelectBank,nkCoverageSetSearch,nkCoverageSetStatus,nkCoverageShowMore,nkCoverageOpen,nkResumeTimedTest,nkAbandonTimedTest,nkToggleExamReviewFlag,nkCbtPracticeMarked,nkCbtRetake,nkCbtPracticeMisses,nkCbtSetBanks,nkCbtToggleBank,nkCbtSetStep,nkCbtSetTopics,nkCbtSelectVerifiedPyqs,nkCbtToggleGroup,nkCbtToggleTopic,nkCbtFilterTopics,nkCbtSetCount,nkCbtStart,nkCbtToggleOpen,nkPracticeInsightFocus,nkFinishRevisionSession,nkFilterNotes,nkOpenNotedQuestion,nkStartRevisionQueue,nkFilterRevisionBrowse,nkOpenRevisionQuestion,nkToggleRevisionFocus,nkSetRevisionScope,nkOpenRevisionHub,nkRateCurrent,nkStartTodaysReview,nkFsrsQueueDialog,nkFsrsTopicOptions,nkFsrsSetPreference,nkFsrsSaveSettings,nkFsrsUndo,nkFsrsEditSetting,nkFsrsCancelSettings,nkFsrsLeaveSettings,saveState,nkRetryPersistence,nkCloudAuthenticate,nkCloudAuthNext,nkCloudAuthStartCreate,nkCloudAuthBack,nkCloudSignOut,nkCloudSyncNow,nkPausePractice,nkSubmitPracticeSession,nkDiscardNormalPractice,nkPracticeConfirmDiscard,nkResumePracticeById,nkPracticeSavedSessionsDialog,nkResolvePracticeReplacement,nkResolveTimedSession,nkOpenSubjectLibrary,nkToggleProfGroup,nkOpenSubjectChapter,nkContinueRecentPractice,nkSetHomeProgressRange,nkSetFsrsSubject,nkStartReviewOnly,nkOpenNewTest,nkSetTestMode,nkSetTestSource,nkSetTestCount,nkQuickTestOpen,nkQuickTestClose,nkQuickTestSet,nkQuickTestStart,nkOpenCustomSource,nkStartConfiguredTest,nkStartTopicTimedTest,nkExpireTopicQuestion,openStudyModuleBuilder,nkOpenQuickStudy,nkToggleModuleSubject,nkToggleModuleTopic,nkFilterModuleTopics,nkSetModuleBankTopics,nkSetAllModuleTopics,nkSelectModulePyqTopics,nkSetModulePool,nkSetModuleCount,nkSetCustomModuleCount,nkSetModuleName,nkModuleBuilderStep,nkCreateStudyModule,startStudyModule,exitStudyModule,finishStudyModuleEarly,restartStudyModule,renameStudyModule,deleteStudyModule,getState:()=>state,startAllSubjectPractice,nkTopicPracticeSet,openMultiSubjectTestBuilder,nkSetMultiExamScope,nkUpdateMultiExamPool,nkSelectAllMultiTopics,nkConfirmMultiSubjectExam,nav:navigate,setSubject,openSubjectTopics,openBank,toggleMenu,notify,openQuestionNavigator,closeQuestionNavigator,jumpFromNavigator,closeModal,confirmSession,openSessionBuilder,openTestBuilder,openModeBuilder,setExamScope,selectAllExamTopics,updateExamPoolCount,practiceOne,startLibrary,startAllPractice,continuePractice,goIndex,selectPractice,submitPractice,retryCurrent,nextQ,prevQ,selectExam,toggleBookmark,submitExam,endSession,resetProgress,openTest,setSearch,setTopicFilter,openChapter,reviewTest,__sessionReviewGo:sessionReviewGo,__sessionReviewFirstUnanswered:sessionReviewFirstUnanswered,__sessionReviewClose:closeSessionReview,__sessionReviewSubmit:sessionReviewSubmit,openSessionReview:openSessionReview,endReview:endReview};
+  /* @module uworld_workspace.js */
+  window.QB={nkToggleNotStudied,nkPracticeNotStudied,nkFsrsSelectScheduleDay,nkFsrsScrubSchedule,nkRlqStudyNow,nkRlqFinish,nkReviewDoneDismiss,nkSubmitAttemptedPractice,nkContinueLeftOff,nkAbandonSession,nkAbandonAnswer,nkSessionBack,nkRevisionResolvePaused,nkReviewDuesOpen,nkLearningSetMetric,nkLearningScrub,nkMemoryScrub,nkReviewDuesStart,nkReviewDuesPage,nkLearnOpen,nkTodayGoalToggle,nkLearnSetGoal,nkMockInsightsOpen,nkMockInsightSet,nkResultReviewAt,nkSchedMakeupStart,nkSchedSaveMock,nkSearchSetScope,nkSearchRetry,nkSchedOpen,nkSchedClose,nkSchedPick,nkSchedConfirm,nkSchedStart,nkResultBack,nkTodayGo,nkExamSet,nkExamPreset,nkExamToggle,questionSubject:id=>{const q=BY_ID[String(id)];return q?(q.bank==='UWorld'?'My UWorld':String(q.subject||'')):'';},nkUwSubmit,nkUwGo,nkUwTool:nkUwUseTool,uworldFigure:nkUworldFigure,uworldRetryFigures:nkUworldRetryFigures,uworldReference:nkUworldReference,nkAnalysisSetTab,nkAnalysisSetTime,nkAnalysisRename,nkMockName,nkMockSaveDraft,nkMockStart,nkMockSaveResult,nkMockRemove,nkMockRenameInline,nkMockRename,nkMockOpen,nkMockClose,nkMockLaunch,nkMockSheetRename,nkMockAskDelete,nkMockUndo,nkMockFilter,nkMockShowAll,nkLearningSetPeriod,nkLearningMove,nkLearningSetScope,nkLearningSelectBin,nkLearningSetTopics,nkLearningOpenTopic,nkLearningSetHeatYear,nkLearningYearDetail,nkLearningFocus,nkFocusRevise,nkFocusOpen,nkMemorySetGroup,nkMemorySelectDay,nkMemoryReview,nkMemoryOpenQuestion,nkMemoryPractiseHardest,nkCorrectionStart,nkQuestionSearchQuery,nkQuestionSearchSetFilter,nkQuestionSearchMore,nkQuestionSearchOpen,nkQuestionSearchPracticeMatches,nkCoverageSelectBank,nkCoverageSetSearch,nkCoverageSetStatus,nkCoverageShowMore,nkCoverageOpen,nkResumeTimedTest,nkAbandonTimedTest,nkToggleExamReviewFlag,nkCbtPracticeMarked,nkCbtRetake,nkCbtPracticeMisses,nkCbtSetBanks,nkCbtToggleBank,nkCbtSetStep,nkCbtSetTopics,nkCbtSelectVerifiedPyqs,nkCbtToggleGroup,nkCbtToggleTopic,nkCbtFilterTopics,nkCbtSetCount,nkCbtStart,nkCbtToggleOpen,nkPracticeInsightFocus,nkFinishRevisionSession,nkFilterNotes,nkOpenNotedQuestion,nkStartRevisionQueue,nkFilterRevisionBrowse,nkOpenRevisionQuestion,nkToggleRevisionFocus,nkSetRevisionScope,nkOpenRevisionHub,nkRateCurrent,nkStartTodaysReview,nkFsrsQueueDialog,nkFsrsTopicOptions,nkFsrsSetPreference,nkFsrsSaveSettings,nkFsrsUndo,nkFsrsEditSetting,nkFsrsCancelSettings,nkFsrsLeaveSettings,saveState,nkRetryPersistence,nkCloudAuthenticate,nkCloudAuthNext,nkCloudAuthStartCreate,nkCloudAuthBack,nkCloudSignOut,nkCloudSyncNow,nkPausePractice,nkSubmitPracticeSession,nkDiscardNormalPractice,nkPracticeConfirmDiscard,nkResumePracticeById,nkPracticeSavedSessionsDialog,nkResolvePracticeReplacement,nkResolveTimedSession,nkOpenSubjectLibrary,nkToggleProfGroup,nkOpenSubjectChapter,nkContinueRecentPractice,nkSetHomeProgressRange,nkSetFsrsSubject,nkStartReviewOnly,nkOpenNewTest,nkSetTestMode,nkSetTestSource,nkSetTestCount,nkQuickTestOpen,nkQuickTestClose,nkQuickTestSet,nkQuickTestStart,nkOpenCustomSource,nkStartConfiguredTest,nkStartTopicTimedTest,nkExpireTopicQuestion,openStudyModuleBuilder,nkOpenQuickStudy,nkToggleModuleSubject,nkToggleModuleTopic,nkFilterModuleTopics,nkSetModuleBankTopics,nkSetAllModuleTopics,nkSelectModulePyqTopics,nkSetModulePool,nkSetModuleCount,nkSetCustomModuleCount,nkSetModuleName,nkModuleBuilderStep,nkCreateStudyModule,startStudyModule,exitStudyModule,finishStudyModuleEarly,restartStudyModule,renameStudyModule,deleteStudyModule,getState:()=>state,startAllSubjectPractice,nkTopicPracticeSet,openMultiSubjectTestBuilder,nkSetMultiExamScope,nkUpdateMultiExamPool,nkSelectAllMultiTopics,nkConfirmMultiSubjectExam,nav:navigate,setSubject,openSubjectTopics,openBank,toggleMenu,notify,openQuestionNavigator,closeQuestionNavigator,jumpFromNavigator,closeModal,confirmSession,openSessionBuilder,openTestBuilder,openModeBuilder,setExamScope,selectAllExamTopics,updateExamPoolCount,practiceOne,startLibrary,startAllPractice,continuePractice,goIndex,selectPractice,submitPractice,retryCurrent,nextQ,prevQ,selectExam,toggleBookmark,submitExam,endSession,resetProgress,openTest,setSearch,setTopicFilter,openChapter,reviewTest,__sessionReviewGo:sessionReviewGo,__sessionReviewFirstUnanswered:sessionReviewFirstUnanswered,__sessionReviewClose:closeSessionReview,__sessionReviewSubmit:sessionReviewSubmit,openSessionReview:openSessionReview,endReview:endReview};
   /* @module uworld_test_builder.js */
 
   nkFsrsInit();
@@ -2495,8 +2558,8 @@ function dashboard(){
 </script>
 
 <!-- NK_SOURCE_VISUALS_V11 -->
-<script src="source_visual_metadata.js"></script>
-<script src="source_visual_renderer.js"></script>
+<script async src="source_visual_metadata.js"></script>
+<script async src="source_visual_renderer.js"></script>
 <script id="cbt-final-lock-v2">
 (function(){
   function cleanExamUi(owner){

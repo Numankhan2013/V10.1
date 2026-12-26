@@ -61,6 +61,7 @@ const context={state,Math,Date,BY_ID:{},route:{page:"dashboard"},bottomNav:()=>"
  nkFsrsActiveAttempts:id=>(state.attempts[id]||[]).filter(a=>!a.isUndo),
  nkFsrsEligibility:q=>q.id==='anat-wrong'||q.id.startsWith('wrong-')?'wrong':(['phys-due','bio-bookmark','anat-due'].includes(q.id)?'attempted':''),
  nkFsrsQueue:filters=>{const due=questions.filter(q=>['phys-due','anat-due'].includes(q.id)&&(!filters.subject||q.subject===filters.subject)&&(!filters.bank||q.bank===filters.bank)&&(!filters.topic||q.chapterId===filters.topic));return{due,cards:due,rolledOver:0};},
+ nkQuestionTitle:q=>q?.questionNumber!=null?'Question '+q.questionNumber:'Question',
  startSession:(ids,mode,title,kind)=>{started={ids,mode,title,kind};},
  showToast:()=>{},fmtNum:String,esc:String,navIcon:()=>'',shell:x=>x,nkAppPageHead:()=>'',nkAppEmpty:()=>''};
 vm.createContext(context);vm.runInContext(SOURCE,context);
@@ -109,6 +110,14 @@ assert.equal(context.route.page,'quick-revision');
 assert.equal(call('nkRevisionScopeLabel()'),'All subjects · All question banks');
 chart=call('nkRevisionForecastMarkup()');
 assert(chart.includes('Today: 3 reviews'),'unmigrated eligible attempts appear in today forecast');
+// Mistake ladder: a miss from today is due in seven days, so the week shown must reach that day.
+const inWeek=new Date();inWeek.setDate(inWeek.getDate()+7);
+context.nkReviewMode=()=>'ladder';context.nkFsrsPreferences=()=>({ladderStep1Days:7});context.nkLadderState=()=>({due:inWeek.getTime()});
+chart=call('nkRevisionForecastMarkup()');
+assert((chart.match(/<span><i/g)||[]).length===8&&/: 4 reviews"/.test(chart)&&chart.includes("4 in the next 7 days"),'the ladder forecast shows misses made today');
+const emptyDue=call("nkRevisionCards({wrong:[],bookmarked:[],unseen:[],due:[],dueCards:[],rolledOver:0})");
+assert(emptyDue.includes('Nothing ready yet. Next review on '),'an empty review card says when the next one comes');
+delete context.nkReviewMode;delete context.nkLadderState;
 // The displayed due count includes rollover; the session remains capped.
 context.nkFsrsQueue=()=>({due:questions.slice(0,3),cards:[questions[0]],rolledOver:2});
 assert.equal(call('nkRevisionDeskData().due.length'),3);

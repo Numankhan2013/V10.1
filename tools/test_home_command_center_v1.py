@@ -61,6 +61,7 @@ def main():
     if 'nk-test-mode-tabs' in tests or 'Custom Module' in tests or 'Full Question Bank' in tests:raise SystemExit('Tests retained duplicate setup paths')
     if 'Questions Attempted' in home or ' / ${fmtNum(total)}' in home or 'nk-home-progress-track' in home:
         raise SystemExit('Home period metrics still imply full-bank coverage or a target')
+    assert "mins<1?'<1m'" in html, 'Under a minute reads <1m, as in Insights'
     for label in ('Unique questions answered','Answer accuracy','Study Time'):
         if label not in home:raise SystemExit(f'Home period metric missing: {label}')
     for fn in ('dashboard','bottomNav','testsPage','examPage','startExamTicker','submitExam'):
@@ -81,6 +82,9 @@ const context={state,Date,Math,Number,Object,Set};vm.createContext(context);vm.r
 let stats=vm.runInContext('nkHomeProgressStats("today")',context);
 assert.equal(stats.attempted,2);assert.equal(Math.round(stats.accuracy),33);
 assert.equal(stats.studyMs,70000,'Practice attempt time plus one completed test, without exam double count');
+// A saved practice session counts whole (answering and reading), once, exactly as Insights counts it.
+state.attempts.a.forEach(x=>{x.sessionId='s1';});state.tests.push({id:'practice_s1',kind:'practice',sessionId:'s1',createdAt:now-50,totalTimeMs:100000});
+assert.equal(vm.runInContext('nkHomeProgressStats("today")',context).studyMs,130000,'A saved practice session adds its full time without its answers twice');
 state.attempts={};state.tests=[];stats=vm.runInContext('nkHomeProgressStats("today")',context);
 assert.equal(stats.attempted,0);assert.equal(stats.accuracy,null);assert.equal(stats.studyMs,0);
 console.log('HOME_PERIOD_METRICS_OK unique=true denominator=answered time=true empty=true');

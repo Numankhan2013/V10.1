@@ -17,7 +17,6 @@ Processed files are listed in prepared/<slug>/upscaled.json (re-runs skip them).
 import json, sys, time
 from pathlib import Path
 import numpy as np
-import onnxruntime as ort
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
@@ -59,8 +58,16 @@ def upscale(im):
 def main():
     global sess
     args = sys.argv[1:]
+    if '--allow-real-esrgan' not in args:
+        raise SystemExit(
+            'Refusing to run Real-ESRGAN by default: GAN upscaling can alter fine text labels, '
+            'micrographs, and thin plot lines. Re-render cleanly from source PDFs with '
+            '`python3 tools/uworld_auto/rerender.py <slug> --scale 2.0` instead, or pass '
+            '--allow-real-esrgan explicitly if intentionally benchmarking.'
+        )
     limit = int(args[args.index('--limit') + 1]) if '--limit' in args else None
     slugs = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or args[i - 1] != '--limit')]
+    import onnxruntime as ort
     sess = ort.InferenceSession(str(MODEL), providers=['CPUExecutionProvider'])
     for slug in slugs:
         src = ROOT / 'data/uworld/prepared' / slug

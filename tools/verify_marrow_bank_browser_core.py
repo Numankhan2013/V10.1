@@ -229,8 +229,8 @@ def main():
             page.screenshot(path=str(OUT/'00d-physiology-q20-clinical-phone.png'))
             page.locator('#nk-source-viewer .nk-sv-close').click()
 
-            # Q5's page-44 continuation is the same diffusion plot, not the
-            # neighboring osmotic-pressure diagram owned by Q7.
+            # The same plot printed again on page 44 belongs to Solution 6, and the
+            # osmotic-pressure diagram under it to Solution 7.
             page.evaluate("window.QB.nav('banks','Physiology')");page.wait_for_timeout(80)
             page.locator('button.nk-bank-card').filter(has_text='Marrow').click();page.wait_for_timeout(80)
             page.locator('button.nk-topic-row').filter(has_text='Transport Across Cell Membrane').click();page.wait_for_timeout(80)
@@ -239,7 +239,7 @@ def main():
                 raise SystemExit('Physiology Q5 explanation graph leaked before answering')
             page.locator('.option-list button').first.click();page.wait_for_timeout(120)
             diffusion=page.locator('.nk-marrow-figure-button')
-            if diffusion.count()!=2: raise SystemExit('Physiology Q5 repeated diffusion references not both released')
+            if diffusion.count()!=1: raise SystemExit('Physiology Q5 must show its one diffusion plot')
             if any('osmotic' in (alt or '').lower() for alt in diffusion.locator('img').evaluate_all('(nodes)=>nodes.map(n=>n.alt)')):
                 raise SystemExit('Q7 osmotic-pressure visual leaked into Physiology Q5')
             page.screenshot(path=str(OUT/'00e-physiology-q5-diffusion-repeat.png'),full_page=True)

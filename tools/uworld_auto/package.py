@@ -52,15 +52,16 @@ def render_crop(pdf, page, bbox, yoff, scale=1.3):
     return im.crop((round(x0 * scale), round((y0 + yoff) * scale), round(x1 * scale), round((y1 + yoff) * scale)))
 
 
-def save_crop(im, target):
-    # WebP q90 is visually lossless for these screenshots and ~10x smaller than PNG.
-    im.save(target, 'WEBP', quality=90, method=6)
+def save_crop(im, target, quality=92):
+    # WebP q92 is visually lossless for medical screenshots and avoids GAN artifacts.
+    im.save(target, 'WEBP', quality=quality, method=6)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug'); ap.add_argument('collection'); ap.add_argument('pdf')
     ap.add_argument('--pdf-file'); ap.add_argument('--first', type=int, default=1); ap.add_argument('--last', type=int)
+    ap.add_argument('--scale', type=float, default=2.0, help='PDF raster scale relative to 72 dpi (default 2.0 = 144 dpi)')
     args = ap.parse_args()
     pointer = ROOT / args.pdf
     local, sha = (Path(args.pdf_file), None) if args.pdf_file else lfs_path(pointer)
@@ -117,7 +118,7 @@ def main():
             validate_node(node, d['id'], d['reviewed_pages'], node['role'], sha, (1416, 757), 'webp')
             target = out / 'figures' / Path(node['asset']).name
             if not target.exists():
-                save_crop(render_crop(local, node['page'], node['bbox'], doc.yoff), target)
+                save_crop(render_crop(local, node['page'], node['bbox'], doc.yoff, scale=args.scale), target)
             node.pop('asset')
         if d['status'] != 'verified':
             qa.append({'id': d['id'], 'pages': d['reviewed_pages'], 'issues': d['issues']})

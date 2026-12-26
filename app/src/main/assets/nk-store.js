@@ -66,6 +66,8 @@
       request.onsuccess = function () {
         var database = request.result;
         database.onversionchange = function () { database.close(); };
+        // iOS can drop the connection while the app is in the background.
+        database.onclose = function () { if (db === database && ready) reopen(); };
         resolve(database);
       };
       request.onerror = function () { reject(request.error); };
@@ -124,14 +126,31 @@
     schedule();
   };
 
-  var inFlightFlush = null;
+  var inFlightFlush = null, reopening = null;
+  // A lost connection never comes back by itself: open a new one and write what is waiting.
+  function reopen() {
+    if (!reopening) reopening = open().then(function (database) { db = database; return true; }, function (error) {
+      note('On-device storage could not be reopened', error); return false;
+    }).then(function (ok) { reopening = null; if (ok && dirty.size) schedule(); return ok; });
+    return reopening;
+  }
+  function flushAgain(error, retried) {
+    if (!retried && !(error && error.name === 'QuotaExceededError')) return reopen().then(function (ok) { return ok ? flush(true) : fail(error); });
+    return fail(error);
+  }
+  function fail(error) {
+    note('Progress could not be written to on-device storage', error);
+    try { window.dispatchEvent(new CustomEvent('nk-store-error', { detail: lastError })); } catch (_) {}
+    return false;
+  }
   function schedule() {
     if (flushQueued) return;
     flushQueued = true;
     // Coalesce every write of the current task (a save writes three keys).
     Promise.resolve().then(flush);
   }
-  function flush() {
+  function flush(retried) {
+    retried = retried === true;
     flushQueued = false;
     if (frozen) return Promise.resolve(false);
     if (!db) return Promise.resolve(false);
@@ -139,11 +158,7 @@
     var batch = dirty, tx;
     // A closed connection (another tab upgraded the database) throws here; keep the batch for the next save.
     try { tx = db.transaction(['kv', 'snapshotMeta', 'snapshotData'], 'readwrite'); }
-    catch (error) {
-      note('Progress could not be written to on-device storage', error);
-      try { window.dispatchEvent(new CustomEvent('nk-store-error', { detail: lastError })); } catch (_) {}
-      return Promise.resolve(false);
-    }
+    catch (error) { return Promise.resolve(flushAgain(error, retried)); }
     dirty = new Map();
     var kv = tx.objectStore('kv');
     batch.forEach(function (value, key) { if (value === null) kv.delete(key); else kv.put(value, key); });
@@ -156,9 +171,8 @@
     }, function (error) {
       // Put the batch back so the next save retries it, and surface the failure.
       batch.forEach(function (value, key) { if (!dirty.has(key)) dirty.set(key, value); });
-      note('Progress could not be written to on-device storage', error);
-      try { window.dispatchEvent(new CustomEvent('nk-store-error', { detail: lastError })); } catch (_) {}
-      return false;
+      if (inFlightFlush === p) inFlightFlush = null;
+      return flushAgain(error, retried);
     });
     inFlightFlush = p;
     p.then(function () { if (inFlightFlush === p) inFlightFlush = null; });
@@ -249,6 +263,10 @@
       kv.put(next, PRIMARY);
       kv.put(next, 'qbank_state_lkg_v2');
       kv.delete('qbank_state_pending_v2');
+      // The restored copy lacks what was pulled since: the next sync must read the whole account.
+      var meta = null;
+      try { meta = JSON.parse(mem.get(SYNC_PRIMARY)); meta.fullPullAt = 0; meta.metaRevision = (Number(meta.metaRevision) || 0) + 1; meta = JSON.stringify(meta); } catch (_) { meta = null; }
+      if (meta) kv.put(meta, SYNC_PRIMARY);
       return done(tx).then(function () {
         mem.set(PRIMARY, next);
         mem.set('qbank_state_lkg_v2', next);
@@ -256,6 +274,7 @@
         dirty.delete(PRIMARY);
         dirty.delete('qbank_state_lkg_v2');
         dirty.delete('qbank_state_pending_v2');
+        if (meta) { mem.set(SYNC_PRIMARY, meta); dirty.delete(SYNC_PRIMARY); syncJournal(meta); }
         journal(next);
         frozen = true;
         return true;

@@ -1,0 +1,1122 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_19410",
+      "source_record_sha256": "c7add17770f872d1994d1a1c8021870969238e124f80fa9b017e43a1badfdfc2",
+      "reviewed_pages": [
+        507,
+        508,
+        509,
+        510
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A randomized controlled trial is conducted to compare transcatheter aortic valve replacement (TAVR), using a self-expand ing transcatheter aortic valve bioprosthesis, with surgical aortic valve replacement in patients with severe aortic stenosis. The objective is to determine the difference in risk of death from any cause. Seven hundred forty-seven patients with severe aortic stenosis who are at increased surgical risk are recruited and randomly assigned to groups for treatment with TAVR or surgical valve replacement. Follow-up assessments are performed at discharge and at 1 month, 6 months, and 1 year. The 1-year follow-up results are as follows:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "caption": "Death from any cause",
+          "columns": [
+            "",
+            "Yes",
+            "No",
+            "Total"
+          ],
+          "rows": [
+            [
+              "TAVR",
+              "57",
+              "333",
+              "390"
+            ],
+            [
+              "Surgical valve replacement",
+              "68",
+              "289",
+              "357"
+            ],
+            [
+              "Total",
+              "125",
+              "622",
+              "747"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following best represents the absolute risk reduction for death from any cause in patients treated with TAVR compared to those treated with surgical replacement?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "(68/357) − (57/390) = 0.044",
+          "selection_percent": 68
+        },
+        {
+          "letter": "B",
+          "text": "[(68/357) − (57/390)] / (68/357) = 0.233",
+          "selection_percent": 10
+        },
+        {
+          "letter": "C",
+          "text": "(57/390) / (68/357) = 0.767",
+          "selection_percent": 9
+        },
+        {
+          "letter": "D",
+          "text": "(68/357) / (57/390) = 1.303",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "1 / [(68/357) − (57/390)] = 22.562",
+          "selection_percent": 8
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Absolute risk reduction (ARR) describes the difference in risk of an unfavorable outcome between the treatment group (eg, new treatment) and the control group (eg, standard treatment):"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR = (Risk_{control} − Risk_{treatment})"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, Risk_{control} is the risk of death from any cause in the group treated with surgical aortic valve replacement and is determined by dividing the number of deaths in that group (68) by the total number of patients in that group (357). Risk_{treatment} is the risk of death from any cause in the group treated with transcatheter aortic valve replacement (TAVR) and is determined by dividing 57 by 390. Therefore, the ARR for death from any cause in patients treated with TAVR compared to those treated with surgical replacement is calculated as follows:"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR = (68/357) − (57/390) = 0.044"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR can be used to determine the number needed to treat (NNT), calculated as:"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT = 1 / ARR"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT is the number of patients who need to be treated with a treatment (eg, TAVR) to prevent 1 additional negative event (eg, death from any cause) when compared to a control group (eg, surgical replacement). A lower NNT indicates a more effective treatment because fewer patients need to be treated to prevent 1 additional negative outcome. In this example, the approximate NNT with TAVR to prevent 1 additional death from any cause is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT = 1 / [(68/357) − (57/390)] = 22.562 (Choice E)"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) [(68/357) − (57/390)] / (68/357) = 0.233 represents the relative risk reduction (RRR) for death from any cause in the TAVR group compared to the surgical replacement group: RRR = (Risk_{control} − Risk_{treatment}) / Risk_{control}. Unlike ARR, which quantifies the absolute difference in risk between the groups, RRR describes the difference in risk between the groups as a proportion of baseline risk (ie, risk in the control group)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and D) Switching the numerator and denominator changes the interpretation of the relative risk (RR, the ratio of the probability of an event occurring in one group compared to the other group). In this example, (57/390) / (68/357) represents the RR of death from any cause in the TAVR group compared to the surgical replacement group; (68/357) / (57/390) represents the RR of death from any cause in the surgical replacement group compared to the TAVR group."
+        }
+      ],
+      "educational_objective": "Absolute risk reduction (ARR) describes the difference in risk between control and treatment groups. It is calculated as follows: ARR = (Risk_{control} − Risk_{treatment}).",
+      "statistics": {
+        "answered_correctly_percent": 68,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 68,
+          "B": 10,
+          "C": 9,
+          "D": 2,
+          "E": 8
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19723",
+      "source_record_sha256": "1f2f68b1680ec0fa1c9e587b441977fe36612c4a5e22f937148111112ec97cd8",
+      "reviewed_pages": [
+        511,
+        512,
+        513,
+        514
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A clinical study examines the usefulness of 5 different biomarkers to detect Barrett esophagus (BE), the only known precursor lesion of esophageal adenocarcinoma. Researchers evaluate the performance of each biomarker and report the sensitivity, specificity, and area under the curve (AUC) estimates.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Biomarker",
+            "Sensitivity (%)",
+            "Specificity (%)",
+            "AUC"
+          ],
+          "rows": [
+            [
+              "1",
+              "41.7",
+              "83.3",
+              "0.603"
+            ],
+            [
+              "2",
+              "68.0",
+              "70.8",
+              "0.758"
+            ],
+            [
+              "3",
+              "70.8",
+              "91.7",
+              "0.879"
+            ],
+            [
+              "4",
+              "84.0",
+              "62.8",
+              "0.763"
+            ],
+            [
+              "5",
+              "91.7",
+              "58.3",
+              "0.756"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the biomarkers is most accurate?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "1",
+          "selection_percent": 2
+        },
+        {
+          "letter": "B",
+          "text": "2",
+          "selection_percent": 1
+        },
+        {
+          "letter": "C",
+          "text": "3",
+          "selection_percent": 86
+        },
+        {
+          "letter": "D",
+          "text": "4",
+          "selection_percent": 1
+        },
+        {
+          "letter": "E",
+          "text": "5",
+          "selection_percent": 8
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The accuracy of screening or diagnostic tests (defined as the number of true positives plus true negatives divided by the number of all observations) is generally quantified by the area under the ROC curve (AUC). ROC (receiver operating characteristic) curves are created by plotting sensitivity (true-positive rate) against 1 − specificity (false-positive rate) for various cutoff thresholds (ie, the value that determines if a given test result is positive or negative). A highly accurate test is highly sensitive (high true-positive rate) and highly specific (low false-positive rate). The more accurate the test is (ie, the higher sensitivity and specificity), the closer the AUC value is to 1.0. Therefore, tests with higher AUCs are more accurate than tests with lower AUCs."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study, the ROCs for the tests (ie, biomarkers) are not provided; however, it is possible to draw conclusions about the accuracy of each biomarker based on the values given for their AUCs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Biomarker 3 has the largest AUC (0.879) compared to biomarker 1 (0.603), biomarker 2 (0.758), biomarker 4 (0.763), and biomarker 5 (0.756). Therefore, biomarker 3 is the most accurate test of the 5 tests for Barrett esophagus screening."
+        },
+        {
+          "type": "figure",
+          "page": 513,
+          "bbox": [
+            483,
+            194,
+            846,
+            528
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, B, D, and E) Biomarker 3 (0.879) is more accurate than biomarker 4 (0.763); biomarker 4 is more accurate than biomarker 2 (0.758); biomarker 2 is more accurate than biomarker 5 (0.756); and biomarker 5 is more accurate than biomarker 1 (0.603)."
+        }
+      ],
+      "educational_objective": "The accuracy of screening or diagnostic tests is quantified by the area under the ROC curve (AUC). The more accurate the test is (ie, higher sensitivity and specificity), the closer the AUC value is to 1.0. Tests with higher AUCs are more accurate than tests with lower AUCs.",
+      "statistics": {
+        "answered_correctly_percent": 86,
+        "time_spent_seconds": 4,
+        "version_year": null,
+        "selection_percent": {
+          "A": 2,
+          "B": 1,
+          "C": 86,
+          "D": 1,
+          "E": 8
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1176",
+      "source_record_sha256": "9e360176db9fee9298041a1c7d96b6fa26d0ebcb6bfefb7039fd7eb3bc7b4114",
+      "reviewed_pages": [
+        515,
+        516,
+        517
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study is designed to evaluate the efficacy of a new drug, KM28. The study will compare KM28 plus standard care versus standard care alone with regard to decreasing the incidence of recurrent breast cancer. The Food and Drug Administration (FDA) will approve the new drug if KM28 plus standard care decreases the rate of breast cancer recurrence by at least 40% compared to standard therapy alone. The recurrence rate on standard therapy is found to be 8%. In order for the FDA to approve KM28, what is the maximal incidence of recurrent disease acceptable for women treated with KM28 plus standard therapy?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "2.8%",
+          "selection_percent": 2
+        },
+        {
+          "letter": "B",
+          "text": "3.2%",
+          "selection_percent": 23
+        },
+        {
+          "letter": "C",
+          "text": "3.6%",
+          "selection_percent": 7
+        },
+        {
+          "letter": "D",
+          "text": "4.8%",
+          "selection_percent": 62
+        },
+        {
+          "letter": "E",
+          "text": "5.2%",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The new drug, KM28, will be approved if its associated recurrence rate is decreased by at least 40% compared to the recurrence rate on standard therapy alone, which is given as 8%. As 40% of 8% is 0.40 × 8% = 3.2%, the maximum acceptable recurrence rate is 8% − 3.2% = 4.8%. Another quick solution would be to state that the maximum acceptable recurrence rate is 60% of 8%, which is 0.60 × 8% = 4.8%."
+        },
+        {
+          "type": "paragraph",
+          "text": "An alternate solution involves using relative and absolute risk calculations. The 40% (ie, 0.4) mentioned in the prompt refers to relative risk reduction (RRR), defined as the percent reduction in absolute risk (AR) between the treatment group (eg, KM28 + standard therapy) and the control group (eg, standard therapy). The formula for RRR is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "RRR = (AR_{control} − AR_{treatment}) / AR_{control}"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, AR_{control}, which represents the risk of recurrence with standard therapy, is given as 8% or 0.08. The formula can be rearranged to calculate AR_{treatment}:"
+        },
+        {
+          "type": "paragraph",
+          "text": "AR_{treatment} = AR_{control} − (RRR × AR_{control})"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plugging in the values for RRR and AR_{control} gives:"
+        },
+        {
+          "type": "paragraph",
+          "text": "AR_{treatment} = 0.08 − (0.4 × 0.08) = 0.08 − 0.032 = 0.048 (ie, 4.8%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "RRR may overstate the effectiveness of an intervention. For example, a RRR of 50% occurs whether a drug decreases the incidence of a disease from 2% to 1% or from 50% to 25%. Clearly, the latter is of greater clinical significance."
+        }
+      ],
+      "educational_objective": "Relative risk reduction = (absolute risk_{control} − absolute risk_{treatment}) / absolute risk_{control}.",
+      "statistics": {
+        "answered_correctly_percent": 62,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 2,
+          "B": 23,
+          "C": 7,
+          "D": 62,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19247",
+      "source_record_sha256": "8a44542d7fc2521756dd5a04662d67a45a7a65b4e4534e35c3a5d86efdde3e1f",
+      "reviewed_pages": [
+        518,
+        519,
+        520
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study is designed to describe the manifestations of coronavirus disease 2019 (COVID-19) on imaging studies, particularly on computerized tomography (CT) scans. Eleven patients with COVID-19 are recruited for the study, and their CT findings are studied and characterized. Which of the following best describes this study design?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Case-control",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "Case series",
+          "selection_percent": 70
+        },
+        {
+          "letter": "C",
+          "text": "Clinical trial",
+          "selection_percent": 2
+        },
+        {
+          "letter": "D",
+          "text": "Cohort",
+          "selection_percent": 5
+        },
+        {
+          "letter": "E",
+          "text": "Cross-sectional",
+          "selection_percent": 16
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Research studies are broadly classified as having an observational design or an experimental design depending on the control the researchers have over the independent variables."
+        },
+        {
+          "type": "paragraph",
+          "text": "• In observational studies (eg, case series, case-control studies, cohort studies, cross-sectional studies), the researchers have no control over the independent variables (eg, exposure to risk factors, treatments)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• In experimental studies (eg, crossover design, randomized controlled trials), the researchers control and randomly assign the independent variables (eg, exposure to risk factors, treatments)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Case series is a descriptive observational study design in which a (generally small) group of patients with a similar diagnosis or treatment is described at a point in time or followed over a certain time period. Contrary to other observational designs (eg, cohort, case-control), a case series has no comparison group (Choices A and D). For this reason, a case series cannot establish associations between risk factors (eg, treatments) and outcomes (eg, diseases)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, the CT scan findings of 11 patients with coronavirus disease 2019 (COVID-19) are being studied. The study has no control group; therefore, it can only describe COVID-19 manifestations on imaging studies."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) A clinical trial is an experimental study in which patients are prospectively assigned to ≥2 interventions (often including a placebo or control treatment) to evaluate the effects of those interventions on outcomes of interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) A cross-sectional study is an observational study that assesses a population of interest (eg, all women of reproductive age) at a single point in time; it can be used to estimate disease prevalence and association with risk factors of interest. However, it is not used to characterize disease findings because subjects are not selected based on the presence of disease."
+        }
+      ],
+      "educational_objective": "A case series is a descriptive observational study design in which a group of patients with a similar diagnosis or treatment is described at a point in time or followed over a certain period. This study design has no comparison group; therefore, it cannot establish associations between risk factors (eg, treatments) and outcomes (eg, diseases).",
+      "statistics": {
+        "answered_correctly_percent": 70,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 70,
+          "C": 2,
+          "D": 5,
+          "E": 16
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_108178",
+      "source_record_sha256": "0a4cd36e8aa9c85706978ea2924d6b2d151db65852445477aaba6339a47e4778",
+      "reviewed_pages": [
+        521,
+        522,
+        523,
+        524
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A researcher conducts a study to determine the value of measuring kidney volume with computed tomography (CT) to help diagnose chronic kidney disease and quantify kidney damage. In total, 251 patients are enrolled in the study. Correlation analyses are then conducted to evaluate the relationships between kidney volume as measured on CT scans and both glomerular filtration rate and glycosylated hemoglobin (HbA1c). Initial study results show that lower values of HbA1c tended to relate to higher values of kidney volume, and that the relationship was strong and statistically significant. Based on this information, which of the following statements would best describe the associated correlation coefficient?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is negative and probably closer to −1 than to 0",
+          "selection_percent": 65
+        },
+        {
+          "letter": "B",
+          "text": "It is negative and probably closer to 0 than to −1",
+          "selection_percent": 5
+        },
+        {
+          "letter": "C",
+          "text": "It is positive and probably closer to 0 than to 1",
+          "selection_percent": 8
+        },
+        {
+          "letter": "D",
+          "text": "It is positive and probably closer to 1 than to 0",
+          "selection_percent": 20
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The correlation coefficient r describes the linear relationship between 2 quantitative variables by its direction (negative or positive) and its strength (a value closer to −1 or 1 indicates a stronger relationship)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• r > 0 (ie, positive) indicates a direct relationship, so both variables increase (or decrease) together. This means that higher (or lower) values of one variable tend to relate to higher (or lower) values of the other variable."
+        },
+        {
+          "type": "paragraph",
+          "text": "• r < 0 (ie, negative) indicates an inverse relationship, so as one variable increases, the other variable decreases. This means that higher values of one variable tend to relate to lower values of the other variable, and vice versa."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study, lower values of HbA1c tended to relate to higher values of kidney volume. This means that one variable increased as the other variable decreased, so the correlation coefficient must be negative (Choices C and D). Because the relationship was described as strong, the correlation coefficient must be closer to −1 than to 0 (Choice B)."
+        },
+        {
+          "type": "figure",
+          "page": 523,
+          "bbox": [
+            462,
+            267,
+            873,
+            449
+          ],
+          "role": "explanation"
+        }
+      ],
+      "educational_objective": "The correlation coefficient r describes the direction (negative or positive) and the strength (a value closer to −1 or 1 indicates a stronger relationship) of the linear relationship between 2 quantitative variables. It does not necessarily imply causality.",
+      "statistics": {
+        "answered_correctly_percent": 65,
+        "time_spent_seconds": 2,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 65,
+          "B": 5,
+          "C": 8,
+          "D": 20
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1178",
+      "source_record_sha256": "4872091a502342add635d65d2af8ed0195d43a2c0e95a6f5e51c891d136a1120",
+      "reviewed_pages": [
+        525,
+        526,
+        527,
+        528
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A new test to diagnose urinary tract infections in women is being evaluated. The comparison gold standard is positive urine dipstick plus urine culture. Results of the study are given below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Positive urine dipstick & culture",
+            "Negative urine dipstick & culture"
+          ],
+          "rows": [
+            [
+              "Test positive",
+              "60",
+              "20"
+            ],
+            [
+              "Test negative",
+              "140",
+              "180"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What is the new test's specificity?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "10%",
+          "selection_percent": 5
+        },
+        {
+          "letter": "B",
+          "text": "30%",
+          "selection_percent": 8
+        },
+        {
+          "letter": "C",
+          "text": "50%",
+          "selection_percent": 3
+        },
+        {
+          "letter": "D",
+          "text": "70%",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "90%",
+          "selection_percent": 79
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Diagnostic test performance",
+          "columns": [
+            "",
+            "Positive condition",
+            "Negative condition",
+            ""
+          ],
+          "rows": [
+            [
+              "Positive test result",
+              "TP",
+              "FP",
+              "PPV = TP / (TP + FP)"
+            ],
+            [
+              "Negative test result",
+              "FN",
+              "TN",
+              "NPV = TN / (TN + FN)"
+            ],
+            [
+              "",
+              "Sensitivity = TP / (TP + FN)",
+              "Specificity = TN / (TN + FP)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = false negative; FP = false positive; NPV = negative predictive value; PPV = positive predictive value; TN = true negative; TP = true positive."
+        },
+        {
+          "type": "paragraph",
+          "text": "The specificity of a test refers to its ability to correctly identify individuals without the disease; it is the number of true negatives (TN) divided by all those without the disease. Specificity should be high in confirmatory tests to decrease the number of false positives (FP). Using a generic 2 × 2 (contingency) table, specificity can be calculated from: TN / (TN + FP)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case: Specificity = TN / (TN + FP) = 180 / (180 + 20) = 180/200 = 0.90 (or 90%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) In this example, FP / (TN + FP) = 20 / (180 + 20) = 20/200 = 10%. This value is called the false positive rate, which is equal to (1 − specificity). It represents the probability of a false positive test result in a patient who in reality is free of disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices B and D) Sensitivity (a test's ability to correctly identify individuals with the disease) can be given by TP / (TP + FN), where TP is true positives and FN is false negatives."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, sensitivity = TP / (TP + FN) = 60 / (60 + 140) = 60/200 = 0.30 (or 30%). The false negative rate (= 1 − sensitivity) is given by FN / (TP + FN) = 140 / (60 + 140) = 140/200 = 0.70 (or 70%). It is the probability of a false negative test result in a patient who in reality has the disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) From a total of 400 patients (= 60 + 140 + 20 + 180), there are 200 patients (= 60 + 140) who have a urinary tract infection (UTI) based on the gold standard. The prevalence of UTIs is therefore 200/400 = 0.50 (or 50%)."
+        }
+      ],
+      "educational_objective": "The specificity of a test is its ability to correctly identify individuals without the disease. Specificity should be high in confirmatory tests to decrease false positives.",
+      "statistics": {
+        "answered_correctly_percent": 79,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 5,
+          "B": 8,
+          "C": 3,
+          "D": 3,
+          "E": 79
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_10570",
+      "source_record_sha256": "3a06bd17ed693cd8dd3a36ff49d828bc0bdf735a0a3a0b592435a04827dad013",
+      "reviewed_pages": [
+        529,
+        530,
+        531
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A large, multi-country study is conducted to determine the effect of economic development on cancer incidence and mortality. The study uses data obtained from the national cancer registries, along with information regarding per capita gross domestic product as reported by the International Monetary Fund and life expectancy as reported by the Health Organization. Which of the following best describes the design of this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Case-control study",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "Cohort study",
+          "selection_percent": 7
+        },
+        {
+          "letter": "C",
+          "text": "Cross-sectional survey",
+          "selection_percent": 28
+        },
+        {
+          "letter": "D",
+          "text": "Ecological study",
+          "selection_percent": 35
+        },
+        {
+          "letter": "E",
+          "text": "Nested case-control study",
+          "selection_percent": 1
+        },
+        {
+          "letter": "F",
+          "text": "Qualitative study",
+          "selection_percent": 4
+        },
+        {
+          "letter": "G",
+          "text": "Randomized controlled trial",
+          "selection_percent": 0
+        },
+        {
+          "letter": "H",
+          "text": "Systematic review",
+          "selection_percent": 18
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "This observational study is analyzing population-level data to evaluate the association between a potential exposure (eg, low socioeconomic status population) and a given outcome (eg, increased cancer mortality). Using population-level (rather than individual-level) data as a unit of analysis in such a manner is consistent with an ecological study. Ecological studies are useful for generating hypotheses but should not be used to draw conclusions regarding individuals within these populations (ecological fallacy)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) Case-control and cohort studies deal with individuals rather than populations. In case-control studies, the odds of exposure to a certain characteristic (eg, personal socioeconomic status) are compared between affected individuals (eg, patients with cancer) and unaffected individuals who serve as controls. In cohort studies, individuals with and without different exposures (eg, high or low personal socioeconomic status) are followed over time to determine the incidence of the disease of interest (eg, cancer)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) Cross-sectional surveys evaluate the exposures and outcomes of interest in individuals (not populations) at a given point in time (\"snapshot\"). The overall design of this multi-country study relies on population-level data, not individual-level data."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Nested case-control studies start with cohort studies in which participants are followed over time; those participants who develop an outcome of interest become cases for a case-control study."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice F) Qualitative studies use focus groups, interviews (structured and semi-structured), and other anthropologic techniques to obtain narrative information for explaining quantitative results."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice G) Randomized controlled trials randomly assign subjects into a treatment group or a control group. The groups differ only in the intervention (treatment) of interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice H) Systematic reviews and meta-analyses combine the results of several published studies (with an emphasis on high-quality, randomized controlled studies) to estimate the pooled effect."
+        }
+      ],
+      "educational_objective": "The unit of analysis in ecological studies is populations rather than individuals.",
+      "statistics": {
+        "answered_correctly_percent": 35,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 7,
+          "C": 28,
+          "D": 35,
+          "E": 1,
+          "F": 4,
+          "G": 0,
+          "H": 18
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1210",
+      "source_record_sha256": "36723c038476bc342251c1fdba154703fdd248bcfce228f2bf6b356126dbfed2",
+      "reviewed_pages": [
+        532,
+        533,
+        534,
+        535
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Inflammatory biological markers are clinically useful in a number of different ways, one being the assessment of disease activity in conditions such as systemic lupus erythematosus (SLE). A new inflammatory marker is being investigated in patients with active SLE flares. When the blood level of the new marker (in mg/L) is plotted against the C-reactive protein (CRP) level (also in mg/L), the following plot is obtained:",
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 532,
+          "bbox": [
+            286,
+            158,
+            502,
+            366
+          ],
+          "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on the plot, the correlation coefficient between the 2 variables is closest to which of the following values?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "+0.8",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "+0.2",
+          "selection_percent": 5
+        },
+        {
+          "letter": "C",
+          "text": "0",
+          "selection_percent": 6
+        },
+        {
+          "letter": "D",
+          "text": "−0.2",
+          "selection_percent": 10
+        },
+        {
+          "letter": "E",
+          "text": "−0.8",
+          "selection_percent": 73
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Scatter plots are useful for crude data analysis. If a linear association is present between 2 variables, a correlation coefficient (r) mathematically describes how well a \"line of best fit\" (blue line in Figure) would correspond to the data points plotted. The value of r ranges from −1 to +1 and describes 2 important characteristics of an association: the strength and the polarity."
+        },
+        {
+          "type": "paragraph",
+          "text": "The closer the r value is to its margins [−1, 1], the stronger the association."
+        },
+        {
+          "type": "paragraph",
+          "text": "An increase in C-reactive protein (CRP) level is associated with a decrease in the new marker's level; therefore, r <0. Although the scatter plot does not demonstrate a perfect linear arrangement, it does show a reasonably strong linear association as there is minimal variation along the line of best fit (points are relatively close to the line). Therefore, the most appropriate answer among the options given is r = −0.8."
+        },
+        {
+          "type": "figure",
+          "page": 534,
+          "bbox": [
+            381,
+            163,
+            951,
+            547
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) In this example, r cannot be >0 as an increase in CRP level is associated with a decrease in the new marker's level."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) An r = 0 indicates that there is no association (ie, a random distribution)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) An r = −0.2 would also indicate a negative association; however, there would be more variation along the line of best fit (as seen in the Figure). The value of r is not the slope of the line of best fit. For instance, assuming a data set with a maximum positive association (ie, all data points forming a straight line with a positive slope), the line of best fit will always have r = +1, even if its actual slope is 0.2, 5.5, or any other positive value (as seen in the Figure)."
+        }
+      ],
+      "educational_objective": "The correlation coefficient (r) ranges from −1 to +1 and describes the strength and polarity of a linear association.",
+      "statistics": {
+        "answered_correctly_percent": 73,
+        "time_spent_seconds": 8,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 5,
+          "C": 6,
+          "D": 10,
+          "E": 73
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19742",
+      "source_record_sha256": "0c45a970f24585c7d7a7bc97be1fc4f1ee8ffdd1669a2072c3abc8ed9d9441ed",
+      "reviewed_pages": [
+        536,
+        537,
+        538,
+        539
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A group of sports physicians plans to conduct a case-control study to investigate a possible association between adolescent idiopathic scoliosis (AIS) and sacroiliac joint (SIJ) dysfunction in young athletes. The case group will consist of young athletes who were diagnosed with AIS during a regular checkup by a sports physician. Which of the following is the most appropriate control group for this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Young athletes with a diagnosis of AIS and SIJ",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "Young athletes with a diagnosis of AIS but not of SIJ",
+          "selection_percent": 6
+        },
+        {
+          "letter": "C",
+          "text": "Young athletes with a diagnosis of AIS irrespective of SIJ status",
+          "selection_percent": 4
+        },
+        {
+          "letter": "D",
+          "text": "Young athletes with no diagnosis of AIS irrespective of SIJ status",
+          "selection_percent": 57
+        },
+        {
+          "letter": "E",
+          "text": "Young athletes with no diagnosis of AIS or SIJ",
+          "selection_percent": 22
+        },
+        {
+          "letter": "F",
+          "text": "Young nonathletes with a diagnosis of AIS but not of SIJ",
+          "selection_percent": 2
+        },
+        {
+          "letter": "G",
+          "text": "Young nonathletes with a diagnosis of AIS irrespective of SIJ status",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "A case-control study is an observational design in which potential participants are initially identified as cases or controls according to the dependent variable or outcome (eg, disease of interest). Once cases and controls are identified, the presence of past exposure to ≥1 risk factors of interest is determined in each group. Finally, the frequency of exposure to the risk factors is compared between cases and controls to estimate the association between the risk factors and the outcomes. If there is a statistically significant difference in the frequency of exposure to the risk factor between the 2 groups, it is likely that the risk factor in question is associated with the disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• The population of interest is young athletes. Therefore, both the cases and control groups must consist of young athletes (Choices F and G)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The disease of interest (ie, what defines a case) is adolescent idiopathic scoliosis (AIS). Therefore, the cases must have AIS and controls must not have AIS (Choices A, B, and C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The risk factor of interest is sacroiliac joint (SIJ) dysfunction. Cases and controls must be selected irrespective of SIJ status because the presence of SIJ is what is compared between cases and controls (Choice E)."
+        },
+        {
+          "type": "figure",
+          "page": 538,
+          "bbox": [
+            442,
+            115,
+            877,
+            602
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Therefore, the cases are young athletes with a diagnosis of AIS irrespective of SIJ status; the controls are young athletes with no diagnosis of AIS irrespective of SIJ status because what determines whether the disease (ie, AIS) is associated with the risk factor (ie, SIJ) is the difference in the frequency of the risk factor between cases and controls."
+        }
+      ],
+      "educational_objective": "A case-control study is an observational study design; it begins with individuals who have the outcome (\"cases\") and compares them with individuals who do not have the outcome (\"controls\") according to history of exposure to ≥1 risk factors.",
+      "statistics": {
+        "answered_correctly_percent": 57,
+        "time_spent_seconds": 4,
+        "version_year": null,
+        "selection_percent": {
+          "A": 3,
+          "B": 6,
+          "C": 4,
+          "D": 57,
+          "E": 22,
+          "F": 2,
+          "G": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1184",
+      "source_record_sha256": "74fa2f2f8e81fd42a5609e723c9dd4a30a01a77ff70a2abaece4502fc10534f0",
+      "reviewed_pages": [
+        540,
+        541,
+        542,
+        543
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A case-control study was conducted to estimate the association between simvastatin therapy and serum levels of fibrinogen in patients who underwent percutaneous coronary intervention. Cases were identified as patients who underwent percutaneous coronary intervention and had high periprocedural levels of fibrinogen (>400 mg/dL), and controls were identified as patients who underwent percutaneous coronary interventions but had normal levels of fibrinogen (200-400 mg/dL). History of simvastatin therapy use was assessed through chart review for every patient. The number of patients corresponding to each classification criteria is given in the table below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Fibrinogen high (>400 mg/dL)",
+            "Fibrinogen normal (200-400 mg/dL)",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Simvastatin therapy",
+              "43",
+              "67",
+              "110"
+            ],
+            [
+              "No simvastatin therapy",
+              "32",
+              "58",
+              "90"
+            ],
+            [
+              "Total",
+              "75",
+              "125",
+              "200"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following is the best statistical method to estimate the association between simvastatin use and high serum fibrinogen levels in this study?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Analysis of variance",
+          "selection_percent": 4
+        },
+        {
+          "letter": "B",
+          "text": "Chi-square test",
+          "selection_percent": 48
+        },
+        {
+          "letter": "C",
+          "text": "Correlation analysis",
+          "selection_percent": 17
+        },
+        {
+          "letter": "D",
+          "text": "Meta-analysis",
+          "selection_percent": 0
+        },
+        {
+          "letter": "E",
+          "text": "Two-sample t-test",
+          "selection_percent": 28
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Choosing a statistical test",
+          "columns": [
+            "",
+            "Dependent variable: qualitative (categorical)",
+            "Dependent variable: quantitative"
+          ],
+          "rows": [
+            [
+              "Independent variable: qualitative (categorical)",
+              "Chi-square, logistic regression*",
+              "t test, ANOVA, linear regression"
+            ],
+            [
+              "Independent variable: quantitative",
+              "Logistic regression*",
+              "Correlation, linear regression"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "*Dependent variable must be dichotomous. ANOVA = analysis of variance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Variables can be broadly classified as qualitative (ie, categorical) or quantitative (eg, continuous) based on their scale of measurement. Qualitative variables (eg, disease status, blood type) represent categories or groups, whereas quantitative variables (eg, body weight, glucose levels) represent numerical values. Choosing the correct statistical test always depends on the type of dependent and independent variables under consideration."
+        },
+        {
+          "type": "paragraph",
+          "text": "The chi-square test for independence (also known as chi-square test for association) is used to evaluate the association between 2 categorical variables."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, patients are divided into 2 groups based on serum fibrinogen levels (dependent categorical variable: normal [200-400 mg/dL], high [>400 mg/dL]) and then divided again based on simvastatin exposure status (independent categorical variable: treated, not treated), with the data recorded in a 2 × 2 table. A chi-square test may be conducted to determine whether a statistically significant association exists between simvastatin use and the high levels of serum fibrinogen. A large difference in the frequency of simvastatin use between cases and controls is indicative of an association between simvastatin use and high levels of fibrinogen (ie, the null hypothesis is rejected)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and E) The analysis of variance (ANOVA) and two-sample t-test are used to compare the means between groups. This would require the dependent variable (ie, outcome) to be a quantitative variable. The difference between these 2 tests resides in the number of groups compared. The t-test is used to compare 2 group means, whereas the ANOVA is used to compare ≥2 group means. Either of these tests would be appropriate in this example if fibrinogen levels were recorded as a quantitative variable (ie, the actual measured level in mg/dL) instead of a categorical variable (ie, normal or high)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) The correlation coefficient is a measure of the strength and direction of a linear relationship between 2 quantitative variables. For example, a study may report a correlation coefficient describing the association between hemoglobin A1c levels and average blood glucose levels."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Meta-analysis is an epidemiological method of pooling the data from several studies to conduct an analysis having a relatively larger statistical power than that of the individual studies."
+        }
+      ],
+      "educational_objective": "A 2 × 2 table is normally used to record the presence or absence of exposure and disease in research. Rows and columns represent the different levels for each categorical (ie, exposure and disease) variable. The chi-square test for independence is used to evaluate the association between 2 categorical variables.",
+      "statistics": {
+        "answered_correctly_percent": 48,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 4,
+          "B": 48,
+          "C": 17,
+          "D": 0,
+          "E": 28
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

@@ -24,9 +24,12 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prepladder_qbank_bank as web_export  # noqa: E402
+from question_repeats import load_repeats  # noqa: E402
 
 # Marrow and the PrepLadder PDF bank, plus the questions the PrepLadder web export added.
-MICRO_TOTAL = 1927 + len(web_export.stored_record("microbiology")["questions"])
+# Questions the banks print twice are offered once (data/question_repeats.json).
+MICRO_TOTAL = 1927 + len(web_export.stored_record("microbiology")["questions"]) - sum(
+    i.startswith(("microbiology-", "marrow__MICRO_")) for i in load_repeats())
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "marrow-ui-checks"
@@ -54,7 +57,8 @@ def open_topic(page, title_part: str) -> None:
 
 
 def check_stats(page, peer: int, polls: list[str]) -> None:
-    page.wait_for_timeout(200)
+    # The explanation downloads on demand; read it once it has arrived.
+    page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
     chip = page.locator(".nk-study-support > .nk-uworld-cohort")
     if chip.count() != 1:
         fail("'% got this right' chip missing")
@@ -156,7 +160,7 @@ def main() -> None:
             micro.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-bank-card').length===2", timeout=8000)
             bank = page.locator("button.nk-bank-card").filter(has_text="Marrow")
-            if "Marrow" not in bank.inner_text() or "725 questions" not in bank.inner_text():
+            if "Marrow" not in bank.inner_text() or "723 questions" not in bank.inner_text():
                 fail(f"Microbiology bank card wrong: {bank.inner_text()!r}")
             bank.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===25", timeout=8000)
@@ -180,7 +184,8 @@ def main() -> None:
             page.locator(".option-list button").nth(2).click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
             check_stats(page, 61, ["4%", "18%", "61%", "17%"])
-            page.wait_for_timeout(300)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             support = page.locator(".nk-study-support").inner_text()
             if "Key takeaway".lower() not in support.lower():
                 fail("Key takeaway missing")
@@ -271,7 +276,8 @@ def main() -> None:
             page.wait_for_function("() => (document.querySelector('.question-text')?.innerText||'').length > 20", timeout=8000)
             page.locator(".option-list button").nth(0).click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
-            page.wait_for_timeout(250)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             chip = page.locator(".nk-study-support > .nk-uworld-cohort")
             if chip.count() != 1 or "%" not in chip.inner_text():
                 fail("part-07 question shows no peer chip")
@@ -288,7 +294,7 @@ def main() -> None:
             if errors:
                 fail("page errors: " + " | ".join(errors[:5]))
             browser.close()
-    print("MICROBIOLOGY_BROWSER_OK subject=Microbiology bank=Marrow topics=25 sections=6 questions=725 peer_stats=on part02=on ordered_explanation=on emphasis=on stem_figure=on part07=on banks=2 prof_groups=on")
+    print("MICROBIOLOGY_BROWSER_OK subject=Microbiology bank=Marrow topics=25 sections=6 questions=723 peer_stats=on part02=on ordered_explanation=on emphasis=on stem_figure=on part07=on banks=2 prof_groups=on")
 
 
 if __name__ == "__main__":

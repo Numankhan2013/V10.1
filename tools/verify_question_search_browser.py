@@ -7,7 +7,7 @@ from pathlib import Path
 import threading
 
 from playwright.sync_api import sync_playwright
-from app_page import built_page
+from app_page import built_page, with_uworld_hold
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,9 @@ PREP_ID = "physiology-9-6"
 
 def main() -> None:
     web = ROOT / "build/web"
-    assert "NK_QUESTION_SEARCH_V1_START" in built_page(web)
+    html = built_page(web)
+    assert "NK_QUESTION_SEARCH_V1_START" in html
+    diagnostic = with_uworld_hold(html)
     output = ROOT / "build/ui-checks"
     output.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(web)))
@@ -33,6 +35,7 @@ def main() -> None:
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+                page.route(origin + "/", lambda route: route.fulfill(status=200, content_type="text/html", body=diagnostic))
                 page.goto(origin + "/#more", wait_until="domcontentloaded")
                 page.wait_for_function("window.QB && window.QB.getState")
                 # Geist adds a top-bar search button with the same name; the More row is the
@@ -74,6 +77,7 @@ def main() -> None:
                 # A source-blocked item is readable without creating or replacing
                 # scored work, and every disclosure in its modal is keyboard reachable.
                 page.locator('.nk-question-search-filters select').nth(1).select_option('')
+                assert page.evaluate("__uworldHold('uw2024_biochem_1244',true)") is False
                 search.fill('uw2024_biochem_1244')
                 assert page.locator('.nk-question-search-summary button').count()==0
                 snapshot=page.evaluate('JSON.stringify(QB.getState())')
@@ -99,6 +103,7 @@ def main() -> None:
                 page.locator('.nk-uworld-reference').get_by_role('button',name='Close',exact=True).click()
                 page.wait_for_function("document.body.style.overflow!=='hidden'")
                 assert opener.evaluate('n=>n===document.activeElement')
+                assert page.evaluate("__uworldHold('uw2024_biochem_1244',false)") is True
                 search.fill('')
                 page.locator('.nk-question-search-filters select').nth(1).select_option('Marrow')
                 subject=page.locator('.nk-question-search-filters select').first

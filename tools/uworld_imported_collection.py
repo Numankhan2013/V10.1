@@ -34,6 +34,15 @@ class ImportedCollection:
             raise ValueError('Imported UWorld source pin mismatch: ' + self.slug)
         originals = {str(r['source_question_id']): r for r in
                      map(json.loads, original.read_text().splitlines()) if r}
+        if manifest.get('supplement_jsonl'):
+            # Questions complete in the PDF but absent upstream: own pinned file, no overlap.
+            extra = (self.SOURCE / 'source' / manifest['supplement_jsonl']).read_bytes()
+            added = [json.loads(line) for line in extra.decode().splitlines() if line.strip()]
+            keys = {str(r['source_question_id']) for r in added}
+            if (hashlib.sha256(extra).hexdigest() != manifest['supplement_jsonl_sha256'] or
+                    len(keys) != len(added) or keys & set(originals)):
+                raise ValueError('Imported UWorld supplement pin mismatch: ' + self.slug)
+            originals.update({str(r['source_question_id']): r for r in added})
         rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
         repairs = {}
         if manifest.get('source_repairs_sha256'):
@@ -69,6 +78,7 @@ class ImportedCollection:
                                  for k, v in original_row['options'].items()] if male else
                                 [{**o, 'label': o['label'].lower()} for o in original_row['options']])
             repair = repairs.get(qid)
+            original_key = original_row['correct_option'].lower()
             if repair:
                 if (repair['original_record_sha256'] != record_hash(original_row) or
                         repair['original_options'] != original_options or
@@ -76,7 +86,11 @@ class ImportedCollection:
                         source.get('normalization_repairs') != ['source_repairs.json:' + qid]):
                     raise ValueError('Imported UWorld repair ownership mismatch: ' + qid)
                 original_options = repair['replacement_options']
-            if (options != original_options or row['correct_option'] != original_row['correct_option'].lower() or
+                if 'replacement_correct_option' in repair:
+                    if repair['original_correct_option'] != original_key or not repair.get('reason'):
+                        raise ValueError('Imported UWorld key repair mismatch: ' + qid)
+                    original_key = repair['replacement_correct_option']
+            if (options != original_options or row['correct_option'] != original_key or
                     row['question_text'] != original_row['question' if male else 'question_text'] or
                     row['explanation']['text'] != (original_row['explanation'] if male else original_row['explanation']['text']) or
                     owned != (original_row['provenance']['source_pages'] if male else original_row['source']['source_pages'])):

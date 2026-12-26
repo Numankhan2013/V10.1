@@ -42,5 +42,5 @@ assert ':has(> .nk-answer-outcome.is-correct) > .nk-uworld-cohort.nk-uworld-coho
 assert 'animation: nkr-glint' not in css.split(':has(> .nk-answer-outcome.is-correct)')[0].split('/* Rarity tiers')[-1]
 # Records that lost the overall % fall back to the correct option's pick-rate.
 uw = (ROOT / 'app/src/main/modules/uworld_biochemistry.js').read_text()
-assert 'if(value==null&&correct&&selection&&selection[correct]!=null)value=selection[correct];' in uw
+assert "answered_correctly_percent??(correct?selection?.[correct]:null)??null" in uw
 print('QUESTION_RARITY_EARNED_OK')

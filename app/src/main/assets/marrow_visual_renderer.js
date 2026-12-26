@@ -1,5 +1,6 @@
 /* Explicit question-ID bindings; source figures use the established touch viewer. */
 (()=>{'use strict';
+if(window.nkMountFigures)return;
 const mounted=new WeakSet();
 const HOLD_BYTES=8e6;
 /* Figures are bundled files (a relative path) or, for PrepLadder's QBank, links to its image server. */
@@ -8,11 +9,11 @@ const megabytes=bytes=>(bytes/1e6).toFixed(bytes<1e7?1:0)+' MB';
 function mount(){
   document.querySelectorAll('[data-marrow-question],[data-marrow-explanation]').forEach(node=>{
     if(mounted.has(node))return;
-    mounted.add(node);
     const role=node.hasAttribute('data-marrow-question')?'question':'explanation';
     const id=node.getAttribute('data-marrow-'+role);
     const figures=(window.MARROW_VISUALS?.[id]||[]).filter(f=>f.role===role);
-    if(!figures.length)return;
+    if(!figures.length)return; /* its list may still be on the way */
+    mounted.add(node);
     const box=document.createElement('div');box.className='nk-marrow-figures';
     /* An explanation that marks where its figures sat (a figure block) gets each one in place. */
     const slotOf=figure=>role==='explanation'&&figure.order!=null?node.querySelector('[data-marrow-figure="'+Number(figure.order)+'"]'):null;
@@ -57,5 +58,6 @@ function mount(){
 }
 const style=document.createElement('style');style.textContent='.nk-marrow-figures{display:grid;gap:16px;margin:14px 0 20px}.nk-marrow-figures figure{margin:0;min-width:0}.nk-marrow-figure-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}.nk-marrow-figure-button img{display:block;max-width:100%;width:auto;height:auto;max-height:72vh;object-fit:contain;margin:auto}.nk-marrow-figures figcaption{text-align:center;color:#6F7385;font-size:12px;margin-top:6px}.nk-marrow-figure-button.is-held{max-height:60vh;border:1px dashed var(--nkg-border-strong,#c9c9c9);border-radius:12px;color:var(--nkg-fg-2,#555);font-weight:500;font-size:14px;line-height:1.3;cursor:pointer}.nk-marrow-figure-button:focus-visible{outline:2px solid #135262;outline-offset:4px}';
 document.head.append(style);
+window.nkMountFigures=mount;
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});mount();
 })();

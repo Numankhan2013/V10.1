@@ -3104,5 +3104,222 @@ Moved from STATE.md at the pause:
   - **5 follow-up fixes applied in polish commit on PR `#184` (`53fab088`):** `.nk-uwt-page [hidden] { display: none !important; }` (fixes `Duration` row showing in Tutor mode because `display: flex` overrode `[hidden]`), `#app .nk-uwt-search input[type="search"]` border reset (eliminates double border from `app.css:3143`), `position: sticky` directly on `.nk-uwt-rail` (fixes scrolling off-screen), singular verb `"1 gets 1"` in `uworld_test_builder.js`, `refined_analysis.js` `backLabel` mapping `uworld` → `'My UWorld'`, and exact `Nm Ns total` in `examPage` subtitle when not a whole minute. (Known pre-existing UI item left out of scope: floating `CONTINUE LEARNING` card on `#topics` overlaps Block 4 at `1024×768`.)
   - **CI flake fix (`verify_scheduled_mock_ipad_browser.py`):** Build `51527618279` (A1 & A2) failed solely at `verify_scheduled_mock_ipad_browser.py:167` (`AssertionError: ('.nk-sched-makeup', None, 1180)`) — every other browser verifier passed. Root cause: `nav('tests'); nav('dashboard')` queued async `hashchange` renders so `expect(loc).to_be_visible()` matched the pre-navigation DOM while the queued `hashchange` detached `.nk-sched-makeup` right before `loc.bounding_box()`. Fixed with a `go()` helper awaiting `hashchange` completion plus a single retry in `visible_card()` (no app behavior change).
 
+## 2026-12-25 — UWorld G1 stem-figure repair
+
+- Branch `cursor/uworld-g1-stem-figures-2629` from `fix/uworld-qbank-concrete` (`4af28d7e`). Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Restored missing stem figures for `UWORLD_12299`, `1510`, `1511`, `15542`, `8569`, `1633`, `6643`, `15362`, `6547`, and `11805` from LFS source PDFs. Recovered the `UWORLD_12299` explanation opening from p368 OCR. Restored flattened stem tables for `UWORLD_18747` and `UWORLD_18419`. `UWORLD_18630` is text-only; `UWORLD_2105` stays blocked because the auscultation audio is absent from the PDF. Biostatistics `19806`/`1174`/`19848` already had structured stem tables.
+- Microbiology unblocked `6643` and `6547`: manifest now 300 verified / 0 blocked. Before/after sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g1-before-after/`.
+- Reviewer bbox follow-up: `UWORLD_6547` p1288 `[190, 112, 535, 255]`; `UWORLD_1510` p6 `[236, 158, 530, 382]`; `UWORLD_1633` switched to p237 popup `[430, 108, 820, 555]`; `UWORLD_6643` p246 `[112, 172, 640, 556]`. Sheets refreshed.
+- Next: G2 clipped explanation openings.
+
+## 2026-12-25 — UWorld G2 clipped explanation openings
+
+- Branch `cursor/uworld-g2-clipped-openings-2629` from `fix/uworld-qbank-concrete` (`6c45ec5f`), after G1 merge `d2dd065a`. Merged to `fix/uworld-qbank-concrete` as PR `#188`. Not merged to `main`.
+- Restored source-PDF explanation openings for the live lowercase/clipped set and dropped diagram-label fragments that were sitting in front of the real prose. The base already removed the 8 watermark leaks and the `UWORLD_20099` prefix; this pass also dropped leftover `Fumarate` / `GMP AMP` debris. `UWORLD_21168` Choice E and educational objective were recovered from p159; Ethics is 116 verified / 0 blocked.
+- Left unrepaired: `UWORLD_136` (`cGMP` legend), `UWORLD_106637` (`β-hCG`), `UWORLD_19031` (opening covered on p114), blocked `UWORLD_2001`, and empty objectives `UWORLD_1262` / `UWORLD_327` (popup fragments only). Male Reproductive `UWORLD_707` display text was restored; imported `normalized.jsonl` stayed pinned.
+- Audit after repair: 2,773 questions, 2,762 verified, 11 blocked, 4 lowercase openings, 0 watermark leaks, 2 empty objectives. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-clipped-openings-repair.md`.
+- Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: remaining G2 text repairs, then G3 chrome recrops / native rerender pilot.
+
+## 2026-12-25 — UWorld G2 leaked educational objectives
+
+- Branch `cursor/uworld-g2-objective-leaks-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#188` merged. Merged to `fix/uworld-qbank-concrete` as PR `#189`. Not merged to `main`.
+- Restored the source Educational objective for `UWORLD_8569`, `2011`, `11592`, `11605`, `483`, `472`, `15027`, and `1648`. Each stored objective had absorbed the next question vignette. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-objective-leak-repair.md`.
+- Rebase kept the PR `#188` clipped-opening rows and refreshed overlapping `source_record_sha256` / `jsonl_sha256` values.
+- Local verification: `test_uworld_auto.py`, `test_uworld_content_hygiene.py`, `test_uworld_source_text.py`, `test_uworld_imported_collections.py`, and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+
+## 2026-12-25 — UWorld G2 truncated explanation text
+
+- Branch `cursor/uworld-g2-truncated-text-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#189` merged. Merged to `fix/uworld-qbank-concrete` as PR `#190`. Not merged to `main`.
+- Restored source-visible truncated explanation and objective text for 13 records, including mid-tag `(Choice` endings, cut Choice E/D tails, and the leaked `UWORLD_1390` table footer. `UWORLD_18747` display text was completed; imported jsonl stayed pinned and the display-repair ledger hash was refreshed. `UWORLD_18803` keeps the PR `#188` opening and the `(Choice F)` tail. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-truncated-text-repair.md`.
+- Local verification: UWorld auto/hygiene/source/imported tests and `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: remaining narrow G2 text repairs.
+
+## 2026-12-25 — UWorld G2 empty educational objectives
+
+- Branch `cursor/uworld-g2-empty-objectives-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#190` merged. Merged to `fix/uworld-qbank-concrete` as PR `#191`. Not merged to `main`.
+- Filled 17 empty Biochemistry display objectives from the source PDF. Left `uw2024_biochem_1486` empty because p242 shows only the heading. `UWORLD_1262` and `UWORLD_327` stay blocked and empty. `UWORLD_21168` stays on the clipped-opening repair already merged in PR `#188`. Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-empty-objective-repair.md`.
+- The rebase did not overlap Biochemistry reviewed batches, so no `normalized.jsonl` or manifest hash refresh was required.
+- Local verification: reviewed-document, biochemistry, and source-text tests, plus `verify_local.py` (131 checks). Full PDF/generated-app verification remains CI-only. Not device-verified.
+- Next: structural G2 repairs and percent mismatches.
 
 
+## 2026-12-25 — UWorld G2 structural repair
+
+- Branch `cursor/uworld-g2-structural-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#191` merged. Merged to `fix/uworld-qbank-concrete` as PR `#192`. Not merged to `main`.
+- Source-confirmed structural repairs: `UWORLD_106039` options D/E and page-visible subscripts; `UWORLD_15560` reviewed Choice E/A reconstruction; `UWORLD_15521` duplicated sentence and `REM` objective; `UWORLD_2045` `≥` glyphs and completed objective; `UWORLD_1871` dropped viewer label; `UWORLD_22331` dropped chart legend from the stem; `UWORLD_1877` dropped a leading glyph; `uw2024_biochem_12066` Choice D ending; `uw2024_biochem_21503` leaked item header and duplicated GAGs sentence.
+- Rebase kept the merged G2 rows, including the `#188` opening on `UWORLD_939` and the `#191` objective on `uw2024_biochem_107111`. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes. Imported jsonl files stayed pinned.
+- Left unchanged: `uw2024_biochem_108893` (source repeats the genotype list), blocked `UWORLD_2107` and `UWORLD_2108` (audio absent from the PDF). Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-structural-repair.md`.
+- Next: percent-mismatch repairs after this structural PR. G3/G4 stay later.
+
+## 2026-12-25 — UWorld G2 percent repair
+
+- Branch `cursor/uworld-g2-percent-repairs-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#192` merged. Merged to `fix/uworld-qbank-concrete` as PR `#193`. Not merged to `main`.
+- Source answered pages restored percents for `UWORLD_1572` (choice D 90), `UWORLD_379` (83), `UWORLD_285` (93), `UWORLD_318` (63), `UWORLD_93` (48), `UWORLD_1505` (76), and `UWORLD_171` (65).
+- The rebase kept the merged G2 rows. No same-record overlap. Overlapping `jsonl_sha256` values were refreshed from the merged jsonl bytes.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-percent-repair.md`.
+- Next: breadcrumb footers only if source-confirmed. Null percents stay until each source page is checked. G3/G4 stay later.
+
+## 2026-12-25 — UWorld G2 breadcrumb footer repair
+
+- Branch `cursor/uworld-g2-breadcrumb-footers-2629`, rebased onto `fix/uworld-qbank-concrete` after PR `#193` merged. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Removed the source Subject/System/Topic footer from 54 reviewed educational objectives. Female imported `normalized.jsonl` stayed byte-identical. `UWORLD_20932` stays blocked.
+- `UWORLD_194` and `UWORLD_19577` keep the PR `#188` explanation openings and the footer removals. Their `source_record_sha256` values were recomputed from the combined jsonl rows. Overlapping manifest `jsonl_sha256` values were refreshed from the merged jsonl bytes.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g2-breadcrumb-footer-repair.md`.
+- Next: null percents only after each source page is checked. G3/G4 stay later.
+
+## 2026-12-25 — UWorld G3 chrome recrops
+
+- Branch `cursor/uworld-g3-chrome-recrops-2629` from `fix/uworld-qbank-concrete` at `5a3f04d1`. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Recropped 35 explanation exhibits from the LFS source PDFs at native 144 dpi, WebP q92. Zoom/Reset/My Notebook chrome, the blue viewer footer, and the Telegram watermark are gone. The 35 exhibits stay in the bank and were not added to `excluded_ui_figures.json`.
+- Reviewed figure boxes changed; `normalized.jsonl` and `source_record_sha256` stayed pinned. Null `answered_correctly_percent` values were left untouched. Modules and `app.css` were not edited.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g3-chrome-recrop-repair.md`. Contact sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g3-before-after/`.
+- Opened PR `#195` targeting `fix/uworld-qbank-concrete`. Keep it unmerged.
+- Combined preview build `51775578758` on `5a3f04d1` failed in the browser suite: `verify_question_note_voice_browser.py` timed out waiting for a deleted voice-note block, and `verify_device_ui_fixes_browser.py` found a leftover session-bar translate. Those failures are on the G2 SHA, outside this recrop.
+- Next: wait for Engineering Gate on `#195` and Antigravity's next instruction. Null percents and G4 stay later.
+
+## 2026-12-25 — UWorld G4 native 2× re-renders
+
+- Branch `cursor/uworld-g4-native-rerenders-2629` from `fix/uworld-qbank-concrete` at `49a1e1c7`. Target PR base is `fix/uworld-qbank-concrete`. Not merged to `main`.
+- Re-rendered 2,371 shipped Real-ESRGAN crops from the LFS source PDFs at native 144 dpi, WebP q92. `--only-upscaled` now skips the 149 hash-pinned excluded UI figures.
+- Reviewed boxes, `normalized.jsonl`, and `source_record_sha256` stayed unchanged. Null percents, `UWORLD_8610`, and `UWORLD_18803` were left untouched. Modules and `app.css` were not edited.
+- Report: `docs/audits/uworld-qbank-debug-2026-12-25/g4-native-rerender.md`. Contact sheets: `docs/audits/uworld-qbank-debug-2026-12-25/g4-before-after/`.
+- Next: keep the G4 PR unmerged, then hand remaining preview QA and follow-ups to Antigravity. Not build-verified and not device-verified.
+
+
+
+
+## 2026-12-25 — Antigravity coordination, G1–G4 integration, preview QA, and handoff to Claude Code
+
+- **Parent-agent transfer:** Per explicit user instruction on 2026-12-25, **Claude Code** takes over as the parent agent beyond this handoff; Antigravity merged PR `#196`, recorded full state/findings here, posted handoff on PR `#186`, and now waits for Claude Code's instructions. `feature/mistake-ladder-review`, `main` (`b8ffc03c`), and production remain untouched.
+- **CI hygiene & flaky-test fixes pushed directly to `fix/uworld-qbank-concrete` (PR `#186`):**
+  - Diagnosed Build `51742379320` failure on `6c45ec5f` (from user log screenshots):
+    1. `verify_uworld_biochemistry_browser.py` failed on `UWORLD_1737` across all 4 widths (`1194/1440/820/390`) because `CHROME` in `tools/uworld_content_hygiene.py:11` had optional prefix + `re.I`, matching plain `'UWorld'` in `.nk-uworld-explanation > header` (`"UWorld 2024 · Source reviewed"`). `nkUworldCleanProse` (`app/src/main/modules/uworld_biochemistry.js:74`) had the same bug.
+    2. `verify_question_notes_browser.py:120` hit the `nk-feel.js` goo-morph ghost-menu race on `Delete` (same race `ac9bf744` already fixed for `Edit`).
+  - **`24d75c3f`** fixed both regexes (plain `UWorld` allowed; corrupted prefixes, `USMLEWorld`, garbled spellings, and `UWorld, LLC` still caught/stripped), mirrored `:not(.is-ghost)` + retry + `wait_for_function` for `Delete`, and added unit tests. Verified locally (`UWORLD_CONTENT_HYGIENE_OK questions=2968`, `CHROME_EDGE_CASES_OK 18 6`, Node `test_uworld_renderer_transforms`, `BUILD_PIPELINE_OK`, `PRODUCT_CONTRACT_OK`), Eng Gate `51758838883` **success**, Build `51759293093` **success** → preview `https://c0a5e315.nk-qbank.pages.dev` (prod promotion skipped).
+  - Note: `.github/workflows/build-apk.yml` auto-runs on `push` to `main`/`feature/**` only; `fix/uworld-qbank-concrete` uses manual `workflow_dispatch`.
+  - **`086e97cd`** hardened two timing flakes discovered by combined Build `51775578758` on `5a3f04d1` (zero app code changed since `24d75c3f`): `tools/verify_device_ui_fixes_browser.py` (`wait_for_function` instead of `time.sleep(0.5)` for `nk-redesign.js` `120 ms + 2 rAF` scroll-nudge cleanup) and `tools/verify_question_note_media_browser.py` (`block_menu()` waits for `.nk-nb-menu:not(.is-ghost)` `dataset.open === 'true'` and running goo-morph animations before clicking; fixes both media and voice checks).
+  - **`49a1e1c7`** fixed the 1 real visual bug caught in live preview QA: `app/src/main/assets/app.css` line 3490 (`.question-card .question-text :is(p, span, div) { font: 400 17px/1.62 ... !important }`) overrode line 3459 (`font-size: 0 !important`), overflowing `"Enlarge"` out of stem corner pills and enlarging `span.nk-uworld-figure-missing` from `13px` to `17px`. Added 2 high-specificity overrides after line 8007 (above `nk-visual-refinement-v1`). Playwright computed-style verified (`ok_pill_font: '0px'`, `scrollWidth: 28 / width: 28`, `bad_missing_font: '13px'`), `VISUAL_REFINEMENT_OWNER_OK`, Eng Gate `51805501238` **success**.
+- **Sequential merges into `fix/uworld-qbank-concrete` (all via PR `#186` coordination thread with Grok/`cursor[bot]`, zero parallel merges, hashes & overlaps verified locally):**
+  - **G1:** `#187` (`448cef70` → `d2dd065a`) — `UWORLD_12299` graph + opening prose, 9 stem figures, 2 stem tables, Microbiology `300 verified / 0 blocked`.
+  - **G2 batch 1:** `#188` (`ebc92b65` → `d15c075f`, clipped openings), `#189` (`4ee928fd` → `d341d9d2`, 8 objective vignette leaks), `#190` (`4169d851` → `fdc7da5c`, truncated tails; verified `UWORLD_18803` keeps `#188` opening + `#190` `(Choice F)` tail), `#191` (`f0f2497c` → `84c61c1c`, 17 empty Biochem objectives).
+  - **G2 batch 2:** `#192` (`3c382465` → `34f93edd`, structural text errors; verified `biochemistry/batch-1.json` keeps `uw2024_biochem_107111` + `uw2024_biochem_12066`), `#193` (`a3f1ccde` → `8c3a6d8c`, 7 answer-percent fixes), `#194` (`812f2a14` → `5a3f04d1`, 54 breadcrumb footers; verified `UWORLD_194` `source_record_sha256=b824d93a…` & `UWORLD_19577` `2d7e2b27…`).
+  - **G3:** `#195` (`36394c9d` → `ca1774ec`, 35 recropped exhibits from `blue_footer_recrop_list.json`). All 8 contact sheets (`contact-01-05.png`–`contact-31-35.png` + `after-bottoms.png`) visually inspected **35/35 PASS** (zero toolbars/blue footers/Telegram watermarks; diagrams, labels, vessel tips, footnotes, copyright intact).
+  - **G4:** `#196` (`bb633b90` → `aba2cf5c`, Eng Gate `51816942384` **success**). Replaced 2,371 shipped Real-ESRGAN crops with native 2× (144 dpi, WebP q92) rasters; `rerender.py --only-upscaled` skips 149 hash-pinned excluded UI figures. Visually inspected all 6 contact sheets (30/30 samples **PASS**; `UWORLD_1947` regained curve tint, zero GAN halos; small text naturally softer). `app.css` and `app/src/main/modules/*` untouched.
+- **Combined Build & Browser QA (`086e97cd`, prior to `49a1e1c7` + G4):**
+  - Eng Gate `51782255689` **success**, Build `51782247906` **success** (both previously flaky tests passed first run; preview deploy **success**, prod promotion **skipped**).
+  - Full `browser` subagent QA on `https://3268628b.nk-qbank.pages.dev/` (1280×720, 1024×768, 768×1024, 390×844; Light + Dark): **0 console/page/HTTP errors**, **0 px overflow** on all 8 combos; `#uworld` (`2,956`), Microbiology (`300`, 0 blocked), `UWORLD_12299`, all 9 G1 stem figures, 2 stem tables, `UWORLD_2105` (`Reference only`, excluded from Cardio `405`), `UWORLD_459`/`390` (0 leaked exhibits), G2 checks (`18803`, `194`, `19577`, `8569`, `uw2024_biochem_107111`/`12066`, `1572` `90%`), G3 live exhibits (`11831`, `8610`, `196`, `1980`, `20767`), `#uworld-create` empty/clamp/abandon, and dark-mode contrast all **PASS** except the stem `Enlarge` pill bug (subsequently fixed in `49a1e1c7`).
+  - Verification status: `086e97cd` is **build-verified + preview browser-verified**; `49a1e1c7` + G4 (`aba2cf5c`) is **Engineering-Gate verified only** (NOT yet preview-built, browser-verified, physical-device-verified, or accepted baseline).
+- **Findings / Open follow-ups (not edited yet):**
+  - **4 pre-existing explanation option-box screenshots NOT in `data/uworld/excluded_ui_figures.json`** (surfaced by G4 contact sheets; identical in `before` column): `UWORLD_11955` (`pathology_general_principles`, p153 `[23, 221, 460, 352]`), `UWORLD_469` (`dermatology`, p258 `[96, 157, 336, 253]`), `UWORLD_1432` (`ethics_legal_professional`, p295 `[72, 196, 584, 260]`), `UWORLD_762` (`immunology`, p554 `[88, 169, 256, 281]`). Keep `UWORLD_372` (stem serology table).
+  - **4 minor non-blocking polish items:** `UWORLD_8610` prose opens with stray caption fragment `"(pleural effusion) •Transudate in pulmonary interstitial & alveolar spaces This patient has..."`; `UWORLD_18803` minor OCR spacing (`"11 0/70"`, `"fo llow-up"`, `"interferongamma"`, `"L selectin"`, `"( decreasing"`); `#uworld-create` `Enter` key does not clamp without blur; `Questions` search tab misses `"radioimmunoassay"` before Immunology lazy-loads (`Explanations` tab finds it immediately).
+  - **Other open:** null `answered_correctly_percent` audit; 158 unreferenced Real-ESRGAN files remain on disk (do not ship).
+  - **Note on PR `#186` comment pagination:** PR `#186` has >30 comments; always use `gh api --paginate repos/Numankhan2013/V10.1/issues/186/comments`.
+  - **Active scheduled triggers:** 0 (all earlier watchers deleted).
+- **Next step (awaiting Claude Code's instructions):** decide whether to exclude those 4 option-box screenshots and/or fix the 4 minor polish notes, then dispatch one combined `build-apk.yml` (`build_apk=false`, `promote_production=false`) on `fix/uworld-qbank-concrete` covering `49a1e1c7` + G4 (`aba2cf5c`) and verify the new preview (especially stem `Enlarge` pill + native 2× figures) before considering merging `#186` into `feature/mistake-ladder-review`.
+
+## 2026-12-25 — Claude Code (parent agent): UWorld workspace UI and data audit
+- Built `uworld_workspace.js` from research on real UWorld screens. A choice is now only selected; Submit records it. Other banks keep tap-to-answer. `source_visual_renderer.js` `reviewSticky` skips the workspace (it floated any "Next"/"Previous" button in CBT/review).
+- UWorld browser cases now press "Submit answer"; new `test_uworld_workspace_v1.py` and `verify_uworld_workspace_browser.py`, both wired into CI.
+- Local checks: `verify_local.py` 132 OK; UWorld biochemistry and workspace verifiers at 4 widths; 9 shared-session browser suites OK. Hand-reviewed UWorld figures were stand-ins (built only in CI).
+- Audit of 2,968 records (text only, source PDFs not opened): no wrong key letter found; 22 questions unsafe to practise. Sent to Antigravity on PR #186.
+- Reviewed and merged PR #197 by diffing every shipped record before/after and viewing all 157 figure removals; raised the verifier's unscored allowance from <30 to <=40 and Biochemistry eligible 131 -> 130 for the held questions. Merged the workspace UI on top.
+
+## 2026-12-26 — Claude Code (parent agent): UWorld compared with its source PDFs
+- CI rendered the pages; local Tesseract and sweep scripts compared every question, answer list, objective, explanation, table and picture with its own pages. Doubtful spots were read by eye.
+- Batch 1 (`93fbe30c`, `65c6356d`): 938 questions repaired, missing tables restored, pictures belonging to other questions removed. Preview build run `51904622156` succeeded and was browser-checked.
+- Batch 2: ledger now 1282 questions. Released the last 40 held; 21 of those hold rebuilt parts, tagged for the learner: 1262, 14743, 15021, 15419, 1596, 18620, 18927, 19031, 19422, 2001, 20586, 20932, 2096, 2105, 2107, 2108, 2109, 327, 7243, 87, biochem_1244.
+- 63 lab panels that had run into the vignette are tables again; 8 of them had lost values (e.g. 1529 pressures, 19975 hormone levels, 15227 protein). 52 crops rendered by a temporary workflow (run `51913337628`, removed after use) and viewed.
+- No key, option count, percentage or page list changed (compared with the pre-repair bank).
+- Method limit: OCR sweeps find differences, they do not prove each sentence. Not device-verified.
+- Absent from the bank though in the PDFs: 59 biostatistics; cardio 108070 1518 1652 18618 19567 20258 2055 2071 2106 2117 7646 8332; derm 17855 7649; endo 209; GI 14894 1605 391; pharm 1708 1777 852; immuno 2079; micro 111 14870 15152 15438 20848; pathology 14772 22635 22656; pulm 120 1541 1677 481 7660 7661; renal 1 2 3 7 8 8881 9.
+
+## 2026-12-26 — Claude Code (parent agent): faster CI, same checks
+- Previous full run (`51904622156`-era timings, 37 min): browser suites 14 min, UWorld crops 7.5, final page greps 5.5.
+- `build-apk.yml` is now `build` -> `browser` (4 machines, 4 verifiers each) -> `deploy`. Deploy and the optional Android job wait for the build and every browser machine; the browser machines test the uploaded `V11.7-pwa` artifact that is deployed, so that upload may no longer fail silently.
+- Three longest verifiers split by screen size or part; `run_browser_suite.py --shard K/N` balances by measured seconds. `test_ci_speed_contracts.py` proves every verifier runs exactly once and no split part is missing.
+- 56 page greps became `verify_built_page_markers.py` (page read once, same markers). UWorld crops: each page drawn once, in parallel; a crop is reused only if PDF, page, box and bytes are unchanged. Two groups of independent source tests run four at a time.
+- `AGENTS.md`: every repair updates the tests that expect the old state (owner rule).
+- Result: run `51920481444` (`ba7b76dc`) passed in 22 min (37 before), 69/69 browser entries. It drew all 633 PDF crops afresh; all 5,773 pictures shared with the earlier preview have identical hashes. Run `51919381570` was cancelled: hung 10 min in checkout, superseded.
+- Preview browser-checked: 7 repaired questions, 2,968 shown at 390/820/1440, no page errors. Not device-verified.
+- Slowest remaining part: moving the 2.4 GB PWA artifact between jobs (29-212 s each). The older, unmerged `perf/ci-speedup` (`d139c42a`, 20 min) leaves `marrow_visuals` out of the browser machines' copy; not adopted yet.
+
+## 2026-12-26 — Claude Code (parent agent): missing UWorld questions, testers' reports
+- Imported 61 biostatistics + 46 other missed questions; bank 2,968 -> 3,075. Three of the 46 (kidney 10, endocrine 13776, GI 107787) had been wrongly rejected by the first import. 11 questions have picture choices. Recordings missing from the source (2106, 2117) are described in the stem and tagged `reconstructed`; 20848's opening words are rebuilt.
+- 14 neighbours had swallowed a missing question's pages: pages returned, 11 wrong pictures (already hidden) deleted, so `excluded_ui_figures.json` is 457.
+- OCR leftovers reported by Grok/Antigravity on PR #186 were swept as a class over the whole bank: 453 questions (split and glued words, hyphen spaces, CO₂/T4/FEV1, B/T cells). These are spelling rules, not page-by-page reads. No key, option count or percentage changed.
+- App fixes from the reports: unsubmitted choices are no longer counted or scored as answered; a held Enter no longer rates or skips; Stay on the exit prompt no longer opens the Abandon sheet; Escape closes the calculator; one mark in timed blocks; Create Test keeps subjects across an empty pool; three-column tables fit a phone; `#insights` opens Insights; copy fixes.
+- Not reproduced: bookmark clearing an unsubmitted choice (now pinned by the workspace browser check). Intended: no recall buttons on wrong or "not studied" questions; Insights compares the same days of last week. Left: Home study time counts answering only, Insights also counts reading the explanation.
+- CI slim copy for the browser machines (run `51925120230`, 348cdc8d): green in 22 min 38 s, no real gain over 22 min.
+- Build `51928266783` (`9a933b76`) failed in the four UWorld biochemistry browser checks: the sweep had joined 19441's lone "(Choice D)" to the paragraph above it. The label now opens its own paragraph; 1663's stray full stop is fixed; the content hygiene test rejects any such label in the whole bank. The other eight joined paragraphs were checked against their questions' meaning, six of them against the PDF text. Lesson: rerun `verify_uworld_biochemistry_browser.py` after every bank text sweep, not only the workspace check.
+- Build `51931544310` (`316a7644`): first try failed only `verify_marrow_anatomy_ch07_q019_browser.py`, which read the explanation 0.12 s after answering, while the app still said "Loading explanation…". Reproduced by delaying the explanation packs; the failed job was re-run once and the build is green and deployed. Every verifier with that pattern now waits for the explanation (test-only change, made after that build).
+- Preview checked in a browser: 3,075 questions; all 107 new ones open with every picture loaded; tester bugs replayed; tutor (pause, reload, resume, submit) and timed (submit, review) blocks at 390/820/1440; workspace suite at 390/820/1194/1440. Not device-verified.
+- Held for the next major build (owner, 2026-12-26): top bar over a scrolled card, figure-loading flash, Minor group "4 +1", Home vs Insights study time.
+
+## 2026-12-26 — Claude Code (parent agent): round-2 tester report, stricter text sweep (pushed, NOT built)
+- Text: 619 more questions repaired through `source_repairs_v1.json` (1,692 records): split, glued and garbled words, "Band C" for "B and C", lost arrows, Greek letters, A1c, CN III, t½/Vd, B4/A2/B6/B12 options, junk before answer choices, duplicated fragments, figure captions inside stems, mismatched brackets. Only wording changed; keys, option letters, figures and pages are identical.
+- 11 of those questions read "vitamin B2" for B12 because of OUR earlier cleanup (`B,2` -> `B2`), not the source. That wrong text is in preview build `51931544310` until the next build.
+- `test_uworld_content_hygiene.py` now rejects these misreadings in the whole bank.
+- App: a quick second Enter after submitting is ignored for 0.4 s (the reported single-press skip was not reproduced); the Abandon sheet and history count submitted answers only (a timed choice still counts at once); Create Test restores the learner's subjects and count after any pool; "1 active day", "1 answer".
+- Not a bug: Shift+C strikes choice C only; Shift + the letter strikes that letter.
+- Verified locally: 136 local checks, all UWorld tests, biochemistry and workspace browser suites at 390/820/1194/1440, abandon, search, interaction and Insights suites. `verify_insights_focus_browser.py` fails locally: it is not in CI and expects a "Topics to revisit" section that Insights no longer shows. Not device-verified.
+- Next: owner plans the next build; it also takes the held cosmetics listed above and the study-time decision.
+
+## 2026-12-26 — Claude Code (parent agent): round-3 report (18 items) and figure sweep (pushed, NOT built)
+- Text (`source_repairs_v1.json`, now 1,838 records): bullet lists the import had flattened or dropped in about 103 questions, 21 educational objectives cut short (e.g. 7640), "SGL T2" in five questions, "aldolase 8" in 1073. Keys and option letters unchanged.
+- Figures: 88 biochemistry crops redrawn: they held the exhibit window's bar or toolbar, or cut the picture (11930 had lost its left half; 757 its title). Checked by eye against the pages. CI draws them from the ledger's boxes, so locally they show stand-in art: look at them again in the next preview.
+- 41 long tables captured in two halves are drawn as one figure (`nkUworldJoinHalves`); each half still enlarges on its own.
+- App: figures and tables come before the other choices; no fade over a blank pane; the enlarged figure fits the screen, its label sits below the picture; Mark no longer shrinks; result Back is guarded; Home stops offering an unopened block; answer times agree; the revision forecast has 8 columns, so a review due on day 7 shows.
+- Study time is answering plus reading on both Home and Insights: chosen by the agent, waiting for the owner's word.
+- Not reproduced: result Back landing on Home (five scenarios tried; guarded and tested anyway). Source artefact: faint grey marks in 12299's graph.
+- The 289 option-list screenshots found among the figures were already hidden by `excluded_ui_figures.json`; none reaches a learner.
+- `test_uworld_content_hygiene.py` now rejects objectives that stop mid-sentence and exhibit-window frames inside a crop.
+- Mishap: a scratch script reset the uncommitted `data/uworld` files; they were rebuilt from the saved ledger and compared with the previous build (38,494 texts, no difference). Lesson: commit content work before running helper scripts.
+
+## 2026-12-26 — Claude Code (parent agent): round-3 build live and checked
+- Build `51953340294` (`28c4ad6a`, preview only) green on the first try, 25 min; deployed to the branch preview.
+- Checked on the live site: 3,075 questions; all 88 redrawn crops load and were viewed; UWorld biochemistry and workspace suites pass at 390/820/1194/1440 (the biochemistry one needs a browser user agent, the host answers Python's with 403); joined tables 8884, 741, 31; a day-7 review shows in the forecast. Not device-verified.
+- Study time = answering plus reading: confirmed by the owner. Reading is added when the block is finished; an open block counts answering only, on Home and Insights alike (live check: 3m on both).
+- Found live and fixed, NOT built: 13 redrawn crops started 3 points low and three of them (2037, 1475, 11595) shaved the title; Home said "0m" under a minute where Insights says "<1m". Both have tests.
+
+## 2026-12-26 — Claude Code (parent agent): retest of the preview, last UWorld round (pushed, NOT built)
+- The owner's retest confirmed 13 of 18 fixes. Owner rule from here: do not chase flaws too small to affect a learner; say when UWorld can be closed.
+- Fixed: tab switches no longer hide or blur the arriving page (on an 8x slowed CPU a finished page stayed blank for 2 s); a tall question picture shrinks on tablets until the choices fit (12257); percentages follow the choice text; Home names the subject of a UWorld block; Insights says "Reviews done" and no longer repeats "UWorld".
+- Dropped as too small: spacing in "37.6C", JPEG noise in 12299, ID formats in search, the tab lit on results opened from search, "Q1 Q1".
+- Not reproduced: pictures in 1111 staying blank until scrolled to (all 11 loaded in 3 s without scrolling).
+
+## 2026-12-26 — Claude Code (parent agent): sync audit after PR #177 (branch `claude/affectionate-noether-4p223d` only, NOT built)
+- PR #177 is sound: sync records live in IndexedDB, not in the 5 MB browser storage that had filled up.
+- Fixed: every pull read the whole account (every 5 minutes, on focus, on opening), which can use up a day's Firestore reads and then stop sync. Automatic pulls now read recent edits (2 h overlap, 3 days on opening); the whole account is read daily, on Sync now, on sign-in and after a restore.
+- Fixed: a database connection dropped by iOS was never reopened, so later saves reached only the small mirror. It is reopened and the save retried; with no mirror the learner is told.
+- Fixed: a batch with a refused record held back the uploads behind it.
+- `tools/verify_cloud_sync_browser.py` covers all of it against a fake cloud (old code fails it). Known and left: two devices with the same unfinished session exchange two small records per pull.
+- Build `51964494463` (66ccd67f) failed in one suite: on phones the choice text widened into the room of the crossing-out mark after answering, so lines moved. The percentage now sits in that room after the last word; the width check is back as it was. Not rebuilt yet.
+- PrepLadder and Marrow sweep (40,533 questions, scripts plus 12 sampled on screen): no explanation contradicts its key. Fixed through `data/source_corrections.json`: 17 stems that pointed to a picture the source lacks, 11 repeated or garbled options, 1 empty explanation (new `explanation` field), all marked reconstructed. Left: `physiology-24-6`, whose choices were pictures; the app already disables it.
+
+## 2026-12-26 — Claude Code (parent agent): repeated questions (branch `fix/uworld-qbank-concrete`)
+- Owner noticed PrepLadder Immunity repeating its first questions at the end. Cause: merging the newer edition dropped earlier copies only on an exact match, so a respelling or a stray "A)" kept both.
+- 293 repeats folded within one bank and subject (`data/question_repeats.json`). A lesson question also printed in a Previous Year section stays in both, and so do cross-subject copies and variants with another picture, table or patient. UWorld has none.
+- `tools/test_question_repeats.py` requires the same answer and table; `REWORDED` lists the 19 reviewed pairs whose answer is only worded differently. A generic stem ("Match the following") is no proof of a repeat.
+- Comparing copies exposed three wrong keys, fixed in `data/source_corrections.json`: `pathology-82-23` (FFP: AB), `anatomy-49-5`, `microbiology-19-7`.
+- Checked locally: `verify_local.py`, UWorld at four widths, the general browser suites and `tools/verify_question_repeats_browser.py`. Local-only gaps (source PDF pages, visuals, progress-store 404s) are left to the build. `verify_insights_focus_browser.py` fails and is not part of the build; not investigated.
+
+## 2026-12-26 — Claude Code (parent agent): retest findings on `84304d01` (branch `fix/uworld-qbank-concrete`)
+- Mistake ladder: a right answer before the due day no longer skips the wait; the dock says when the check is due. Schedules are derived, so ones already skipped correct themselves.
+- A right answer still waiting for its recall rating in a saved session is counted when the app opens (`nkPracticeRecoverWaiting`), once per attempt id.
+- Run-on explanations: PrepLadder Microbiology had never had its layout restored. 787 runs across the banks were labelled (two Sonnet agents plus hand corrections) and cut by `tools/explanation_layout.py`; glued table cells and lines broken before a Greek letter are mended by rule in that bank.
+- Key takeaway: it no longer invents "This occurs by ..." from a nearby table cell, and never shows a list opening, a source line, a list number or a note on a wrong choice. 4,347 takeaways changed; a sample was read.
+- `data/source_corrections.json` can now rebuild or place a table (`tables`): the ABO/Rh table (`pathology-84-3`), herpesviruses, flukes, hepatitis B markers, prokaryote/eukaryote. `physiology-12-18` had two correct options (the report called it 12-2).
+- Left: a few plus/minus rows (`microbiology-33-14`, `37-79`, `33-6`) stay as text; agent-doubted tables: `microbiology-33-7`, `35-5`, `prepladder-surgery-q848866` were read and are usable.
+
+## 2026-12-26 — Claude Code (parent agent): second retest findings on `5e43273c` (branch `fix/uworld-qbank-concrete`)
+- Marrow ED8 notes on the other options: on "not / false / except" questions some argued against true options. 543 such questions were filtered, the 214 suspicious notes read, 17 questions corrected (`ANAT_CH29_Q006`, `ANAT_CH29_Q014`, `ANAT_CH31_Q004`, `ANAT_CH18_Q002` were wrong; the rest vague). The heading on those questions is now "The other options".
+- About 430 learner texts no longer talk about the import ("source-keyed", "printed key"). The review checksums in the wave, queue and cleanup files follow the new text. `test_marrow_anatomy_explanation_rollout.py` guards it.
+- `physiology-9-3` (chronaxie the wrong way round) and leaked style code in two surgery explanations: `data/source_corrections.json`.
+- Key takeaway: no linking word at the start, and never a sentence about an unnamed "it".
+
+## 2026-12-26 — Claude Code (parent agent): third retest findings on `edfd3c2d` (branch `fix/uworld-qbank-concrete`)
+- Marrow first-year pictures: a picture printed at the top of a page had been given to the question after it. Every picture in the three source PDFs is now mapped to the heading before it (`data/marrow/images/source_positions.json`, guarded by `test_marrow_images.py`): 148 wrong bindings removed, 425 solution and 26 question pictures added, 395 questions improved.
+- "No Marrow picture until reopened": the picture files were `defer`, so one that hung held back every later one and the page's own start (that is why the "Question 1 of 20" line vanished too). They are now `async`, their lists merge in any order, the renderer waits for a late list, and files that have not run after 4 s are asked for again (`nk-picture-rescue` in `index.html`). `verify_phys_final_images_browser.py` makes the files hang and fail.
+- If every try fails a "Pictures did not load. Tap to retry" button shows over the question. A leaked importer paragraph left `ANAT_CH30_Q019`. The browser core test expected the plot of Solution 6 on `PHYS_CH03_Q005`; updated.
+- `ANAT_CH40_Q007`: the arrow marks the lower opening of the interosseous membrane; the takeaway said "proximal". `PHYS_CH06_Q033` wording and the `PHYSIO_CH29_Q007` crop fixed.

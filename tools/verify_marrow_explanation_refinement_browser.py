@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check every released wave ID and representative real learner interactions."""
+import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -47,6 +48,9 @@ def table_cells(table):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--width', type=int, choices=[390, 820], help='One screen only, so CI can split the work')
+    only = parser.parse_args().width
     manifest, sources, wave = load_wave()
     # Questions withheld from the app (data/marrow/withdrawn_questions_v1.json) keep their
     # reviewed explanations in the canonical source but have no active-bank record.
@@ -73,6 +77,8 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             for width, height in ((390, 844), (820, 1180)):
+                if only and width != only:
+                    continue
                 context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
                 page = context.new_page()
                 errors = []
@@ -120,11 +126,11 @@ def main():
                             require(page.locator('.nk-question-unavailable').is_visible() and page.locator('.option-list button').count() == 0, f'{qid}: source gate bypassed')
                         else:
                             page.locator('.option-list button').nth(int(sources[qid]['correctOption']) - 1).click()
-                            support = page.locator('.nk-study-support')
+                            support = page.locator('.nk-study-support:not([data-nk-details-pending])')
                             support.wait_for(state='visible')
                             text = support.inner_text()
                             require('[object Object]' not in text and 'undefined' not in text, f'{qid}: broken explanation')
-                            for label in ('Key Takeaway', 'Detailed explanation', 'Structured text', 'Why the other options are wrong'):
+                            for label in ('Key Takeaway', 'Detailed explanation', 'Structured text', 'other options'):
                                 require(label.lower() in text.lower(), f'{qid}: missing {label}')
                             rows = page.locator('.nk-gold-wrong-row')
                             require(rows.count() == 3, f'{qid}: distractor row count')
@@ -154,8 +160,8 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-    (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
-    print(f'MARROW_EXPLANATION_REFINEMENT_BROWSER_OK new={report["new"]} audited={len(wave)} runtime={len(report["runtime"])} rendered={len(report["rendered"])} phone_tablet=true')
+    (output / f'report{"-" + str(only) if only else ""}.json').write_text(json.dumps(report, indent=2) + '\n')
+    print(f'MARROW_EXPLANATION_REFINEMENT_BROWSER_OK new={report["new"]} audited={len(wave)} runtime={len(report["runtime"])} rendered={len(report["rendered"])} widths={only or "390,820"}')
 
 
 if __name__ == '__main__':

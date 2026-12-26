@@ -64,7 +64,7 @@
     const test=(state.tests||[]).find(item=>String(item.id)===String(testId));
     if(!test||test.kind==='practice'){showToast('This completed test is unavailable.','bad');return false;}
     if(Number(clickEvent?.detail)>1)return false;
-    const questions=new Map(nkAllStudyQuestions().map(q=>[String(q.id),q]));
+    const questions=new Map((typeof nkEveryStudyQuestion==='function'?nkEveryStudyQuestion():nkAllStudyQuestions()).map(q=>[String(q.id),q]));
     const ids=nkMarkedTestIds(test).filter(id=>questions.has(id)||BY_ID[id]);
     if(!ids.length){showToast('Marked questions are unavailable in the current banks.','bad');return false;}
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,questions.get(id)||BY_ID[id]]))};

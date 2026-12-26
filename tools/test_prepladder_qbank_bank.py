@@ -55,7 +55,7 @@ def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "tools/prepladder_qbank_bank.py"), "--check"], check=True)
     page = (ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8")
     build = (ROOT / "tools/build_app_data.py").read_text(encoding="utf-8")
-    assert '<script defer src="prepladder_qbank_visual_metadata.js"></script>' in page
+    assert '<script async src="prepladder_qbank_visual_metadata.js"></script>' in page
     assert "prepladder_qbank_records()" in build and "merged_record(slug, base)" in build
     assert "release_prepladder_qbank()" in build
     assert "prepladder_qbank_visual_metadata.js" in (ROOT / "tools/build_web_dist.py").read_text(encoding="utf-8")

@@ -16,7 +16,10 @@
     return String(text||'').replace(/<[^>]+>/g,' ').replace(/\{\{[^}]*\}\}/g,' ').replace(/\*\*|__|`/g,'').replace(/&(amp|lt|gt|quot|#39|nbsp);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",nbsp:' '})[k]).replace(/\s+/g,' ').trim();
   }
   function nkSearchIndexExplanation(id,fields){
-    const raw=nkSearchClean([fields?.explanation,nkSearchPlainText(fields?.structuredExplanation)].filter(Boolean).join(' '));
+    const doc=fields?.uworldDocument;
+    const objective=doc?.educational_objective||fields?.uworldSource?.explanation?.educational_objective||'';
+    const captions=Array.isArray(doc?.explanation)?doc.explanation.filter(n=>n?.type==='figure'&&n.caption).map(n=>n.caption).join(' '):'';
+    const raw=nkSearchClean([fields?.explanation,objective,captions,nkSearchPlainText(fields?.structuredExplanation)].filter(Boolean).join(' '));
     if(raw)nkSearchText.set(String(id),{raw,folded:nkQuestionSearchFold(raw)});
   }
   function nkSearchScopeEntries(){

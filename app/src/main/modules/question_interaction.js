@@ -190,7 +190,7 @@
   // Browser/PWA system Back changes history before hashchange renders the next
   // route. Keep the question entry when the learner declines to leave.
   // The Android app asks with its native Back confirmation instead.
-  window.addEventListener('popstate',()=>{
+  window.addEventListener('popstate',event=>{
     if(location.hostname==='qbank.local'||window.QBankShell)return;
     if(location.hash===nkAppNavigationTarget){nkAppNavigationTarget=null;return;}
     const s=state.activeSession;
@@ -201,10 +201,12 @@
     const current='#'+route.page+(route.id?'/'+encodeURIComponent(route.id):'');
     // Back closes an open sheet or viewer first, as on a phone; it only asks to leave from the question itself.
     const overlay=nkSessionBackOverlay();
-    if(overlay){history.pushState(null,'',current);overlay();return;}
+    // Put the question back and end the event here: the Back guard must not read one press as two.
+    const stay=()=>{history.pushState(null,'',current);event?.stopImmediatePropagation?.();if(typeof nkBackGuardSync==='function')nkBackGuardSync();};
+    if(overlay){stay();overlay();return;}
     if(reviewing)return;
     const detail=s.mode==='exam'?'Your timed test will keep running if you exit now.':'Your practice progress will be saved if you exit now.';
-    if(!window.confirm('Do you want to exit?\n\n'+detail))history.pushState(null,'',current);
+    if(!window.confirm('Do you want to exit?\n\n'+detail))stay();
   },true);
   // Browser history and Android WebView.goBack share this route boundary.
   // Commit pending recall before leaving; keep the old route on storage failure.

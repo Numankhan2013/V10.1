@@ -385,16 +385,52 @@ def extract_question(views_all, pdf_sha):
     sl = sorted(last.body, key=lambda l: (l['y0'], l['x0']))
     stem_box = opt_box if last is ans else option_box(last, sl, last.bottom)
     cut = soff[last.n] + (stem_box[1] if stem_box else (opt_box[1] if last is ans else last.bottom))
-    stem_zones, stem_media = [], []
+    # ---- regions helper: reject answer panels, stat banners, zoom toolbars, watermarks, and solid blue footer crops
+    UI_CHROME_RE = re.compile(
+        r'Answered\s*correct|Correct\s*answer|Time\s*Spent|Version|Block\s*Time\s*Elapsed|'
+        r'My\s*Notebook|Flashcards|End\s*Block|Zoom\s+(?:In|Out)|t\.me/|USMLEWorld',
+        re.I,
+    )
+
+    def is_ui_panel(v, b, kind, inner):
+        texts = [l['text'] for l in inner]
+        if any(UI_CHROME_RE.search(t) for t in texts):
+            return True
+        if any(re.fullmatch(r'\s*Submit\s*', t, re.I) for t in texts):
+            return True
+        opt_hits = sum(bool(OPT_RE.search(t) or PCT_RE.search(t)) for t in texts)
+        # Filter BOTH bordered tables AND inline image crops of the option panel / highlighted choice row.
+        if opt_hits >= 2:
+            return True
+        if any(OPT_RE.search(t) and PCT_RE.search(t) for t in texts) and (b[3] - b[1]) <= 64:
+            return True
+        x0, y0, x1, y1 = max(0, int(b[0])), max(0, int(b[1])), min(v.a.shape[1], int(b[2])), min(v.a.shape[0], int(b[3]))
+        if y1 - y0 >= 8 and x1 - x0 >= 20:
+            crop = v.a[y0:y1, x0:x1]
+            blue = (crop[..., 2] > 120) & (crop[..., 2] - crop[..., 0] > 70) & (crop[..., 2] - crop[..., 1] > 45) & (crop[..., 0] < 110)
+            if blue[:min(4, blue.shape[0])].mean() > 0.55 or blue[max(0, blue.shape[0] - 4):].mean() > 0.55:
+                return True
+        return False
+
+    def same_thumb(t1, t2, thresh=0.92):
+        return float(np.dot(t1, t2)) > thresh
+
+    stem_zones, stem_media, clipped_stem = [], [], False
     for v in stem_views:
-        for b in images(v.a, v.top, v.bottom, lines=v.body):
-            cb = [b[0], b[1] + soff[v.n], b[2], b[3] + soff[v.n]]
-            if cb[1] >= cut:
-                continue
-            stem_zones.append(cb)
-            if not clipped(b, v):
-                stem_media.append({'kind': 'image', 'canvas': [cb[0], cb[1] - 100000, cb[2], cb[3] - 100000], 'page': v.n,
-                                   'bbox': [int(x) for x in b], 'role': 'question', 'thumb': thumb(v.a, b)})
+        for kind, found in (('table', boxes(v.a, v.top, v.bottom)), ('image', images(v.a, v.top, v.bottom, lines=v.body))):
+            for b in found:
+                cb = [b[0], b[1] + soff[v.n], b[2], b[3] + soff[v.n]]
+                if cb[1] >= cut:
+                    continue
+                inner = [l for l in v.body if inside(l, b, 0)]
+                if is_ui_panel(v, b, kind, inner):
+                    continue
+                stem_zones.append(cb)
+                if not clipped(b, v):
+                    stem_media.append({'kind': kind, 'canvas': [cb[0], cb[1] - 100000, cb[2], cb[3] - 100000], 'page': v.n,
+                                       'bbox': [int(x) for x in b], 'role': 'question', 'thumb': thumb(v.a, b)})
+                else:
+                    clipped_stem = True
     stem_lines = collect(stem_views, soff, stem_zones, -1e9, cut)
     # The viewer marks the right choice with a green tick left of the radio button.
     green = []
@@ -437,23 +473,37 @@ def extract_question(views_all, pdf_sha):
         oy = offsets[v.n]
         for kind, found in (('table', boxes(v.a, v.top, v.bottom)), ('image', images(v.a, v.top, v.bottom, lines=v.body))):
             for b in found:
-                # option list and stat panel are UI chrome, not content
+                # option list, stat panel, zoom toolbar, and blue footer crops are UI chrome, not content
                 cb = [b[0], b[1] + oy, b[2], b[3] + oy]
                 inner = [l for l in v.body if inside(l, b, 0)]
-                if any(re.search(r'Answered\s*correct|Correct\s*answer|Time\s*Spent|Version', l['text']) for l in inner):
-                    continue
-                if any(OPT_RE.search(l['text']) and PCT_RE.search(l['text']) for l in inner) and kind == 'table':
+                if is_ui_panel(v, b, kind, inner):
                     continue
                 zones.append(cb)
                 if not clipped(b, v):
-                    media.append({'kind': kind, 'canvas': cb, 'page': v.n, 'bbox': [int(x) for x in b], 'role': 'question' if (v is ans and b[3] <= q_bottom) else 'explanation', 'thumb': thumb(v.a, b)})
+                    role = 'question' if (v is ans and b[3] <= q_bottom) else 'explanation'
+                    media.append({'kind': kind, 'canvas': cb, 'page': v.n, 'bbox': [int(x) for x in b], 'role': role, 'thumb': thumb(v.a, b)})
+    # Keep stem media from stem_views plus any unclipped stem item found only on ans (e.g., clipped on stem_views).
+    ans_stem = [m for m in media if m['role'] == 'question']
+    for m in ans_stem:
+        if not any(same_thumb(m['thumb'], s['thumb'], 0.90) for s in stem_media):
+            stem_media.append(m)
     media = [m for m in media if m['role'] != 'question'] + stem_media
     # ---- explanation lines on canvas, deduplicated
-    expl_start = next((l['y0'] for l in ans.body if re.match(r'^\W*Explanation\W*$', l['text'])), None)
-    if expl_start is None:
+    # Search across ALL scroll views in case the "Explanation" heading scrolled below ans.
+    expl_canvas_y = None
+    for sv in scroll:
+        hit = next((l['y0'] for l in sv.body if re.match(r'^\W*Explanation\W*$', l['text'])), None)
+        if hit is not None:
+            expl_canvas_y = hit + offsets[sv.n] + 8
+            break
+    if expl_canvas_y is None:
         notes = ['explanation heading not found']
-        expl_start = ans.status[0] + 45   # the status line's bottom plus the old 30 px
-    kept = collect(scroll, offsets, zones, expl_start + offsets[ans.n] + 8, 1e9)
+        # Measure the actual bottom of status-panel OCR lines instead of a blind +53 px cutoff.
+        status_re = re.compile(r'Correct\s*answer|Answered\s*correct|Time\s*Spent|Version|Incorrect|^\s*\d+\s*%\s*$|^\s*\d+\s*(?:min|sec)', re.I)
+        stat_lines = [l for l in ans.body if ans.status[0] - 4 <= l['y0'] <= ans.status[1] + 24 and status_re.search(l['text']) and len(l['text']) < 85]
+        stat_bottom = max((l['y1'] for l in stat_lines), default=ans.status[0] + 45)
+        expl_canvas_y = stat_bottom + offsets[ans.n] + 1
+    kept = collect(scroll, offsets, zones, expl_canvas_y, 1e9)
     # Subject / system / topic labels follow the objective as one spaced-out row.
     meta_i = next((i for i, k in enumerate(kept) if k.get('pieces', 1) >= 2 and k.get('gap', 0) > 60 and k.get('longest', 99) < 45 and
                    any(re.match(r'^\W*Educational\s+objective', x['text'], re.I) for x in kept[:i])), None)
@@ -472,6 +522,22 @@ def extract_question(views_all, pdf_sha):
     if obj_i is not None and re.sub(r'^\W*Educational\s+objective\W*', '', texts[obj_i], flags=re.I):
         objective = (re.sub(r'^\W*Educational\s+objective\W*', '', texts[obj_i], flags=re.I) + ' ' + objective).strip()
     prose = paragraphs(body)
+    # Approximate canvas y of each explanation paragraph so anchored figures interleave in source order.
+    prose_with_y = []
+    if body:
+        p_gaps = [b['cy'] - a['cy'] for a, b in zip(body, body[1:]) if 0 < b['cy'] - a['cy'] < 40]
+        p_step = float(np.median(p_gaps)) if p_gaps else 25.0
+        cur_lines, last_l = [], None
+        for l in body:
+            t = l['text'].strip()
+            new = last_l is not None and (l['cy'] - last_l['cy'] > p_step * 1.45 or re.match(r'^\(Choices?\s+[A-J]', t))
+            if new and cur_lines:
+                prose_with_y.append((cur_lines[0]['cy'], paragraphs(cur_lines)[0]))
+                cur_lines = []
+            cur_lines.append(l)
+            last_l = l
+        if cur_lines:
+            prose_with_y.append((cur_lines[0]['cy'], paragraphs(cur_lines)[0]))
     # ---- exhibits: popups before the answer belong to the question
     exhibits = []
     for i, v in enumerate(views_all):
@@ -491,21 +557,48 @@ def extract_question(views_all, pdf_sha):
         return False
     big = media + [{'canvas': z} for z in zones]
     media = [m for m in media if not covered(m, big)]
-    # dedupe media: identical popups opened twice, and inline pictures that a popup shows full size
+    # Preserve stem ownership if a post-answer exhibit popup matches a stem image thumbnail.
+    for ex in exhibits:
+        if ex['role'] != 'question' and any(same_thumb(ex['thumb'], sm['thumb'], 0.92) for sm in stem_media):
+            ex['role'] = 'question'
+    # Anchor explanation popups to matching inline thumbnails so reading order survives and unmatched inline figs are NOT dropped.
+    inline_expl = [m for m in media if m['role'] == 'explanation' and m['kind'] == 'image']
+    for ex in exhibits:
+        if ex['role'] == 'explanation':
+            match = max(inline_expl, key=lambda m: float(np.dot(ex['thumb'], m['thumb'])), default=None)
+            if match is not None and same_thumb(ex['thumb'], match['thumb'], 0.90):
+                ex['canvas'] = match['canvas']
+                ex['anchored'] = True
+    # dedupe media: identical popups opened twice, and inline pictures that a popup actually shows full size
     uniq = []
     for m in exhibits + sorted(media, key=lambda m: m['canvas'][1]):
-        if any(float(np.dot(m['thumb'], u['thumb'])) > .97 for u in uniq):
+        if any(same_thumb(m['thumb'], u['thumb'], 0.97) for u in uniq):
             continue
-        if m['kind'] == 'image' and any(abs(m['canvas'][1] - u.get('canvas', [0, -99])[1]) < 6 for u in uniq):
+        if m['kind'] == 'image' and any(u['kind'] == 'exhibit' and u['role'] == m['role'] and same_thumb(m['thumb'], u['thumb'], 0.90) for u in uniq):
+            continue
+        if m['kind'] == 'image' and any(u.get('canvas') and abs(m['canvas'][1] - u['canvas'][1]) < 6 and u['role'] == m['role'] for u in uniq):
             continue
         uniq.append(m)
-    # Explanation pictures are reviewed from their full-size popups; inline thumbnails only
-    # stand in when the question has no popup at all. Tables always ship as crops.
-    if any(m['kind'] == 'exhibit' and m['role'] == 'explanation' for m in uniq):
-        uniq = [m for m in uniq if not (m['kind'] == 'image' and m['role'] == 'explanation')]
     q_media = [m for m in uniq if m['role'] == 'question']
     e_media = [m for m in uniq if m['role'] == 'explanation']
     node = lambda m: {'type': 'figure', 'page': m['page'], 'bbox': m['bbox'], 'role': m['role']}
+    # Interleave anchored explanation figures with prose; place unanchored popups after main prose (before choice discussions).
+    anchored_e = sorted([m for m in e_media if m.get('canvas') is not None], key=lambda m: m['canvas'][1])
+    unanchored_e = [m for m in e_media if m.get('canvas') is None]
+    expl_nodes = []
+    if anchored_e and prose_with_y:
+        ai = 0
+        for py, ptext in prose_with_y:
+            while ai < len(anchored_e) and anchored_e[ai]['canvas'][1] < py:
+                expl_nodes.append(node(anchored_e[ai])); ai += 1
+            expl_nodes.append({'type': 'paragraph', 'text': ptext})
+        while ai < len(anchored_e):
+            expl_nodes.append(node(anchored_e[ai])); ai += 1
+    else:
+        expl_nodes = [{'type': 'paragraph', 'text': p} for p in prose] + [node(m) for m in anchored_e]
+    if unanchored_e:
+        insert_at = next((i for i, n in enumerate(expl_nodes) if n['type'] == 'paragraph' and re.match(r'^\(Choices?\s+[A-J]', n['text'], re.I)), len(expl_nodes))
+        expl_nodes[insert_at:insert_at] = [node(m) for m in unanchored_e]
     # ---- checks
     letters = [o['letter'] for o in options]
     if not 4 <= len(options) <= 9 or letters != list('ABCDEFGHI')[:len(options)]:
@@ -526,6 +619,13 @@ def extract_question(views_all, pdf_sha):
         issues.append('empty stem')
     if not prose:
         issues.append('empty explanation')
+    elif 'explanation heading not found' in notes and prose[0].strip()[:1].islower():
+        issues.append('clipped explanation opening (heading not found)')
+    stem_text = ' '.join(stem)
+    if re.search(r'\b(shown (?:below|in the (?:image|graph|figure|diagram|photograph|tracing|radiograph|CT|MRI|ECG))|following (?:ECG|image|graph|figure|diagram|photograph|tracing|radiograph))\b', stem_text, re.I) and not q_media:
+        issues.append('visual cue in stem without stem figure')
+    if clipped_stem and not q_media:
+        issues.append('clipped stem figure needs source check')
     if not objective:
         issues.append('no educational objective')
     junk = [t for t in stem + prose + [objective] + [o['text'] for o in options] if JUNK_RE.search(' ' + t + ' ')]
@@ -536,14 +636,11 @@ def extract_question(views_all, pdf_sha):
         issues.append('choices look like pictures or a table')
     if any(not o['text'] for o in options):
         issues.append('empty choice text (image option?)')
-    for m in media:
-        if m['role'] == 'question' and m['kind'] == 'table':
-            pass
     doc = {
         'id': 'UWORLD_' + str(qid), 'reviewed_pages': pages,
-        'question': ' '.join(stem), 'options': [{k: o[k] for k in ('letter', 'text', 'selection_percent')} for o in options],
+        'question': stem_text, 'options': [{k: o[k] for k in ('letter', 'text', 'selection_percent')} for o in options],
         'correct_label': correct, 'question_blocks': [node(m) for m in q_media],
-        'explanation': [node(m) for m in e_media] + [{'type': 'paragraph', 'text': p} for p in prose],
+        'explanation': expl_nodes,
         'educational_objective': objective,
         'statistics': {'answered_correctly_percent': answered_pct,
                        'selection_percent': {o['letter']: o['selection_percent'] for o in options}},

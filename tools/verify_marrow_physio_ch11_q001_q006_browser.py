@@ -43,7 +43,8 @@ def check_question(page, index: int, stable_id: str, option_index: int, markers:
         replacement.get_by_role("button", name="Discard and start new", exact=True).click()
     page.wait_for_function("() => document.querySelectorAll('.option-list button').length===4", timeout=5000)
     page.locator(".option-list button").nth(option_index).click()
-    page.wait_for_timeout(140)
+    # The explanation downloads on demand; read it once it has arrived.
+    page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
     support = page.locator(".nk-study-support").inner_text().lower()
     for marker in markers:
         if marker.lower() not in support:

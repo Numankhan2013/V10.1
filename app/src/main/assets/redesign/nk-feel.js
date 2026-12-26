@@ -476,7 +476,8 @@
       if (seen > 0 || n === 1) {
         var tile = card.querySelector('.nk-home-streak-flame');
         anim(tile, { transform: ['scale(.6)', 'scale(1)'] }, { type: 'spring', stiffness: 380, damping: 14 });
-        if (numEl) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
+        /* Counting 0 to 1 only flashes a wrong number. */
+        if (numEl && n - seen > 1) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
         window.setTimeout(function () { haptic('success'); }, 120);
       }
     } else if (n < seen) lsSet('nkg.streak.seen', String(n));
@@ -1234,7 +1235,7 @@
     var x = dir === 'pop' ? -22 : 22;
     var bars = collectEnterDocks(node);
     var dy = Math.round(window.innerHeight - node.getBoundingClientRect().bottom);
-    var enter = node.animate([{ opacity: 0, translate: x + 'px 0' }, { opacity: 1, translate: '0 0' }], { duration: 340, easing: ENTER_EASING });
+    var enter = node.animate([{ translate: x + 'px 0' }, { translate: '0 0' }], { duration: 340, easing: ENTER_EASING });
     if (bars.length && dy) pinDocksForEnter(node, bars, enter, dy, 340);
   }
   function pageEnter(app, page, session) {
@@ -1257,7 +1258,7 @@
       var main = app.querySelector('main.page');
       if (!main) return;
       pageEnter.cur = { dir: dir, t: performance.now(), main: main };
-      if (dir === 'tab') { if (!staggerPage(main)) anim(main, { opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); return; }
+      if (dir === 'tab') { if (!staggerPage(main)) anim(main, { transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); return; }
       slideIn(main, dir);
     });
   }
@@ -1382,7 +1383,9 @@
     var bar = app.querySelector('.nk-session-progress > i');
     var pct = bar ? parseFloat(bar.style.width) : NaN;
     var same = key && qMemo.key === key;
-    if (same && qMemo.idx != null && idx !== qMemo.idx && isFinite(idx)) {
+    /* The UWorld workspace shows the next item and the explanation at once, like the real one: a fade reads as a blank pane. */
+    var plain = !!app.querySelector('.nk-uw-session');
+    if (!plain && same && qMemo.idx != null && idx !== qMemo.idx && isFinite(idx)) {
       var dir = idx > qMemo.idx ? 1 : -1;
       var card = app.querySelector('.question-shell');
       if (card) anim(card, { opacity: [0, 1], transform: ['translateX(' + (dir * 26) + 'px)', 'none'], filter: ['blur(3px)', 'blur(0px)'] }, { duration: 0.3 });
@@ -1390,7 +1393,7 @@
     }
     if (bar && same && qMemo.pct != null && isFinite(pct) && pct !== qMemo.pct) anim(bar, { width: [qMemo.pct + '%', pct + '%'] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1], keep: true });
     var answered = !!app.querySelector('.question-card .option:is(.correct, .wrong)');
-    if (same && idx === qMemo.idx && qMemo.answered === false && answered) answerReveal(app);
+    if (!plain && same && idx === qMemo.idx && qMemo.answered === false && answered) answerReveal(app);
     qMemo.key = key; qMemo.idx = isFinite(idx) ? idx : null; qMemo.pct = isFinite(pct) ? pct : null; qMemo.answered = answered;
   }
   /* Answer reveal: the mark draws itself, a wrong pick shakes once, the right one gets a light sweep. */
@@ -1427,7 +1430,8 @@
     window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
       var nb = document.querySelector('.bookmark-toggle'); if (!nb) return;
       var now = nb.classList.contains('bookmarked');
-      if (now === was) return;
+      /* A labelled mark (UWorld) would shrink its words with the icon. */
+      if (now === was || nb.classList.contains('nk-uw-mark')) return;
       anim(nb, { transform: ['scale(.72)', 'scale(1)'] }, { type: 'spring', stiffness: 620, damping: 15 });
       if (now) burst(r);
     }); });
@@ -1472,11 +1476,12 @@
   }
   window.addEventListener('resize', function () { navSpots = {}; navGlide(); });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { navSpots = {}; navGlide(); });
-  /* Route entrance: the page's sections rise in sequence instead of fading as one block. */
+  /* Route entrance: the page's sections rise in sequence. They are never hidden or blurred first:
+     on a slow device that left a finished page blank for seconds. */
   function staggerPage(main) {
     var secs = [].slice.call(main.querySelectorAll(':scope > section, :scope > div > section, :scope > div > header, :scope > header')).filter(function (n) { var r = n.getBoundingClientRect(); return r.height && r.top < window.innerHeight; }).slice(0, 7);
     if (secs.length < 2) return false;
-    anim(secs, { opacity: [0, 1], transform: ['translateY(10px)', 'none'], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
+    anim(secs, { transform: ['translateY(10px)', 'none'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
     var cta = main.querySelector('.nk-home-focus-card :is(.nk-focus-primary, .nk-home-focus-action)');
     if (cta && motionOK()) { cta.classList.remove('nkg-shine'); void cta.offsetWidth; cta.classList.add('nkg-shine'); window.setTimeout(function () { cta.classList.remove('nkg-shine'); }, 1800); }
     return true;

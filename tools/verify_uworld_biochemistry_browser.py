@@ -12,10 +12,10 @@ from playwright.sync_api import sync_playwright, expect
 from uworld_poisoning_browser_cases import verify_poisoning
 from uworld_ophthalmology_browser_cases import verify_ophthalmology
 from uworld_imported_browser_cases import verify_imported_collections
-from app_page import built_page
+from app_page import built_page, with_uworld_hold
 
 ROOT = Path(__file__).resolve().parents[1]
-PROBE = '''window.__uworldTest={wrong:()=>nkRevisionDeskData().wrong.map(q=>q.id),questions:()=>nkAllStudyQuestions(),current:()=>nkCurrentQuestion(),presentation:id=>nkQuestionPresentationFor(BY_ID[id]),records:()=>Object.values(BANKS_BY_SUBJECT).flat().map(r=>({subject:r.subject,bank:r.bank,questions:r.questions.length,topics:(r.topics||r.chapters||[]).length}))};\n'''
+PROBE = '''window.__uworldTest={wrong:()=>nkRevisionDeskData().wrong.map(q=>q.id),questions:()=>nkAllStudyQuestions(),current:()=>nkCurrentQuestion(),presentation:id=>nkQuestionPresentationFor(BY_ID[id]),records:()=>Object.values(BANKS_BY_SUBJECT).flat().map(r=>({subject:r.subject,bank:r.bank,questions:r.questions.length+(r.repeats||[]).length,topics:(r.topics||r.chapters||[]).length}))};\n'''
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
     assert 'NK_UWORLD_BIOCHEMISTRY_V1_START' in html
     anchor = '  window.QB={'
     assert html.count(anchor) == 1
-    diagnostic = html.replace(anchor, PROBE + anchor, 1).encode()
+    diagnostic = with_uworld_hold(html.replace(anchor, PROBE + anchor, 1)).encode()
 
     class Handler(SimpleHTTPRequestHandler):
         def do_GET(self):
@@ -88,7 +88,7 @@ def main():
                             ('UWorld · Ophthalmology', 'UWorld'): 30,
                             ('UWorld · Male Reproductive System', 'UWorld'): 52,
                             ('UWorld · Female Reproductive System & Breast', 'UWorld'): 81,
-                            ('UWorld · Biostatistics & Epidemiology', 'UWorld'): 60}
+                            ('UWorld · Biostatistics & Epidemiology', 'UWorld'): 121}
                 # PrepLadder Version XI web export (tools/prepladder_qbank_bank.py): the questions the six
                 # PrepLadder banks lacked join them; Third and Final Prof subjects get a PrepLadder bank.
                 import sys as _sys
@@ -109,7 +109,7 @@ def main():
                 assert len(qs) == len({q['id'] for q in qs}) == 132
                 assert all(q['subject'] == 'UWorld · Biochemistry' for q in qs)
                 eligible=page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&q.collection==="Biochemistry"&&__uworldTest.presentation(q.id).valid).length')
-                assert eligible==131, 'Only the known absent-exhibit question should remain unscored'
+                assert eligible==132, 'Every Biochemistry question should be scored'
 
                 def reset_practice():
                     page.evaluate('''() => {const s=QB.getState();s.activeSession=null;s.normalPracticeCheckpoints=[];s.normalPracticeCheckpoint=null;QB.saveState();}''')
@@ -133,9 +133,9 @@ def main():
                 expect(entry).to_have_count(1)
                 expect(page.locator('.nk-home-uworld .nk-uworld-collection')).to_have_count(0)
                 uw = {k: v for k, v in expected.items() if k[1] == 'UWorld'}
-                # The entry counts what can be answered: questions with a missing exhibit stay out.
+                # Every question is answerable since the 2026-12-26 source repairs: none may be held back.
                 shown = page.evaluate('__uworldTest.questions().filter(q=>q.bank==="UWorld"&&__uworldTest.presentation(q.id).valid).length')
-                assert 0 < sum(uw.values()) - shown < 30, (sum(uw.values()), shown)
+                assert shown == sum(uw.values()), (sum(uw.values()), shown)
                 assert f"{len(uw)} collections · {shown:,} questions" in entry.inner_text(), entry.inner_text()
                 assert entry.bounding_box()['height'] >= 44
                 # The entry chevron belongs on the row's right edge. Hiding the
@@ -169,8 +169,10 @@ def main():
                 page.screenshot(path=str(output / f'question-before-answer-{width}.png'))
                 assert page.locator('.nk-uworld-explanation,.nk-uworld-option-percent,.nk-uworld-cohort').count() == 0, 'Practice leaked feedback before answer'
                 page.evaluate('window.__uworldStem=document.querySelector(".question-text")')
+                assert page.get_by_role('button', name='Submit answer', exact=True).is_disabled(), 'Submit is live before a choice is picked'
                 option_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
                 page.locator('.option-list button').nth(int(first['correctOption']) - 1).click()
+                page.get_by_role('button', name='Submit answer', exact=True).click()
                 assert page.evaluate('QB.getState().activeSession.answers[__uworldTest.current().id]===__uworldTest.current().correctOption')
                 assert page.evaluate('QB.getState().activeSession.submitted[__uworldTest.current().id]===true')
                 assert page.evaluate('__uworldStem.isConnected'), 'Answer replaced the visible question'
@@ -199,8 +201,9 @@ def main():
                 expect(cohort.locator('.nkr-tier')).to_have_text('Easy')
                 assert page.locator('.nk-uworld-statistics').count()==0
                 after_widths=page.locator('.option-list .option-text').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().width)')
-                assert all(abs(a-b)<2 for a,b in zip(option_widths,after_widths)), 'Percentages rewrapped option text'
-                assert page.locator('.option-list .nk-uworld-option-percent').evaluate_all('nodes=>nodes.every(n=>n.getBoundingClientRect().left>=n.previousElementSibling.getBoundingClientRect().right-1 && n.getBoundingClientRect().right<=n.parentElement.getBoundingClientRect().right)'), 'Percentages are not in the option right column'
+                # From 1100px the explanation opens beside the question, so its column narrows.
+                assert width>=1100 or all(abs(a-b)<2 for a,b in zip(option_widths,after_widths)), 'Percentages rewrapped option text'
+                assert page.locator('.option-list .nk-uworld-option-percent').evaluate_all('''nodes=>nodes.every(n=>{const p=n.closest('.option-text'),b=n.getBoundingClientRect(),o=n.closest('.option').getBoundingClientRect();return p&&p.lastElementChild===n&&b.right<=o.right&&b.bottom<=o.bottom+1})'''), 'Percentages do not follow the option text'
                 assert not reading.locator('.nk-uworld-original').get_attribute('open')
                 explanation.scroll_into_view_if_needed()
                 page.screenshot(path=str(output / f'ocr-explanation-{width}.png'))
@@ -213,9 +216,10 @@ def main():
                 page.evaluate('(id)=>QB.toggleBookmark(id)', first['id'])
                 assert page.evaluate('(id)=>!!QB.getState().bookmarks[id]', first['id'])
 
-                # Diagram-dependent records open as unscored references, with
+                # Held records open as unscored references, with
                 # explanations behind a deliberate disclosure and no session mutation.
                 for qid in ('uw2024_biochem_1244',):
+                    assert page.evaluate('id=>__uworldHold(id,true)',qid) is False
                     before=page.evaluate('JSON.stringify(QB.getState())')
                     page.evaluate('id=>QB.practiceOne(id)',qid)
                     reference=page.locator('.nk-uworld-reference')
@@ -228,6 +232,7 @@ def main():
                     if qid=='uw2024_biochem_1244':page.screenshot(path=str(output/f'diagram-reference-{width}.png'))
                     reference.get_by_role('button',name='Close',exact=True).click()
                     expect(reference).to_have_count(0)
+                    assert page.evaluate('id=>__uworldHold(id,false)',qid) is True
                 # Recovered diagram questions and diagram options use native study engines.
                 for qid in ('uw2024_biochem_1036','uw2024_biochem_11914','uw2024_biochem_8328','uw2024_biochem_12263'):
                     open_question(qid)
@@ -245,6 +250,7 @@ def main():
                     page.screenshot(path=str(output/f'recovered-diagram-{qid}-{width}.png'))
                     q=page.evaluate('__uworldTest.current()')
                     page.locator('.option-list button').nth(q['correctOption']-1).click()
+                    page.get_by_role('button', name='Submit answer', exact=True).click()
                     assert page.evaluate('QB.getState().activeSession.submitted[__uworldTest.current().id]===true')
                     page.wait_for_function("() => [...document.querySelectorAll('.nk-uworld-reading img')].every(i=>i.complete&&i.naturalWidth>0)")
                     if qid=='uw2024_biochem_12263':
@@ -267,6 +273,7 @@ def main():
                 open_question('uw2024_biochem_2044')
                 q=page.evaluate('__uworldTest.current()')
                 page.locator('.option-list button').nth(q['correctOption']-1).click()
+                page.get_by_role('button', name='Submit answer', exact=True).click()
                 table=page.locator('.nk-uworld-reading table')
                 expect(table.locator('tbody tr')).to_have_count(4)
                 assert table.locator('tbody tr').nth(2).locator('td').all_inner_texts()==['Protein','Antibody']
@@ -372,6 +379,7 @@ def main():
                     page.locator('.option-list button').first.wait_for()
                     due_q=page.evaluate('__uworldTest.current()')
                     page.locator('.option-list button').nth(due_q['correctOption']%len(due_q['options'])).click()
+                    page.get_by_role('button', name='Submit answer', exact=True).click()
                     assert page.evaluate('(id)=>QB.getState().attempts[id].at(-1).source',first['id'])=='fsrs-review'
                     assert page.evaluate('(id)=>QB.getState().reviews[id].repetitions',first['id'])==before_review+1
                     assert page.evaluate('__uworldTest.wrong().length')==0,'FSRS-only lapse entered Practice mistakes'

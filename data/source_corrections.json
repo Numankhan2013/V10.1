@@ -4346,7 +4346,7 @@
  },
  {
   "id": "pharmacology-22-3",
-  "reason": "The export ran the numbered statements into the stem; they are restored as a list.",
+  "reason": "The export ran the numbered statements into the stem; they are restored as a list. Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
   "stemEdits": [
    {
     "find": " Secobarbital Phenobarbital Thiopental Pentobarbital",
@@ -4373,7 +4373,10 @@
      ]
     ]
    }
-  ]
+  ],
+  "optionText": {
+   "4": "4, 2, 1, 3"
+  }
  },
  {
   "id": "pharmacology-27-9",
@@ -5567,13 +5570,16 @@
  },
  {
   "id": "anatomy-1-11",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
   "stemEdits": [
    {
     "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "optionText": {
+   "4": "A- Corpus Callosum; B- Fornix; C- Hippocampus"
+  }
  },
  {
   "id": "anatomy-6-52",
@@ -5891,6 +5897,829 @@
       "3. Rothera's test"
      ]
     ]
+   }
+  ]
+ },
+ {
+  "id": "anatomy-6-29",
+  "reason": "The question picture is not in the source; the marked structure is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Identify the structure marked in the below image.",
+    "replace": "On a coronal section of the brain, identify the wedge-shaped mass of grey matter lying lateral to the internal capsule and medial to the external capsule."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-25-17",
+  "reason": "The question picture is not in the source; the positive Trendelenburg sign named in the explanation is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Identify the muscle that is defective in the given image.",
+    "replace": "When a patient stands on the right leg, the left side of the pelvis drops. Which muscles are defective?"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-q893066",
+  "reason": "The question picture is not in the source; the vessel is named as in the explanation (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "The affected vessel is indicated in the image. Thrombosis of this vessel",
+    "replace": "The affected vessel is the posterior cerebral artery. Thrombosis of this vessel"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-q893082",
+  "reason": "The question picture is not in the source; the position of the marked foramen is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "(marked in the image) is identified",
+    "replace": "is identified, lying just posterolateral to the foramen ovale"
+   }
+  ]
+ },
+ {
+  "id": "pathology-73-26",
+  "reason": "The question picture is not in the source; the smear findings of the keyed disease are described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "his peripheral blood smear is shown below",
+    "replace": "his peripheral blood smear shows microcytic hypochromic red cells, target cells and nucleated red cells"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-20-2",
+  "reason": "The question picture is not in the source; the rash named in the explanation is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "a finding as shown in the image below",
+    "replace": "a bright red \"slapped cheek\" rash on the face"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-25-5",
+  "reason": "The question picture is not in the source; the finding is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": " as shown in image below",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "prepladder-dermatology-q855876",
+  "reason": "The question picture is not in the source; the finding is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Facial swelling noted as shown in the image.",
+    "replace": "Facial swelling is noted."
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-5",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Monosynaptic stretch reflex Polysynaptic flexor reflex"
+  }
+ },
+ {
+  "id": "anatomy-q865302",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "A- prostate, B- vas deferens, C- ureter, D- seminal vesicle"
+  }
+ },
+ {
+  "id": "anatomy-42-11",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Totipotent > Multipotent > Pluripotent > Oligopotent > Unipotent"
+  }
+ },
+ {
+  "id": "anatomy-q892895",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "A - 5, B - 1, C - 3, D - 4, E - 2"
+  }
+ },
+ {
+  "id": "microbiology-19-7",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed). Keyed 3. The pictures are A Castleman disease (HHV-8), B owl-eye inclusions (CMV), C herpes simplex, D a Downey cell (EBV): 1-C, 2-D, 3-B, 4-A, as the newer copy microbiology-q852129 is keyed.",
+  "optionText": {
+   "4": "1-D, 2-C, 3-B, 4-A"
+  },
+  "correctOption": 2
+ },
+ {
+  "id": "pathology-86-8",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "a-1, b-4, c-3, d-2"
+  }
+ },
+ {
+  "id": "prepladder-community-medicine-q887594",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "3, 2, 4, 1"
+  }
+ },
+ {
+  "id": "prepladder-orthopaedics-q852830",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Fracture Recurrence assessment tool"
+  }
+ },
+ {
+  "id": "prepladder-ophthalmology-q857419",
+  "reason": "Option 3 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "3": "ii, i, iii"
+  }
+ },
+ {
+  "id": "marrow__BIOCHEM_CH17_Q012",
+  "reason": "The source page has no readable explanation; written from the findings in the question (reconstructed).",
+  "explanation": "Recurrent abdominal pain, vomiting, constipation and limb numbness with raised blood pressure, a fast pulse and low sodium are a neurovisceral attack of porphyria. Markedly raised urinary porphobilinogen (PBG) and ALA, with urine that darkens on standing, confirm an acute hepatic porphyria.\n\nNormal faecal porphyrins and the absence of photosensitivity point to acute intermittent porphyria, caused by deficiency of hydroxymethylbilane synthase (porphobilinogen deaminase). PBG and ALA themselves do not make the skin sensitive to light.\n\nHereditary coproporphyria and variegate porphyria can cause the same attacks, but faecal porphyrins are raised and the skin may blister. Porphyria cutanea tarda causes blistering of sun-exposed skin without abdominal or nerve attacks, and urinary PBG is normal."
+ },
+ {
+  "id": "anatomy-29-9",
+  "reason": "The question picture or table is not in the source; the labelled region is named as in the explanation (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "region labeled as \"A\" in the model of embryological heart development",
+    "replace": "outflow tract (bulbus cordis) of the embryonic heart"
+   }
+  ]
+ },
+ {
+  "id": "marrow__PHYSIO_CH34_Q035",
+  "reason": "The question picture or table is not in the source; the order of the curves is described as in the explanation (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "This is the graph depicting the filterability of dextran through the kidney, 1 representing complete filtration and 0 representing no filtration.",
+    "replace": "A graph plots the filterability of dextran molecules of the same size but different charge through the kidney, 1 representing complete filtration and 0 representing no filtration. Curve A is the highest, curve B is in the middle and curve C is the lowest."
+   }
+  ]
+ },
+ {
+  "id": "marrow__RADIO_MA8669",
+  "reason": "The question picture or table is not in the source; the marked layer is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "The image displays an ultrasound transducer. Identify the material utilized in the layer marked below.",
+    "replace": "Identify the material most widely used in the layer of an ultrasound transducer that converts electrical energy into sound waves and returning echoes into electrical signals."
+   }
+  ]
+ },
+ {
+  "id": "marrow__RADIO_MA8644",
+  "reason": "The question picture or table is not in the source; the scan is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Identify the imaging shown below.",
+    "replace": "An MRI technique maps the direction of water movement in the brain and displays white matter tracts as coloured three-dimensional fibres. Identify the imaging."
+   }
+  ]
+ },
+ {
+  "id": "pathology-51-9",
+  "reason": "The question picture or table is not in the source; the finding is described as in the explanation (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "diabetic nephropathy, which is shown below?",
+    "replace": "diabetic nephropathy, seen as ovoid, PAS-positive nodules in the mesangium of the glomerulus?"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-obstetrics-gynaecology-q857172",
+  "reason": "The question picture or table is not in the source; no picture is needed (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "conditions shown below has",
+    "replace": "conditions has"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-radiology-q885726",
+  "reason": "The question picture or table is not in the source; the finding is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "The MRI image shown demonstrates",
+    "replace": "An MRI image demonstrates"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-medicine-q851678",
+  "reason": "The question picture or table is not in the source; the rash is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "based on the clinical presentation and image findings",
+    "replace": "based on the clinical presentation"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-medicine-q859785",
+  "reason": "The question picture or table is not in the source; the findings needed are already in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": " The other examination findings are given below.",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "pathology-82-23",
+  "reason": "Keyed O. Group AB plasma has no anti-A or anti-B, so it is the one that is safe when the group is unknown; the repeat pathology-84-3 is keyed AB with that explanation.",
+  "correctOption": 2
+ },
+ {
+  "id": "anatomy-49-5",
+  "reason": "Keyed 1. C1 to C7 leave above their vertebrae and only C8 below C7, so the reason is false; the newer copy anatomy-q848690 is keyed 3.",
+  "correctOption": 3
+ },
+ {
+  "id": "physiology-12-18",
+  "reason": "Option C read SV = CO / HR, which is also a correct formula, so a right answer was marked wrong; the wrong choice now multiplies (reconstructed).",
+  "optionText": {
+   "3": "SV = Cardiac Output (CO) × Heart Rate (HR)"
+  }
+ },
+ {
+  "id": "microbiology-38-11",
+  "reason": "The stem pointed at a case the source never prints; the switch meant is the one the key and the explanation teach, to IgE (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "correctly associated with this isotype switch?",
+    "replace": "correctly associated with the antibody isotype switch to IgE?"
+   }
+  ],
+  "edits": [
+   {
+    "find": "req No uired",
+    "replace": "required"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-38-8",
+  "reason": "Misprint in option B.",
+  "optionText": {
+   "2": "a-1-z, b-2-x, c-3-y"
+  }
+ },
+ {
+  "id": "pathology-84-3",
+  "reason": "The export cut the ABO and Rh table after two rows and left the rest as loose lines.",
+  "tables": [
+   {
+    "id": "pathology-84-3-t1",
+    "columns": [
+     "Properties",
+     "ABO system",
+     "Rh system"
+    ],
+    "rows": [
+     [
+      "Blood groups",
+      "A, B, AB, and O",
+      "Rh-positive & negative"
+     ],
+     [
+      "Genetic loci",
+      "On chromosome 9",
+      "On chromosome 1"
+     ],
+     [
+      "Antigen and antibody",
+      "• Group O: antigen H; anti-A & anti-B\n• Group A: antigen A; anti-B\n• Group B: antigen B; anti-A\n• Group AB: antigens A & B; no antibody",
+      "C, c, D, E, & e antigens. ‘d’ indicates the absence of D.\nMost important: Anti-D antibody."
+     ],
+     [
+      "Antigens also seen on/in",
+      "Endothelial & epithelial cells, plasma, saliva, and semen (not seen in CSF)",
+      "No other cells"
+     ],
+     [
+      "Type of antibody",
+      "IgM (naturally occurring)",
+      "IgG (does not occur naturally)"
+     ],
+     [
+      "Clinical significance",
+      "• Anti-A & anti-B can cause severe intravascular haemolysis after incompatible transfusion.\n• ABO-matching is required before the transplantation of solid organs.",
+      "Rh -ve individuals make anti-D Ab if:\n• Transfused with Rh +ve blood.\n• Rh -ve pregnant women are exposed to Rh +ve fetal RBCs that have crossed the placenta."
+     ]
+    ],
+    "drop": [
+     "Ag and Ab Group Antigen Antibody C, c, D, E, & e antigens. ‘d’ indicates the absence of D. Most important: Anti-D antibody.",
+     "O H Anti-A & anti-B A A Anti-B B B Anti-A AB A & B None",
+     "Antigens also seen on/in Endothelial & epithelial cells, plasma, saliva, and semen (not seen in CSF) No other cells",
+     "Type of Ab IgM (naturally occurring). IgG (does not occur naturally).",
+     "Clinical significance Anti-A & anti-B can cause severe intravascular haemolysis after incompatible transfusion. ABO-matching is required before the transplantation of solid organs.",
+     "Rh -ve individuals make anti-D Ab if:",
+     "Transfused with Rh +ve blood.\nRh -ve pregnant women are exposed to Rh +ve fetal RBCs that have crossed the placenta."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-35-9",
+  "reason": "The export split the fluke table's columns and printed its header as loose lines.",
+  "tables": [
+   {
+    "id": "PREPLADDER_MICRO_L35_Q009_explanation_table_2",
+    "columns": [
+     "Fluke",
+     "Common name",
+     "Habitat",
+     "Definitive host",
+     "First intermediate host",
+     "Second intermediate host"
+    ],
+    "rows": [
+     [
+      "Fasciola hepatica (liver)",
+      "Sheep liver fluke",
+      "Liver and biliary passages of definitive host",
+      "Sheep, goat, cattle and man",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Fasciola gigantica (liver)",
+      "Giant liver fluke or tropical fluke",
+      "Liver and biliary passages of definitive host",
+      "Sheep, goat, cattle and man",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Clonorchis sinensis (liver)",
+      "Chinese liver fluke",
+      "Biliary tract, sometimes pancreatic duct of humans",
+      "Human",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Fasciolopsis buski (intestinal)",
+      "Giant intestinal fluke",
+      "Duodenum or jejunum of pigs and man",
+      "Man and pigs",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Metagonimus yokogawai (intestinal)",
+      "Small intestinal fluke",
+      "Small intestine of definitive host",
+      "Humans, pigs, dogs, cats and pelicans",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Heterophyes heterophyes (intestinal)",
+      "Small intestinal fluke",
+      "Small intestine of definitive host",
+      "Humans, cats, dogs, foxes and other fish-eating mammals",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Gastrodiscoides hominis (intestinal)",
+      "Colonic fluke",
+      "Human large intestine",
+      "Man, pigs and monkey",
+      "Snail",
+      "Freshwater plants"
+     ]
+    ],
+    "drop": [
+     "Liver Fluk es",
+     "Common Name",
+     "Habitat",
+     "Definitive HostFirst Interme",
+     "diate Host",
+     "Second Interm ediate Host"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-19-4",
+  "reason": "The export shifted the rows of the herpesvirus table one column to the left; blank cells follow the subfamily (reconstructed).",
+  "tables": [
+   {
+    "id": "PREPLADDER_MICRO_L19_Q004_explanation_table_1",
+    "columns": [
+     "Subfamily",
+     "HHV type",
+     "Common name",
+     "Cytopathology",
+     "Site of latency"
+    ],
+    "rows": [
+     [
+      "Alpha (α) or Alphaherpesviruses (Option A)",
+      "HHV 1",
+      "Herpes simplex virus 1 (HSV1)",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "",
+      "HHV 2",
+      "Herpes simplex virus 2 (HSV2)",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "",
+      "HHV 3",
+      "Varicella zoster virus",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "Beta (β) or Betaherpesviruses (Option B)",
+      "HHV 5",
+      "Cytomegalovirus (or salivary gland virus)",
+      "Cytomegalic",
+      "Secretory glands (salivary), kidneys, and many other cells of the body"
+     ],
+     [
+      "",
+      "HHV 6",
+      "-",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "",
+      "HHV 7",
+      "-",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "Gamma (γ) or Gammaherpesviruses (Option C)",
+      "HHV 4",
+      "Epstein-Barr virus",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "",
+      "HHV 8",
+      "Kaposi sarcoma-associated herpesvirus",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-26-34",
+  "reason": "The marker table was printed as one line of plus and minus signs.",
+  "tables": [
+   {
+    "id": "microbiology-26-34-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM - - Acute HBV infection Highly infectious + + IgG - - Chronic HBV infection, highly infectious + - IgG - -/+ Chronic HBV infection, low infectivity - - IgG -/+ -/+ Recovery - - IgM - - Window period - - - + - Post-vaccination",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-26-36",
+  "reason": "The marker table was printed as one line of plus and minus signs.",
+  "tables": [
+   {
+    "id": "microbiology-26-36-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM - - Acute HBV infection Highly infectious + + IgG - - Chronic HBV infection, highly infectious (Option B) + - IgG - -/+ Chronic HBV infection, low infectivity - - IgG -/+ -/+ Recovery (Option C) - - IgM - - Window period - - - + - Post-vaccination (Option D)",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious (Option B)"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery (Option C)"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination (Option D)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-21-10",
+  "reason": "The marker table was printed as one line of plus and minus signs, some of them lost; they follow the complete printing in microbiology-26-34 (reconstructed).",
+  "tables": [
+   {
+    "id": "microbiology-21-10-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM Acute HBV infection Highly infectious (Option A) + + IgG - Chronic HBV infection, highly infectious IgG -/+ Chronic HBV infection, low infectivity (Option D) - IgG -/+ -/+ Recovery (Option B) - IgM - - Window period Post-vaccination (Option C)",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious (Option A)"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity (Option D)"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery (Option B)"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination (Option C)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-2-2",
+  "reason": "The comparison was printed line by line across both columns, mixing them.",
+  "tables": [
+   {
+    "id": "microbiology-2-2-t1",
+    "place": "Feature Prokaryotic Cells Eukaryotic Cells Nucleus No true nucleus, nucleoid region True nucleus enclosed by a nuclear with circular DNA membrane Size Generally smaller (0.1-5.0 µm in Generally larger (10-100 µm in diameter) diameter) Organelles Cell Wall Few organelles, no Numerous membrane-bound membrane-bound organelles. organelles (e.g., mitochondria, ER).",
+    "drop": [
+     "Present ( peptidoglycan in Present in plants (cellulose) and bacteria, pseudo peptidoglycan in fungi (chitin), absent in animals archaea) Ribosomes 70S ribosomes 80S ribosomes in cytoplasm, 70S in mitochondria and chloroplasts Genetic Material Single circular DNA molecule, no Multiple linear chromosomes with histones, rarely introns present histones, commonly introns, present Gene Expression Transcription and translation occur Transcription occurs in the simultaneously in cytoplasm nucleus, translation in the cytoplasm Reproduction Flagella Asexual (binary fission) Sexual and asexual (mitosis and meiosis) Simple, made of flagellin Complex, 9+2 microtubule arrangement Cytoskeleton Intracellular Movement Absent or very simple Complex cytoskeleton (microtubules, microfilaments) Generally absent Present (vesicle transport, cytoplasmic streaming) Plasma Membrane No sterols (except in Mycoplasma) Sterols (cholesterol in animals) Protein Synthesis Occurs in the cytoplasm Occurs in the cytoplasm and on the rough ER Metabolic Pathways Various simple pathways, often Mostly aerobic pathways, complex anaerobic metabolic processes Examples Bacteria, Archaea Protists, fungi, plants, animals"
+    ],
+    "columns": [
+     "Feature",
+     "Prokaryotic Cells",
+     "Eukaryotic Cells"
+    ],
+    "rows": [
+     [
+      "Nucleus",
+      "No true nucleus, nucleoid region with circular DNA",
+      "True nucleus enclosed by a nuclear membrane"
+     ],
+     [
+      "Size",
+      "Generally smaller (0.1-5.0 µm in diameter)",
+      "Generally larger (10-100 µm in diameter)"
+     ],
+     [
+      "Organelles",
+      "Few organelles, no membrane-bound organelles",
+      "Numerous membrane-bound organelles (e.g., mitochondria, ER)"
+     ],
+     [
+      "Cell Wall",
+      "Present (peptidoglycan in bacteria, pseudo peptidoglycan in archaea)",
+      "Present in plants (cellulose) and fungi (chitin), absent in animals"
+     ],
+     [
+      "Ribosomes",
+      "70S ribosomes",
+      "80S ribosomes in cytoplasm, 70S in mitochondria and chloroplasts"
+     ],
+     [
+      "Genetic Material",
+      "Single circular DNA molecule, no histones, rarely introns present",
+      "Multiple linear chromosomes with histones, commonly introns present"
+     ],
+     [
+      "Gene Expression",
+      "Transcription and translation occur simultaneously in cytoplasm",
+      "Transcription occurs in the nucleus, translation in the cytoplasm"
+     ],
+     [
+      "Reproduction",
+      "Asexual (binary fission)",
+      "Sexual and asexual (mitosis and meiosis)"
+     ],
+     [
+      "Flagella",
+      "Simple, made of flagellin",
+      "Complex, 9+2 microtubule arrangement"
+     ],
+     [
+      "Cytoskeleton",
+      "Absent or very simple",
+      "Complex cytoskeleton (microtubules, microfilaments)"
+     ],
+     [
+      "Intracellular Movement",
+      "Generally absent",
+      "Present (vesicle transport, cytoplasmic streaming)"
+     ],
+     [
+      "Plasma Membrane",
+      "No sterols (except in Mycoplasma)",
+      "Sterols (cholesterol in animals)"
+     ],
+     [
+      "Protein Synthesis",
+      "Occurs in the cytoplasm",
+      "Occurs in the cytoplasm and on the rough ER"
+     ],
+     [
+      "Metabolic Pathways",
+      "Various simple pathways, often anaerobic",
+      "Mostly aerobic pathways, complex metabolic processes"
+     ],
+     [
+      "Examples",
+      "Bacteria, Archaea",
+      "Protists, fungi, plants, animals"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-9-3",
+  "kind": "content",
+  "reason": "The first line said neurons have the highest chronaxie. The graph and the text below it say the opposite: a shorter chronaxie means higher excitability, and nerve is the most excitable tissue.",
+  "edits": [
+   {
+    "find": "Neuron exhibits the highest chronaxie value.",
+    "replace": "Nerve is the most excitable tissue: it has the lowest rheobase and the shortest chronaxie."
+   }
+  ]
+ },
+ {
+  "id": "prepladder-surgery-q849717",
+  "kind": "content",
+  "reason": "Leaked style code replaced a word of the export.",
+  "edits": [
+   {
+    "find": "significant loss of mandibular; white-space:pre-wrap\"> **ORIF** techniques.",
+    "replace": "significant loss of mandibular height: **ORIF** techniques."
+   }
+  ]
+ },
+ {
+  "id": "prepladder-surgery-q849708",
+  "kind": "content",
+  "reason": "Leaked style code replaced a word of the export.",
+  "edits": [
+   {
+    "find": "significant loss of mandibular \"font-size:11pt; font-variant:normal; white-space:pre-wrap\"> **ORIF** techniques.",
+    "replace": "significant loss of mandibular height: **ORIF** techniques."
    }
   ]
  }

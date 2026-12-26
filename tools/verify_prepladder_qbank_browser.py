@@ -88,7 +88,9 @@ def main() -> None:
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
             page.wait_for_function("() => typeof window.QB?.nkOpenSubjectLibrary === 'function'", polling=200, timeout=30000)
 
+            from question_repeats import offered
             for slug, record in records.items():
+                offered(record)
                 open_bank(page, record["subject"])
                 card = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
                 if card.count() != 1 or f"{len(record['questions']):,} questions" not in card.inner_text():
