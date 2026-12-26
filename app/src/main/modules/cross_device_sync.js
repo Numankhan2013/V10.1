@@ -260,6 +260,7 @@
         if(switched||localStorage.getItem(NK_ACCOUNT_SWITCH_PENDING_KEY))try{nkRecoverAccountSwitch();}catch(recovery){nkAccountRecoveryError=String(recovery.message||recovery);}
         throw error;
       }
+      nkSyncMeta.fullPullAt=0;
       await nkInitialCloudSync();showToast(mode==='create'?'Account created and progress synchronized.':'Signed in and synchronized.','good');render();
     }catch(error){
       if(nkAuth){nkCloudReady=true;showToast(`Signed in, but sync is paused: ${String(error.message||error)}`,'bad');render();}
@@ -418,13 +419,13 @@
   function nkDocId(envelope){return encodeURIComponent(`${envelope.ownerDevice}--${envelope.entityId}`);}
   async function nkPushOutbox(token){
     const entries=Object.entries(nkSyncMeta.outbox||{});if(!entries.length)return 0;
-    let sent=0;
+    let sent=0,refused=null;
     for(let i=0;i<entries.length;i+=20){
       if(nkCloudResetting||localStorage.getItem(NK_RESET_PENDING_KEY))throw new Error('Account reset is in progress.');
       const batch=entries.slice(i,i+20);let batchSent=0;
       const results=await Promise.allSettled(batch.map(async ([key,envelope])=>{
         try{await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}/${encodeURIComponent(envelope.kind)}/${nkDocId(envelope)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(nkFirestoreDocument(envelope))});}
-        catch(error){throw new Error(`${envelope.kind} PATCH: ${error.message}`);}
+        catch(error){const wrapped=new Error(`${envelope.kind} PATCH: ${error.message}`);wrapped.status=error.status;throw wrapped;}
         // A save during the request may have queued a newer revision of this entity.
         if(nkSyncMeta.outbox[key]===envelope)delete nkSyncMeta.outbox[key];
         nkChooseWinner(envelope);
@@ -432,14 +433,28 @@
       }));
       if(batchSent)nkSaveSyncMeta();
       const failed=results.find(result=>result.status==='rejected');
-      if(failed)throw failed.reason;
+      // One record the server refuses must not hold back the ones after it.
+      if(failed){if([400,403,413].includes(failed.reason?.status)&&batchSent)refused=refused||failed.reason;else throw failed.reason;}
     }
+    if(refused)throw refused;
     return sent;
   }
-  async function nkPullKind(kind,token){
+  // A pull is billed per document read. Reading the whole account every few minutes can use up a
+  // day's allowance, and then nothing syncs. So automatic pulls read only recent edits, with an
+  // overlap for a device that studied offline; the whole account is read once a day, on Sync now,
+  // on sign-in, and whenever this device's progress is older than what it last pulled into.
+  const NK_PULL_FULL_EVERY=86400000,NK_PULL_OVERLAP=7200000,NK_PULL_BOOT_OVERLAP=3*86400000;
+  function nkPullSince(initial,silent){
+    const now=Date.now(),m=nkSyncMeta,last=Number(m.lastPullAt||0),full=Number(m.fullPullAt||0);
+    if((!initial&&!silent)||m.needsInitialPull||!last||!full||last>now||full>now||now-full>=NK_PULL_FULL_EVERY)return 0;
+    if(m.pullKinds!==NK_SYNC_KINDS.join()||Number(state.stateRevision||0)<Number(m.pulledRevision||0))return 0;
+    return Math.max(0,last-(initial?NK_PULL_BOOT_OVERLAP:NK_PULL_OVERLAP));
+  }
+  async function nkPullKind(kind,token,since=0){
     const cursor=Math.max(0,Number(nkSyncMeta.cursors[kind]||0)),structuredQuery={from:[{collectionId:kind}],orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'}]};
-    // Reconcile all device revisions: updatedAt is a client clock, not an upload cursor.
-    // An offline device can upload a revision older than the last downloaded timestamp.
+    if(since>0)structuredQuery.where={fieldFilter:{field:{fieldPath:'updatedAt'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(Math.trunc(since))}}};
+    // updatedAt is a client clock, not an upload cursor: an offline device can upload a revision
+    // older than the last downloaded timestamp. nkPullSince allows for that.
     let rows;
     try{rows=await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}:runQuery`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery})});}
     catch(error){throw new Error(`${kind} runQuery: ${error.message}`);}
@@ -635,7 +650,7 @@
     if(isLatest)nkSyncMeta.localHashes[nkWinnerKey(active)]=nkHash({deleted:active.deleted,payload:active.payload});
     return true;
   }
-  async function nkPullCloud(token){
+  async function nkPullCloud(token,since=0){
     let count=0;nkCloudMergeChanged=false;
     const apply=callback=>{
       const before=nkStable({state,activeSubject});nkCloudApplying=true;
@@ -643,7 +658,8 @@
       if(before!==nkStable({state,activeSubject}))nkCloudMergeChanged=true;
     };
     for(const kind of NK_SYNC_KINDS){
-      const docs=await nkPullKind(kind,token);
+      const docs=await nkPullKind(kind,token,since);
+      if(since>0&&!docs.length)continue;
       apply(()=>{
         docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;});
         if(kind==='tests')state.tests=nkTrimSyncedList(state.tests,x=>Number(x?.createdAt||0));
@@ -651,7 +667,7 @@
         else if(kind==='modules')state.studyModules=nkTrimSyncedList(state.studyModules,nkEntityTimestamp);
       });
     }
-    apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
+    if(count||!since)apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
     nkSyncMeta.known.bookmarks=Object.keys(state.bookmarks||{});
     nkSyncMeta.known.modules=(state.studyModules||[]).map(module=>String(module.id));
     nkSyncMeta.known.savedMocks=(state.savedMocks||[]).map(mock=>String(mock.id));
@@ -686,9 +702,12 @@
       const resetCleared=await nkEnsureAccountGeneration(token);
       nkCaptureCloudChanges();
       stage='download';
-      const pulled=pushOnly?0:await nkPullCloud(token);
+      const pullStarted=Date.now(),since=pushOnly||resetCleared?0:nkPullSince(initial,silent);
+      const pulled=pushOnly?0:await nkPullCloud(token,since);
       const changed=resetCleared||(!pushOnly&&nkCloudMergeChanged);
       if(saveState()===false)throw new Error('merged state could not be saved locally');
+      // Only once the merged progress is saved: a pull that was lost must be read again.
+      if(!pushOnly){nkSyncMeta.lastPullAt=pullStarted;nkSyncMeta.pulledRevision=Number(state.stateRevision||0);nkSyncMeta.pullKinds=NK_SYNC_KINDS.join();if(!since)nkSyncMeta.fullPullAt=pullStarted;}
       if(initial)nkCloudReady=true;
       const firstPull=Boolean(nkSyncMeta.needsInitialPull);
       if(firstPull)nkSyncMeta.needsInitialPull=false;

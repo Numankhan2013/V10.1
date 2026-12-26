@@ -172,6 +172,8 @@
   // Ask the browser not to evict progress under storage pressure (Safari tabs especially).
   try{navigator.storage?.persisted?.().then(done=>{if(!done)navigator.storage.persist?.();}).catch(()=>{});}catch(_){}
   try{window.addEventListener('storage',event=>{if(event.key===LS_KEY&&event.newValue){nkOtherTabNewer=true;nkStorageStaleTab();}});}catch(_){}
+  // The database refused a save. With no mirror either, this session exists only in memory: say so.
+  try{window.addEventListener('nk-store-error',event=>{try{if(localStorage.getItem('nk.store.unmirrored')!=null)nkStorageError(String(event.detail||'Progress could not be saved on this device'));}catch(_){}});}catch(_){}
   // Progress outgrew the localStorage mirror, so this boot started from an empty
   // state; NKStore has now read the real progress from IndexedDB. Adopt it in place.
   try{window.addEventListener('nk-store-recovered',()=>{

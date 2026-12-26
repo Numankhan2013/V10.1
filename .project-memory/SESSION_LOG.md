@@ -3287,3 +3287,10 @@ Moved from STATE.md at the pause:
 - Fixed: tab switches no longer hide or blur the arriving page (on an 8x slowed CPU a finished page stayed blank for 2 s); a tall question picture shrinks on tablets until the choices fit (12257); percentages follow the choice text; Home names the subject of a UWorld block; Insights says "Reviews done" and no longer repeats "UWorld".
 - Dropped as too small: spacing in "37.6C", JPEG noise in 12299, ID formats in search, the tab lit on results opened from search, "Q1 Q1".
 - Not reproduced: pictures in 1111 staying blank until scrolled to (all 11 loaded in 3 s without scrolling).
+
+## 2026-12-26 — Claude Code (parent agent): sync audit after PR #177 (branch `claude/affectionate-noether-4p223d` only, NOT built)
+- PR #177 is sound: sync records live in IndexedDB, not in the 5 MB browser storage that had filled up.
+- Fixed: every pull read the whole account (every 5 minutes, on focus, on opening), which can use up a day's Firestore reads and then stop sync. Automatic pulls now read recent edits (2 h overlap, 3 days on opening); the whole account is read daily, on Sync now, on sign-in and after a restore.
+- Fixed: a database connection dropped by iOS was never reopened, so later saves reached only the small mirror. It is reopened and the save retried; with no mirror the learner is told.
+- Fixed: a batch with a refused record held back the uploads behind it.
+- `tools/verify_cloud_sync_browser.py` covers all of it against a fake cloud (old code fails it). Known and left: two devices with the same unfinished session exchange two small records per pull.
