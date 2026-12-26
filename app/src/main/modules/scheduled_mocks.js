@@ -132,12 +132,34 @@
     const again=place==='tests'&&status==='taken'?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('refresh',13)}Retake</button>`
       :place==='tests'&&status==='missed'&&!moved?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('clock',13)}${madeUp?'Retake':'Pick another day'}</button>`:'';
     const soon=status==='upcoming'&&Number(m.at)-now<15*60000?' is-soon':'';
-    return `<article class="nk-sched-ticket is-${status}${soon}${place==='home'?' is-home':''}" aria-label="${esc(m.name)}, ${esc(line)}">
+    return `<article data-sched-ticket="${esc(m.id)}" data-sched-place="${place==='home'?'home':'tests'}" class="nk-sched-ticket is-${status}${soon}${place==='home'?' is-home':''}" aria-label="${esc(m.name)}, ${esc(line)}">
       <div class="nk-sched-date" aria-hidden="true"><small>${esc(month)}</small><b>${day}</b><span>${esc(nkSchedWhen(m.at,false))}</span></div>
       <div class="nk-sched-copy"><strong>${esc(m.name)}</strong><small>${esc(nkSchedFacts(m))}</small><em>${esc(line).replace(/ · (in [^·]*)$/,' · <span class="nk-sched-in">$1</span>')}</em>${again||save?`<div class="nk-sched-more">${again}${save}</div>`:''}</div>
       <div class="nk-sched-actions">${action}</div>
     </article>`;
   }
+  // Tickets on screen follow the clock: Start appears when the doors open and goes when they close, without a tap.
+  let nkSchedClock=0;
+  function nkSchedWatch(){
+    if(typeof document==='undefined'||typeof document.querySelectorAll!=='function')return;
+    clearTimeout(nkSchedClock);
+    const now=Date.now(),next=nkSchedList().flatMap(m=>[Number(m.at),Number(m.at)+nkSchedDoorMs(m)]).filter(t=>t>now).sort((a,b)=>a-b)[0];
+    if(next)nkSchedClock=setTimeout(nkSchedTick,Math.min(next-now+300,30000));
+  }
+  function nkSchedTick(){
+    const tickets=[...document.querySelectorAll('[data-sched-ticket]')];
+    let over=false;
+    if(!document.hidden)tickets.forEach(el=>{
+      const m=nkSchedList().find(item=>String(item.id)===el.getAttribute('data-sched-ticket'));if(!m)return;
+      if(nkSchedStatus(m)==='missed'&&!el.classList.contains('is-missed')){over=true;return;}
+      const box=document.createElement('div');box.innerHTML=nkSchedTicket(m,el.getAttribute('data-sched-place'));
+      const fresh=box.firstElementChild;if(fresh&&fresh.outerHTML!==el.outerHTML)el.replaceWith(fresh);
+    });
+    // A closed door changes more than its ticket (the make-up card, the attendance), so that draws the page anew.
+    if(over&&!document.querySelector('[role="dialog"]')){render();return;}
+    if(tickets.length)nkSchedWatch();
+  }
+  if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden)nkSchedTick();});
   // Home shows a booked mock from the day before until it closes; Tests lists every booking.
   function nkSchedHomeMarkup(){
     const now=Date.now(),list=nkSchedList().filter(m=>{const st=nkSchedStatus(m,now);return st==='open'||st==='live'||st==='upcoming'&&Number(m.at)-now<36*3600000;}).sort((a,b)=>a.at-b.at);
@@ -290,11 +312,11 @@
   }
   if(typeof testsPage==='function'){
     const original=testsPage;
-    testsPage=function(){nkSchedRecordMisses();const html=original.apply(this,arguments),sched=nkSchedTestsMarkup();return sched?html.replace('<section class="nk-v3-section nk-na-saved-mocks',sched+'<section class="nk-v3-section nk-na-saved-mocks'):html;};
+    testsPage=function(){nkSchedRecordMisses();nkSchedWatch();const html=original.apply(this,arguments),sched=nkSchedTestsMarkup();return sched?html.replace('<section class="nk-v3-section nk-na-saved-mocks',sched+'<section class="nk-v3-section nk-na-saved-mocks'):html;};
   }
   if(typeof dashboard==='function'){
     const original=dashboard;
-    dashboard=function(){nkSchedRecordMisses();const html=original.apply(this,arguments),sched=nkSchedMakeupCard()+nkSchedHomeMarkup();if(!sched)return html;const at=html.indexOf('<section class="nk-section nk-study-sets">');return at>=0?html.slice(0,at)+sched+html.slice(at):html.replace('<section class="nk-home-revision nk-today',sched+'<section class="nk-home-revision nk-today');};
+    dashboard=function(){nkSchedRecordMisses();nkSchedWatch();const html=original.apply(this,arguments),sched=nkSchedMakeupCard()+nkSchedHomeMarkup();if(!sched)return html;const at=html.indexOf('<section class="nk-section nk-study-sets">');return at>=0?html.slice(0,at)+sched+html.slice(at):html.replace('<section class="nk-home-revision nk-today',sched+'<section class="nk-home-revision nk-today');};
   }
   if(typeof nkCbtBuilderPage==='function'){
     const original=nkCbtBuilderPage;

@@ -535,10 +535,32 @@
     }).join('');
   }
 
+  // Statements printed one after the other ("1. Selenium 2. Zinc 3. Iron") each start on their own line. Only an
+  // unbroken run from 1 (or from a or i, three long) counts, so doses and "Column A)" stay where they are. In a
+  // printed match list the run that opens the rows decides; a second run after it gets lines of its own.
+  function nkQuestionStemLines(value){
+    const text=String(value??''),roman=['i','ii','iii','iv','v','vi'],run=(marker,next,least)=>{
+      const found=[];
+      for(const match of text.matchAll(marker))if(match[2]===next(found.length)&&!/\b(?:column|list|group|type|grade|stage|class|vitamin)$/i.test(text.slice(0,match.index)))found.push(match.index+match[1].length);
+      return found.length>=least?found:[];
+    };
+    const letter=first=>run(/(^|\s)\(?([A-Ha-h])[.)]\s*(?=\S)(?!coli\b)/g,n=>String.fromCharCode(first.charCodeAt(0)+n),3);
+    const runs=[run(/(^|\s)\(?(\d{1,2})[.)]\s*(?=[A-Za-z\u0370-\u03ff(])/g,n=>String(n+1),2),letter('a'),letter('A'),
+      run(/(^|\s)\(?([ivx]{1,4})[.)]\s*(?=\S)/g,n=>roman[n],3)].filter(list=>list.length).sort((a,b)=>a[0]-b[0]);
+    const starts=[];
+    for(const list of runs)if(!starts.length||list[0]>starts[starts.length-1])starts.push(...list);
+    let out='',from=0;
+    starts.forEach((at,index)=>{
+      const part=text.slice(from,at),gap=part.slice(part.trimEnd().length);
+      out+=part.trimEnd()+(/\n/.test(gap)?gap:!part.trim()&&!index?gap:index?'\n':'\n\n');from=at;
+    });
+    return out+text.slice(from);
+  }
+
   function nkQuestionStemMarkup(q){
     const presentation=nkQuestionPresentationFor(q),table=presentation.table;
     const unavailable=presentation.valid?'':`<div class="nk-question-unavailable" role="status"><strong>${esc(presentation.unavailableTitle||'Answer choices unavailable')}</strong><span>This source record is incomplete, so answering is disabled instead of recording an unreliable result.</span></div>`;
-    if(!table)return `<span class="nk-question-prompt">${nkScientificMarkup(String(presentation.stem??q?.question??'').replace(/\*\*Type:\*\*\s*Match the Following/ig,'').trim())}</span>${nkQuestionStemTables(q)}${unavailable}`;
+    if(!table)return `<span class="nk-question-prompt">${nkScientificMarkup(nkQuestionStemLines(String(presentation.stem??q?.question??'').replace(/\*\*Type:\*\*\s*Match the Following/ig,'').trim()))}</span>${nkQuestionStemTables(q)}${unavailable}`;
     const headers=table.groups.map((_,index)=>`<th scope="col">${nkScientificMarkup((table.headers||[])[index]||(table.groups.length===1?'Statements':`List ${['I','II','III'][index]||index+1}`))}</th>`).join('');
     const rows=table.rows.map(row=>`<tr>${row.map(cell=>`<td>${cell?`${String(cell.label||'').trim()?`<b>${nkScientificMarkup(cell.label)}</b>`:''}<span>${nkScientificMarkup(cell.value)}</span>`:'<span aria-hidden="true">—</span>'}</td>`).join('')}</tr>`).join('');
     return `<span class="nk-question-prompt">${nkScientificMarkup(table.prompt)}</span><div class="nk-match-table-scroll"><table class="nk-match-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${unavailable}`;

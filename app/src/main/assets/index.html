@@ -159,6 +159,12 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
 /* @module question_content_hygiene.js */
   const SUBJECT_BY_NAME = Object.fromEntries(SUBJECTS.map(x=>[x.subject,x]));
   SUBJECTS.forEach(record=>[...(record.questions||[]),...(record.repeats||[])].forEach(question=>nkSanitizeMarrowQuestion(question)));
+  // Two genus names misspelt in a printed topic title.
+  const nkTitleSpelling=value=>String(value).replace(/Hemophillus/g,'Haemophilus').replace(/Bordatella/g,'Bordetella');
+  [...SUBJECTS,...(Array.isArray(MARROW_DATA.records)?MARROW_DATA.records:[])].filter(record=>record?.subject==='Microbiology').forEach(record=>{
+    (record.topics||[]).forEach(topic=>{topic.title=nkTitleSpelling(topic.title);});
+    (record.questions||[]).forEach(q=>{for(const key of ['chapter','topic'])if(typeof q[key]==='string')q[key]=nkTitleSpelling(q[key]);});
+  });
   const MARROW_RECORDS = (Array.isArray(MARROW_DATA.records) ? MARROW_DATA.records : [MARROW_DATA]).filter(record=>record&&record.bank!=='PrepLadder');
   // The PrepLadder text banks (Microbiology, Pathology, Pharmacology) were extracted
   // as structured text, not PDF pages, so they ship with the Marrow records and
@@ -392,14 +398,15 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
       route=parseHash();render();resetScrollPosition();return;
     }
     if(location.hash==='#'+target){route=parseHash();render();resetScrollPosition();return;}
-    nkForwardNav=true;location.hash=target;
+    // A topic's own Back button goes up to the list it came from, so the list returns where it was left.
+    nkForwardNav=!(route.page==='chapter'&&page==='topics'||route.page==='topics'&&page==='banks');location.hash=target;
   }
   // The page's own navigate, before any module wraps it (replays a navigation the Back guard held).
   const nkNavigateBase=navigate;
   // Back returns to where a page was left; a screen opened by a tap starts at the top.
-  const nkScrollByHash=new Map();let nkScrollHash=location.hash,nkForwardNav=false;
+  const nkScrollByHash=new Map();let nkScrollHash=location.hash,nkForwardNav=false,nkScrollList='',nkScrollTopics='';
   window.addEventListener('hashchange', () => {
-    nkScrollByHash.set(nkScrollHash,window.scrollY);nkScrollHash=location.hash;
+    nkScrollByHash.set(nkScrollHash,window.scrollY);if(nkScrollHash==='#topics')nkScrollTopics=nkScrollList;nkScrollHash=location.hash;nkScrollList=activeSubject+'|'+activeBank;
     const forward=nkForwardNav;nkForwardNav=false;
     // The quick-test sheet lives on the body, outside the routed screen.
     if(typeof nkQuickTestClose==='function')nkQuickTestClose();
@@ -407,7 +414,8 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
     if(parseHash().page!=='practice'&&typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();
     route = parseHash();
     render();
-    const y=forward?0:nkScrollByHash.get(location.hash);
+    // Every bank's topic list shares one address: another bank's list starts at the top.
+    const y=forward||location.hash==='#topics'&&nkScrollTopics!==nkScrollList?0:nkScrollByHash.get(location.hash);
     if(y)requestAnimationFrame(()=>window.scrollTo(0,y));else resetScrollPosition();
   });
 
@@ -848,7 +856,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
      and it opens collapsed until the reader taps it. */
   const NK_PROF_GROUP_BY_SUBJECT={Anatomy:'first',Physiology:'first',Biochemistry:'first',Microbiology:'second',Pathology:'second',Pharmacology:'second','Forensic Medicine':'third','Community Medicine':'third',ENT:'third',Ophthalmology:'third','Obstetrics & Gynaecology':'final',Paediatrics:'final',Surgery:'final',Medicine:'final',Radiology:'final-minor',Anaesthesia:'final-minor',Orthopaedics:'final-minor',Psychiatry:'final-minor',Dermatology:'final-minor'};
   /* The owner's professional parts: Final Prof Part 1, then Part 2 split into major and minor subjects. */
-  const NK_PROF_GROUPS=[{id:'first',title:'First Prof',tile:'1'},{id:'second',title:'Second Prof',tile:'2'},{id:'third',title:'Final Prof Part 1',tile:'3'},{id:'final',title:'Final Prof Part 2 · Major',tile:'4'},{id:'final-minor',title:'Final Prof Part 2 · Minor',tile:'4'},{id:'other',title:'Other',tile:'·'}];
+  const NK_PROF_GROUPS=[{id:'first',title:'First Prof',tile:'1'},{id:'second',title:'Second Prof',tile:'2'},{id:'third',title:'Final Prof Part 1',tile:'3'},{id:'final',title:'Final Prof Part 2 · Major',tile:'4'},{id:'final-minor',title:'Final Prof Part 2 · Minor',tile:'5'},{id:'other',title:'Other',tile:'·'}];
   const NK_PROF_SUBJECT_ORDER=['Forensic Medicine','Community Medicine','ENT','Ophthalmology','Obstetrics & Gynaecology','Paediatrics','Surgery','Medicine','Radiology','Anaesthesia','Orthopaedics','Psychiatry','Dermatology'];
   const NK_PROF_GROUPS_KEY='qbank_prof_groups_v1';
   let nkProfGroupOpenState=(()=>{try{const stored=JSON.parse(localStorage.getItem(NK_PROF_GROUPS_KEY)||'{}');return stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{};}catch(_error){return{};}})();
@@ -1057,7 +1065,7 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
       const chipNames=['',...new Set([...(SUBJECTS||[]).map(s=>s.subject),...allSched.subjects.map(s=>s.subject)])];
       const chips=chipNames.length>2?`<div class="nk-mi-chips nk-rsch-chips" role="group" aria-label="Filter schedule by subject">${chipNames.map(s=>`<button type="button" aria-pressed="${s===selected}" onclick="window.QB.nkSetFsrsSubject(${esc(JSON.stringify(String(s)))})">${esc(s||'All')}</button>`).join('')}</div>`:'';
       const nextLabel=sched.nextDueAt?new Date(sched.nextDueAt).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'';
-      const heroSub=sched.due?`${fmtNum(sched.due)} ready today${sched.active-sched.due>0?` · ${fmtNum(sched.active-sched.due)} cooling down`:''}`:nextLabel?`All caught up · next review ${nextLabel}`:sched.active?`All caught up · ${fmtNum(sched.active)} cooling down`:'Solid correct answers stay out; misses, guesses, and genuine skips appear here.';
+      const heroSub=sched.due?`${fmtNum(sched.due)} ready today${sched.active-sched.due>0?` · ${fmtNum(sched.active-sched.due)} cooling down`:''}`:nextLabel?`All caught up · next review ${nextLabel}`:sched.active?`All caught up · ${fmtNum(sched.active)} cooling down`:'Solid correct answers stay out; misses, guesses and skipped questions appear here.';
       const footBits=[sched.recurring?`<span class="is-recurring">${fmtNum(sched.recurring)} recurring</span>`:'',sched.graduated?`<span class="is-cleared">${fmtNum(sched.graduated)} cleared</span>`:''].filter(Boolean).join('');
       const dateLbl=i=>esc(new Date(sched.days[i].at).toLocaleDateString(undefined,{day:'numeric',month:'short'}));
       const bars=sched.days.map((d,i)=>{const cls=[i===nkFsrsScheduleDay?'is-selected':'',d.recurring?'has-recurring':'',d.total&&!d.step1&&d.step2?'is-step2-only':''].filter(Boolean).join(' ');return `<button type="button" class="${cls}" aria-pressed="${i===nkFsrsScheduleDay}" aria-label="${esc(nkScheduleDayLabel(d,i))}: ${d.total} ${d.total===1?'review':'reviews'}" onclick="window.QB.nkFsrsSelectScheduleDay(${i})"><i style="height:${d.total?Math.max(3,Math.round(d.total/max*88)):0}px"></i></button>`;}).join('');
@@ -1231,9 +1239,7 @@ function dashboard(){
     // Abandoned timed tests sit in the same list, marked Abandoned (session_abandon.js).
     const rows=typeof nkSessionHistoryRows==='function'?nkSessionHistoryRows(recent,nkAbandonedEntries(e=>e.mode==='exam')):recent.map(t=>({html:()=>testRow(t)}));
     const history=`<section class="nk-v3-section nk-test-history"><div class="nk-v3-section-head"><h2>Recent</h2><span>${fmtNum(rows.length)} total</span></div>${rows.length?`<div class="nk-v3-session-list">${rows.slice(0,5).map(r=>r.html()).join('')}</div>${rows.length>5?`<details class="nk-test-older"><summary>Show ${fmtNum(rows.length-5)} older tests</summary><div class="nk-v3-session-list">${rows.slice(5).map(r=>r.html()).join('')}</div></details>`:''}`:`<div class="nk-v3-empty">Your completed timed tests will appear here.</div>`}</section>`;
-    return shell(`<main class="nk-new-test-v2 nk-tests-focused nk-tests-shelf-page" aria-label="Timed tests"><header class="nk-v3-page-hero"><h1>Timed tests</h1></header>${nkTimedResumeCard('tests')}${shelf}${bars}${quick}${history}</main>`,'tests')+
-      // Outside main.page: the page-enter transforms on main would re-anchor a fixed button and make it jump.
-      `<button type="button" class="nk-tests-build" onclick="window.QB.openMultiSubjectTestBuilder()">${navIcon('plus',19)}<span>Build a test</span></button>`;
+    return shell(`<main class="nk-new-test-v2 nk-tests-focused nk-tests-shelf-page" aria-label="Timed tests"><header class="nk-v3-page-hero nk-tests-head"><h1>Timed tests</h1><button type="button" class="nk-tests-build" onclick="window.QB.openMultiSubjectTestBuilder()">${navIcon('plus',19)}<span>Build a test</span></button></header>${nkTimedResumeCard('tests')}${shelf}${bars}${quick}${history}</main>`,'tests');
   }
   // Quick test sheet: pick wrong or bookmarked questions and a size, then start a timed test.
   function nkQuickTestClose(){const host=document.getElementById?.('nk-quick-sheet');if(!host)return;const back=document.querySelector?.('.nk-tests-quick-row button:not(:disabled)');host.remove?.();back?.focus?.({preventScroll:true});}

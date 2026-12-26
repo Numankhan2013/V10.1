@@ -41,6 +41,10 @@ const assertNerve=q=>{
   assert.strictEqual(nkQuestionPresentationFor(q),p);assert.equal(JSON.stringify(q),before);
 };
 assertNerve(nerve);
+const lines=nkQuestionStemLines;
+assert.equal(lines('Which are trace elements? 1. Selenium 2. Zinc 3. Iron'),'Which are trace elements?\n\n1. Selenium\n2. Zinc\n3. Iron');
+assert.equal(lines('Match them (Column A) with these (Column B). 1. CD-30 A. Seminoma 2. AFP B. Yolk sac tumour 3. PLAP C. Teratoma'),'Match them (Column A) with these (Column B).\n\n1. CD-30 A. Seminoma\n2. AFP B. Yolk sac tumour\n3. PLAP C. Teratoma');
+for(const same of ['Choose.\n\n1. Cavitation\n2. Compaction','He took 1.5 mg twice. 2. Then nothing.','Vitamin A. A child with grade 2. disease'])assert.equal(lines(same),same);
 const malformed=[
   'List I List II 1. Alpha 2. Beta',
   'Column A Column B 1. Alpha 2. Beta',

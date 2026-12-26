@@ -126,7 +126,7 @@
     pharmacology: 'hi-pills-2', pathology: 'hi-microscope', endocrine: 'hi-thyroid', psychiatry: 'brain', cardiovascular: 'hi-heart-organ',
     renal: 'hi-kidneys', gastrointestinal: 'hi-stomach', rheumatology: 'hi-joints', pulmonary: 'hi-lungs',
     uworld: 'books', back: 'arrow-left', chevron: 'caret-right', check: 'check', close: 'x', pause: 'pause',
-    menu: 'list', more: 'dots-three', grid: 'squares-four', minus: 'minus', edit: 'pencil-simple', stopwatch: 'timer'
+    menu: 'list', more: 'dots-three', grid: 'squares-four', minus: 'minus', edit: 'pencil-simple', stopwatch: 'timer', settings: 'gear'
   };
   function iconSvg(name, size, cls) {
     var body = (window.NKQ_ICONS || {})[name] || '';

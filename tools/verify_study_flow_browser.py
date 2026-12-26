@@ -117,6 +117,15 @@ def main():
                 ids=page.locator('.nk-question-search-id').all_text_contents()
                 assert len(ids)==len(set(ids))==180,'duplicate or dropped results after repeated append'
                 page.screenshot(path=str(output/f'search-{width}.png'))
+                # A topic's Back button returns to the list where it was left.
+                page.evaluate("QB.openBank('Physiology','PrepLadder')");page.wait_for_timeout(500);page.evaluate('scrollTo(0,900)');left=page.evaluate('scrollY')
+                assert left>300;page.locator('[onclick*="openChapter"]').nth(12).evaluate('n=>n.click()');page.locator('.nk-topic-map').wait_for();page.wait_for_timeout(300)
+                page.locator('.nk-back-link').first.click();page.wait_for_timeout(500)
+                assert abs(page.evaluate('scrollY')-left)<5,'the topic list lost its place'
+                # A booked test opens on time while its ticket is on screen.
+                page.evaluate("""()=>{const s=QB.getState();s.scheduledMocks=[{id:'clock',name:'Clock',questionIds:['physiology-12-1','physiology-12-2'],at:Date.now()+2500,createdAt:Date.now()-9e6,marking:{correct:1,wrong:0,blank:0},seconds:60}];QB.nav('tests')}""")
+                page.locator('[data-sched-ticket="clock"].is-upcoming').wait_for();page.locator('[data-sched-ticket="clock"].is-open .nk-sched-go').wait_for(timeout=8000)
+                page.evaluate('QB.getState().scheduledMocks=[]')
                 page.evaluate('QB.openStudyModuleBuilder()')
                 page.get_by_role('button',name='Continue',exact=True).click()
                 assert page.evaluate('document.activeElement.matches(".nk-module-builder h1")')
