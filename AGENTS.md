@@ -132,6 +132,11 @@ commit/run when useful and tell the next agent to resolve live HEAD from Git.
 - `data/subjects_qbank_lzma.b64.part*` — bundled subject data parts
 - `data/marrow/*` + `docs/MARROW_BANK_INTEGRATION.md` — hash-verified Marrow pilot data and canonical multi-bank expansion runbook
 
+## Design skills
+
+UI/UX skills live in `.agents/skills/` (list and sources in its `README.md`);
+`.claude/skills/` only symlinks to them. `DESIGN.md` wins over any skill.
+
 ## Harness adapters (thin only)
 
 Committed adapters for harnesses that do not reliably discover root
