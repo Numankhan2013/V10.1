@@ -13,7 +13,8 @@ data/source_corrections.json:
    "optionText": {"<1-based option>": "<corrected option text>"},
    "correctOption": <1-based key, only when the key itself is wrong>,
    "stemTables": [{"columns": [...], "rows": [[...]]}] (statements the export ran
-                 together or dropped, shown as a table under the stem)}
+                 together or dropped, shown as a table under the stem),
+   "explanation": "<text>" (only for a question whose source has no explanation at all)}
 
 build_app_data.py applies the ledger to every record it ships. An entry whose
 question or text is no longer in the banks fails the build, so a re-import can
@@ -90,7 +91,7 @@ def load_ledger() -> list[dict]:
     entries = json.loads(LEDGER.read_text(encoding="utf-8"))
     seen = set()
     for e in entries:
-        if not e.get("id") or not e.get("reason") or not (e.get("edits") or e.get("stemEdits") or e.get("optionText") or "correctOption" in e or e.get("stemTables")):
+        if not e.get("id") or not e.get("reason") or not (e.get("edits") or e.get("stemEdits") or e.get("optionText") or "correctOption" in e or e.get("stemTables") or e.get("explanation")):
             raise CorrectionError(f"incomplete correction entry: {e}")
         if e["id"] in seen:
             raise CorrectionError(f"two correction entries for {e['id']}")
@@ -107,6 +108,12 @@ def correct_question(q: dict, entry: dict) -> None:
                 hits += shown
         if not hits:
             raise CorrectionError(f"{q['id']}: correction text not found: {find[:80]!r}")
+    if entry.get("explanation"):
+        if any(node[key].strip() for node, key, _shown in _fields(q)):
+            raise CorrectionError(f"{q['id']}: already has an explanation; use edits")
+        text = q["explanation"] = entry["explanation"]
+        q["structuredExplanation"] = {**(q.get("structuredExplanation") or {}), "text": text,
+                                      "blocks": [{"type": "paragraph", "text": part} for part in text.split("\n\n")]}
     for edit in entry.get("stemEdits") or []:
         if edit["find"] not in str(q.get("question") or ""):
             raise CorrectionError(f"{q['id']}: question text not found: {edit['find'][:80]!r}")

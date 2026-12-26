@@ -81,6 +81,11 @@ def main() -> None:
     fails([{"questions": [question()]}], [{**entry, "id": "gone"}], "an entry for a missing question must fail")
     fails([{"questions": [question()]}], [{**entry, "edits": [{"find": "not there", "replace": "x"}]}],
           "text that is not in the question must fail")
+    bare = {**question(), "explanation": "", "structuredExplanation": {"text": "", "blocks": [{"type": "text", "text": ""}]}}
+    written = [{"id": "q1", "reason": "none in the source", "explanation": "One.\n\nTwo."}]
+    apply_corrections([{"questions": [bare]}], written)
+    assert bare["explanation"] == "One.\n\nTwo." and [b["text"] for b in bare["structuredExplanation"]["blocks"]] == ["One.", "Two."]
+    fails([{"questions": [question()]}], written, "an explanation the source has must not be replaced")
     flat_only = copy.deepcopy(entry)
     flat_only["edits"] = [{"find": "Correct option B - Anterior fossa\n\nMiddl", "replace": "x"}]
     fails([{"questions": [question()]}], [flat_only], "text found only in the flat copy must fail")

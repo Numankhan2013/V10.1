@@ -4346,7 +4346,7 @@
  },
  {
   "id": "pharmacology-22-3",
-  "reason": "The export ran the numbered statements into the stem; they are restored as a list.",
+  "reason": "The export ran the numbered statements into the stem; they are restored as a list. Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
   "stemEdits": [
    {
     "find": " Secobarbital Phenobarbital Thiopental Pentobarbital",
@@ -4373,7 +4373,10 @@
      ]
     ]
    }
-  ]
+  ],
+  "optionText": {
+   "4": "4, 2, 1, 3"
+  }
  },
  {
   "id": "pharmacology-27-9",
@@ -5567,13 +5570,16 @@
  },
  {
   "id": "anatomy-1-11",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
   "stemEdits": [
    {
     "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "optionText": {
+   "4": "A- Corpus Callosum; B- Fornix; C- Hippocampus"
+  }
  },
  {
   "id": "anatomy-6-52",
@@ -5893,5 +5899,153 @@
     ]
    }
   ]
+ },
+ {
+  "id": "anatomy-6-29",
+  "reason": "The question picture is not in the source; the marked structure is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Identify the structure marked in the below image.",
+    "replace": "On a coronal section of the brain, identify the wedge-shaped mass of grey matter lying lateral to the internal capsule and medial to the external capsule."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-25-17",
+  "reason": "The question picture is not in the source; the positive Trendelenburg sign named in the explanation is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Identify the muscle that is defective in the given image.",
+    "replace": "When a patient stands on the right leg, the left side of the pelvis drops. Which muscles are defective?"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-q893066",
+  "reason": "The question picture is not in the source; the vessel is named as in the explanation (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "The affected vessel is indicated in the image. Thrombosis of this vessel",
+    "replace": "The affected vessel is the posterior cerebral artery. Thrombosis of this vessel"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-q893082",
+  "reason": "The question picture is not in the source; the position of the marked foramen is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "(marked in the image) is identified",
+    "replace": "is identified, lying just posterolateral to the foramen ovale"
+   }
+  ]
+ },
+ {
+  "id": "pathology-73-26",
+  "reason": "The question picture is not in the source; the smear findings of the keyed disease are described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "his peripheral blood smear is shown below",
+    "replace": "his peripheral blood smear shows microcytic hypochromic red cells, target cells and nucleated red cells"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-20-2",
+  "reason": "The question picture is not in the source; the rash named in the explanation is described (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "a finding as shown in the image below",
+    "replace": "a bright red \"slapped cheek\" rash on the face"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-25-5",
+  "reason": "The question picture is not in the source; the finding is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": " as shown in image below",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "prepladder-dermatology-q855876",
+  "reason": "The question picture is not in the source; the finding is already described in the text (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "Facial swelling noted as shown in the image.",
+    "replace": "Facial swelling is noted."
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-5",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Monosynaptic stretch reflex Polysynaptic flexor reflex"
+  }
+ },
+ {
+  "id": "anatomy-q865302",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "A- prostate, B- vas deferens, C- ureter, D- seminal vesicle"
+  }
+ },
+ {
+  "id": "anatomy-42-11",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Totipotent > Multipotent > Pluripotent > Oligopotent > Unipotent"
+  }
+ },
+ {
+  "id": "anatomy-q892895",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "A - 5, B - 1, C - 3, D - 4, E - 2"
+  }
+ },
+ {
+  "id": "microbiology-19-7",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "1-D, 2-C, 3-B, 4-A"
+  }
+ },
+ {
+  "id": "pathology-86-8",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "a-1, b-4, c-3, d-2"
+  }
+ },
+ {
+  "id": "prepladder-community-medicine-q887594",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "3, 2, 4, 1"
+  }
+ },
+ {
+  "id": "prepladder-orthopaedics-q852830",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "4": "Fracture Recurrence assessment tool"
+  }
+ },
+ {
+  "id": "prepladder-ophthalmology-q857419",
+  "reason": "Option 3 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "optionText": {
+   "3": "ii, i, iii"
+  }
+ },
+ {
+  "id": "marrow__BIOCHEM_CH17_Q012",
+  "reason": "The source page has no readable explanation; written from the findings in the question (reconstructed).",
+  "explanation": "Recurrent abdominal pain, vomiting, constipation and limb numbness with raised blood pressure, a fast pulse and low sodium are a neurovisceral attack of porphyria. Markedly raised urinary porphobilinogen (PBG) and ALA, with urine that darkens on standing, confirm an acute hepatic porphyria.\n\nNormal faecal porphyrins and the absence of photosensitivity point to acute intermittent porphyria, caused by deficiency of hydroxymethylbilane synthase (porphobilinogen deaminase). PBG and ALA themselves do not make the skin sensitive to light.\n\nHereditary coproporphyria and variegate porphyria can cause the same attacks, but faecal porphyrins are raised and the skin may blister. Porphyria cutanea tarda causes blistering of sun-exposed skin without abdominal or nerve attacks, and urinary PBG is normal."
  }
 ]
