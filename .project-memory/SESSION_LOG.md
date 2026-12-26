@@ -3264,3 +3264,14 @@ Moved from STATE.md at the pause:
 - Not a bug: Shift+C strikes choice C only; Shift + the letter strikes that letter.
 - Verified locally: 136 local checks, all UWorld tests, biochemistry and workspace browser suites at 390/820/1194/1440, abandon, search, interaction and Insights suites. `verify_insights_focus_browser.py` fails locally: it is not in CI and expects a "Topics to revisit" section that Insights no longer shows. Not device-verified.
 - Next: owner plans the next build; it also takes the held cosmetics listed above and the study-time decision.
+
+## 2026-12-26 — Claude Code (parent agent): round-3 report (18 items) and figure sweep (pushed, NOT built)
+- Text (`source_repairs_v1.json`, now 1,838 records): bullet lists the import had flattened or dropped in about 103 questions, 21 educational objectives cut short (e.g. 7640), "SGL T2" in five questions, "aldolase 8" in 1073. Keys and option letters unchanged.
+- Figures: 88 biochemistry crops redrawn: they held the exhibit window's bar or toolbar, or cut the picture (11930 had lost its left half; 757 its title). Checked by eye against the pages. CI draws them from the ledger's boxes, so locally they show stand-in art: look at them again in the next preview.
+- 41 long tables captured in two halves are drawn as one figure (`nkUworldJoinHalves`); each half still enlarges on its own.
+- App: figures and tables come before the other choices; no fade over a blank pane; the enlarged figure fits the screen, its label sits below the picture; Mark no longer shrinks; result Back is guarded; Home stops offering an unopened block; answer times agree; the revision forecast has 8 columns, so a review due on day 7 shows.
+- Study time is answering plus reading on both Home and Insights: chosen by the agent, waiting for the owner's word.
+- Not reproduced: result Back landing on Home (five scenarios tried; guarded and tested anyway). Source artefact: faint grey marks in 12299's graph.
+- The 289 option-list screenshots found among the figures were already hidden by `excluded_ui_figures.json`; none reaches a learner.
+- `test_uworld_content_hygiene.py` now rejects objectives that stop mid-sentence and exhibit-window frames inside a crop.
+- Mishap: a scratch script reset the uncommitted `data/uworld` files; they were rebuilt from the saved ledger and compared with the previous build (38,494 texts, no difference). Lesson: commit content work before running helper scripts.
