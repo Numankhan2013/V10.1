@@ -220,7 +220,7 @@ def main() -> None:
                 "Muscle Physiology I",
                 34,
                 1,
-                "source explanation explicitly identifies statement 3 as correct",
+                "the explanation identifies statement 3 as correct",
             )
             page.screenshot(
                 path=str(OUT / "physiology-ch05-ch07-content-hygiene.png"),

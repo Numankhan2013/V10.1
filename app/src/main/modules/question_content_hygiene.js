@@ -126,7 +126,8 @@
   }
 
   function nkFinishTakeaway(value) {
-    const clean=String(value||'').replace(/\s+/g,' ').replace(/^[-–—:\s]+/,'').replace(/(?:\s*\*\*\s*\*\*)?[;|\s]+$/,'').trim();
+    let clean=String(value||'').replace(/\s+/g,' ').replace(/^[-–—:\s]+/,'').replace(/(?:\s*\*\*\s*\*\*)?[;|\s]+$/,'').trim();
+    if((clean.match(/\*\*/g)||[]).length%2)clean=clean.replace(/\*\*/g,'');
     if(!clean)return '';
     return /[.!?][*)\s]*$/.test(clean)?clean:`${clean}.`;
   }
@@ -184,6 +185,9 @@
       .map(sentence=>sentence.replace(/^[-–—:\s]+/,'').replace(/\s*\(\s*Options?\s+[A-E][^()]{0,24}\)/ig,' ').replace(/\*\*\s*\*\*/g,' ').replace(/\s+([.,;:])/g,'$1').replace(/\s+/g,' ').trim())
       // A list's opening line, a source line or a note on one choice is not a takeaway.
       .filter(sentence=>!/:\W*$|:\s*\d+\.$|\bReferences?:|^\W*(?:in)?correct\s+options?\b|^\W*Options?\s+[A-E]\b|\b(?:with|of|the|an?|and|or|in|by|to|for|is|are|from|following)\W*$/i.test(sentence))
+      // A takeaway stands alone: a linking word is dropped, and a sentence about an unnamed "it" is passed over.
+      .map(sentence=>sentence.replace(/^(?:However|Additionally|Moreover|Furthermore|Therefore|Thus|Hence|Also|Similarly),\s*([a-z])/,(_,first)=>first.toUpperCase()))
+      .filter(sentence=>!/^\W*(?:It|They|This|These|Those|He|She|Its|Their|Such)\b/.test(sentence))
       .filter(sentence=>sentence.length>=35&&sentence.length<=300&&/^[A-Z0-9]/.test(sentence));
     let best='',bestScore=0;
     sentences.forEach(sentence=>{

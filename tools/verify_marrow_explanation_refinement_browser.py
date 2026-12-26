@@ -130,7 +130,7 @@ def main():
                             support.wait_for(state='visible')
                             text = support.inner_text()
                             require('[object Object]' not in text and 'undefined' not in text, f'{qid}: broken explanation')
-                            for label in ('Key Takeaway', 'Detailed explanation', 'Structured text', 'Why the other options are wrong'):
+                            for label in ('Key Takeaway', 'Detailed explanation', 'Structured text', 'other options'):
                                 require(label.lower() in text.lower(), f'{qid}: missing {label}')
                             rows = page.locator('.nk-gold-wrong-row')
                             require(rows.count() == 3, f'{qid}: distractor row count')

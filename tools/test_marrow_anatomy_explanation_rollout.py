@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from inventory_marrow_explanations import DATA, load_sharded
 
@@ -60,7 +61,25 @@ def validate_reconstruction(questions: dict, canonical_by_id: dict, qid: str, st
     assert canonical_by_id[qid].get("reviewStatus") == "needs_manual_review"
 
 
+
+def validate_learner_wording() -> None:
+    """The notes speak to a student about medicine, never about the import; and on a "not / false" question the
+    notes on the other options agree that those options are true."""
+    audit = re.compile(r"\b(?:source[- ]keyed|source item|source key|printed key|imported (?:item|question|option)|auditability|learner-facing)\b", re.I)
+    for path in sorted(DATA.glob("explanation_*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        for qid, cfg in (record.get("questions") or {}).items() if isinstance(record, dict) and isinstance(record.get("questions"), dict) else ():
+            if not isinstance(cfg, dict):
+                continue
+            for text in (cfg.get("takeaway"), cfg.get("displayText"), *(cfg.get("rationales") or {}).values()):
+                assert not audit.search(str(text or "")), f"{path.name} {qid}: {text}"
+    note = lambda chapter, qid, option: next(json.loads(p.read_text(encoding="utf-8"))["questions"][qid]["rationales"][option] for p in DATA.glob(f"explanation_anatomy_{chapter}_*.json") if qid in json.loads(p.read_text(encoding="utf-8"))["questions"])
+    assert "within the carotid triangle" in note("ch29", "marrow__ANAT_CH29_Q006", "b")
+    assert "this statement is true" in note("ch31", "marrow__ANAT_CH31_Q004", "b")
+
+
 def main() -> None:
+    validate_learner_wording()
     canonical, canonical_sha = load_sharded("anatomy_ch001_063")
     legacy, _ = load_sharded("anatomy_phase_a")
     assert canonical_sha == EXPECTED_CANONICAL_SHA
@@ -74,7 +93,7 @@ def main() -> None:
     q19_25 = json.loads((DATA / BATCHES[2][0]).read_text(encoding="utf-8"))["questions"]
     validate_reconstruction(q1_7, canonical_by_id, "marrow__ANAT_CH06_Q002", "resolved_reconstruction")
     heart = q1_7["marrow__ANAT_CH06_Q002"]
-    assert "contextual reconstruction" in heart["displayText"]
+    assert "The order gives answer D" in heart["displayText"]
     assert "1 = bulbus cordis, 2 = sinus venosus, 3 = primitive atrium, and 4 = primitive ventricle" in heart["displayText"]
     assert "not a transcription" in heart["displayText"]
     assert canonical_by_id["marrow__ANAT_CH06_Q002"]["correctOption"] == 4
@@ -88,7 +107,7 @@ def main() -> None:
     q24 = q19_25["marrow__ANAT_CH06_Q024"]
     assert q24["reconstruction"]["status"] == "contextually_reconstructed"
     assert "1 = saccular, 2 = embryonic, 3 = canalicular and 4 = pseudoglandular" in q24["displayText"]
-    assert "contextual reconstruction" in q24["displayText"]
+    assert "the printed list is missing" in q24["displayText"]
     assert "2-4-3-1" in q24["displayText"]
     assert canonical_by_id["marrow__ANAT_CH06_Q024"]["reviewStatus"] == "needs_manual_review"
 

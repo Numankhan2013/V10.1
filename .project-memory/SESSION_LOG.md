@@ -3311,3 +3311,9 @@ Moved from STATE.md at the pause:
 - Key takeaway: it no longer invents "This occurs by ..." from a nearby table cell, and never shows a list opening, a source line, a list number or a note on a wrong choice. 4,347 takeaways changed; a sample was read.
 - `data/source_corrections.json` can now rebuild or place a table (`tables`): the ABO/Rh table (`pathology-84-3`), herpesviruses, flukes, hepatitis B markers, prokaryote/eukaryote. `physiology-12-18` had two correct options (the report called it 12-2).
 - Left: a few plus/minus rows (`microbiology-33-14`, `37-79`, `33-6`) stay as text; agent-doubted tables: `microbiology-33-7`, `35-5`, `prepladder-surgery-q848866` were read and are usable.
+
+## 2026-12-26 — Claude Code (parent agent): second retest findings on `5e43273c` (branch `fix/uworld-qbank-concrete`)
+- Marrow ED8 notes on the other options: on "not / false / except" questions some argued against true options. 543 such questions were filtered, the 214 suspicious notes read, 17 questions corrected (`ANAT_CH29_Q006`, `ANAT_CH29_Q014`, `ANAT_CH31_Q004`, `ANAT_CH18_Q002` were wrong; the rest vague). The heading on those questions is now "The other options".
+- About 430 learner texts no longer talk about the import ("source-keyed", "printed key"). The review checksums in the wave, queue and cleanup files follow the new text. `test_marrow_anatomy_explanation_rollout.py` guards it.
+- `physiology-9-3` (chronaxie the wrong way round) and leaked style code in two surgery explanations: `data/source_corrections.json`.
+- Key takeaway: no linking word at the start, and never a sentence about an unnamed "it".

@@ -56,7 +56,7 @@
         "trigger zone"
       ],
       "rationales": {
-        "a": "The first node of Ranvier is the source-keyed initiation site for cutaneous sensory neurons, not spinal motor neurons.",
+        "a": "The first node of Ranvier is the initiation site for cutaneous sensory neurons, not spinal motor neurons.",
         "c": "The cell body integrates synaptic inputs but is not the principal trigger zone.",
         "d": "Dendrites receive and integrate graded potentials but do not normally initiate the propagated spike in a spinal motor neuron."
       }
@@ -78,7 +78,7 @@
     },
     "marrow__PHYS_CH06_Q005": {
       "takeaway": "In cutaneous sensory neurons, the propagated action potential begins at the first node of Ranvier.",
-      "displayText": "A cutaneous sensory ending first generates a local receptor potential. When threshold is reached, the first excitable nodal region generates the all-or-none action potential that travels centrally.\n\nThus the source keys the first node of Ranvier rather than the receptor ending itself.",
+      "displayText": "A cutaneous sensory ending first generates a local receptor potential. When threshold is reached, the first excitable nodal region generates the all-or-none action potential that travels centrally.\n\nThus the answer is the first node of Ranvier rather than the receptor ending itself.",
       "emphasis": [
         "receptor potential",
         "first node of Ranvier",
@@ -86,9 +86,9 @@
         "all-or-none action potential"
       ],
       "rationales": {
-        "b": "The initial segment is the classic trigger zone in spinal motor neurons, not the source-keyed site for cutaneous sensory neurons.",
+        "b": "The initial segment is the classic trigger zone in spinal motor neurons, not the site for cutaneous sensory neurons.",
         "c": "A dendritic/receptor region produces graded local potentials rather than the propagated spike.",
-        "d": "The nerve ending transduces the stimulus but is not the source-keyed site of propagated action-potential generation."
+        "d": "The nerve ending transduces the stimulus but is not the site of propagated action-potential generation."
       }
     },
     "marrow__PHYS_CH06_Q006": {
@@ -116,7 +116,7 @@
         "positive feedback"
       ],
       "rationales": {
-        "b": "Na+ efflux would drive the membrane away from the source-keyed depolarizing upstroke.",
+        "b": "Na+ efflux would drive the membrane away from the depolarizing upstroke.",
         "c": "K+ influx is not the principal current responsible for the rapid rising phase.",
         "d": "K+ efflux is the major current driving repolarization, not the upstroke."
       },
@@ -134,9 +134,9 @@
         "point 3"
       ],
       "rationales": {
-        "a": "Point 1 is not the source-labeled point of maximal K+ conductance.",
-        "b": "Point 2 occurs before the source-labeled K+ conductance maximum.",
-        "c": "Point 4 is later than the source-labeled peak at point 3."
+        "a": "Point 1 is not the labelled point of maximal K+ conductance.",
+        "b": "Point 2 occurs before the labelled K+ conductance maximum.",
+        "c": "Point 4 is later than the labelled peak at point 3."
       },
       "sourceNotes": [
         "Figure-dependent item. The source conductance graph remains authoritative for point numbering."
@@ -152,13 +152,13 @@
         "overshoot"
       ],
       "rationales": {
-        "a": "A net outward current would not produce the source-keyed depolarizing upstroke.",
+        "a": "A net outward current would not produce the depolarizing upstroke.",
         "b": "Although the interior becomes less negative, the current is inward rather than outward.",
         "c": "The current is inward, but inward positive charge makes the cell less negative, not more negative."
       }
     },
     "marrow__PHYS_CH06_Q010": {
-      "takeaway": "The source keys option 1; the figure is authoritative for the exact numbered matching.",
+      "takeaway": "The answer is option 1; the figure is authoritative for the exact numbered matching.",
       "displayText": "The physiologic sequence is: rapid Na+ conductance causes depolarization, Na+ channels then inactivate, delayed K+ conductance drives repolarization, and prolonged K+ opening produces after-hyperpolarization.\n\nBecause the answer choices are only numbered figure matches, the original source figure remains authoritative for why match 1 is correct.",
       "emphasis": [
         "Na+ conductance",
@@ -261,7 +261,7 @@
       ],
       "rationales": {
         "b": "Aγ fibers are mainly motor fibers to intrafusal muscle fibers rather than the principal afferents for conscious joint-position sense.",
-        "c": "Aβ fibers carry touch/pressure and some secondary spindle afferents, but the source keys the largest Aα/group I fibers here.",
+        "c": "Aβ fibers carry touch/pressure and some secondary spindle afferents, but the answer is the largest Aα/group I fibers here.",
         "d": "Aδ fibers carry fast pain, cold and crude touch rather than proprioception."
       }
     },
@@ -356,17 +356,15 @@
       }
     },
     "marrow__PHYS_CH06_Q023": {
-      "takeaway": "End-plate potential is graded and depolarizing; the source item is internally inconsistent because option C is also false.",
-      "displayText": "A neuromuscular end-plate potential (EPP) is a local graded depolarization produced by acetylcholine at nicotinic receptors. Its amplitude varies with transmitter release, it can summate, and it is not an all-or-none event.\n\nTherefore option A is false as the source key indicates. However, option C ('Hyperpolarization') is also physiologically false for a normal EPP. The imported item is thus internally inconsistent as written; the learner-facing explanation corrects the physiology while preserving the raw source key for auditability.",
+      "takeaway": "The end-plate potential is a graded, local depolarization; it does not follow the all-or-none law.",
+      "displayText": "A neuromuscular end-plate potential (EPP) is a local graded depolarization produced by acetylcholine at nicotinic receptors. Its amplitude varies with transmitter release, it can summate, and it is not an all-or-none event.\n\nNote: hyperpolarization is not a feature of a normal EPP either, so the question has two false options. The intended answer is the all-or-none law.",
       "emphasis": [
         "graded depolarization",
-        "not an all-or-none event",
-        "option C ('Hyperpolarization')",
-        "internally inconsistent"
+        "not an all-or-none event"
       ],
       "rationales": {
-        "b": "Depolarization is a defining property of a normal neuromuscular end-plate potential, so it is not the best 'except' choice.",
-        "c": "This option is also physiologically false: a normal EPP is depolarizing, not hyperpolarizing. This creates a second exception and makes the source item internally inconsistent.",
+        "b": "Depolarization is what a normal end-plate potential is, so it is true of the EPP.",
+        "c": "A normal end-plate potential depolarizes and never hyperpolarizes, so this option is wrong as well; the all-or-none law is the answer the question wants.",
         "d": "Summation is a standard property of graded postsynaptic potentials, including EPPs."
       },
       "reconstruction": {
@@ -391,7 +389,7 @@
       ],
       "rationales": {
         "a": "Patch clamp can measure membrane currents and potentials, but the source asks for the conventional instrument used to record a synaptic potential.",
-        "c": "Voltage clamp controls membrane voltage while measuring ionic current and is not the source-keyed recording instrument.",
+        "c": "Voltage clamp controls membrane voltage while measuring ionic current and is not the recording instrument.",
         "d": "ECG records summed cardiac surface potentials and cannot measure a neuronal synaptic potential."
       }
     },
@@ -457,7 +455,7 @@
     },
     "marrow__PHYS_CH06_Q029": {
       "takeaway": "After nerve transection, distal axonal degeneration begins before myelin breakdown; among the listed choices, myelin degeneration is the earliest available answer.",
-      "displayText": "True Wallerian degeneration begins distal to the lesion with axonal fragmentation after interruption of axonal continuity and transport. Myelin then degenerates slightly later, followed by debris clearance and Schwann-cell responses.\n\nBecause 'axonal degeneration' is not offered among the options, the source key chooses myelin degeneration as the best available earliest choice. This distinction is preserved explicitly rather than implying that myelin is the first biological structure to degenerate.",
+      "displayText": "True Wallerian degeneration begins distal to the lesion with axonal fragmentation after interruption of axonal continuity and transport. Myelin then degenerates slightly later, followed by debris clearance and Schwann-cell responses.\n\nBecause 'axonal degeneration' is not offered among the options, the answer chooses myelin degeneration as the best available earliest choice. This distinction is preserved explicitly rather than implying that myelin is the first biological structure to degenerate.",
       "emphasis": [
         "axonal fragmentation",
         "Myelin then degenerates slightly later",
@@ -467,7 +465,7 @@
       "rationales": {
         "b": "Regenerative sprouting occurs after the degenerative/clearance phase begins and is not the earliest listed event.",
         "c": "Denervation supersensitivity develops later in the target tissue after loss of neural input.",
-        "d": "Schwann-cell proliferation is an early repair response but follows the onset of distal axonal degeneration and is not earlier than the keyed myelin-degeneration option."
+        "d": "Schwann-cell proliferation is an early repair response but follows the onset of distal axonal degeneration and is not earlier than the myelin-degeneration option."
       },
       "reconstruction": {
         "status": "resolved_reconstruction",
@@ -557,7 +555,7 @@
       "rationales": {
         "b": "Reversing K+ and Na+ contradicts the fast early Na+ peak and delayed K+ conductance.",
         "c": "Ca2+ is not the delayed conductance labeled B in this standard nerve action-potential graph.",
-        "d": "Neither curve is source-keyed as a Ca2+-then-Na+ sequence."
+        "d": "Neither curve is as a Ca2+-then-Na+ sequence."
       },
       "sourceNotes": [
         "Figure-dependent item. The original conductance graph remains source-owned and authoritative."

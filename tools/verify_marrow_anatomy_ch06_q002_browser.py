@@ -79,7 +79,7 @@ def main() -> None:
                 "primitive ventricle",
                 "primitive atrium",
                 "sinus venosus",
-                "contextual reconstruction",
+                "the order gives answer d",
                 "not a transcription",
             ):
                 if marker not in support_lc:

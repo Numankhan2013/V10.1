@@ -1926,7 +1926,7 @@ function dashboard(){
       if(!reason)return'';
       return '<div class="nk-gold-wrong-row"><div class="nk-gold-wrong-option"><span>'+esc(String(o.letter||String.fromCharCode(64+n)).toUpperCase())+'</span><strong>'+nkScientificMarkup(o.text||'')+'</strong></div><p>'+nkScientificMarkup(reason)+'</p></div>';
     }).join('');
-    return rows?'<section class="nk-gold-wrong"><div class="nk-gold-wrong-title">Why the other options are wrong</div>'+rows+'</section>':'';
+    return rows?'<section class="nk-gold-wrong"><div class="nk-gold-wrong-title">'+(/\b(?:not|except|false|incorrect|untrue|least|cannot|wrong)\b/i.test(String(q.question||'').slice(-260))?'The other options':'Why the other options are wrong')+'</div>'+rows+'</section>':'';
   }
 
   function nkRenderMarrowExplanation(q){

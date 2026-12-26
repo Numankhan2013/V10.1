@@ -48,6 +48,8 @@ const except={question:'Choose the incorrect statement regarding spontaneous gas
   options:[{text:'It is also known as nontraumatic gas gangrene'},{text:'It is often a mixed infection'},{text:'It is a clinical diagnosis & hematological investigations play little role'},{text:'Mortality approaches 100%'}],
   explanation:'When spontaneous gas gangrene is suspected, blood should be cultured as bacteremia usually precedes cutaneous manifestations by several hours.'};
 if(nkSourceTakeaway(except)!=='')throw new Error('Negative stem restated its false keyed choice: '+nkSourceTakeaway(except));
+if(take('Exenatide','However, exenatide is given by injection twice a day in adults.')!=='Exenatide is given by injection twice a day in adults.')throw new Error('Takeaway kept its linking word');
+if(take('Pretracheal fascia','It is the layer of pretracheal fascia that splits around the gland. Pretracheal fascia also forms the ligament of Berry.')!=='Pretracheal fascia also forms the ligament of Berry.')throw new Error('Takeaway about an unnamed it');
 if(nkSourceTakeaway({...except,question:'Which is true regarding spontaneous gas gangrene?'})!=='It is a clinical diagnosis & hematological investigations play little role.')throw new Error('Positive stem lost its answer fallback');
 const dirty='Which statement is accurate?\nPrepladder X Qbank • Biochemistry       Page 12 of 966';
 if(nkCleanQuestionStem(dirty)!=='Which statement is accurate?')throw new Error(nkCleanQuestionStem(dirty));
