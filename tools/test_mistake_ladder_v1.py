@@ -256,6 +256,23 @@ nkFsrsRecordAttempt('q12', 2, 1000, 'practice', 1, T0);
 state.attempts.q12.push({ id: 'round2-ok', selected: 1, correct: true, at: T0 + 60000, reviewedAt: T0 + 60000, source: 'fsrs-review', rating: 3, learningRound: 2 });
 assert.equal(nkLadderState('q12', T0 + 7 * DAY).step, 0, 'round 2 retry must not advance ladder step');
 
+// 7b. A right answer before the due day keeps the step and the date; on the due day it counts.
+reset();
+nkFsrsRecordAttempt('q12', 2, 1000, 'practice', 1, T0);
+T = T0 + 60000;
+state.activeSession = { id: 's-early', startedAt: T, mode: 'practice', questionIds: ['q12'], index: 0, answers: { q12: 1 }, submitted: {}, questionTimes: { q12: 800 } };
+submitPractice();
+assert.ok(nkFsrsRatingMarkup('q12').includes('Check in 7d'), 'an early right answer names the kept date');
+nextQ();
+nkFsrsRecordAttempt('q12', 1, 1000, 'practice', 3, T0 + 6 * DAY);
+st = nkLadderState('q12', T0 + 6 * DAY);
+assert.equal(st.step, 0, 'early right answers must not advance the ladder');
+assert.equal(st.due, T0 + 7 * DAY);
+nkFsrsRecordAttempt('q12', 1, 1000, 'practice', 3, T0 + 7 * DAY - 3 * 3600000);
+assert.equal(nkLadderState('q12', T0 + 7 * DAY).step, 1, 'any time on the due day counts');
+nkFsrsRecordAttempt('q12', 1, 1000, 'practice', 3, T0 + 8 * DAY);
+assert.equal(nkLadderState('q12', T0 + 8 * DAY).graduated, false, 'the 28-day check cannot be passed a day later');
+
 // 8. Unanswerable question excluded from ladder eligibility.
 reset();
 nkFsrsRecordAttempt('q19', 2, 1000, 'practice', 1, T0);

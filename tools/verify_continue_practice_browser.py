@@ -266,6 +266,44 @@ def main() -> None:
 
             context.close()
 
+            # Leaving by Back or a link skips the Pause button: the last right answer,
+            # still waiting for its recall rating, counts all the same.
+            context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block", reduced_motion="reduce")
+            page = context.new_page()
+            page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+            page.on("dialog", lambda dialog: dialog.accept())
+            page.goto(origin + "/#dashboard", wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && window.QB.getState")
+            page.evaluate("window.QB.practiceOne('1-1')")
+            page.locator(".nk-session-footer").wait_for(state="visible")
+            page.evaluate("""() => {
+              const all=(window.NK_DATA_MARROW_DATA?.records||[]).flatMap(x=>x.questions||[]);
+              window.QB.selectPractice('1-1',Number(all.find(q=>String(q.id)==='1-1').correctOption));
+              if(!window.QB.getState().activeSession.submitted['1-1'])window.QB.submitPractice();
+            }""")
+            page.wait_for_function("window.QB.getState().activeSession.pendingRating?.['1-1']!=null")
+            page.evaluate("location.hash='#tests'")
+            page.wait_for_function("(window.QB.getState().attempts['1-1']||[]).length===1")
+            # The same answer still waiting inside a saved session (as left by an app
+            # that was closed) is counted once when the app opens again.
+            page.evaluate("""() => {
+              const st=window.QB.getState(),at=st.attempts['1-1'][0],cp=st.normalPracticeCheckpoints.find(c=>c.sessionQuestionIds.includes('1-1'));
+              cp.pendingFsrsRatings={'1-1':{id:at.id,selected:at.selected,timeSpent:900,source:'practice',reviewedAt:at.reviewedAt}};
+              cp.lifecycle='paused';st.normalPracticeCheckpoint=cp;st.attempts={};st.reviews={};st.activeSession=null;
+            }""")
+            page.evaluate("window.QB.toggleBookmark('1-1')")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && (window.QB.getState().attempts['1-1']||[]).length>0")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && window.QB.getState && !!window.QB.getState().attempts")
+            page.wait_for_timeout(500)
+            recovered = page.evaluate("""() => {const st=window.QB.getState();
+              return [st.attempts['1-1']?.length,Object.keys(st.normalPracticeCheckpoints[0].pendingFsrsRatings||{}).length,st.activeSession];}""")
+            if recovered != [1, 0, None]:
+                raise SystemExit(f"An answer waiting in a saved session was not counted once: {recovered}")
+            context.close()
+            print("LEFT_BY_LINK_OK: the last answer is counted")
+
             # Three genuine chapter sessions exercise the complete collection:
             # answer, pause, reload, choose B, enter a special mode, finish A,
             # and discard B while C remains available.

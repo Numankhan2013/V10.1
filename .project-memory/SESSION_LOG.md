@@ -3303,3 +3303,11 @@ Moved from STATE.md at the pause:
 - `tools/test_question_repeats.py` requires the same answer and table; `REWORDED` lists the 19 reviewed pairs whose answer is only worded differently. A generic stem ("Match the following") is no proof of a repeat.
 - Comparing copies exposed three wrong keys, fixed in `data/source_corrections.json`: `pathology-82-23` (FFP: AB), `anatomy-49-5`, `microbiology-19-7`.
 - Checked locally: `verify_local.py`, UWorld at four widths, the general browser suites and `tools/verify_question_repeats_browser.py`. Local-only gaps (source PDF pages, visuals, progress-store 404s) are left to the build. `verify_insights_focus_browser.py` fails and is not part of the build; not investigated.
+
+## 2026-12-26 — Claude Code (parent agent): retest findings on `84304d01` (branch `fix/uworld-qbank-concrete`)
+- Mistake ladder: a right answer before the due day no longer skips the wait; the dock says when the check is due. Schedules are derived, so ones already skipped correct themselves.
+- A right answer still waiting for its recall rating in a saved session is counted when the app opens (`nkPracticeRecoverWaiting`), once per attempt id.
+- Run-on explanations: PrepLadder Microbiology had never had its layout restored. 787 runs across the banks were labelled (two Sonnet agents plus hand corrections) and cut by `tools/explanation_layout.py`; glued table cells and lines broken before a Greek letter are mended by rule in that bank.
+- Key takeaway: it no longer invents "This occurs by ..." from a nearby table cell, and never shows a list opening, a source line, a list number or a note on a wrong choice. 4,347 takeaways changed; a sample was read.
+- `data/source_corrections.json` can now rebuild or place a table (`tables`): the ABO/Rh table (`pathology-84-3`), herpesviruses, flukes, hepatitis B markers, prokaryote/eukaryote. `physiology-12-18` had two correct options (the report called it 12-2).
+- Left: a few plus/minus rows (`microbiology-33-14`, `37-79`, `33-6`) stay as text; agent-doubted tables: `microbiology-33-7`, `35-5`, `prepladder-surgery-q848866` were read and are usable.

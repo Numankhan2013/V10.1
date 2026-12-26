@@ -65,7 +65,8 @@
         enrolled=true;graduated=false;step=0;misses++;lastAt=t;due=t+step1Ms;reason='wrong';
       }else if(nkFsrsRating(a)===2){
         enrolled=true;graduated=false;step=0;misses++;lastAt=t;due=t+step1Ms;reason='guess';
-      }else if(enrolled&&!graduated){
+      }else if(enrolled&&!graduated&&due<nkFsrsDayEnd(t)){
+        // Only a right answer on or after the due day passes a check; an early one leaves the date alone.
         if(step===0){step=1;lastAt=t;due=t+step2Ms;reason='step1';}
         else{step=2;graduated=true;lastAt=t;due=0;reason='graduated';}
       }
@@ -239,7 +240,8 @@
     if(nkReviewMode()==='ladder'){
       const prefs=nkFsrsPreferences(),isGuess=grade===2;
       const prior=nkLadderReplay(qid,reviewedAt,attempt?.id||'');
-      const sub=isGuess?`Back in ${prefs.ladderStep1Days}d`:!prior.active?'Done':prior.step===0?`Next in ${prefs.ladderStep2Days}d`:'Clears review';
+      const early=prior.active&&!prior.isDue?Math.max(1,Math.ceil((prior.due-nkFsrsDayEnd(reviewedAt))/NK_FSRS_DAY)):0;
+      const sub=isGuess?`Back in ${prefs.ladderStep1Days}d`:!prior.active?'Done':early?`Check in ${early}d`:prior.step===0?`Next in ${prefs.ladderStep2Days}d`:'Clears review';
       const title=isGuess?'Guess':'Solid';
       return `<div class="nk-fsrs-rating is-ladder${isGuess?' is-guess':''}" role="group" aria-label="Review status"><div class="nk-fsrs-recall-label"><span><strong>${title}</strong><small>${esc(sub)}</small></span></div><button type="button" class="nk-fsrs-pill nk-ladder-guess${isGuess?' is-default':''}" aria-pressed="${isGuess}" onclick="window.QB.nkRateCurrent(${isGuess?3:2},'${esc(qid)}','${esc(String(s.id||''))}')">${isGuess?'Guessed':'Guess?'}</button></div>`;
     }

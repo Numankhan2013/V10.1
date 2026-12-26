@@ -126,9 +126,9 @@
   }
 
   function nkFinishTakeaway(value) {
-    const clean=String(value||'').replace(/\s+/g,' ').replace(/^[-–—:\s]+/,'').trim();
+    const clean=String(value||'').replace(/\s+/g,' ').replace(/^[-–—:\s]+/,'').replace(/(?:\s*\*\*\s*\*\*)?[;|\s]+$/,'').trim();
     if(!clean)return '';
-    return /[.!?]$/.test(clean)?clean:`${clean}.`;
+    return /[.!?][*)\s]*$/.test(clean)?clean:`${clean}.`;
   }
 
   function nkTableTakeaway(lines,tokens,answer) {
@@ -149,10 +149,6 @@
       fact+=` ${continuation}`;
     }
     fact=fact.replace(/\s*\(Option\s+[A-E]\)\s*/ig,' ').replace(/\s+/g,' ').trim();
-    const mechanism=fact.match(/\bby\s+(.+)$/i);
-    if(mechanism&&mechanism[1].length>=12){
-      return `${nkFinishTakeaway(answer)} This occurs by ${nkFinishTakeaway(mechanism[1]).replace(/^./,letter=>letter.toLowerCase())}`;
-    }
     if(nkTakeawayScore(fact,tokens,answer)>=tokens.length&&fact.length>=30&&fact.toLowerCase().replace(/fibres?/g,'fiber').startsWith(tokens[0]))return nkFinishTakeaway(fact);
     return nkFinishTakeaway(answer);
   }
@@ -167,7 +163,12 @@
     source=source
       .replace(/^\s*Correct\s+(?:Answer|answer|Option)\s*:?\s*[A-E]\)?[^\n]*\n?/i,'')
       .replace(/Explanation[ ]*:[ ]*/i,"")
+      .replace(/^\W*References?\s*:[\s\S]*$/im,'')
+      .replace(/^[ \t]*(?:\d{1,2}[.)][ \t]+|[•▪◦]\s*)/gm,'\n')
       .replace(/[•▪◦]\s*/g,' ');
+    // The notes on the wrong choices are not what the question teaches.
+    const wrong=source.search(/^\W*Incorrect\s+(?:Options?|Answers?)\b/im);
+    if(wrong>80)source=source.slice(0,wrong);
     const tokens=nkTakeawayWords(answer);
     if(!tokens.length)return '';
     // "Choose the incorrect statement", "all are true except": the keyed choice is the
@@ -177,9 +178,12 @@
     const tableTakeaway=negative?'':nkTableTakeaway(lines,tokens,answer);
     if(tableTakeaway&&tableTakeaway!==nkFinishTakeaway(answer))return tableTakeaway;
     // Table rows (wide gaps or " | " cells) are not prose; "6p12.2" or "0.5" does not end a sentence.
-    const prose=lines.filter(line=>!/^\s*\S.*\s{2,}\S/.test(line)&&!/\s\|\s/.test(line)).join(' ').replace(/\s+/g,' ').trim();
-    const sentences=(prose.match(/(?:[^.!?]|[.!?](?=\S))+(?:[.!?]+|$)/g)||[])
-      .map(sentence=>sentence.replace(/^[-–—:\s]+/,'').replace(/\s*\(Option\s+[A-E]\)\s*/ig,' ').replace(/\*\*\s*\*\*/g,' ').replace(/\s+/g,' ').trim())
+    // A blank line or a bullet ends a sentence too, so a heading never runs into the text below it.
+    const prose=lines.map(line=>/^\s*\S.*\s{2,}\S/.test(line)||/\s\|\s/.test(line)?'':line).join('\n').split(/\n\s*\n/).map(part=>part.replace(/\s+/g,' ').trim()).filter(Boolean);
+    const sentences=prose.flatMap(part=>part.match(/(?:[^.!?]|[.!?](?=\S))+(?:[.!?]+|$)/g)||[])
+      .map(sentence=>sentence.replace(/^[-–—:\s]+/,'').replace(/\s*\(\s*Options?\s+[A-E][^()]{0,24}\)/ig,' ').replace(/\*\*\s*\*\*/g,' ').replace(/\s+([.,;:])/g,'$1').replace(/\s+/g,' ').trim())
+      // A list's opening line, a source line or a note on one choice is not a takeaway.
+      .filter(sentence=>!/:\W*$|:\s*\d+\.$|\bReferences?:|^\W*(?:in)?correct\s+options?\b|^\W*Options?\s+[A-E]\b|\b(?:with|of|the|an?|and|or|in|by|to|for|is|are|from|following)\W*$/i.test(sentence))
       .filter(sentence=>sentence.length>=35&&sentence.length<=300&&/^[A-Z0-9]/.test(sentence));
     let best='',bestScore=0;
     sentences.forEach(sentence=>{

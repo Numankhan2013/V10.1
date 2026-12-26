@@ -6148,5 +6148,546 @@
   "id": "anatomy-49-5",
   "reason": "Keyed 1. C1 to C7 leave above their vertebrae and only C8 below C7, so the reason is false; the newer copy anatomy-q848690 is keyed 3.",
   "correctOption": 3
+ },
+ {
+  "id": "physiology-12-18",
+  "reason": "Option C read SV = CO / HR, which is also a correct formula, so a right answer was marked wrong; the wrong choice now multiplies (reconstructed).",
+  "optionText": {
+   "3": "SV = Cardiac Output (CO) × Heart Rate (HR)"
+  }
+ },
+ {
+  "id": "microbiology-38-11",
+  "reason": "The stem pointed at a case the source never prints; the switch meant is the one the key and the explanation teach, to IgE (reconstructed).",
+  "stemEdits": [
+   {
+    "find": "correctly associated with this isotype switch?",
+    "replace": "correctly associated with the antibody isotype switch to IgE?"
+   }
+  ],
+  "edits": [
+   {
+    "find": "req No uired",
+    "replace": "required"
+   }
+  ]
+ },
+ {
+  "id": "microbiology-38-8",
+  "reason": "Misprint in option B.",
+  "optionText": {
+   "2": "a-1-z, b-2-x, c-3-y"
+  }
+ },
+ {
+  "id": "pathology-84-3",
+  "reason": "The export cut the ABO and Rh table after two rows and left the rest as loose lines.",
+  "tables": [
+   {
+    "id": "pathology-84-3-t1",
+    "columns": [
+     "Properties",
+     "ABO system",
+     "Rh system"
+    ],
+    "rows": [
+     [
+      "Blood groups",
+      "A, B, AB, and O",
+      "Rh-positive & negative"
+     ],
+     [
+      "Genetic loci",
+      "On chromosome 9",
+      "On chromosome 1"
+     ],
+     [
+      "Antigen and antibody",
+      "• Group O: antigen H; anti-A & anti-B\n• Group A: antigen A; anti-B\n• Group B: antigen B; anti-A\n• Group AB: antigens A & B; no antibody",
+      "C, c, D, E, & e antigens. ‘d’ indicates the absence of D.\nMost important: Anti-D antibody."
+     ],
+     [
+      "Antigens also seen on/in",
+      "Endothelial & epithelial cells, plasma, saliva, and semen (not seen in CSF)",
+      "No other cells"
+     ],
+     [
+      "Type of antibody",
+      "IgM (naturally occurring)",
+      "IgG (does not occur naturally)"
+     ],
+     [
+      "Clinical significance",
+      "• Anti-A & anti-B can cause severe intravascular haemolysis after incompatible transfusion.\n• ABO-matching is required before the transplantation of solid organs.",
+      "Rh -ve individuals make anti-D Ab if:\n• Transfused with Rh +ve blood.\n• Rh -ve pregnant women are exposed to Rh +ve fetal RBCs that have crossed the placenta."
+     ]
+    ],
+    "drop": [
+     "Ag and Ab Group Antigen Antibody C, c, D, E, & e antigens. ‘d’ indicates the absence of D. Most important: Anti-D antibody.",
+     "O H Anti-A & anti-B A A Anti-B B B Anti-A AB A & B None",
+     "Antigens also seen on/in Endothelial & epithelial cells, plasma, saliva, and semen (not seen in CSF) No other cells",
+     "Type of Ab IgM (naturally occurring). IgG (does not occur naturally).",
+     "Clinical significance Anti-A & anti-B can cause severe intravascular haemolysis after incompatible transfusion. ABO-matching is required before the transplantation of solid organs.",
+     "Rh -ve individuals make anti-D Ab if:",
+     "Transfused with Rh +ve blood.\nRh -ve pregnant women are exposed to Rh +ve fetal RBCs that have crossed the placenta."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-35-9",
+  "reason": "The export split the fluke table's columns and printed its header as loose lines.",
+  "tables": [
+   {
+    "id": "PREPLADDER_MICRO_L35_Q009_explanation_table_2",
+    "columns": [
+     "Fluke",
+     "Common name",
+     "Habitat",
+     "Definitive host",
+     "First intermediate host",
+     "Second intermediate host"
+    ],
+    "rows": [
+     [
+      "Fasciola hepatica (liver)",
+      "Sheep liver fluke",
+      "Liver and biliary passages of definitive host",
+      "Sheep, goat, cattle and man",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Fasciola gigantica (liver)",
+      "Giant liver fluke or tropical fluke",
+      "Liver and biliary passages of definitive host",
+      "Sheep, goat, cattle and man",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Clonorchis sinensis (liver)",
+      "Chinese liver fluke",
+      "Biliary tract, sometimes pancreatic duct of humans",
+      "Human",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Fasciolopsis buski (intestinal)",
+      "Giant intestinal fluke",
+      "Duodenum or jejunum of pigs and man",
+      "Man and pigs",
+      "Snail",
+      "Freshwater plants"
+     ],
+     [
+      "Metagonimus yokogawai (intestinal)",
+      "Small intestinal fluke",
+      "Small intestine of definitive host",
+      "Humans, pigs, dogs, cats and pelicans",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Heterophyes heterophyes (intestinal)",
+      "Small intestinal fluke",
+      "Small intestine of definitive host",
+      "Humans, cats, dogs, foxes and other fish-eating mammals",
+      "Snail",
+      "Freshwater fish"
+     ],
+     [
+      "Gastrodiscoides hominis (intestinal)",
+      "Colonic fluke",
+      "Human large intestine",
+      "Man, pigs and monkey",
+      "Snail",
+      "Freshwater plants"
+     ]
+    ],
+    "drop": [
+     "Liver Fluk es",
+     "Common Name",
+     "Habitat",
+     "Definitive HostFirst Interme",
+     "diate Host",
+     "Second Interm ediate Host"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-19-4",
+  "reason": "The export shifted the rows of the herpesvirus table one column to the left; blank cells follow the subfamily (reconstructed).",
+  "tables": [
+   {
+    "id": "PREPLADDER_MICRO_L19_Q004_explanation_table_1",
+    "columns": [
+     "Subfamily",
+     "HHV type",
+     "Common name",
+     "Cytopathology",
+     "Site of latency"
+    ],
+    "rows": [
+     [
+      "Alpha (α) or Alphaherpesviruses (Option A)",
+      "HHV 1",
+      "Herpes simplex virus 1 (HSV1)",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "",
+      "HHV 2",
+      "Herpes simplex virus 2 (HSV2)",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "",
+      "HHV 3",
+      "Varicella zoster virus",
+      "Cytolytic",
+      "Neurons"
+     ],
+     [
+      "Beta (β) or Betaherpesviruses (Option B)",
+      "HHV 5",
+      "Cytomegalovirus (or salivary gland virus)",
+      "Cytomegalic",
+      "Secretory glands (salivary), kidneys, and many other cells of the body"
+     ],
+     [
+      "",
+      "HHV 6",
+      "-",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "",
+      "HHV 7",
+      "-",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "Gamma (γ) or Gammaherpesviruses (Option C)",
+      "HHV 4",
+      "Epstein-Barr virus",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ],
+     [
+      "",
+      "HHV 8",
+      "Kaposi sarcoma-associated herpesvirus",
+      "Lymphoproliferative",
+      "Lymphoid tissues"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-26-34",
+  "reason": "The marker table was printed as one line of plus and minus signs.",
+  "tables": [
+   {
+    "id": "microbiology-26-34-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM - - Acute HBV infection Highly infectious + + IgG - - Chronic HBV infection, highly infectious + - IgG - -/+ Chronic HBV infection, low infectivity - - IgG -/+ -/+ Recovery - - IgM - - Window period - - - + - Post-vaccination",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-26-36",
+  "reason": "The marker table was printed as one line of plus and minus signs.",
+  "tables": [
+   {
+    "id": "microbiology-26-36-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM - - Acute HBV infection Highly infectious + + IgG - - Chronic HBV infection, highly infectious (Option B) + - IgG - -/+ Chronic HBV infection, low infectivity - - IgG -/+ -/+ Recovery (Option C) - - IgM - - Window period - - - + - Post-vaccination (Option D)",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious (Option B)"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery (Option C)"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination (Option D)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-21-10",
+  "reason": "The marker table was printed as one line of plus and minus signs, some of them lost; they follow the complete printing in microbiology-26-34 (reconstructed).",
+  "tables": [
+   {
+    "id": "microbiology-21-10-t1",
+    "place": "HBsAg HBeAg Anti-HBc Anti-HBs Anti-HBe Interpretation + + IgM Acute HBV infection Highly infectious (Option A) + + IgG - Chronic HBV infection, highly infectious IgG -/+ Chronic HBV infection, low infectivity (Option D) - IgG -/+ -/+ Recovery (Option B) - IgM - - Window period Post-vaccination (Option C)",
+    "columns": [
+     "HBsAg",
+     "HBeAg",
+     "Anti-HBc",
+     "Anti-HBs",
+     "Anti-HBe",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "+",
+      "+",
+      "IgM",
+      "-",
+      "-",
+      "Acute HBV infection, highly infectious (Option A)"
+     ],
+     [
+      "+",
+      "+",
+      "IgG",
+      "-",
+      "-",
+      "Chronic HBV infection, highly infectious"
+     ],
+     [
+      "+",
+      "-",
+      "IgG",
+      "-",
+      "-/+",
+      "Chronic HBV infection, low infectivity (Option D)"
+     ],
+     [
+      "-",
+      "-",
+      "IgG",
+      "-/+",
+      "-/+",
+      "Recovery (Option B)"
+     ],
+     [
+      "-",
+      "-",
+      "IgM",
+      "-",
+      "-",
+      "Window period"
+     ],
+     [
+      "-",
+      "-",
+      "-",
+      "+",
+      "-",
+      "Post-vaccination (Option C)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microbiology-2-2",
+  "reason": "The comparison was printed line by line across both columns, mixing them.",
+  "tables": [
+   {
+    "id": "microbiology-2-2-t1",
+    "place": "Feature Prokaryotic Cells Eukaryotic Cells Nucleus No true nucleus, nucleoid region True nucleus enclosed by a nuclear with circular DNA membrane Size Generally smaller (0.1-5.0 µm in Generally larger (10-100 µm in diameter) diameter) Organelles Cell Wall Few organelles, no Numerous membrane-bound membrane-bound organelles. organelles (e.g., mitochondria, ER).",
+    "drop": [
+     "Present ( peptidoglycan in Present in plants (cellulose) and bacteria, pseudo peptidoglycan in fungi (chitin), absent in animals archaea) Ribosomes 70S ribosomes 80S ribosomes in cytoplasm, 70S in mitochondria and chloroplasts Genetic Material Single circular DNA molecule, no Multiple linear chromosomes with histones, rarely introns present histones, commonly introns, present Gene Expression Transcription and translation occur Transcription occurs in the simultaneously in cytoplasm nucleus, translation in the cytoplasm Reproduction Flagella Asexual (binary fission) Sexual and asexual (mitosis and meiosis) Simple, made of flagellin Complex, 9+2 microtubule arrangement Cytoskeleton Intracellular Movement Absent or very simple Complex cytoskeleton (microtubules, microfilaments) Generally absent Present (vesicle transport, cytoplasmic streaming) Plasma Membrane No sterols (except in Mycoplasma) Sterols (cholesterol in animals) Protein Synthesis Occurs in the cytoplasm Occurs in the cytoplasm and on the rough ER Metabolic Pathways Various simple pathways, often Mostly aerobic pathways, complex anaerobic metabolic processes Examples Bacteria, Archaea Protists, fungi, plants, animals"
+    ],
+    "columns": [
+     "Feature",
+     "Prokaryotic Cells",
+     "Eukaryotic Cells"
+    ],
+    "rows": [
+     [
+      "Nucleus",
+      "No true nucleus, nucleoid region with circular DNA",
+      "True nucleus enclosed by a nuclear membrane"
+     ],
+     [
+      "Size",
+      "Generally smaller (0.1-5.0 µm in diameter)",
+      "Generally larger (10-100 µm in diameter)"
+     ],
+     [
+      "Organelles",
+      "Few organelles, no membrane-bound organelles",
+      "Numerous membrane-bound organelles (e.g., mitochondria, ER)"
+     ],
+     [
+      "Cell Wall",
+      "Present (peptidoglycan in bacteria, pseudo peptidoglycan in archaea)",
+      "Present in plants (cellulose) and fungi (chitin), absent in animals"
+     ],
+     [
+      "Ribosomes",
+      "70S ribosomes",
+      "80S ribosomes in cytoplasm, 70S in mitochondria and chloroplasts"
+     ],
+     [
+      "Genetic Material",
+      "Single circular DNA molecule, no histones, rarely introns present",
+      "Multiple linear chromosomes with histones, commonly introns present"
+     ],
+     [
+      "Gene Expression",
+      "Transcription and translation occur simultaneously in cytoplasm",
+      "Transcription occurs in the nucleus, translation in the cytoplasm"
+     ],
+     [
+      "Reproduction",
+      "Asexual (binary fission)",
+      "Sexual and asexual (mitosis and meiosis)"
+     ],
+     [
+      "Flagella",
+      "Simple, made of flagellin",
+      "Complex, 9+2 microtubule arrangement"
+     ],
+     [
+      "Cytoskeleton",
+      "Absent or very simple",
+      "Complex cytoskeleton (microtubules, microfilaments)"
+     ],
+     [
+      "Intracellular Movement",
+      "Generally absent",
+      "Present (vesicle transport, cytoplasmic streaming)"
+     ],
+     [
+      "Plasma Membrane",
+      "No sterols (except in Mycoplasma)",
+      "Sterols (cholesterol in animals)"
+     ],
+     [
+      "Protein Synthesis",
+      "Occurs in the cytoplasm",
+      "Occurs in the cytoplasm and on the rough ER"
+     ],
+     [
+      "Metabolic Pathways",
+      "Various simple pathways, often anaerobic",
+      "Mostly aerobic pathways, complex metabolic processes"
+     ],
+     [
+      "Examples",
+      "Bacteria, Archaea",
+      "Protists, fungi, plants, animals"
+     ]
+    ]
+   }
+  ]
  }
 ]

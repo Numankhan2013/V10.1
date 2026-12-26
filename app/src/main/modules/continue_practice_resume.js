@@ -440,6 +440,24 @@
     }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Practice submission could not be completed',error);else showToast('Practice submission could not be saved. Try again.','bad');return false;}
   };
 
+  // A right answer waits for its recall rating before it counts. One left waiting in a saved
+  // session (the app was closed or reloaded) counts as Good; its attempt id keeps it single.
+  function nkPracticeRecoverWaiting(){
+    if(typeof nkFsrsRecordAttempt!=='function')return false;
+    const live=state.activeSession;let any=false;
+    if(live?.pendingRating&&Object.keys(live.pendingRating).length&&(live.lifecycle==='paused'||route.page!=='practice')){nkFsrsRecoverPending();any=true;}
+    nkPracticeCheckpoints().forEach(cp=>{
+      const waiting=Object.entries(cp.pendingFsrsRatings||{});if(!waiting.length||String(cp.sessionId)===String(live?.id||''))return;
+      try{
+        // The attempt belongs to the saved session, not to whatever is open now.
+        state.activeSession={id:String(cp.sessionId),mode:'saved',roundHistory:cp.roundHistory||{}};
+        waiting.forEach(([qid,p])=>nkFsrsRecordAttempt(qid,p.selected,p.timeSpent,p.source,3,p.reviewedAt,p.id));
+      }finally{state.activeSession=live;}
+      nkPracticeStoreCheckpoint({...cp,pendingFsrsRatings:{},updatedAt:Date.now()});any=true;
+    });
+    return any;
+  }
+
   // again: progress replaced the boot state in place; check it without adding listeners twice.
   function nkReliabilityInit(again){
     if(nkReliabilityInit.done&&!again)return;const first=!nkReliabilityInit.done;nkReliabilityInit.done=true;
@@ -471,6 +489,7 @@
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();}else if(document.visibilityState==='visible'){const active=state?.activeSession,s=typeof route==='undefined'||route?.page===active?.mode?active:null;if(s&&['practice','exam'].includes(s.mode)&&s.lifecycle!=='paused'&&s.lifecycle!=='suspended'){if(s.mode==='exam'&&s.timerMode==='per-question'&&!s.strictQuestionStartedAt)s.strictQuestionStartedAt=s.questionEnteredAt||s.startedAt;s.questionEnteredAt=Date.now();}}});
       window.addEventListener('pagehide',()=>{if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();});
     }
+    if(nkPracticeRecoverWaiting())changed=true;
     nkPracticeCheckpoints(true).forEach(saved=>{if(!state.activeSession&&saved.lifecycle==='active'){nkPracticeStoreCheckpoint({...saved,lifecycle:'paused',updatedAt:Date.now()});changed=true;}});
     if(changed)saveState();
   }

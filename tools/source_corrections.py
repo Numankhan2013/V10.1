@@ -14,6 +14,10 @@ data/source_corrections.json:
    "correctOption": <1-based key, only when the key itself is wrong>,
    "stemTables": [{"columns": [...], "rows": [[...]]}] (statements the export ran
                  together or dropped, shown as a table under the stem),
+   "tables": [{"id": "<table id>", "columns": [...], "rows": [[...]], "drop": ["<exact text of a
+                 loose block that is really part of the table>"]}] (an explanation table the export
+                 cut short or shifted; with "place": "<exact text>" it takes the place of a table the
+                 export printed as a line of text),
    "explanation": "<text>" (only for a question whose source has no explanation at all)}
 
 build_app_data.py applies the ledger to every record it ships. An entry whose
@@ -91,12 +95,28 @@ def load_ledger() -> list[dict]:
     entries = json.loads(LEDGER.read_text(encoding="utf-8"))
     seen = set()
     for e in entries:
-        if not e.get("id") or not e.get("reason") or not (e.get("edits") or e.get("stemEdits") or e.get("optionText") or "correctOption" in e or e.get("stemTables") or e.get("explanation")):
+        if not e.get("id") or not e.get("reason") or not (e.get("edits") or e.get("stemEdits") or e.get("optionText") or "correctOption" in e or e.get("stemTables") or e.get("tables") or e.get("explanation")):
             raise CorrectionError(f"incomplete correction entry: {e}")
         if e["id"] in seen:
             raise CorrectionError(f"two correction entries for {e['id']}")
         seen.add(e["id"])
     return entries
+
+
+def _place_table(q: dict, body: dict, fix: dict) -> None:
+    """A table printed as one line of text: the text gives way to an empty table, filled by the caller."""
+    at = [i for i, b in enumerate(body.get("blocks") or []) if b.get("type") == "paragraph" and fix["place"] in b["text"]]
+    if len(at) != 1 or any(t.get("table_id") == fix["id"] for t in body.get("tables") or []):
+        raise CorrectionError(f"{q['id']}: table text not found once: {fix['place'][:80]!r}")
+    before, after = body["blocks"][at[0]]["text"].split(fix["place"], 1)
+    body["blocks"][at[0]:at[0] + 1] = [
+        *([{"type": "paragraph", "text": before.strip()}] if before.strip() else []), {"type": "table", "table_id": fix["id"]},
+        *([{"type": "paragraph", "text": after.strip()}] if after.strip() else [])]
+    body["tables"] = [*(body.get("tables") or []), {"table_id": fix["id"], "title": "", "columns": [], "rows": []}]
+
+
+def _block_text(block: dict) -> str:
+    return "\n".join(i.get("text", "") for i in block["items"]) if block.get("type") == "bullets" else str(block.get("text", ""))
 
 
 def correct_question(q: dict, entry: dict) -> None:
@@ -108,6 +128,22 @@ def correct_question(q: dict, entry: dict) -> None:
                 hits += shown
         if not hits:
             raise CorrectionError(f"{q['id']}: correction text not found: {find[:80]!r}")
+    for fix in entry.get("tables") or []:
+        body = q.get("structuredExplanation") or {}
+        if fix.get("place"):
+            _place_table(q, body, fix)
+        table = next((t for t in body.get("tables") or [] if t.get("table_id") == fix["id"]), None)
+        if table is None or not fix.get("rows") or any(len(r) != len(fix["columns"]) for r in fix["rows"]):
+            raise CorrectionError(f"{q['id']}: table {fix['id']} is missing or its rows do not fit")
+        for text in fix.get("drop") or []:
+            loose = [b for b in body["blocks"] if _block_text(b) == text]
+            if len(loose) != 1:
+                raise CorrectionError(f"{q['id']}: loose table text not found once: {text[:80]!r}")
+            body["blocks"].remove(loose[0])
+        table["columns"], table["rows"] = fix["columns"], fix["rows"]
+        # The flat copy (search, key takeaway) follows the blocks.
+        from explanation_layout import flat
+        q["explanation"] = flat(body["blocks"], {t.get("table_id"): t for t in body["tables"]})
     if entry.get("explanation"):
         if any(node[key].strip() for node, key, _shown in _fields(q)):
             raise CorrectionError(f"{q['id']}: already has an explanation; use edits")

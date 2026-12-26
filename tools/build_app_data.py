@@ -54,7 +54,8 @@ def asset_script(name: str) -> str:
     return (ASSETS / name).read_text(encoding="utf-8").strip()
 
 
-def marrow_data() -> str:
+def shipped_records() -> list[dict]:
+    """Every structured bank with its reviewed corrections, before layouts and folding."""
     from marrow_bank_data import app_marrow_records, load_expanded_bank, validate_biochemistry_batches
     records = app_marrow_records()
     # Explanation batches are keyed to the canonical source, which keeps the
@@ -82,6 +83,14 @@ def marrow_data() -> str:
     # Where a source would teach something wrong, the reviewed ledger corrects it.
     from source_corrections import apply_corrections
     print("SOURCE_CORRECTIONS_OK " + " ".join(f"{k}={v}" for k, v in apply_corrections(shipped).items()))
+    return shipped
+
+
+def marrow_data() -> str:
+    shipped = shipped_records()
+    # Run-on explanations get their headings, points and tables back (words unchanged).
+    from explanation_layout import apply_layouts
+    print(f"EXPLANATION_LAYOUTS_OK runs={apply_layouts(shipped)}")
     # A question printed twice is offered once; the repeat stays reachable by its ID.
     from question_repeats import fold_repeats
     print(f"QUESTION_REPEATS_OK folded={fold_repeats(shipped)}")
