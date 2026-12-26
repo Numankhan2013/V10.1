@@ -3233,3 +3233,10 @@ Moved from STATE.md at the pause:
 - No key, option count, percentage or page list changed (compared with the pre-repair bank).
 - Method limit: OCR sweeps find differences, they do not prove each sentence. Not device-verified.
 - Absent from the bank though in the PDFs: 59 biostatistics; cardio 108070 1518 1652 18618 19567 20258 2055 2071 2106 2117 7646 8332; derm 17855 7649; endo 209; GI 14894 1605 391; pharm 1708 1777 852; immuno 2079; micro 111 14870 15152 15438 20848; pathology 14772 22635 22656; pulm 120 1541 1677 481 7660 7661; renal 1 2 3 7 8 8881 9.
+
+## 2026-12-26 — Claude Code (parent agent): faster CI, same checks
+- Previous full run (`51904622156`-era timings, 37 min): browser suites 14 min, UWorld crops 7.5, final page greps 5.5.
+- `build-apk.yml` is now `build` -> `browser` (4 machines, 4 verifiers each) -> `deploy`. Deploy and the optional Android job wait for the build and every browser machine; the browser machines test the uploaded `V11.7-pwa` artifact that is deployed, so that upload may no longer fail silently.
+- Three longest verifiers split by screen size or part; `run_browser_suite.py --shard K/N` balances by measured seconds. `test_ci_speed_contracts.py` proves every verifier runs exactly once and no split part is missing.
+- 56 page greps became `verify_built_page_markers.py` (page read once, same markers). UWorld crops: each page drawn once, in parallel; a crop is reused only if PDF, page, box and bytes are unchanged. Two groups of independent source tests run four at a time.
+- `AGENTS.md`: every repair updates the tests that expect the old state (owner rule).

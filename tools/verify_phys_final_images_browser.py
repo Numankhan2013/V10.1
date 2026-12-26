@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check source-reviewed final images in the real learner flow on phone/tablet."""
+import argparse
 import functools
 import http.server
 import json
@@ -19,6 +20,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--size', choices=['phone', 'tablet'], help='One screen only, so CI can split the work')
+    only = parser.parse_args().size
     qmap = questions()
     request = json.loads((DATA / 'images/review_requests/FINAL_PHYS_SOURCE_REVIEW_20260930.json').read_text())
     owners = sorted({entry['questionId'] for entry in request['entries']})
@@ -34,6 +38,8 @@ def main():
             results = []
             for size, viewport in [('phone', {'width': 390, 'height': 844}),
                                    ('tablet', {'width': 820, 'height': 1180})]:
+                if only and size != only:
+                    continue
                 for qid in owners:
                     print('FINAL_IMAGE_BROWSER_CASE', size, qid, flush=True)
                     q = qmap[qid]
@@ -101,7 +107,7 @@ def main():
                     context.close()
             browser.close()
         server.shutdown()
-    (OUT / 'final-physiology-image-report.json').write_text(json.dumps(results, indent=2) + '\n')
+    (OUT / f'final-physiology-image-report{"-" + only if only else ""}.json').write_text(json.dumps(results, indent=2) + '\n')
     print('FINAL_PHYSIOLOGY_IMAGES_BROWSER_OK', len(results))
 
 
