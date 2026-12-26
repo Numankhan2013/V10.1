@@ -41,7 +41,8 @@
   // Every measure reads active attempts through this one function.
   const nkAbOriginalActive=nkFsrsActiveAttempts;
   nkFsrsActiveAttempts=function(qid){
-    const list=nkAbOriginalActive.apply(this,arguments),ids=nkAbIds();
+    const list=nkAbOriginalActive.apply(this,arguments);if(!list.length)return list;
+    const ids=nkAbIds();
     if(!ids.size||!list.some(a=>a?.sessionId&&ids.has(String(a.sessionId))))return list;
     return list.filter(a=>!(a?.sessionId&&ids.has(String(a.sessionId))));
   };

@@ -101,7 +101,7 @@
   }
 
   function nkRevisionCard(kind,title,copy,count,actionLabel,disabled=false,detail=''){
-    const icon={wrong:'refresh',bookmarks:'bookmark',unseen:'search',due:'clock'}[kind]||'book';
+    const icon={wrong:'refresh',bookmarks:'bookmark',unseen:'book',due:'clock'}[kind]||'book';
     const tone={wrong:'is-red',bookmarks:'is-violet',unseen:'is-blue',due:'is-green'}[kind]||'is-indigo';
     const browse=kind==='due'&&count?'<button type="button" class="nk-revision-view-all" aria-label="Due reviews by subject and topic" onclick="window.QB.nkReviewDuesOpen(\'quick-revision\')">By subject</button>':!disabled&&['wrong','bookmarks'].includes(kind)?'<button type="button" class="nk-revision-view-all" aria-label="View all '+esc(title.toLowerCase())+'" onclick="window.QB.nav(\'revision-browse\',\''+kind+'\')">View all</button>':'';
     return '<article class="nk-revision-card '+tone+(count?'':' is-empty')+'"><div class="nk-revision-card-head"><span class="nk-revision-icon">'+navIcon(icon,20)+'</span><span class="nk-revision-card-copy"><strong>'+esc(title)+'</strong><small>'+esc(copy)+'</small></span><b>'+fmtNum(count)+'</b></div>'+(detail?'<p class="nk-revision-detail">'+esc(detail)+'</p>':'')+'<div class="nk-revision-actions"><button type="button" '+(disabled?'disabled':'')+' onclick="window.QB.nkStartRevisionQueue(\''+kind+'\')">'+esc(disabled?(kind==='due'&&count?'Daily limit reached':'Nothing to review'):actionLabel)+' '+(disabled?'':navIcon('chevron',16))+'</button>'+browse+'</div></article>';
@@ -116,7 +116,7 @@
     const dueDetail=data.rolledOver?fmtNum(data.dueCards.length)+' available today · '+fmtNum(data.rolledOver)+' roll forward under the daily limit.':ladder?'':'Daily review limit applies.';
     return nkRevisionCard('wrong','Mistakes',wrongCopy,data.wrong.length,'Practice mistakes',!data.wrong.length,'A question leaves this list once you get it right.')
       +nkRevisionCard('bookmarks','Bookmarks','Questions you saved while studying.',data.bookmarked.length,'Practice bookmarks',!data.bookmarked.length,'Questions you saved while studying.')
-      +nkRevisionCard('unseen','Unseen','Questions you have not attempted yet.',data.unseen.length,'Practice '+fmtNum(Math.min(20,data.unseen.length))+' unseen',!data.unseen.length,data.unseen.length>20?'20 questions per session · sampled from this focus':'')
+      +nkRevisionCard('unseen','Unseen','New questions from this focus.',data.unseen.length,'Practice '+fmtNum(Math.min(20,data.unseen.length))+' unseen',!data.unseen.length,data.unseen.length>20?'20 questions per session · sampled from this focus':'')
       +nkRevisionCard('due',dueTitle,dueCopy,data.due.length,'Review due',!data.dueCards.length,dueDetail);
   }
 

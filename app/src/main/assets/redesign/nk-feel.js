@@ -1436,7 +1436,7 @@
       if (now) burst(r);
     }); });
   }, true);
-  /* Bottom bar: one pill glides to the active tab. Its spot is remembered per tab and
+  /* The dock: one pill glides to the active tab. Its spot is remembered per tab and
      session state (a session hides the bar) until a resize, so a render reads no layout.
      Even window.innerWidth would force one here, while the new page is still unstyled. */
   var navX = null, navSpots = {}, NAV_SPRING = 'linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.077 24.8%, 1.073 27.4%, 1.019 34.7%, 0.994 41.3%, 0.998 54.5%, 1)';
@@ -1448,7 +1448,7 @@
     var key = idx + '|' + items.length + '|' + doc.hasAttribute('data-nkg-session') + '|' + !!document.querySelector('.nk-v114-session');
     var spot = navSpots[key];
     if (!spot) {
-      var act = idx < 0 ? null : items[idx].querySelector('.nav-icon-wrap');
+      var act = idx < 0 ? null : items[idx];
       if (!nav.getClientRects().length || getComputedStyle(nav).display === 'none') spot = { hidden: true };
       else if (!act) spot = { none: true };
       else {

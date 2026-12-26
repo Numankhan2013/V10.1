@@ -91,6 +91,11 @@
     const unresolved=[...data.histories.values()].filter(h=>h.length&&nkLearningMatches(h.at(-1).q)&&h.at(-1).correct===false).length;
     return {data,range,current,previous,bins,topicRows,subjects,activeDays,unresolved,forecast:nkLearningForecast(data,now)};
   }
+  // Every period added up by the same rules, for the profile: the two pages must agree.
+  function nkLearningLifetime(){
+    const data=nkLearningCollect();
+    return {time:data.timeEvents.reduce((s,t)=>s+t.ms,0),reviews:data.events.filter(a=>NK_LEARNING_REVIEW_SOURCES.has(a.source)).length,mistakes:nkRevisionDeskData({}).wrong.length};
+  }
   function nkLearningPeriodLabels(model){
     const unit=model.range.period;
     if(nkLearningOffset===0)return {current:`This ${unit}`,previous:`Previous ${unit}`};

@@ -75,7 +75,7 @@
   function nkNsAllActive(qid){return nkNsOriginalActive(String(qid));}
   function nkNsHiddenSession(qid){const e=nkNsEntry(qid);return e?.on===true&&e.session?String(e.session):'';}
   nkFsrsActiveAttempts=function(qid){
-    const list=nkNsOriginalActive.apply(this,arguments);if(nkNsBypass)return list;
+    const list=nkNsOriginalActive.apply(this,arguments);if(nkNsBypass||!list.length)return list;
     const hidden=nkNsHiddenSession(qid);return hidden?list.filter(a=>String(a?.sessionId||'')!==hidden):list;
   };
   function nkNsHiddenAttempts(qid,session){const sid=String(session||'');return sid?nkNsAllActive(qid).filter(a=>String(a?.sessionId||'')===sid):[];}

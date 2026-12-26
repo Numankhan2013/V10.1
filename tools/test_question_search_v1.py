@@ -11,7 +11,7 @@ from app_page import app_source
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "app/src/main/assets/index.html"
 CORE = ROOT / "app/src/main/modules/question_search.js"
-NOTES_ROW = "${row('book','My notes',`${fmtNum(nkSavedQuestionNotes().length)} recall cues`,\"window.QB.nav('notes')\",'is-violet')}"
+NOTES_ROW = "\"window.QB.nav('notes')\",'is-violet')}"
 SEARCH_ROW = "${row('search','Find a question','Search every subject and bank',\"window.QB.nav('question-search')\",'is-blue')}"
 
 
@@ -38,6 +38,8 @@ const questions=[
  {id:'physiology-9-6',subject:'Physiology',bank:'PrepLadder',chapter:'Kidney physiology',chapterId:'9',questionNumber:6,question:'Which renal vessel carries blood?',options:[{text:'Afferent arteriole'},{text:'Efferent arteriole'}]},
  {id:'marrow__PHYS_CH01_Q001',subject:'Physiology',bank:'Marrow',chapter:'Kidney physiology',chapterId:'P1',questionNumber:1,question:'Glomerular filtration depends on pressure',options:[{text:'Hydrostatic pressure'}]},
  {id:'marrow__ANAT_CH01_Q001',subject:'Anatomy',bank:'Marrow',chapter:'Bones',chapterId:'A1',questionNumber:1,question:'Identify this bone',options:[{text:'Scapula'}]},
+ {id:'uw_bio_757',subject:'Anatomy',bank:'UWorld',chapter:'Z',chapterId:'Z',questionNumber:757,question:'Numbered case',options:[{text:'One'}]},
+ {id:'biochemistry-1-2',subject:'Anatomy',bank:'PrepLadder',chapter:'Z',chapterId:'Z',questionNumber:2,question:'757 patients were studied',options:[{text:'Two'}]},
  {id:'biochemistry-1-1',subject:'Biochemistry',bank:'PrepLadder',chapter:'Metabolism',chapterId:'B1',questionNumber:1,question:'A rare enzyme deficit',options:[{text:'Glucose oxidase'}]}
 ];
 for(let i=0;i<35;i++)questions.push({id:'bulk-'+i,subject:'Anatomy',bank:'PrepLadder',chapter:'Muscles',chapterId:'A2',questionNumber:i+1,question:'Muscle action '+i,options:[{text:'Flexion'}]});
@@ -55,13 +57,15 @@ context.nkUworldEligible=q=>!q.blocked;
 context.nkUworldReference=id=>{referenceRead=id;return true;};
 vm.createContext(context);vm.runInContext(SOURCE,context);
 const run=code=>vm.runInContext(code,context);
-assert.equal(run('nkQuestionSearchIndex().length'),39,'duplicate bank IDs must not appear twice');
+assert.equal(run('nkQuestionSearchIndex().length'),41,'duplicate bank IDs must not appear twice');
 run("nkQuestionSearchQuery('kidney')");
 assert.deepEqual(Array.from(run('nkQuestionSearchMatches().rows'),row=>row.id),['physiology-9-6','marrow__PHYS_CH01_Q001'],'topic text searches both banks');
 run("nkQuestionSearchQuery('marrow__PHYS_CH01_Q001')");
 assert.deepEqual(Array.from(run('nkQuestionSearchMatches().rows'),row=>row.id),['marrow__PHYS_CH01_Q001'],'exact question ID resolves');
 run("nkQuestionSearchQuery('oxidase')");
 assert.deepEqual(Array.from(run('nkQuestionSearchMatches().rows'),row=>row.id),['biochemistry-1-1'],'answer-option text is searchable without showing the answer');
+run("nkQuestionSearchQuery('757')");
+assert.equal(run('nkQuestionSearchMatches().rows')[0].id,'uw_bio_757','a question number finds that question first');
 run("nkQuestionSearchQuery('kidney')");run("nkQuestionSearchSetFilter('bank','Marrow')");
 assert.deepEqual(Array.from(run('nkQuestionSearchMatches().rows'),row=>row.id),['marrow__PHYS_CH01_Q001'],'bank scope is exact');
 run("nkQuestionSearchSetFilter('bank','')");run("nkQuestionSearchSetFilter('status','missed')");

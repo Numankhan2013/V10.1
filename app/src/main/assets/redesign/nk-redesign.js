@@ -154,6 +154,9 @@
       if (legacy === 'bookmark' && list[i].closest('.bookmark-toggle') && (window.NKQ_ICONS || {})['bookmark-simple-fill']) {
         list[i].innerHTML = '<g class="nkg-off">' + list[i].innerHTML + '</g><g class="nkg-on">' + window.NKQ_ICONS['bookmark-simple-fill'] + '</g>';
       }
+      // The dock's open tab wears the filled shape, the others the outline.
+      var solid = list[i].closest('.bottom-nav .nav-item') && (window.NKQ_ICONS || {})[ICON_MAP[legacy] + '-fill'];
+      if (solid) list[i].innerHTML = '<g class="nkg-off">' + list[i].innerHTML + '</g><g class="nkg-on">' + solid + '</g>';
     }
     var flames = root.querySelectorAll('.nk-flame-svg:not([data-nkg-icon]), .nk-streak-flame-svg:not([data-nkg-icon])');
     for (var j = 0; j < flames.length; j++) swapIcon(flames[j], 'fire-fill');
@@ -404,6 +407,8 @@
     var rest = Object.keys(m.subjects).filter(function (k) { return order.indexOf(k) < 0; }).sort();
     order.splice(order.length - 2, 0, rest);
     order = [].concat.apply([], order);
+    var life = null;
+    try { life = window.QB.nkLearningLifetime(); } catch (e) { /* the app is still starting */ }
     var subjRows = order.filter(function (k) { return m.subjects[k]; }).map(function (k) {
       var r = m.subjects[k], acc = r.answered ? Math.round(r.correct / r.answered * 100) : 0;
       var key = k.toLowerCase().replace(/[^a-z]/g, '');
@@ -429,8 +434,8 @@
       '<section aria-labelledby="nkg-life-title"><h2 class="nkg-group-title" id="nkg-life-title">Lifetime</h2><div class="nkg-stats">' +
       stat('Answers', fmt(m.total)) +
       stat('Accuracy', m.accuracy == null ? '\u2014' : Math.round(m.accuracy) + '%', fmt(m.correct) + ' correct') +
-      stat('Study time', fmtDuration(m.studyMs)) +
-      stat('Reviews', fmt(m.reviews)) +
+      stat('Study time', life ? window.QB.nkLearningTime(life.time) : fmtDuration(m.studyMs)) +
+      stat('Reviews done', fmt(life ? life.reviews : m.reviews)) +
       stat('Timed tests', fmt(m.tests)) +
       stat('Best streak', fmt(m.best) + (m.best === 1 ? ' day' : ' days')) +
       '</div></section>' +
@@ -442,7 +447,7 @@
       '</div></section>' +
       '<section aria-labelledby="nkg-short-title"><h2 class="nkg-group-title" id="nkg-short-title">Shortcuts</h2><div class="nkg-list">' +
       short('bookmarks', 'bookmark-simple', 'Bookmarks', fmt(m.bookmarks) + ' saved') +
-      short('wrong', 'x-circle', 'Mistakes') +
+      short('wrong', 'x-circle', 'Mistakes', life ? fmt(life.mistakes) + (life.mistakes === 1 ? ' question' : ' questions') : '') +
       short('notes', 'note-pencil', 'My notes', fmt(m.notes) + (m.notes === 1 ? ' note' : ' notes')) +
       short('fsrs-settings', 'gear', 'Revision settings') +
       '</div></section>' +

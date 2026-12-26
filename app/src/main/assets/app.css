@@ -2951,10 +2951,10 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-cha
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-zero > i { background: var(--nkg-border-strong) !important; height: 2px !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-zero > b { color: var(--nkg-fg-3) !important; }
 /* Today = the inverse column, contained inside the chart box (never over the title). */
-html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today { background: var(--nkg-inverse-bg) !important; }
-html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today > i { background: var(--nkg-inverse-fg) !important; }
-html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today > :is(b, small) { color: var(--nkg-inverse-fg) !important; }
-html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today.nkg-zero > i { background: color-mix(in srgb, var(--nkg-inverse-fg) 40%, transparent) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today { background: var(--nkg-active) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today > i { background: var(--nkg-fg) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today > :is(b, small) { color: var(--nkg-fg) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.nkg-today.nkg-zero > i { background: var(--nkg-border-strong) !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.is-selected:not(.nkg-today) { background: var(--nkg-surface-2) !important; box-shadow: inset 0 0 0 1.5px var(--nkg-fg) !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span.is-selected.nkg-today { box-shadow: none !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-li-forecast, .nk-review-chart) > span:focus-visible { box-shadow: 0 0 0 2px var(--nkg-focus) !important; }
@@ -8866,3 +8866,103 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-cloud-pwa { padding: 10px 12px 
 /* Shown over a question only while the picture files still fail after three tries. */
 .nk-picture-retry{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);min-height:44px;padding:0 18px;border:1px solid var(--nkg-border-strong,#d4d4d4);border-radius:999px;background:var(--nkg-bg,#fff);color:var(--nkg-fg,#171717);font-family:inherit;font-size:14px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.14);white-space:nowrap}
 body:has(.question-card [data-marrow-question]):not(:has(.nk-marrow-figure-button)) .nk-picture-retry{display:block}
+
+
+/* ================================================================ glass dock
+   A floating pill of glass: the page scrolls under it, one softer pill glides to the open tab.
+   The tint is strong enough to read over a black X-ray in light mode and a white one in dark
+   mode. No blur, or reduced transparency: the same shape in a solid surface. */
+html[data-nk-ui="geist"] {
+  --nkg-glass: rgba(255, 255, 255, .72); --nkg-glass-solid: #fbfbfb; --nkg-glass-rim: rgba(255, 255, 255, .9); --nkg-glass-line: rgba(0, 0, 0, .09);
+  --nkg-glass-pill: rgba(0, 0, 0, .075); --nkg-glass-fg: #3d3d3d;
+  --nkg-glass-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 10px 30px -6px rgba(0, 0, 0, .2);
+}
+html[data-nk-ui="geist"][data-nk-theme="dark"] {
+  --nkg-glass: rgba(30, 30, 32, .72); --nkg-glass-solid: #1c1c1e; --nkg-glass-rim: rgba(255, 255, 255, .17); --nkg-glass-line: rgba(0, 0, 0, .55);
+  --nkg-glass-pill: rgba(255, 255, 255, .14); --nkg-glass-fg: #d6d6d6;
+  --nkg-glass-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -6px rgba(0, 0, 0, .7);
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 {
+  --dock-in: 5px;
+  background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 0 !important; border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px var(--nkg-glass-rim), 0 0 0 .5px var(--nkg-glass-line), var(--nkg-glass-shadow) !important;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 {
+    background: var(--nkg-glass) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(22px) !important; backdrop-filter: saturate(180%) blur(22px) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 { background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (forced-colors: active) { html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 { border: 1px solid CanvasText !important; } }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item {
+  color: var(--nkg-glass-fg) !important; background: transparent !important; border-radius: 999px !important; -webkit-tap-highlight-color: transparent;
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item.active { color: var(--nkg-fg) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item .nav-icon-wrap { transform: none !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item svg[data-nkg-icon] { opacity: 1; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav .nav-item .nkg-on,
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav .nav-item.active .nkg-off { display: none; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav .nav-item.active .nkg-on { display: inline; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 > .nkg-nav-glide { border-radius: 999px; background: var(--nkg-glass-pill); }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nk-nav-due { border: 0 !important; min-width: 17px !important; height: 17px !important; }
+@media (max-width: 767px), (max-height: 599px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 {
+    left: max(16px, env(safe-area-inset-left)) !important; right: max(16px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, var(--safe-bottom, 0px)) !important; width: auto !important; max-width: 440px !important; margin: 0 auto !important;
+    height: 62px !important; padding: var(--dock-in) !important; gap: 0 !important; align-items: stretch !important;
+  }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item {
+    min-height: 0 !important; height: 100% !important; width: auto !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important;
+    display: flex !important; flex-direction: column; align-items: center !important; justify-content: center !important; gap: 2px !important;
+  }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-icon-wrap { width: 26px !important; height: 24px !important; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-label { font-size: 11px !important; line-height: 14px !important; white-space: nowrap; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nk-nav-due { top: 4px !important; left: calc(50% + 5px) !important; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 > .nkg-nav-glide { width: calc((100% - 10px) / 5); margin-left: calc((100% - 10px) / -10); height: calc(100% - 10px); }
+}
+/* Tablets and desktops keep the side rail, as a floating pane of the same glass. */
+@media (min-width: 768px) and (min-height: 600px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 {
+    left: 10px !important; top: 50% !important; bottom: auto !important; transform: translateY(-50%); width: 72px !important; height: auto !important;
+    padding: var(--dock-in) !important; gap: 4px !important; border-radius: 36px !important;
+  }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-item { width: 62px !important; min-height: 62px !important; height: 62px !important; padding: 0 !important; margin: 0 !important; border-radius: 31px !important; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 .nav-label { font-size: 11px !important; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .bottom-nav.nk-bottom-nav-v114 > .nkg-nav-glide { width: 62px; height: 62px; margin-left: -31px; }
+}
+/* The resume card rides on the dock as a slim strip of the same glass. */
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning {
+  min-height: 56px !important; padding: 6px 6px 6px 12px !important; grid-template-columns: 26px minmax(0, 1fr) 44px !important; gap: 10px !important; align-items: center !important;
+  border: 0 !important; border-radius: 28px !important; background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: inset 0 0 0 1px var(--nkg-glass-rim), 0 0 0 .5px var(--nkg-glass-line), var(--nkg-glass-shadow) !important;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning { background: var(--nkg-glass) !important; -webkit-backdrop-filter: saturate(180%) blur(22px) !important; backdrop-filter: saturate(180%) blur(22px) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning { background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning .nk-continue-icon { width: 26px !important; height: 26px !important; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--nkg-fg) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning strong { display: block; margin: 0 0 1px !important; font-size: 14px !important; line-height: 18px !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning em { display: block; font: 500 12px/16px var(--nkg-font-sans) !important; color: var(--nkg-glass-fg) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning em small { display: inline-block; font: inherit !important; letter-spacing: 0 !important; color: inherit !important; text-transform: lowercase !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning em small::first-letter { text-transform: uppercase; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning > button { width: 44px !important; height: 44px !important; }
+@media (max-width: 767px), (max-height: 599px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) aside.nk-continue-learning { left: 16px !important; right: 16px !important; bottom: calc(max(12px, var(--safe-bottom, 0px)) + 70px) !important; max-width: 440px !important; margin: 0 auto !important; }
+}
+/* Topics: more of the list on one screen, and one search button rather than two. */
+html[data-nk-ui="geist"] body #app .nk-topics-v114 .nk-topic-group .nk-topic-row { min-height: 68px !important; padding-top: 11px !important; padding-bottom: 11px !important; }
+html[data-nk-ui="geist"][data-nkg-route="topics"] .nkg-topbar [data-nkg-act="search"] { display: none !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-cloud-install { margin: 12px 0 0; padding: 0 16px; text-align: center; font: 400 13px/18px var(--nkg-font-sans); color: var(--nkg-fg-3); }
+@media (min-width: 768px) and (min-height: 600px) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-tests-build { right: max(40px, calc((100vw - 88px - var(--nkg-col)) / 2)); bottom: 24px; } }
+/* Revision settings: each step gets room of its own. */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-fsrs-settings-section .nk-fsrs-field { padding: 16px 0 !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-fsrs-settings-section .nk-fsrs-field + .nk-fsrs-field { border-top: 1px solid var(--nkg-border) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-fsrs-settings-section .nk-fsrs-field:last-of-type { padding-bottom: 0 !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-fsrs-settings-section .nk-fsrs-field strong { font-weight: 600 !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-fsrs-settings-section .nk-fsrs-field :is(small, em) { display: block; font-weight: 400 !important; font-style: normal; margin-top: 2px; }

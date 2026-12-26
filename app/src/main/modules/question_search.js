@@ -60,8 +60,10 @@
       if(status){const progress=nkQuestionSearchStatus(entry.id);if(!progress[status])return false;}
       return true;
     });
+    // A question number typed alone means that question, whatever its bank puts before it.
+    const number=/^\d+r?$/.test(term)?new RegExp('(?:^|[^a-z0-9])0*'+term+'$'):null;
     if(term)rows.sort((a,b)=>{
-      const rank=entry=>entry.foldedId===term?0:entry.foldedId.startsWith(term)?1:entry.foldedQuestion.startsWith(term)?2:entry.foldedQuestion.includes(term)?3:4;
+      const rank=entry=>entry.foldedId===term||number?.test(entry.foldedId)?0:entry.foldedId.startsWith(term)?1:entry.foldedQuestion.startsWith(term)?2:entry.foldedQuestion.includes(term)?3:4;
       return rank(a)-rank(b);
     });
     return {rows};

@@ -2,7 +2,7 @@
 """Learner path for PrepLadder Pathology in a real browser.
 
 Home: Pathology sits in Second Prof beside Microbiology -> Pathology ->
-PrepLadder bank ("Text explanations") -> 90 lessons in the 22 sections of the study index, 27 PYQ
+PrepLadder bank -> 90 lessons in the 22 sections of the study index, 27 PYQ
 lessons -> Cell Death Q3: stem figure -> Acute Inflammation Q3: answer, ordered
 text explanation with option analysis in bold and an explanation figure -> a
 PYQ question the source PDF prints no explanation for shows the plain note.
@@ -89,7 +89,7 @@ def main() -> None:
             # PrepLadder and Marrow sit side by side; this verifier walks PrepLadder.
             page.wait_for_function("() => document.querySelectorAll('button.nk-bank-card').length===2", timeout=8000)
             bank = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
-            if "1,914 questions" not in bank.inner_text() or "Text explanations" not in bank.inner_text():
+            if "1,914 questions" not in bank.inner_text() or "PDF explanations" in bank.inner_text():
                 fail(f"PrepLadder card wrong: {bank.inner_text()!r}")
             bank.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===90", timeout=8000)

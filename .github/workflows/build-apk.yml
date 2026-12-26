@@ -633,6 +633,7 @@ jobs:
           python3 tools/run_browser_suite.py --shard ${{ matrix.shard }}/4
           tools/verify_pwa_update_browser.py
           tools/verify_recall_dock_browser.py
+          tools/verify_glass_dock_browser.py
           tools/verify_question_highlights_browser.py
           tools/verify_not_studied_browser.py
           tools/verify_session_abandon_browser.py

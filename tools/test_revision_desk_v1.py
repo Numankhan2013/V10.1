@@ -31,7 +31,7 @@ def main() -> None:
     for marker in ('NK_REVISION_DESK_V1_START', '/* ── nk-revision-desk-v1 ── */',
                    "else if(route.page==='quick-revision') out=nkRevisionDeskPage();",
                    "else if(route.page==='revision-browse') out=nkRevisionBrowsePage(route.id);",
-                   "${row('book','My notes',`${fmtNum(nkSavedQuestionNotes().length)} recall cues`,\"window.QB.nav('notes')\",'is-violet')}",
+                   "${row('book','My notes',nkSavedQuestionNotes().length?",
                    'All subjects', 'All question banks', '20 questions per session'):
         assert marker in page, marker
     for match in re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>", page):

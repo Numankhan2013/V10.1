@@ -2,7 +2,7 @@
 """Learner path for PrepLadder Pharmacology in a real browser.
 
 Home: Pharmacology sits in Second Prof beside Microbiology and Pathology ->
-Pharmacology -> PrepLadder bank ("Text explanations") -> 59 lessons in 13
+Pharmacology -> PrepLadder bank -> 59 lessons in 13
 sections, 16 PYQ lessons -> Pharmacokinetics Q14: stem figure ->
 Pharmacodynamics Q1: answer, ordered text explanation with option analysis in
 bold, a figure, then the references with the book title in italics -> a
@@ -91,7 +91,7 @@ def main() -> None:
             # PrepLadder and Marrow sit side by side; this verifier walks PrepLadder.
             page.wait_for_function("() => document.querySelectorAll('button.nk-bank-card').length===2", timeout=8000)
             bank = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
-            if "1,809 questions" not in bank.inner_text() or "Text explanations" not in bank.inner_text():
+            if "1,809 questions" not in bank.inner_text() or "PDF explanations" in bank.inner_text():
                 fail(f"PrepLadder card wrong: {bank.inner_text()!r}")
             bank.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===59", timeout=8000)

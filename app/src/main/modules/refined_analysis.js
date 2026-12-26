@@ -57,9 +57,10 @@
   }
   function nkAnalysisTimeChart(t){
     const spent=nkAnalysisAnswerTimes(t);
-    const ids=[...new Set(t.questionIds||[])],limit=Number(t.secondsPerQuestion)||60;
+    // Numbers stay those of the session, also after a question is set aside as not studied.
+    const ids=[...new Set(t.questionIds||[])],order=(t.allQuestionIds||t.questionIds||[]).map(String),limit=Number(t.secondsPerQuestion)||60;
     const rows=ids.map((id,i)=>{const ms=spent[id],sel=t.answers?.[id],q=(typeof nkBankQuestionById==='function'?nkBankQuestionById(id):BY_ID?.[id]),right=sel&&q&&Number(q.correctOption)===Number(sel);
-      return {id,i,s:typeof ms==='number'&&Number.isFinite(ms)&&ms>=0?ms/1000:null,tone:sel?(right?'correct':'incorrect'):t.expired?.[id]?'timeup':'omitted'};});
+      return {id,i:Math.max(0,order.indexOf(String(id))),s:typeof ms==='number'&&Number.isFinite(ms)&&ms>=0?ms/1000:null,tone:sel?(right?'correct':'incorrect'):t.expired?.[id]?'timeup':'omitted'};});
     const timed=rows.filter(r=>r.s!=null);
     if(!timed.length)return `<section class="nk-na-card nk-na-time nk-pace"><header><h2>Time per question</h2></header><p class="nk-na-note">Question timing was not recorded.</p></section>`;
     const fmt=s=>s<60?`${Math.round(s)} s`:`${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,'0')}s`;
@@ -77,7 +78,7 @@
     return `<section class="nk-na-card nk-na-time nk-pace"><header><h2>Time per question</h2></header>
       <p class="nk-pace-facts">${facts}</p>
       <div class="nk-pace-chart" style="--line:${(limit/top*100).toFixed(1)}%"><div class="nk-pace-bars${rows.length>40?' is-dense':''}" role="group" aria-label="Time on each question, in order. The line marks ${fmt(limit)}.">${bars}</div><em class="nk-pace-line" aria-hidden="true"><span>${fmt(limit)}</span></em></div>
-      <div class="nk-pace-axis" aria-hidden="true"><span>Q1</span><span>Q${rows.length}</span></div>
+      <div class="nk-pace-axis" aria-hidden="true"><span>Q${rows[0].i+1}</span><span>Q${rows[rows.length-1].i+1}</span></div>
       <ul class="nk-pace-key">${tones.map(k=>`<li><i class="is-${k}"></i>${label[k]}</li>`).join('')}</ul>
       ${missing?`<p class="nk-na-note">${fmtNum(missing)} question${missing===1?' has':'s have'} no saved time.</p>`:''}</section>`;
   }

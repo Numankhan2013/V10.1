@@ -144,7 +144,9 @@
     return {schemaVersion:2,schedulerVersion:NK_FSRS_VERSION,due:new Date(card.due).getTime(),nextReviewAt:new Date(card.due).getTime(),stability:Number(card.stability||0),difficulty:Number(card.difficulty||0),state:Number(card.state||0),repetitions:Number(card.reps||0),lapses:Number(card.lapses||0),elapsedDays:Number(card.elapsed_days||0),scheduledDays:Number(card.scheduled_days||0),learningSteps:Number(card.learning_steps||0),lastReview:card.last_review?new Date(card.last_review).getTime():null,...extra};
   }
   function nkFsrsRating(attempt){return [1,2,3,4].includes(Number(attempt?.rating))?Number(attempt.rating):(attempt?.correct?3:1);}
+  // Screens ask this for every question of every bank; most were never answered, so those leave at once.
   function nkFsrsActiveAttempts(qid){
+    if(!state.attempts?.[qid]?.length)return [];
     const list=Array.isArray(state.attempts?.[qid])?state.attempts[qid]:[],events=[...list,...(state.fsrsRatingRevisions?.[qid]||[])];
     const abandoned=typeof nkAbIds==='function'?nkAbIds():new Set((Array.isArray(state?.abandonedSessions)?state.abandonedSessions:[]).map(e=>String(e?.sessionId||'')).filter(Boolean));
     const undone=new Set(events.filter(a=>a?.isUndo&&a.undoOf&&!(a.reason==='not-studied'&&a.sessionId&&abandoned.has(String(a.sessionId)))).map(a=>String(a.undoOf)));
@@ -177,8 +179,9 @@
     return ids.filter(id=>!nkFsrsActiveAttempts(String(id)).some(a=>a.correct===true&&Number(a.reviewedAt||a.at||0)>Number(test.createdAt||0))||nkFsrsUnresolvedMistake(id));
   }
   function nkFsrsEligibility(q){
-    if(!nkFsrsAnswerable(q))return '';
     const id=String(q?.id||'');
+    if(!state.attempts?.[id]?.length&&!state.fsrsReviewEligible?.[id])return '';
+    if(!nkFsrsAnswerable(q))return '';
     if(nkReviewMode()==='ladder'){
       const st=nkLadderState(id);
       if(!st.active)return '';

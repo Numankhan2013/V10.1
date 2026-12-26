@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Learner path for PrepLadder Microbiology in a real browser.
 
-Microbiology -> PrepLadder bank (beside Marrow, "Text explanations") -> 42
+Microbiology -> PrepLadder bank (beside Marrow) -> 42
 lessons in six sections -> lesson 1 Q1: stem figure, answer, ordered text
 explanation (headings, table, option analysis in bold) -> lesson 2 Q11: the
 stem's matching table renders as a table -> a PYQ lesson lists its 47 questions.
@@ -75,7 +75,7 @@ def main() -> None:
             card = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
             bank = merged()
             pyq = next(t["questionCount"] for t in bank["topics"] if t["id"] == "microbiology-6")
-            if f"{len(bank['questions']):,} questions" not in card.inner_text() or "Text explanations" not in card.inner_text():
+            if f"{len(bank['questions']):,} questions" not in card.inner_text() or "PDF explanations" in card.inner_text():
                 fail(f"PrepLadder card wrong: {card.inner_text()!r}")
             card.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===42", timeout=8000)
