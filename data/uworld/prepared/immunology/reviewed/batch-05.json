@@ -1008,6 +1008,92 @@
       "status": "verified",
       "issues": [],
       "source_record_sha256": "125ebfd52dc6b7ac62b1d2e9ed9244460767dff0abb27dea1da7a8b3b2de3276"
+    },
+    {
+      "id": "UWORLD_2079",
+      "question": "A 13-month-old boy is brought to the emergency department due to cough and increased work of breathing. The patient's parents immigrated to the United States when he was 6 months old. He has a history of recurrent otitis media, pneumonia, and thrush as well as chronic diarrhea and failure to thrive. On physical examination, he is tachypneic and has perioral cyanosis. A chest radiograph shows bilateral interstitial opacities. The patient is admitted to the hospital and undergoes bronchoscopy. Analysis of the bronchoalveolar lavage fluid reveals Pneumocystis jirovecii. Item 2 of 2 Once the patient recovers from his acute illness, Candida antigen injection into his skin reveals no signs of inflammation after 48 hours. The same test performed in his mother produces 12 mm of skin induration within 48 hours. Which of the following cells are directly involved in the effector response observed in the mother?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "B lymphocytes and CD4 T lymphocytes",
+          "selection_percent": 12
+        },
+        {
+          "letter": "B",
+          "text": "B lymphocytes and CD8 T lymphocytes",
+          "selection_percent": 12
+        },
+        {
+          "letter": "C",
+          "text": "CD4 T lymphocytes and fibroblasts",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "CD4 T lymphocytes and macrophages",
+          "selection_percent": 61
+        },
+        {
+          "letter": "E",
+          "text": "CD8 T lymphocytes and eosinophils",
+          "selection_percent": 11
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Intradermal injection of Candida antigens triggers a type IV (delayed) hypersensitivity reaction, which allows evaluation of the cell-mediated immune response."
+        },
+        {
+          "type": "paragraph",
+          "text": "Injected Candida antigens are taken up by cutaneous antigen presenting cells (APCs), which display the antigens on major histocompatibility complex class II molecules to naive CD4 cells. These cells are then induced to differentiate into type I helper (Th1) cells that secrete tumor necrosis factor and interferon-gamma, which recruit and activate macrophages. The macrophages phagocytose Candida antigens and secrete additional inflammatory mediators, producing a cutaneous inflammatory response that appears as an indurated wheal within 24-48 hours."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because exposure to Candida is ubiquitous, all healthy patients have memory T-cells against Candida. Failure to generate an appropriate cutaneous response indicates that the cell-mediated immune response is impaired (ie, T-cell anergy). Patients with SCID have T-cell dysfunction; therefore, they will show anergy in response to Candida challenge."
+        },
+        {
+          "type": "figure",
+          "page": 341,
+          "bbox": [
+            416,
+            115,
+            862,
+            593
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) B lymphocytes produce antibodies and are the main effectors of humoral immunity. Antibodies play a prominent role in type I (IgE-mediated), type II (eg, drug-induced hemolytic anemia), and type III (eg, serum sickness) hypersensitivity reactions (but not type IV reactions)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and E) Eosinophils and fibroblasts are not involved in type IV hypersensitivity reactions. Eosinophils are part of the innate immune system and are increased with atopic or parasitic diseases. Fibroblasts are found in connective tissue and are integral in wound healing through the production of extracellular matrix and collagen."
+        }
+      ],
+      "educational_objective": "The Candida antigen skin test assesses the activity of cell-mediated immunity because it requires an intact CD4 cell response. Failure to respond to candida antigen testing is typical in patients with severe combined immunodeficiency.",
+      "statistics": {
+        "answered_correctly_percent": 61,
+        "selection_percent": {
+          "A": 12,
+          "B": 12,
+          "C": 1,
+          "D": 61,
+          "E": 11
+        }
+      },
+      "reviewed_pages": [
+        336,
+        337,
+        341,
+        342
+      ],
+      "status": "verified",
+      "issues": [],
+      "source_record_sha256": "e01ef8abbb6c032b873c4735902b4e40deeb75dff59252dcfcbe04b0e0ce6bf3"
     }
   ]
 }

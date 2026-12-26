@@ -36,7 +36,9 @@ class AutoCollection(ImportedCollection):
             if (qid != 'UWORLD_' + str(row['uworld_question_id']) or qid in ids or
                     row['bank'] != 'UWorld' or row['collection'] != self.COLLECTION or
                     source['source_pdf_sha256'] != self.PDF_SHA or
-                    owned != list(range(min(owned), max(owned) + 1))):
+                    # A few source runs show two questions' pages alternately; those rows say so.
+                    owned != (sorted(set(owned)) if source.get('interleaved_pages')
+                              else list(range(min(owned), max(owned) + 1)))):
                 raise ValueError('Auto UWorld ownership mismatch: ' + qid)
             if (not 4 <= len(labels) <= 12 or labels != list('abcdefghijkl')[:len(labels)] or
                     row['correct_option'] not in labels or not row['question_text'].strip()):
