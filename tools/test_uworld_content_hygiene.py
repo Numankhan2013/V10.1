@@ -63,6 +63,8 @@ def main():
     raw_docs = {d['id']: d for p in list((ROOT/'data/uworld/reviewed').glob('*/batch-*.json')) +
                 list((ROOT/'data/uworld/prepared').glob('*/reviewed/batch-*.json'))
                 for d in json.loads(p.read_text())['records']}
+    repairs = {r['id']: r.get('figures', []) for r in
+               json.loads((ROOT / 'data/uworld/source_repairs_v1.json').read_text())['records']}
     ids = set()
     for entry in ledger['records']:
         qid = entry['question_id']; assert qid not in ids; ids.add(qid)
@@ -72,7 +74,9 @@ def main():
         assert current['source_record_sha256'] == entry['source_record_sha256']
         assert current['reviewed_pages'] == entry['source_pages']
         assert old['correct_label'] == current['correct_label'] and old['statistics'] == current['statistics']
-        assert figures(old) == figures(current), 'Content repair moved a protected source figure'
+        # Only a picture added by the page-verified ledger may differ from the pinned set.
+        added = [(f['page'], f['bbox']) for f in repairs.get(qid, []) if f['op'] == 'add']
+        assert figures(old) == [f for f in figures(current) if (f['page'], f['bbox']) not in added], 'Content repair moved a protected source figure'
         assert [n for n in old['explanation'] if n['type']=='table'] == [n for n in current['explanation'] if n['type']=='table']
     print(f'UWORLD_CONTENT_HYGIENE_OK questions={len(questions)} pinned_repairs={len(ids)} raw_runtime_removed=true')
 

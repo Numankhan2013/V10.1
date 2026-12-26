@@ -7,7 +7,8 @@ data/uworld/source_repairs_v1.json is the ledger. Each record names the question
 the PDF pages that prove the correction, and the exact change:
   text:    {field, find, replace}   field = question | objective | explanation | option:<LETTER>
   paragraphs: {role, text, before}  missing paragraph; goes before the paragraph
-           that starts with `before`, or last
+           that starts with `before`, or last. With op: remove, drops the paragraph
+           that is exactly `text`
   figures: {op: recrop|add|remove, role: question|explanation, page, bbox, from, at}
 A find string must occur exactly once (or `count` times). Applying twice is a no-op.
 --check changes nothing and fails unless every correction is present, so a later
@@ -72,6 +73,12 @@ def edit_text(doc, edit):
 def edit_paragraph(doc, edit):
     nodes = doc.setdefault(ROLE[edit['role']], [])
     texts = [(i, n['text']) for i, n in enumerate(nodes) if n['type'] == 'paragraph']
+    if edit.get('op') == 'remove':
+        hit = [i for i, t in texts if t == edit['text']]
+        for i in hit:
+            nodes[i] = None
+        nodes[:] = [n for n in nodes if n is not None]
+        return bool(hit)
     if any(t == edit['text'] for _, t in texts):
         return False
     at = len(nodes)
@@ -141,6 +148,8 @@ def main(check=False, ledger=LEDGER):
                    + [edit_figure(doc, e) for e in rep.get('figures', [])])
             if not any(did):
                 continue
+            # a paragraph whose whole text was removed goes with it
+            doc['explanation'] = [n for n in doc['explanation'] if n['type'] != 'paragraph' or n['text'].strip()]
             if check:
                 raise ValueError('Source repair is not applied: ' + doc['id'])
             assert doc['correct_label'] == label
