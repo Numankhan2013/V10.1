@@ -311,7 +311,7 @@ def apply_explanation_source_cleanup(merged: dict[str, dict]) -> dict[str, dict]
             clone["displayTables"] = tables
         cleaned[qid] = clone
     print(f"MARROW_EXPLANATION_SOURCE_CLEANUP_OK questions={len(questions)}")
-    return apply_explanation_corrections(cleaned)
+    return finish_explanations(apply_explanation_corrections(cleaned))
 
 
 EXPLANATION_CORRECTIONS_PATH = DATA / "note_corrections_v1.json"
@@ -359,6 +359,47 @@ def apply_explanation_corrections(explanations: dict[str, dict]) -> dict[str, di
         corrected[qid] = cfg
     print(f"MARROW_EXPLANATION_CORRECTIONS_OK questions={len(questions)} edits={edits}")
     return corrected
+
+
+EXPLANATION_REWRITES_PATH = DATA / "explanation_rewrites_v1.json"
+
+
+def finish_explanations(explanations: dict[str, dict]) -> dict[str, dict]:
+    """Add the explanations written for questions that only had raw text, then word every note for the learner.
+
+    data/marrow/explanation_rewrites_v1.json holds `added` (new entries), `rewritten` (fields replaced whole;
+    `replacesTextSha256` pins the explanation they were written against), `tables` (tables set out anew) and
+    `swapped` (entries whose one-line summary and long explanation sat in each other's place).
+    """
+    from marrow_wording import polish
+    record = json.loads(EXPLANATION_REWRITES_PATH.read_text(encoding="utf-8"))
+    out = dict(explanations)
+    for qid in record["swapped"]:
+        first, _, rest = out[qid]["displayText"].partition("\n\n")
+        long = out[qid]["takeaway"]
+        if len(long) <= len(first):
+            fail(f"explanation swap is stale for {qid}")
+        out[qid] = dict(out[qid], takeaway=first, displayText=f"{long}\n\n{rest}".strip())
+    for qid, entry in record["rewritten"].items():
+        old = str(out[qid].get("displayText") or "")
+        if hashlib.sha256(old.encode("utf-8")).hexdigest() != entry["replacesTextSha256"]:
+            fail(f"explanation rewrite is stale for {qid}")
+        out[qid] = {**out[qid], **{k: entry[k] for k in ("takeaway", "displayText", "emphasis") if k in entry}}
+    for qid, tables in record["tables"].items():
+        if any(len(row) != len(t["columns"]) for t in tables for row in t["rows"]):
+            fail(f"explanation table shape for {qid}")
+        out[qid] = dict(out[qid], displayTables=tables)
+    for qid, entry in record["added"].items():
+        if qid in out:
+            fail(f"added explanation already exists: {qid}")
+        out[qid] = entry
+    out = {qid: polish(cfg) for qid, cfg in out.items()}
+    for qid, cfg in out.items():
+        if cfg.get("displayText") and any(str(p) not in cfg["displayText"] for p in cfg.get("emphasis", [])):
+            if qid in record["added"] or qid in record["rewritten"]:
+                fail(f"emphasis anchor absent for {qid}")
+    print(f"MARROW_EXPLANATION_FINISH_OK added={len(record['added'])} rewritten={len(record['rewritten'])} tables={len(record['tables'])}")
+    return out
 
 
 def apply_source_record_cleanup(records: list[dict]) -> None:

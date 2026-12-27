@@ -63,7 +63,7 @@ assert.equal(call('nkCbtDraft.pyqSelected'),true);
 call('nkCbtSelectVerifiedPyqs()');assert.deepEqual(ids(),['prep1','prep2','marrow1','marrow2','phys1'],'second tap restores the selection from before PYQs');
 assert.equal(call('nkCbtDraft.pyqSelected'),false);
 call('nkCbtSelectVerifiedPyqs()');assert.deepEqual(ids(),['prep1']);
-assert.equal(call('nkCbtTitle(nkCbtPool())'),'PYQ CBT');
+assert.equal(call('nkCbtTitle(nkCbtPool())'),'Previous year questions test');
 call('nkCbtToggleTopic(0,1)');assert.deepEqual(ids().sort(),['prep1','prep2']);
 assert.equal(call('nkCbtDraft.pyqSelected'),true,'regular topics can be added while PYQ toggle stays on');
 call('nkCbtSetTopics(false)');call('nkCbtToggleTopic(1,0)');assert.deepEqual(ids(),['marrow1']);
@@ -71,7 +71,7 @@ call('nkCbtSelectVerifiedPyqs()');call('nkCbtToggleTopic(0,1)');assert.deepEqual
 call('nkCbtSelectVerifiedPyqs()');assert.deepEqual(ids().sort(),['marrow1','prep2'],'turning PYQ off restores the earlier selection plus manually added topics');
 call('nkCbtSelectVerifiedPyqs()');assert.deepEqual(ids(),['prep1'],'turning PYQ on replaces regular selection');
 call('nkCbtToggleTopic(0,1)');
-assert.equal(call('nkCbtTitle(nkCbtPool())'),'Mixed Subjects CBT');
+assert.equal(call('nkCbtTitle(nkCbtPool())'),'Mixed subjects test');
 call('nkCbtSetBanks(false)');assert.deepEqual(ids(),[]);
 call('nkCbtToggleBank(1)');assert.deepEqual(ids().sort(),['marrow1','marrow2']);
 const beforeNoPyq=JSON.stringify(call('nkCbtDraft.topicKeys'));
@@ -83,7 +83,7 @@ call('nkCbtSetStep(2)');
 assert(call('nkCbtBuilderPage()').includes('Marrow first'));
 call('nkCbtSetCount(10)');call('nkCbtStart()');
 assert.deepEqual(Array.from(started.ids),['marrow1']);assert.equal(started.mode,'exam');
-assert.equal(started.title,'Anatomy · Marrow CBT');assert.equal(context.state.activeSession.originRoute,'tests');
+assert.equal(started.title,'Anatomy · Marrow test');assert.equal(context.state.activeSession.originRoute,'tests');
 assert(context.BY_ID.marrow1);assert(saved>0);
 // The cheap pool size agrees with the deduplicated pool, with unique and with shared ids.
 call('openTestBuilder()');assert.equal(call('nkCbtPoolSize()'),ids().length);

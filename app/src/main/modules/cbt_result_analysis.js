@@ -88,7 +88,7 @@
   function nkCbtRetake(testId,clickEvent){
     const test=(state.tests||[]).find(item=>String(item.id)===String(testId));
     if(!test||test.kind==='practice'||test.timerMode==='per-question'||!Array.isArray(test.questionIds)||!test.questionIds.length){
-      showToast('This timed CBT is unavailable for a retake.','bad');return false;
+      showToast('This timed test is unavailable for a retake.','bad');return false;
     }
     if(Number(clickEvent?.detail)>1)return false;
     // Indexed lookup: a result screen reads only its own questions, never the whole bank.
@@ -99,7 +99,7 @@
     }
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,questions.get(id)]))};
     const initial=nkCbtInitialTest(test)||test;
-    return startSession(ids,'exam',test.title||'Timed CBT',`cbt-retake:${String(initial.id)}`);
+    return startSession(ids,'exam',test.title||'Timed test',`cbt-retake:${String(initial.id)}`);
   }
   function nkCbtResultSection(test){
     if(test.kind==='practice'||!Array.isArray(test.questionIds)||!test.questionIds.length)return '';
@@ -108,7 +108,7 @@
     const visible=focus.length?focus:rest.slice(0,5),hidden=focus.length?rest:rest.slice(5);
     const originalMisses=analysis.missedIds.length,remaining=typeof nkFsrsUnresolvedResultMisses==='function'?nkFsrsUnresolvedResultMisses(test,analysis.missedIds):analysis.missedIds;
     const missed=remaining.length,corrected=originalMisses-missed,canRetake=test.timerMode!=='per-question';
-    const retake=canRetake?`<div class="nk-cbt-retake"><div><strong>Try the same ${test.questionIds.length===1?'question':`${test.questionIds.length} questions`} again</strong><small>Fresh timer and blank answers; your saved results stay in history.</small></div><button type="button" onclick="window.QB.nkCbtRetake(this.getAttribute('data-test-id'),event)" data-test-id="${esc(test.id)}">Retake timed CBT ${navIcon('chevron',16)}</button></div>`:'';
+    const retake=canRetake?`<div class="nk-cbt-retake"><div><strong>Try the same ${test.questionIds.length===1?'question':`${test.questionIds.length} questions`} again</strong><small>Fresh timer and blank answers; your saved results stay in history.</small></div><button type="button" onclick="window.QB.nkCbtRetake(this.getAttribute('data-test-id'),event)" data-test-id="${esc(test.id)}">Retake timed test ${navIcon('chevron',16)}</button></div>`:'';
     return `<section class="nk-section nk-cbt-analysis" aria-labelledby="nk-cbt-analysis-title"><div class="nk-section-head"><div><div class="nk-kicker">This test</div><h2 id="nk-cbt-analysis-title">Topic breakdown</h2></div><span>${rows.length} topic${rows.length===1?'':'s'}</span></div><p class="nk-cbt-analysis-intro">Grouped by the exact subject and question bank used in this test. A single question is a starting signal, not a topic mastery rating.</p>${retake}${missed?`<div class="nk-cbt-followup"><div><strong>${missed} question${missed===1?'':'s'} to revisit</strong><small>${corrected?corrected+' corrected since this test. ':''}Remaining incorrect and unattempted questions; your saved score stays unchanged.</small></div><button type="button" onclick="window.QB.nkCbtPracticeMisses(this.getAttribute('data-test-id'),event)" data-test-id="${esc(test.id)}">Practise missed questions ${navIcon('chevron',16)}</button></div>`:`<div class="nk-cbt-followup is-clear"><div><strong>${corrected?'All original misses corrected':'No missed questions'}</strong><small>${corrected?'Spaced review checks retention later; your saved score stays unchanged.':'Review Solutions is available above if you want to inspect your answers.'}</small></div></div>`}<div class="nk-cbt-analysis-list">${visible.map(nkCbtResultRow).join('')}${hidden.length?`<details class="nk-cbt-analysis-rest"><summary>${hidden.length} more topic${hidden.length===1?'':'s'}${focus.length?' with no misses':''}</summary>${hidden.map(nkCbtResultRow).join('')}</details>`:''}</div>${analysis.unavailable?`<p class="nk-cbt-analysis-unavailable">${analysis.unavailable} saved question${analysis.unavailable===1?'':'s'} could not be matched to a current bank and are excluded from this breakdown.</p>`:''}</section>`;
   }
   function nkCbtPracticeMisses(testId,clickEvent){
@@ -123,7 +123,7 @@
     // Indexed lookup: a result screen reads only its own questions, never the whole bank.
     const questions=nkCbtQuestionLookup();
     BY_ID={...BY_ID,...Object.fromEntries(ids.map(id=>[id,questions.get(id)||BY_ID[id]]).filter(([,q])=>q))};
-    const started=startSession(ids,'practice',`CBT follow-up · ${test.title||'Timed CBT'}`,'cbt-followup');
+    const started=startSession(ids,'practice',`Follow-up · ${test.title||'Timed test'}`,'cbt-followup');
     // A follow-up of a timed test returns to Tests, where its result lives.
     if(started!==false&&state.activeSession){state.activeSession.originRoute='tests';saveState();}
     return started;

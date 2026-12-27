@@ -609,7 +609,7 @@
     else if(active.kind==='savedMocks'){
       const list=Array.isArray(state.savedMocks)?state.savedMocks:[],index=list.findIndex(x=>String(x.id)===id);
       if(active.deleted){if(index>=0)list.splice(index,1);}
-      else if(payload&&payload.id&&Array.isArray(payload.questionIds)&&payload.questionIds.length){const mock={...payload,name:String(payload.name||'Timed CBT').slice(0,80),questionIds:payload.questionIds.map(String)};if(index<0)list.push(mock);else list[index]=mock;}
+      else if(payload&&payload.id&&Array.isArray(payload.questionIds)&&payload.questionIds.length){const mock={...payload,name:String(payload.name||'Timed test').slice(0,80),questionIds:payload.questionIds.map(String)};if(index<0)list.push(mock);else list[index]=mock;}
       state.savedMocks=list;
     }
     else if(active.kind==='modules'){

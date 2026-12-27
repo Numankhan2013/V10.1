@@ -91,6 +91,8 @@ def marrow_data() -> str:
     # Run-on explanations get their headings, points and tables back (words unchanged).
     from explanation_layout import apply_layouts
     print(f"EXPLANATION_LAYOUTS_OK runs={apply_layouts(shipped)}")
+    from source_corrections import mend_key_labels
+    print(f"KEY_LABELS_OK mended={mend_key_labels(shipped)}")
     # Tables with cells the source merged, left blank or shifted are made whole.
     from table_fills import apply_fills
     print("TABLE_FILLS_OK tables=%d picture_rows=%d" % apply_fills(shipped))

@@ -128,6 +128,13 @@
     const index=s.questionIds.findIndex(id=>String(id)===String(questionId));
     if(index>=0&&index!==s.index){s.index=index;saveState();render();}
   }
+  // The dock lights the tab the session was opened from.
+  function nkResultTab(origin,practice){
+    if(/^(wrong|bookmarks|review|fsrs|quick-revision|revision-browse)(\/|$)/.test(origin))return 'quick-revision';
+    if(origin==='fsrs-insights'||origin==='analytics')return 'analytics';
+    if(origin==='notes'||origin==='question-search')return 'more';
+    return practice?'dashboard':'tests';
+  }
   resultPage=function(testId){
     const t=nkAnalysisTest(testId);if(!t)return testsPage();
     const practice=t.kind==='practice',attempted=Number(t.correct||0)+Number(t.incorrect||0),accuracy=attempted?fmtPct(t.correct/attempted*100):'—',score=t.total?fmtPct(t.correct/t.total*100):'0%',totalTime=typeof t.totalTimeMs==='number'?t.totalTimeMs:null;
@@ -145,7 +152,7 @@
       ${nkResultStrip(t)}<div class="nk-na-analysis-grid">${!practice?nkAnalysisBreakdown(t):nkResultPracticeTopics(t)}<section class="nk-na-card nk-na-performance"><header><h2>Question performance</h2></header><div>${nkAnalysisRing(t)}<dl>${nkAnalysisOutcomes(t).map(([label,n,tone])=>`<div><dt><i class="is-${tone}"></i>${label}</dt><dd>${n}<small>${t.total?Math.round(n/t.total*100):0}%</small></dd></div>`).join('')}</dl></div></section>${nkAnalysisTimeChart(t)}</div>
       <div class="nk-na-actions"><button class="v102-review-action" data-v102-review-cta="1" data-review-test-id="${esc(t.id)}" onclick="return window.__QB_OPEN_REVIEW(this.getAttribute('data-review-test-id'))">Review Solutions</button>${!practice&&t.timerMode!=='per-question'?`<button class="is-secondary" data-test-id="${esc(t.id)}" onclick="window.QB.nkCbtRetake(this.getAttribute('data-test-id'),event)">Retry Test</button>`:''}</div>
       ${practice?nkCorrectionResultSection(t):nkAnalysisFollowup(t)+nkAnalysisMarked(t)}${!practice?nkCbtComparisonSection(t):''}${!practice?(nkMockFor(t)?nkMockSavedMarkup(nkMockFor(t)):`<button type="button" class="nk-na-save-mock" data-test-id="${esc(t.id)}" onclick="window.QB.nkMockSaveResult(this.getAttribute('data-test-id'))">${navIcon('bookmark',17)}<span>Save as mock</span></button>`):''}${module?`<section class="nk-na-card nk-module-result"><header><h2>${esc(module.name)}</h2></header><div class="nk-module-result-actions"><button onclick="window.QB.restartStudyModule(this.getAttribute('data-module-id'))" data-module-id="${esc(module.id)}">Restart module</button><button onclick="window.QB.nav('dashboard')">Return Home</button></div></section>`:''}
-      <details class="nk-na-card nk-na-answers"><summary>Every answer</summary><div class="nk-result-questions">${(t.questionIds||[]).map((id,i)=>{const q=questionMap.get(String(id)),sel=t.answers?.[id],correct=q&&Number(q.correctOption)===Number(sel);return `<div><span class="nk-question-index">${i+1}</span><span><strong>${q?esc(q.question.slice(0,125)):esc('Saved question unavailable')}</strong><small><i class="nk-status ${sel?(correct?'is-correct':'is-wrong'):'is-unattempted'}">${sel?(correct?'Correct':'Incorrect'):t.expired?.[id]?'Time up':'Omitted'}</i>${q?esc(q.chapter||''):''}</small></span></div>`;}).join('')}</div></details></main>`,'tests');
+      <details class="nk-na-card nk-na-answers"><summary>Every answer</summary><div class="nk-result-questions">${(t.questionIds||[]).map((id,i)=>{const q=questionMap.get(String(id)),sel=t.answers?.[id],correct=q&&Number(q.correctOption)===Number(sel);return `<div><span class="nk-question-index">${i+1}</span><span><strong>${q?esc(q.question.slice(0,125)):esc('Saved question unavailable')}</strong><small><i class="nk-status ${sel?(correct?'is-correct':'is-wrong'):'is-unattempted'}">${sel?(correct?'Correct':'Incorrect'):t.expired?.[id]?'Time up':'Omitted'}</i>${q?esc(q.chapter||''):''}</small></span></div>`;}).join('')}</div></details></main>`,nkResultTab(origin,practice));
   };
   function nkAnalysisRename(id){
     const t=nkAnalysisTest(id),input=document.getElementById('nk-na-title'),status=document.getElementById('nk-na-rename-status'),value=input?.value.trim().slice(0,80);
@@ -160,7 +167,7 @@
   function nkMockList(){return Array.isArray(state.savedMocks)?state.savedMocks:[];}
   function nkMockStore(name,ids){
     if(nkMockList().length>=100){showToast('Your saved mocks are full. Remove one before saving another.','bad');return null;}
-    const now=Date.now(),mock={id:`mock_${now}_${Math.random().toString(36).slice(2,9)}`,name:String(name||'Timed CBT').trim().slice(0,80),questionIds:ids.map(String),createdAt:now,updatedAt:now};
+    const now=Date.now(),mock={id:`mock_${now}_${Math.random().toString(36).slice(2,9)}`,name:String(name||'Timed test').trim().slice(0,80),questionIds:ids.map(String),createdAt:now,updatedAt:now};
     const before=state.savedMocks;state.savedMocks=[...nkMockList(),mock];if(saveState()===false){state.savedMocks=before;return null;}return mock;
   }
   function nkMockEligible(q){if(!q)return false;if(typeof nkCbtEligible==='function')return nkCbtEligible(q);try{return nkQuestionPresentationFor(q)?.valid!==false;}catch(_){return false;}}

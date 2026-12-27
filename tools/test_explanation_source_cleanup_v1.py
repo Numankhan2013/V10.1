@@ -15,9 +15,10 @@ import json
 import re
 
 from marrow_bank_data import (
-    DATA, EXPLANATION_CORRECTIONS_PATH, SOURCE_DEBRIS_MARKERS, app_marrow_records, apply_explanation_source_cleanup,
+    DATA, EXPLANATION_CORRECTIONS_PATH, EXPLANATION_REWRITES_PATH, SOURCE_DEBRIS_MARKERS, app_marrow_records, apply_explanation_source_cleanup,
     canonical_source_questions, merged_explanations,
 )
+from marrow_wording import plain_wording
 
 # Bullets the OCR read as other glyphs, a lost Δ, and the "@" shorthand for "in the".
 OCR_BULLET = re.compile(r"^[+¢«*] ", re.M)
@@ -33,6 +34,7 @@ STALE_NOTE = re.compile(
 
 def check_corrections(shipped: dict[str, dict], questions: dict[str, dict]) -> int:
     record = json.loads(EXPLANATION_CORRECTIONS_PATH.read_text(encoding="utf-8"))["questions"]
+    rewrites = json.loads(EXPLANATION_REWRITES_PATH.read_text(encoding="utf-8"))
     for qid, entry in record.items():
         cfg, question = shipped[qid], questions[qid]
         wrong = {"abcd"[n] for n in range(4) if n != int(question["correctOption"]) - 1}
@@ -40,7 +42,9 @@ def check_corrections(shipped: dict[str, dict], questions: dict[str, dict]) -> i
             raise AssertionError(f"Correction changed the note shape of {qid}")
         for field, edit in entry["notes"].items():
             value = cfg["takeaway"] if field == "takeaway" else cfg["rationales"][field]
-            if value != edit["text"]:
+            if field == "takeaway" and (qid in rewrites["swapped"] or "takeaway" in rewrites["rewritten"].get(qid, {})):
+                continue  # written anew after the correction
+            if value != plain_wording(edit["text"]):
                 raise AssertionError(f"Correction did not reach the learner: {qid} {field}")
     for qid, cfg in shipped.items():
         for value in (cfg.get("takeaway", ""), cfg.get("displayText", ""), *cfg["rationales"].values()):
@@ -54,6 +58,37 @@ def check_corrections(shipped: dict[str, dict], questions: dict[str, dict]) -> i
     return len(record)
 
 
+# Wording that speaks to an editor about the source, not to a learner about the subject.
+EDITOR_WORDING = re.compile(
+    r"\b(?:the|this) source (?:\w+ )?(?:table|figure|states|notes|says|explanation|explains|lists|mentions|does not|also|only)\b"
+    r"|\[Figure[^\]]*\]|\bsource[- ]supported\b|\bnot (?:shown|given) in the source\b", re.I)
+
+
+def check_finished(shipped: dict[str, dict], questions: dict[str, dict], first_year: set[str]) -> int:
+    """Every first-year question has a finished note: own words, whole bold phrases, a note for each wrong option."""
+    missing = sorted(first_year & set(questions) - set(shipped))
+    if missing:
+        raise AssertionError(f"First-year questions without a finished explanation: {missing[:5]}")
+    for qid, cfg in shipped.items():
+        text = str(cfg.get("displayText", ""))
+        for value in (cfg.get("takeaway", ""), text, *cfg["rationales"].values()):
+            found = EDITOR_WORDING.search(str(value))
+            if found:
+                raise AssertionError(f"Editor wording reaches the learner in {qid}: {found.group(0)}")
+        for phrase in cfg.get("emphasis", []):
+            follows = text[text.find(phrase) + len(phrase):][:1]
+            if re.search(r"\b(?:the|of|and|or|from|to|in|is|are|by|with|a|an)$", phrase.strip()) and follows not in ".;,:)" or "\n" in phrase:
+                raise AssertionError(f"Bold phrase is cut off in {qid}: {phrase}")
+    added = json.loads(EXPLANATION_REWRITES_PATH.read_text(encoding="utf-8"))["added"]
+    for qid in added:
+        cfg, question = shipped[qid], questions[qid]
+        if set(cfg["rationales"]) != {"abcd"[n] for n in range(len(question["options"])) if n != int(question["correctOption"]) - 1}:
+            raise AssertionError(f"Added explanation does not cover each wrong option: {qid}")
+        if any(phrase not in cfg["displayText"] for phrase in cfg["emphasis"]):
+            raise AssertionError(f"Added explanation lost a bold phrase: {qid}")
+    return len(added)
+
+
 def main() -> None:
     merged = merged_explanations(canonical_source_questions())
     shipped = apply_explanation_source_cleanup(merged)
@@ -63,7 +98,7 @@ def main() -> None:
             raise AssertionError(f"OCR debris in shipped explanation {qid}")
         if OCR_BULLET.search(text) or LOST_GLYPH.search(text):
             raise AssertionError(f"OCR bullet or lost glyph in shipped explanation {qid}")
-        if shipped[qid] is not merged[qid] and any(str(p) not in text for p in shipped[qid].get("emphasis", [])):
+        if qid in merged and any(str(p) not in text for p in shipped[qid].get("emphasis", [])):
             raise AssertionError(f"Emphasis anchor missing from cleaned explanation {qid}")
 
     records = app_marrow_records()
@@ -78,7 +113,8 @@ def main() -> None:
                 raise AssertionError(f"OCR bullet or lost glyph in shipped source explanation {q['id']}")
 
     corrected = check_corrections(shipped, {q["id"]: q for q in questions})
-    print(f"EXPLANATION_SOURCE_CLEANUP_OK explanations={len(texts)} questions={len(questions)} corrected={corrected}")
+    added = check_finished(shipped, {q["id"]: q for q in questions}, set(canonical_source_questions()))
+    print(f"EXPLANATION_SOURCE_CLEANUP_OK explanations={len(texts)} questions={len(questions)} corrected={corrected} added={added}")
 
 
 if __name__ == "__main__":

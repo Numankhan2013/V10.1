@@ -119,7 +119,7 @@ def main() -> None:
                 page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 session = page.evaluate('window.QB.getState().activeSession')
-                assert session['title'] == 'PYQ CBT' and len(session['questionIds']) == 2, session
+                assert session['title'] == 'Previous year questions test' and len(session['questionIds']) == 2, session
                 assert page.locator('.option-list .correct').count() == 0
                 first = session['questionIds'][0]
                 wrong = page.evaluate('''id=>{
@@ -132,7 +132,7 @@ def main() -> None:
                 page.evaluate('window.QB.submitExam(false)')
                 page.wait_for_function("location.hash.startsWith('#result') && !window.QB.getState().activeSession")
                 test = page.evaluate('window.QB.getState().tests.at(-1)')
-                assert test['title'] == 'PYQ CBT' and test['answers'][first] == wrong
+                assert test['title'] == 'Previous year questions test' and test['answers'][first] == wrong
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 page.get_by_role('button', name='Review Solutions', exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='review'")
@@ -144,7 +144,7 @@ def main() -> None:
                 page.locator('#qb-question-navigator').get_by_role('button', name='End Review', exact=True).click()
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 page.evaluate("window.QB.nav('tests')")
-                expect(page.locator('.nk-test-history')).to_contain_text('PYQ CBT')
+                expect(page.locator('.nk-test-history')).to_contain_text('Previous year questions test')
                 page.evaluate('id=>window.QB.nav(\'result\',id)', test['id'])
                 page.get_by_role('button', name='Practise missed questions').click()
                 page.wait_for_function("window.QB.getState().activeSession?.context==='cbt-followup'")
@@ -167,11 +167,11 @@ def main() -> None:
                 page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 mixed = page.evaluate('window.QB.getState().activeSession')
-                assert mixed['title'] != 'PYQ CBT' and len(mixed['questionIds']) == pool
+                assert mixed['title'] != 'Previous year questions test' and len(mixed['questionIds']) == pool
                 page.evaluate('window.QB.submitExam(false)')
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 saved = page.evaluate('window.QB.getState().tests.at(-1)')
-                assert saved['title'] != 'PYQ CBT' and saved['total'] == pool
+                assert saved['title'] != 'Previous year questions test' and saved['total'] == pool
                 assert page.locator('.nk-cbt-analysis-row').count() >= 2
                 page.screenshot(path=str(output / f'pyq-mixed-result-{width}.png'), full_page=True)
 

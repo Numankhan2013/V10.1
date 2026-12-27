@@ -39,6 +39,15 @@
         var props = Object.keys(kf);
         a.finished.then(function () { window.setTimeout(function () { each(list, function (n) { if (n && n.style) props.forEach(function (p) { n.style[p] = ''; }); }); }, 32); }, function () {});
       }
+      /* A screen that stops drawing frames would leave the first pose (invisible, shifted) on the page: put the content back by the clock. */
+      if (a && !keep) {
+        var over = false; if (a.finished) a.finished.then(function () { over = true; }, function () { over = true; });
+        window.setTimeout(function () {
+          if (over) return;
+          try { a.cancel ? a.cancel() : a.stop && a.stop(); } catch (e) {}
+          each(target.length != null && !target.style ? target : [target], function (n) { if (n && n.style) Object.keys(kf).forEach(function (p) { n.style[p] = ''; }); });
+        }, 1500);
+      }
       return a;
     } catch (e) { return null; }
   }
@@ -1328,7 +1337,8 @@
   function activeSessionId() {
     try { var a = window.QB && window.QB.getState && window.QB.getState().activeSession; return a ? String(a.id || a.startedAt || 'a') : null; } catch (e) { return null; }
   }
-  /* Next / Previous: the question slides in from the side it came from, the counter rolls. */
+  /* Next / Previous: the question slides in from the side it came from, the counter rolls.
+     The question is never faded or blurred: its text is there from the first frame, whatever the motion does. */
   function questionMotion(app) {
     var strong = app.querySelector('.nk-session-count strong');
     if (!strong) { qMemo.key = null; return; }
@@ -1341,8 +1351,8 @@
     if (!plain && same && qMemo.idx != null && idx !== qMemo.idx && isFinite(idx)) {
       var dir = idx > qMemo.idx ? 1 : -1;
       var card = app.querySelector('.question-shell');
-      if (card) anim(card, { opacity: [0, 1], transform: ['translateX(' + (dir * 26) + 'px)', 'none'], filter: ['blur(3px)', 'blur(0px)'] }, { duration: 0.3 });
-      anim(strong, { opacity: [0, 1], transform: ['translateY(' + (dir * 60) + '%)', 'none'], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 0.28 });
+      if (card) anim(card, { transform: ['translateX(' + (dir * 22) + 'px)', 'none'] }, { duration: 0.28 });
+      anim(strong, { transform: ['translateY(' + (dir * 40) + '%)', 'none'] }, { duration: 0.28 });
     }
     if (bar && same && qMemo.pct != null && isFinite(pct) && pct !== qMemo.pct) anim(bar, { width: [qMemo.pct + '%', pct + '%'] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1], keep: true });
     var answered = !!app.querySelector('.question-card .option:is(.correct, .wrong)');
@@ -1365,7 +1375,7 @@
     var right = app.querySelector('.question-card .option.correct');
     if (right) { right.classList.remove('nkg-sweep'); void right.offsetWidth; right.classList.add('nkg-sweep'); window.setTimeout(function () { right.classList.remove('nkg-sweep'); }, 1100); }
     var extra = app.querySelectorAll('.question-card :is(.nk-answer-outcome, .nk-key-takeaway, .nk-question-note, .nk-source-section, .feedback-body)');
-    if (extra.length) anim(extra, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.05, { startDelay: 0.08 }) : 0.08 });
+    if (extra.length) anim(extra, { transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.05, { startDelay: 0.08 }) : 0.08 });
   }
   /* Bookmark: the icon springs and a small ring of dots bursts out when a question is saved. */
   function burst(r) {
@@ -1441,7 +1451,7 @@
   }
   /* Result: the score card arrives first (grown from the Submit button), then its ring sweeps
      while the number counts up, then the outcome counts, timings and actions settle in one
-     short cascade. A strong score closes with a single ring bloom instead of confetti. */
+     short cascade. Every figure is readable from the first frame. A strong score closes with a single ring bloom instead of confetti. */
   var ringMemo = null;
   function resultMotion(app) {
     var ring = app.querySelector('.nk-na-summary .nk-na-ring, .nk-na-ring');
@@ -1455,14 +1465,11 @@
     var pct = m ? +m[1] : (function () { var x = /(\d+) correct, (\d+) incorrect, (\d+) omitted/.exec(ring.getAttribute('aria-label') || ''); if (!x) return 0; var t = +x[1] + +x[2] + +x[3]; return t ? x[1] / t * 100 : 0; })();
     var rest = [].slice.call(app.querySelectorAll('.nk-na-outcome-counts > div, .nk-na-metrics > article, .nk-na-actions, .nk-na-followup, .nk-na-save-mock, .nk-rs-strip-card, .nk-na-analysis-grid > section'))
       .filter(function (n) { var r = n.getBoundingClientRect(); return r.height && r.top < window.innerHeight; });
-    /* Held at their start pose until the card has landed, so nothing pops in early. */
-    each(rest, function (n) { n.style.opacity = '0'; });
     /* The ring sweeps from the first frame (it rides the morph); the rest waits for the card to land. */
     ring.classList.remove('nkg-ring-in'); void ring.offsetWidth; ring.classList.add('nkg-ring-in');
     if (b) countUp(b, 'ring-' + sig, true);
     var start = function () {
-      anim(rest, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.035, { startDelay: 0.12 }) : 0.12 });
-      window.setTimeout(function () { each(rest, function (n) { n.style.opacity = ''; }); }, 900);
+      anim(rest, { transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.035, { startDelay: 0.12 }) : 0.12 });
       if (pct >= 80) window.setTimeout(function () { ring.classList.remove('nkg-ring-bloom'); void ring.offsetWidth; ring.classList.add('nkg-ring-bloom'); }, 500);
     };
     if (reveal.on) { var wait = function () { if (reveal.on && performance.now() - reveal.at < 1500) window.requestAnimationFrame(wait); else start(); }; window.requestAnimationFrame(wait); }

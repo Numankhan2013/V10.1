@@ -123,7 +123,10 @@ def main():
                     settle(page)
                     assert session(page)['id'] == original['id']
                     assert session(page)['questionIds'] == ids
-                    assert session(page)['index'] == position
+                    # Resume opens the paused question, or the next unanswered one when it was already answered.
+                    done = session(page)['submitted']
+                    expected = next((i % len(ids) for i in range(position, position + len(ids)) if not done.get(ids[i % len(ids)])), position)
+                    assert session(page)['index'] == expected
                     if selected:
                         assert page.locator('.option-list .selected').count() == 1
                         assert page.locator('.option-list .correct,.option-list .wrong').count() == 0

@@ -214,6 +214,7 @@ def main() -> None:
               s.questionIds=[current];
               s.index=0;
             }""", {"current": current_id})
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='active'")
             repaired = page.evaluate("""() => {
@@ -247,6 +248,7 @@ def main() -> None:
             topic_sessions = [next((cp for cp in saved_topics if cp["topicId"] == topic["chapterId"]), None) for topic in topic_pair]
             if any(cp is None for cp in topic_sessions) or topic_sessions[0]["id"] == topic_sessions[1]["id"]:
                 raise SystemExit(f"Paused checkpoints for both chapters were not retained: {saved_topics}")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             chooser = page.locator("#nk-practice-sessions")
             chooser.wait_for(state="visible")
@@ -259,6 +261,7 @@ def main() -> None:
                 page.evaluate("window.QB.openSessionReview()")
                 page.locator("#nk-session-review").get_by_role("button", name="Pause", exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='paused'")
+                page.evaluate("window.QB.nav('dashboard')")
                 page.locator("button.nk-home-focus-action").click()
                 chooser = page.locator("#nk-practice-sessions")
                 chooser.wait_for(state="visible")
@@ -364,6 +367,7 @@ def main() -> None:
 
             page.reload(wait_until="domcontentloaded")
             page.wait_for_function("window.QB && window.QB.getState().normalPracticeCheckpoints?.length>=3")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             chooser = page.locator("#nk-practice-sessions")
             chooser.wait_for(state="visible")
@@ -418,6 +422,7 @@ def main() -> None:
             double_pause = page.evaluate("""() => {const first=window.QB.nkPausePractice(),before=JSON.stringify(window.QB.getState().normalPracticeCheckpoints);const second=window.QB.nkPausePractice();return {first,second,unchanged:before===JSON.stringify(window.QB.getState().normalPracticeCheckpoints)};}""")
             if double_pause != {"first": True, "second": True, "unchanged": True}:
                 raise SystemExit(f"Double Pause was not idempotent: {double_pause}")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             discard_row = page.locator(f'#nk-practice-sessions .nk-saved-practice-row[data-session-id="{snapshots["B"]["checkpoint"]["sessionId"]}"]')
             # Discard asks once inside the row before anything is thrown away.
@@ -452,6 +457,7 @@ def main() -> None:
                 page.evaluate("window.QB.openSessionReview()")
                 page.locator("#nk-session-review").get_by_role("button", name="Pause", exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='paused'")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.locator(f'#nk-practice-sessions .nk-saved-practice-row[data-session-id="{two_ids[0]}"]').get_by_role("button", name="Resume", exact=True).click()
             page.wait_for_function("id => window.QB.getState().activeSession?.id===id", arg=two_ids[0])
@@ -533,6 +539,7 @@ def main() -> None:
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
             page.goto(origin + "/#dashboard", wait_until="domcontentloaded")
             page.wait_for_function("window.QB && window.QB.getState().activeSession?.lifecycle==='paused'")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='active'")
             restored = page.evaluate("""id => {

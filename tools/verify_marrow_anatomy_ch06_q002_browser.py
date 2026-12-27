@@ -79,8 +79,8 @@ def main() -> None:
                 "primitive ventricle",
                 "primitive atrium",
                 "sinus venosus",
-                "the order gives answer d",
-                "not a transcription",
+                "the order is therefore 1-4-3-2",
+                "was rebuilt from its answer",
             ):
                 if marker not in support_lc:
                     raise SystemExit(f"{STABLE_ID} learner explanation missing {marker!r}")

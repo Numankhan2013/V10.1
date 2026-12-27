@@ -163,7 +163,7 @@ def main():
             page.locator('.option-list button').nth(3).click();page.wait_for_timeout(120)
             psupport=page.locator('.nk-study-support').inner_text()
             psupport_lc=psupport.lower()
-            for marker in ('key takeaway','detailed explanation','why the other options are wrong'):
+            for marker in ('key takeaway','detailed explanation','the other options'):
                 if marker not in psupport_lc: raise SystemExit(f'Marrow Physiology enhanced explanation missing {marker}: {psupport!r}')
             if 'original pdf' in psupport_lc: raise SystemExit('Marrow Physiology incorrectly used Original PDF')
             takeaway_segment=psupport_lc.split('key takeaway',1)[1].split('detailed explanation',1)[0]

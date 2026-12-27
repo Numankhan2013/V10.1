@@ -116,11 +116,16 @@
   // can never be "remaining" work, or Continue Practice would loop on them.
   function nkPracticeAnswerable(q){return Boolean(q)&&(typeof nkUworldEligible!=='function'||q.bank!=='UWorld'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));}
   function nkPracticePendingIds(ids){return ids.filter(id=>!(typeof qAttempts==='function'&&qAttempts(id).length)&&nkPracticeAnswerable(nkPracticeResumeQuestion(id)));}
+  // Resuming opens the next question still to answer: the place itself if it is open, else the next open one, wrapping round.
+  function nkPracticeOpenIndex(ids,index,submitted){
+    for(let i=0;i<ids.length;i++){const at=(index+i)%ids.length;if(!submitted?.[ids[at]])return at;}
+    return index;
+  }
   function nkTopicPracticeContinuation(subject,bank){
     const record=nkPracticeRecord(subject,bank);if(!record||String(record.bank||'')!==String(bank))return null;
     const matches=q=>q&&String(q.subject||'')===String(subject)&&String(q.bank||'')===String(bank);
     const describe=(sessionId,ids,position,submitted)=>{
-      const index=Math.max(0,Math.min(ids.length-1,Number(position)||0)),q=nkPracticeResumeQuestion(ids[index]);
+      const index=nkPracticeOpenIndex(ids,Math.max(0,Math.min(ids.length-1,Number(position)||0)),submitted),q=nkPracticeResumeQuestion(ids[index]);
       const topic=(record.topics||[]).find(t=>String(t.id)===String(q?.chapterId));
       // Every question answered: nothing is left to resume there.
       if(!topic||ids.every(id=>submitted?.[id]))return null;
@@ -228,7 +233,7 @@
     }
     const oldIndex=Math.max(0,Number(s.index)||0),current=String(s.questionIds?.[oldIndex]||'');
     const mappedIndex=base.indexOf(current),savedIndex=Math.max(0,Math.min(base.length-1,Number(s.pausedIndex)||0));
-    const targetIndex=mappedIndex>=0?mappedIndex:savedIndex;
+    const targetIndex=s.learningQueue||s.roundPass?(mappedIndex>=0?mappedIndex:savedIndex):nkPracticeOpenIndex(base,mappedIndex>=0?mappedIndex:savedIndex,s.submitted);
     s.questionIds=[...base];s.index=targetIndex;s.lifecycle='active';s.resumedAt=Date.now();s.questionEnteredAt=Date.now();
     if(identity)s.practiceContext={...s.practiceContext,subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...base]};
     nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(s,'active'));
@@ -243,7 +248,16 @@
     if(typeof savePracticeElapsed==='function')savePracticeElapsed();nkPracticePrepareSession(s);
     s.lifecycle='paused';s.pausedAt=Date.now();s.pausedIndex=Number(s.index)||0;
     nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(s,'paused'));
-    if(saveState()===false){state=before;return false;}nkPracticeCloseOverlays();navigate('dashboard');return true;
+    if(saveState()===false){state=before;return false;}nkPracticeCloseOverlays();navigate(...nkPracticePausePlace(s));return true;
+  }
+  // Pause goes back to the page the session was opened from; after a reload, to its topic.
+  function nkPracticePausePlace(s){
+    const from=typeof nkSessionEntry!=='undefined'&&nkSessionEntry?String(nkSessionEntry.from||''):'',cut=from.indexOf('/');
+    const page=cut<0?from:from.slice(0,cut);
+    if(page&&!['practice','exam','result'].includes(page)){let id=cut<0?'':from.slice(cut+1);try{id=decodeURIComponent(id);}catch(_){}return [page,id];}
+    const topics=new Set(nkPracticeSessionIds(s).map(id=>String(nkPracticeResumeQuestion(id)?.chapterId||''))),topic=[...topics][0];
+    if(!page&&String(s.originRoute||'topics')==='topics'&&topics.size===1&&topic&&typeof CHAPTER_BY_ID!=='undefined'&&CHAPTER_BY_ID?.[topic])return ['chapter',topic];
+    return ['dashboard'];
   }
   function nkSubmitPracticeSession(){
     const s=state.activeSession;if(!nkPracticeResumeEligible(s))return false;
@@ -386,7 +400,7 @@
       s.lifecycle='submitted';s.submittedAt=now;state.activeSession=null;
       if(saveState()===false){state=before;return false;}
       document.querySelectorAll?.('#toast-root .toast').forEach(node=>node.remove());navigate('result',test.id);return true;
-    }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Timed CBT submission could not be completed',error);else showToast('Timed CBT could not be saved. Try again.','bad');return false;}
+    }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Timed test submission could not be completed',error);else showToast('Timed test could not be saved. Try again.','bad');return false;}
   };
 
   const nkPracticeResumeOriginalLatest=nkLatestPracticeContext;

@@ -441,6 +441,38 @@
     }
    ]
   },
+  "marrow__ANAT_CH21_Q013": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "64ee3f6b48e3df6d239d3bc293b1fd4f27935803a21d50a3b27fc85b124783c7",
+     "text": "The corpus callosum and anterior and posterior commissures are commissural; the fornix body mainly carries fibres from the hippocampus to the mammillary body."
+    }
+   },
+   "displayText": [
+    {
+     "find": "The body of the fornix mainly contains association fibres, while",
+     "replace": "The body of the fornix mainly carries fibres from the hippocampus to the mammillary body (Marrow counts these as association fibres; other books call them projection fibres), while"
+    },
+    {
+     "find": " The source notes differing textbook classification of the fornix.",
+     "replace": ""
+    }
+   ]
+  },
+  "marrow__ANAT_CH21_Q015": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "325d9b2fabff64cec871f546488a21a8876f2d2a22d1d9a75e8b180eab22ad4e",
+     "text": "The fornix arises from hippocampus and ends in the hypothalamic mammillary body."
+    }
+   },
+   "displayText": [
+    {
+     "find": "The source classifies the fornix here as an association fiber and states that it is supplied by the anterior cerebral artery.",
+     "replace": "Marrow counts it as an association fibre, though many books call it a projection fibre. It is supplied by the anterior cerebral artery."
+    }
+   ]
+  },
   "marrow__ANAT_CH22_Q001": {
    "notes": {
     "takeaway": {
@@ -494,6 +526,23 @@
      "text": "The pons has transverse pontine fibers and the basilar sulcus; the olive lies just below it, in the upper medulla."
     }
    }
+  },
+  "marrow__ANAT_CH25_Q001": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "b7ace49d72969e1d3b58aa81d8e781ca01c0f0a23b1fbd3071dcb45e280056f5",
+     "text": "The posterior (middle) lobe is the largest cerebellar lobe; it coordinates skilled voluntary movement, while balance and gait depend on the vermis and flocculonodular lobe."
+    }
+   }
+  },
+  "marrow__ANAT_CH25_Q002": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\nLateral Medial\nDentate\nGlobose\nmucus\nEmboitorm nucleus\nF ae Se =",
+     "replace": ""
+    }
+   ]
   },
   "marrow__ANAT_CH26_Q007": {
    "notes": {
@@ -1128,6 +1177,19 @@
     }
    }
   },
+  "marrow__ANAT_CH43_Q001": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The sternal angle lies opposite the T4 vertebra and upper half of T5 in most adults.",
+     "replace": "The sternal angle lies opposite the T4–T5 disc."
+    },
+    {
+     "find": "extending from the sternal angle to the T4-T5 intervertebral disc",
+     "replace": "from the sternal angle to the T4–T5 intervertebral disc"
+    }
+   ]
+  },
   "marrow__ANAT_CH43_Q005": {
    "notes": {
     "a": {
@@ -1597,6 +1659,15 @@
     }
    ]
   },
+  "marrow__ANAT_CH59_Q001": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "in the retained table",
+     "replace": "in the table"
+    }
+   ]
+  },
   "marrow__ANAT_CH59_Q010": {
    "notes": {},
    "displayText": [
@@ -1838,6 +1909,15 @@
     }
    }
   },
+  "marrow__BIOCHEM_CH14_Q013": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The ED8 explanation names NADPH; the canonical mammalian stearoyl-CoA desaturase electron-transfer chain is commonly described as NADH → cytochrome b5 reductase → cytochrome b5 → desaturase, and some sources describe NAD(P)-linked reductase activity.",
+     "replace": "The electrons come from NADH (Marrow names NADPH) through cytochrome b5 reductase and cytochrome b5."
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH15_Q006": {
    "notes": {},
    "displayText": [
@@ -1929,6 +2009,15 @@
     "S-adenosylmethionine (SAM) is the expected answer because the book classes it as a methyl group donor"
    ]
   },
+  "marrow__BIOCHEM_CH18_Q012": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\n\n. Oo",
+     "replace": ""
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH18_Q017": {
    "notes": {},
    "displayText": [
@@ -1965,6 +2054,19 @@
     }
    ]
   },
+  "marrow__BIOCHEM_CH19_Q011": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\nVmax\nNormal enzyme ‘Competitive >\ninhibition. x\nNon-competitive inhibition\n.\nt (s)\nKu",
+     "replace": ""
+    },
+    {
+     "find": "blocks the function of\n\nthe enzyme.",
+     "replace": "blocks the function of the enzyme."
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH19_Q016": {
    "notes": {},
    "displayText": [
@@ -1977,6 +2079,10 @@
   "marrow__BIOCHEM_CH19_Q017": {
    "notes": {},
    "displayText": [
+    {
+     "find": ".¢\n\nY fas\n\n4\n\n",
+     "replace": ""
+    },
     {
      "find": "even when purine nucleotide (CTP) levels",
      "replace": "even when pyrimidine nucleotide (CTP) levels"
@@ -2114,6 +2220,10 @@
     {
      "find": "in 5' end of chromosome",
      "replace": "found near the 5' end of genes"
+    },
+    {
+     "find": "\n‘ a '",
+     "replace": ""
     }
    ]
   },
@@ -2141,6 +2251,19 @@
     {
      "find": "NHEJ also functions in class switch recombination, enhancing T and B cell diversity.",
      "replace": "NHEJ joins the V(D)J segments that give T and B cell receptors their diversity, and it also works in class switch recombination in B cells."
+    }
+   ]
+  },
+  "marrow__BIOCHEM_CH26_Q007": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": " & ’\nae n%",
+     "replace": ""
+    },
+    {
+     "find": "The o subunit (sigma factor)",
+     "replace": "The σ subunit (sigma factor)"
     }
    ]
   },
@@ -2235,6 +2358,15 @@
     }
    ]
   },
+  "marrow__BIOCHEM_CH28_Q003": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "5' --AAGCTT-- 3!\n3' -TTCGAA- 5'",
+     "replace": "5′–AAGCTT–3′\n3′–TTCGAA–5′"
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH28_Q023": {
    "notes": {},
    "displayText": [
@@ -2321,6 +2453,14 @@
     "Boyle’s law states that, at constant temperature, pressure multiplied by volume for a gas remains constant (P₁V₁ = P₂V₂)"
    ]
   },
+  "marrow__PHYSIO_CH22_Q004": {
+   "notes": {
+    "d": {
+     "replacesSha256": "0a2e194daa29d0b28e905f1dd045c845d988b42aa470463ebd74c02f9a8397df",
+     "text": "Fortyfold is below the calculated value of roughly 70-fold."
+    }
+   }
+  },
   "marrow__PHYSIO_CH22_Q015": {
    "notes": {},
    "displayText": [
@@ -2406,6 +2546,15 @@
     }
    }
   },
+  "marrow__PHYSIO_CH25_Q004": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\nDiaphragm",
+     "replace": ""
+    }
+   ]
+  },
   "marrow__PHYSIO_CH25_Q016": {
    "notes": {
     "takeaway": {
@@ -2422,6 +2571,15 @@
    "emphasis": [
     "Both peripheral and central chemoreceptors can increase ventilation when arterial pressure falls.",
     "A fall in PCO₂ or H⁺ would reduce rather than increase chemoreceptor drive."
+   ]
+  },
+  "marrow__PHYSIO_CH25_Q018": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The\nCOz2 that",
+     "replace": "The\nCO₂ that"
+    }
    ]
   },
   "marrow__PHYSIO_CH25_Q023": {
@@ -2445,12 +2603,57 @@
     "produced liberates more CO₂, and this further increases ventilation."
    ]
   },
+  "marrow__PHYSIO_CH27_Q002": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "489 \n\n",
+     "replace": ""
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH27_Q005": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\n\n490",
+     "replace": ""
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH27_Q014": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\n\n494",
+     "replace": ""
+    }
+   ]
+  },
   "marrow__PHYSIO_CH27_Q020": {
    "notes": {},
    "displayText": [
     {
      "find": "The length-tension relationship in cardiac muscle states that skeletal muscle, when",
      "replace": "The length-tension relationship states that cardiac muscle, like skeletal muscle, when"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH28_Q005": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "506 \n\n‘Therefore",
+     "replace": "Therefore"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH28_Q006": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\n\ne",
+     "replace": ""
     }
    ]
   },
@@ -2469,6 +2672,15 @@
     {
      "find": "Surgical removal of kidney leads to decrease in cardiac output.",
      "replace": "Surgical removal of kidney leads to decrease in cardiac output. Seen from the tissues, cardiac output is the sum of the blood flow to all organs, so losing an organ with a large flow lowers it."
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH28_Q012": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": " €\n\nVentricles 2\nAtria\noO\n>\nne\nme)",
+     "replace": ""
     }
    ]
   },
@@ -3122,6 +3334,15 @@
     }
    }
   },
+  "marrow__PHYS_CH11_Q016": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "; it supports why visceral pain is associated with slow, poorly localized pain rather than fast pain. The source pairs",
+     "replace": ". Visceral pain follows the slow, poorly localized pattern. Marrow pairs"
+    }
+   ]
+  },
   "marrow__PHYS_CH11_Q020": {
    "notes": {
     "takeaway": {
@@ -3206,6 +3427,15 @@
     {
      "find": "Colour blindness is X-linked recessive.",
      "replace": "Red and green colour blindness are X-linked recessive; the rare blue type is autosomal dominant."
+    }
+   ]
+  },
+  "marrow__PHYS_CH13_Q014": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\nye\"",
+     "replace": ""
     }
    ]
   },
@@ -3298,6 +3528,116 @@
      "text": "As sleep sets in, norepinephrine, serotonin and histamine activity falls, while acetylcholine activity in the pontine reticular formation rises and peaks in REM sleep."
     }
    }
+  },
+  "marrow__ANAT_CH25_Q009": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "that that all",
+     "replace": "that all"
+    }
+   ]
+  },
+  "marrow__BIOCHEM_CH19_Q006": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "limit of 108-109 M-1s-1: C\n",
+     "replace": "limit of 10⁸–10⁹ M⁻¹s⁻¹:\n"
+    },
+    {
+     "find": "Adenosine deaminase wt ( >",
+     "replace": "Adenosine deaminase"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH25_Q015": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "concentration,in, the CSF",
+     "replace": "concentration in the CSF"
+    },
+    {
+     "find": "H2CO3",
+     "replace": "H₂CO₃"
+    },
+    {
+     "find": "chemoreceptors. x",
+     "replace": "chemoreceptors."
+    }
+   ],
+   "emphasis": [
+    "The central chemoreceptors are primarily stimulated by an increase in the H⁺ in the CSF.",
+    "H₂CO₃ that dissociates so that local H⁺ concentration rises.",
+    "parallels the arterial PCO₂."
+   ]
+  },
+  "marrow__PHYS_CH12_Q017": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The answer is cannabinoids and lists endogenous endocannabinoids—2-arachidonoylglycerol (2-AG) and anandamide—as contributors. It also describes norepinephrine release from brainstem catecholaminergic neurons acting in the amygdala.",
+     "replace": "The answer is cannabinoids: the body releases the endocannabinoids 2-arachidonoylglycerol (2-AG) and anandamide during stress. Norepinephrine release from brainstem catecholaminergic neurons acting in the amygdala also contributes."
+    },
+    {
+     "find": "\n\n The source lists release of endogenous cannabinoids such as 2-arachidonoylglycerol (2-AG) and anandamide, and release of norepinephrine from brainstem catecholaminergic neurons in the amygdala.\n\n This is reduced pain sensitivity during stressful events; release of these endocannabinoids and norepinephrine contributes to the source’s stress-induced analgesia mechanism.",
+     "replace": ""
+    }
+   ],
+   "emphasis": [
+    "Stress-induced analgesia",
+    "2-arachidonoylglycerol (2-AG) and anandamide",
+    "Norepinephrine release from brainstem catecholaminergic neurons"
+   ]
+  },
+  "marrow__BIOCHEM_CH21_Q010": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "In these grans",
+     "replace": "In these grains"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH34_Q007": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "constxietion",
+     "replace": "constriction"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH43_Q015": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "endogenous opiods",
+     "replace": "endogenous opioids"
+    }
+   ]
+  },
+  "marrow__BIOCHEM_CH26_Q002": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "(IncRNAs)",
+     "replace": "(lncRNAs)"
+    }
+   ]
+  },
+  "marrow__ANAT_CH50_Q009": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The Valoean (Glissonian) sheath",
+     "replace": "The Walaeus (Glissonian) sheath"
+    }
+   ],
+   "emphasis": [
+    "The Walaeus (Glissonian) sheath encloses portal triad branches—portal vein, hepatic artery and bile duct—in the liver"
+   ]
   }
  }
 }

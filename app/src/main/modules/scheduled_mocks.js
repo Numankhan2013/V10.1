@@ -140,7 +140,7 @@
     const saved=typeof nkMockList==='function'&&nkMockList().some(x=>x.questionIds.length===m.questionIds.length&&x.questionIds.every((id,i)=>String(id)===String(m.questionIds[i])));
     const save=place==='tests'&&status!=='live'?`<button type="button" class="nk-sched-save${saved?' is-saved':''}" ${saved?'disabled':''} onclick="window.QB.nkSchedSaveMock(${arg})">${navIcon(saved?'check':'bookmark',13)}${saved?'Saved as mock':'Save as mock'}</button>`:'';
     const again=place==='tests'&&(status==='taken'||movedTest)?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('refresh',13)}Retake</button>`
-      :place==='tests'&&status==='missed'&&!moved?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('clock',13)}${madeUp?'Retake':'Pick another day'}</button>`:'';
+      :place==='tests'&&status==='missed'&&!moved?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon(madeUp?'refresh':'clock',13)}${madeUp?'Retake':'Pick another day'}</button>`:'';
     const soon=status==='upcoming'&&Number(m.at)-now<15*60000?' is-soon':'';
     return `<article data-sched-ticket="${esc(m.id)}" data-sched-place="${place==='home'?'home':'tests'}" class="nk-sched-ticket is-${status}${soon}${place==='home'?' is-home':''}" aria-label="${esc(m.name)}, ${esc(line)}">
       <div class="nk-sched-date" aria-hidden="true"><small>${esc(month)}</small><b>${day}</b><span>${esc(nkSchedWhen(m.at,false))}</span></div>

@@ -5653,23 +5653,27 @@
  },
  {
   "id": "anatomy-29-27",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. The page put the sternal angle at two wrong levels and the scapular angle at T5-T6.",
   "stemEdits": [
    {
     "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "rewrite": "The arrow marks the **sternal angle (angle of Louis)**, the ridge where the manubrium meets the body of the sternum, about 5 cm **below** the suprasternal notch. It lies at the **T4-T5 intervertebral disc**.\n\nAt this level:\n\n- the **2nd costal cartilages** join the sternum, so ribs are counted from here\n- the trachea divides\n- the arch of the aorta begins and ends\n- the superior and inferior mediastinum meet\n\n**Options A and B:** the suprasternal notch lies at T2-T3 and the manubrium in front of T3-T4, both above the ridge.\n\n**Option C - T5-T6:** lies behind the body of the sternum. For comparison, the inferior angle of the scapula is at T7 and the xiphisternal joint at T9.",
+  "takeaway": "The sternal angle lies at the T4-T5 disc and marks the 2nd costal cartilage, the tracheal bifurcation and the ends of the aortic arch."
  },
  {
   "id": "anatomy-29-28",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. The derivatives of the fourth and sixth arches were wrong.",
   "stemEdits": [
    {
     "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "rewrite": "The picture shows a **patent ductus arteriosus**, a persistent link between the left pulmonary artery and the aorta. The ductus arteriosus is the distal part of the **left 6th** arch artery. It normally closes within days of birth and becomes the ligamentum arteriosum.\n\n**Option A - Right 4th arch artery:** the proximal part of the right subclavian artery.\n\n**Option B - Left 4th:** part of the **arch of the aorta**, between the left common carotid and left subclavian arteries.\n\n**Option C - Right 6th:** its proximal part forms the right pulmonary artery; the distal part disappears.\n\nThe common carotid arteries come from the 3rd arch, and the left subclavian artery from the left 7th intersegmental artery.",
+  "takeaway": "The ductus arteriosus is the distal part of the left 6th arch artery."
  },
  {
   "id": "anatomy-36-23",
@@ -5683,23 +5687,27 @@
  },
  {
   "id": "anatomy-36-28",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. The labels were garbled and one ligament was misnamed.",
   "stemEdits": [
    {
     "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "rewrite": "Label **4** is the **splenorenal (lienorenal) ligament**, between the left kidney and the hilum of the spleen. It carries the **splenic artery and vein** and the tail of the pancreas, so all three are at risk in splenectomy.\n\n**Option A - 2:** the lesser omentum, between the liver and the lesser curvature of the stomach.\n\n**Option B - 1:** the free edge of the lesser omentum (hepatoduodenal ligament), with the portal vein, hepatic artery and bile duct.\n\n**Option C - 3:** the **gastrosplenic ligament**, between the stomach and the spleen, with the short gastric and left gastroepiploic vessels.",
+  "takeaway": "The splenorenal ligament holds the splenic vessels and the tail of the pancreas; the gastrosplenic ligament holds the short gastric vessels."
  },
  {
   "id": "anatomy-36-30",
-  "reason": "An import note about a missing image was left in the question text.",
+  "reason": "An import note about a missing image was left in the question text. Segment V was placed in the left lobe, and III and VII were misplaced.",
   "stemEdits": [
    {
-    "find": " **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
+    "find": " - **Visual / Image Reference:** The source question references an image/diagram/histology visual. The extracted text was preserved as-is; where the source exposes only `{{caption_text}}`, the placeholder is retained rather than inventing visual details.",
     "replace": ""
    }
-  ]
+  ],
+  "rewrite": "The marked area is **segment V**, the **anterior inferior segment of the right lobe**. It lies between the middle and right hepatic veins, **below** the level of the portal vein. This scan is low enough to show the kidney, so it is below the portal vein.\n\n**Option B - IVa:** the upper part of the medial segment of the left lobe, between the middle hepatic vein and the falciform ligament.\n\n**Option C - VII:** the **posterior superior** segment of the right lobe, behind the right hepatic vein and above the portal vein. Segment VI lies below it.\n\n**Option D - III:** the lower lateral segment of the left lobe, to the left of the falciform ligament.\n\nSegment VIII lies directly above segment V.",
+  "takeaway": "Segment V is the anterior inferior segment of the right lobe, between the middle and right hepatic veins and below the portal vein."
  },
  {
   "id": "anatomy-36-36",
@@ -6722,5 +6730,1021 @@
     "replace": "significant loss of mandibular height: **ORIF** techniques."
    }
   ]
+ },
+ {
+  "id": "physiology-16-7",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "arteriovenous oxygen content difference (Option C):** Assessment of heart rate and electrocardiographic findings does",
+    "replace": "arteriovenous oxygen content difference (Option B):** This is the correct answer: cardiac output = O₂ uptake ÷ arteriovenous O₂ difference. Heart rate and ECG (Option C): Assessment of heart rate and electrocardiographic findings does"
+   }
+  ]
+ },
+ {
+  "id": "pharmacology-21-34",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "type 2 diabetes mellitus (Option C)",
+    "replace": "type 2 diabetes mellitus (Option D)"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-10-11",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Glossopharyngeal nerve (Option A)",
+    "replace": "Glossopharyngeal nerve (Option B)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-community-medicine-q857092",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Gross reproduction rate (GRR) (Option B)",
+    "replace": "Gross reproduction rate (GRR) (Option C)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-medicine-q850850",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "thickening of basement membrane (Option C)",
+    "replace": "thickening of basement membrane (Option D)"
+   },
+   {
+    "find": "anti-GBM deposition (Option D)",
+    "replace": "anti-GBM deposition (Option C)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-medicine-q851219",
+  "reason": "Option B is subarachnoid hemorrhage, but the explanation described another option set.",
+  "edits": [
+   {
+    "find": "**Extradural Hematoma (Option B):** This is synonym for epidural hematoma. While not incorrect in meaning, it is less commonly used in clinical practice, and **\"epidural\"** is the more standard term, making **A** the best answer.",
+    "replace": "**Subarachnoid hemorrhage (Option B):** Bleeding into the subarachnoid space, usually from a ruptured aneurysm or trauma. CT shows blood in the cisterns and sulci, not a biconvex collection, and there is no typical lucid interval. (Extradural hematoma is another name for epidural hematoma.)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-paediatrics-q850231",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "(MuSK) Antibodies **(Option C)",
+    "replace": "(MuSK) Antibodies **(Option D)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-radiology-q887870",
+  "reason": "The explanation was written for another option set (apoplexy, macroadenoma, Rathke cyst).",
+  "edits": [
+   {
+    "find": "Pituitary macroadenoma (Option B)",
+    "replace": "Pituitary adenoma (Option A)"
+   },
+   {
+    "find": "Pituitary apoplexy (Option A)",
+    "replace": "Pituitary apoplexy"
+   },
+   {
+    "find": "Rathke cleft cyst (Option C)",
+    "replace": "Rathke cleft cyst"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-anaesthesia-q846789",
+  "reason": "Option D is a change of agent; the note repeated the correct answer as wrong.",
+  "edits": [
+   {
+    "find": "**Allow the use of adrenaline, but advise using a dilute solution and limiting the total dose (Option D):** Dose limitation alone may not eliminate the increased arrhythmia risk with halothane.",
+    "replace": "**Suggest switching to a different inhalational anesthetic (Option D):** Isoflurane or sevoflurane sensitise the heart less, but a switch is not needed when a dilute solution and a limited dose are used."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-6-65",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Option B - Glossopharyngeal",
+    "replace": "Option A - Glossopharyngeal"
+   },
+   {
+    "find": "Option C - Trigeminal",
+    "replace": "Option B - Trigeminal"
+   }
+  ]
+ },
+ {
+  "id": "marrow__PHARMA_MB3454",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Option C: Labetalol",
+    "replace": "Option B: Labetalol"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-community-medicine-q840748",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Option B: Sodium",
+    "replace": "Option A: Sodium"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-orthopaedics-q854836",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Pulmonary Embolism (Option B)",
+    "replace": "Pulmonary Embolism (Option A)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-forensic-medicine-q846944",
+  "reason": "The explanation discussed BNS 106 and 105; the options are 304 and 303.",
+  "edits": [
+   {
+    "find": "**BNS 106 (Option A):** Incorrect because this section applies when death occurs due to a **rash or negligent act without intention or knowledge**. Here, the act was deliberate and intentional.",
+    "replace": "**BNS 304 (Option A):** Incorrect because this section deals with snatching, a form of theft, not with causing death. (A death by a rash or negligent act would be BNS 106, but here the act was deliberate.)"
+   },
+   {
+    "find": "**BNS 105 (Option C):** Incorrect because culpable homicide applies when intention/knowledge exists, but the case falls under exceptions to murder (grave and sudden provocation, private defence exceeding limits, etc.). No such mitigating exception exists here.",
+    "replace": "**BNS 303 (Option C):** Incorrect because this section deals with theft. (Culpable homicide not amounting to murder is BNS 105, and none of its mitigating exceptions applies here.)"
+   }
+  ]
+ },
+ {
+  "id": "anatomy-50-7",
+  "reason": "Trapezius palsy does cause (lateral) winging; the source denied it.",
+  "edits": [
+   {
+    "find": "The trapezius muscle stabilizes and moves the scapula, but its paralysis typically doesn't cause scapular winging.",
+    "replace": "Trapezius palsy (spinal accessory nerve) can cause a milder, lateral winging with a drooping shoulder, but the classic and most common cause is paralysis of serratus anterior (long thoracic nerve), which gives medial winging."
+   }
+  ]
+ },
+ {
+  "id": "prepladder-ent-q854884",
+  "reason": "Law's view shows the mastoid.",
+  "edits": [
+   {
+    "find": "Law’s view is used for temporomandibular joint (TMJ) imaging",
+    "replace": "Law’s view is a lateral oblique view of the mastoid"
+   }
+  ]
+ },
+ {
+  "id": "pharmacology-18-11",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Felodipine (Option A ruled out)",
+    "replace": "Felodipine (Option B ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "pharmacology-58-16",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Desflurane (Option D ruled out)",
+    "replace": "Desflurane (Option C ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-psychiatry-q887893",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "slurred speech, ataxia). **(Option B ruled out)",
+    "replace": "slurred speech, ataxia). **(Option A ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-radiology-q853430",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "fetal anaemia.**(Option B ruled out)",
+    "replace": "fetal anaemia.**(Option C ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-orthopaedics-q847474",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Option B, C and D ruled out",
+    "replace": "Options A, C and D ruled out"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-surgery-q889940",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "risk analysis **(Option D ruled out)",
+    "replace": "risk analysis **(Option C ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-surgery-q820110",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "Options A, B and D are incorrect",
+    "replace": "Options A, B and C are incorrect"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-paediatrics-q859514",
+  "reason": "Explanation named the wrong option letter.",
+  "edits": [
+   {
+    "find": "(Option B and C Ruled Out)",
+    "replace": "(Options B and D ruled out)"
+   }
+  ]
+ },
+ {
+  "id": "pathology-5-31",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "This is a myocardial infarction: the LAD is blocked and the heart muscle it supplies dies. **Dystrophic calcification** is calcium laid down in dead or damaged tissue (infarcts, atheroma, old TB) while **serum calcium stays normal**. Metastatic calcification needs a raised serum calcium and settles in normal tissue (kidney, lung, gastric mucosa), so it does not fit here."
+   }
+  ],
+  "takeaway": "Dystrophic calcification occurs in dead or damaged tissue with a normal serum calcium; metastatic calcification needs a raised one."
+ },
+ {
+  "id": "pathology-13-44",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "This is **mitochondrial (maternal) inheritance**. Mitochondrial DNA comes only from the egg, so an affected mother passes the disease to all her children, sons and daughters alike, and an affected father passes it to none. In X-linked and autosomal patterns an affected father can still pass on the gene. Examples: Leber hereditary optic neuropathy, MELAS, MERRF."
+   }
+  ]
+ },
+ {
+  "id": "pathology-13-50",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "The condition passed from **father to son**. A father gives his son a Y chromosome, never his X, so father-to-son transmission rules out both X-linked patterns. Three generations in a row affected points to a dominant trait, so the pattern is **autosomal dominant**. An autosomal recessive disease usually appears in siblings of one generation."
+   }
+  ],
+  "takeaway": "Father-to-son transmission rules out X-linked inheritance; a trait in every generation points to autosomal dominant."
+ },
+ {
+  "id": "pathology-25-15",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "Recurrent bacterial infections with **Pneumocystis jirovecii** pneumonia in a young boy point to **hyper-IgM syndrome**. The common form is X-linked: activated T cells lack CD40 ligand (CD154), so B cells cannot switch class. IgM is normal or high while IgG, IgA and IgE are low, and macrophages are poorly activated, which explains Pneumocystis. Flow cytometry of activated T cells shows the missing CD40L. Bare lymphocyte syndrome lacks MHC molecules, chronic granulomatous disease shows a failed oxidative burst, and DiGeorge syndrome shows low T cell numbers with hypocalcaemia and heart defects."
+   }
+  ],
+  "takeaway": "Recurrent bacterial infections plus Pneumocystis in a young boy suggest hyper-IgM syndrome, usually from a missing CD40 ligand."
+ },
+ {
+  "id": "pathology-25-44",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "Multiple lytic bone lesions with Bence Jones protein (free light chains) in the urine indicate **multiple myeloma**. The M protein is **IgG** in about half of patients, IgA in about a quarter, and only light chains in most of the rest. IgD and IgM myeloma are rare; an IgM spike suggests Waldenström macroglobulinaemia."
+   }
+  ],
+  "takeaway": "Multiple myeloma gives lytic lesions and Bence Jones protein; its commonest M protein is IgG."
+ },
+ {
+  "id": "pathology-25-47",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "In **antibody-dependent cellular cytotoxicity (ADCC)**, IgG coats the target cell and an effector cell with an Fc receptor binds the IgG and kills the target without phagocytosis. **NK cells** (through CD16) are the main effectors, but **neutrophils, eosinophils** and macrophages also do it; eosinophils attack IgE-coated helminths this way. So the options limited to one or two cell types are incomplete."
+   }
+  ],
+  "takeaway": "ADCC is killing of IgG-coated targets through Fc receptors, by NK cells, neutrophils, eosinophils and macrophages."
+ },
+ {
+  "id": "pathology-31-28",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "Match each cause with its pattern of vascular leakage. **Bee sting (2-D):** histamine causes endothelial contraction in venules, an immediate transient response of 15 to 30 minutes. **Sunburn (1-B):** mild thermal or UV injury gives a delayed prolonged leak that starts after 2 to 12 hours. **Bacterial enzymes (3-A):** direct endothelial injury gives an immediate sustained leak. **Tumor necrosis factor (4-C):** cytokines cause endothelial cell retraction."
+   }
+  ],
+  "takeaway": "Histamine leakage is immediate and transient, sunburn is delayed and prolonged, and direct endothelial injury is immediate and sustained."
+ },
+ {
+  "id": "pathology-43-29",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "All three antibodies are found in coeliac disease. **IgA anti-tissue transglutaminase (tTG)** is the first-choice screening test, with total IgA measured alongside because IgA deficiency gives a false negative. **IgA anti-endomysial antibody** is the most specific. **Anti-reticulin IgA** also occurs but is less sensitive and is no longer used routinely."
+   }
+  ],
+  "takeaway": "Coeliac disease has anti-tTG, anti-endomysial and anti-reticulin IgA; IgA anti-tTG is the first-choice screen."
+ },
+ {
+  "id": "pathology-47-18",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**HBsAg** shows current hepatitis B infection, and **HBeAg** shows active viral replication, so the patient is highly infectious. Among the options this is **acute viral hepatitis with infectivity**. Strictly, acute and chronic infection cannot be separated by these two markers alone: IgM anti-HBc points to acute infection, and HBsAg lasting more than 6 months means chronic infection. In a remote infection HBsAg is negative and IgG anti-HBc is positive."
+   }
+  ],
+  "takeaway": "HBsAg shows current hepatitis B infection; HBeAg shows active replication and high infectivity."
+ },
+ {
+  "id": "pathology-73-56",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "In iron deficiency the liver makes more transferrin, so **total iron binding capacity (TIBC) rises**. Serum iron, transferrin saturation, serum ferritin and haemoglobin all fall. Ferritin is the first to fall because iron stores empty before anaemia appears."
+   }
+  ]
+ },
+ {
+  "id": "pathology-73-65",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "In iron deficiency anaemia the stores are empty, so **ferritin is low**. The liver makes more transferrin, so **TIBC is high**, and with little iron to carry **transferrin saturation is low**. Soluble transferrin receptor is raised, not reduced."
+   }
+  ],
+  "takeaway": "Iron deficiency: ferritin low, TIBC high, transferrin saturation low."
+ },
+ {
+  "id": "pathology-73-68",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "Donated blood is screened for **HIV 1 and 2, hepatitis B, hepatitis C, syphilis and malaria** (mandatory in India). **Hepatitis A** is not on the list: it spreads by the faeco-oral route, viraemia is short and there is no carrier state."
+   }
+  ],
+  "takeaway": "Donor blood is screened for HIV, hepatitis B, hepatitis C, syphilis and malaria, but not for hepatitis A."
+ },
+ {
+  "id": "pharmacology-5-74",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Omalizumab** binds IgE (1-C) and is used in allergic asthma. **Itolizumab** binds CD6 on T cells (2-A) and is used in psoriasis. **Daclizumab** binds CD25, the IL-2 receptor α chain (3-B). **Belimumab** binds the B-lymphocyte stimulator, BLyS (4-E), and is used in lupus."
+   }
+  ],
+  "takeaway": "Omalizumab binds IgE, itolizumab CD6, daclizumab CD25 and belimumab BLyS."
+ },
+ {
+  "id": "pharmacology-5-75",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Therapeutic index = LD50 ÷ ED50** = 400 ÷ 100 = **4**. A higher index means a wider margin of safety."
+   }
+  ],
+  "takeaway": "Therapeutic index = LD50 ÷ ED50; a higher value means a safer drug."
+ },
+ {
+  "id": "pharmacology-16-13",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Mannitol** is an osmotic diuretic. Given intravenously it stays in the plasma, raises plasma osmolality and draws water out of the brain, so intracranial pressure falls quickly. It is avoided in active intracranial bleeding, which the CT has excluded here. Acetazolamide lowers CSF production and suits chronic conditions such as idiopathic intracranial hypertension, thiazides have no useful effect, and glycerol is slower."
+   }
+  ],
+  "takeaway": "Mannitol, an osmotic diuretic, draws water out of the brain and lowers raised intracranial pressure quickly."
+ },
+ {
+  "id": "pharmacology-27-3",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "Morphine depresses the respiratory centre and makes it less sensitive to CO₂, so ventilation falls and **CO₂ is retained**. The raised CO₂ also dilates cerebral vessels and raises intracranial pressure, which is why opioids need great care in **head injury**. Pelvic fracture and pulmonary embolism do not explain a breathing problem that follows the morphine dose."
+   }
+  ],
+  "takeaway": "Morphine depresses breathing; the retained CO₂ dilates cerebral vessels and raises intracranial pressure, so take care in head injury."
+ },
+ {
+  "id": "pharmacology-27-8",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Topiramate** is a broad-spectrum antiepileptic used for focal and generalised tonic-clonic seizures and as an add-on in **Lennox-Gastaut syndrome**. It also prevents migraine, but it does not treat an acute attack. It is not used for ADHD, and it can worsen memory and word finding, so it has no role in dementia."
+   }
+  ],
+  "takeaway": "Topiramate treats seizures, including Lennox-Gastaut syndrome, and prevents migraine but does not treat an acute attack."
+ },
+ {
+  "id": "pharmacology-56-3",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Cyclosporine** binds cyclophilin, and the complex **inhibits calcineurin**. NFAT then stays phosphorylated and cannot enter the nucleus, so T cells do not make IL-2. Tacrolimus also inhibits calcineurin, through FKBP-12. Mycophenolate inhibits IMP dehydrogenase, leflunomide inhibits dihydro-orotate dehydrogenase, and metformin activates AMP kinase."
+   }
+  ],
+  "takeaway": "Cyclosporine binds cyclophilin and inhibits calcineurin, which stops IL-2 production by T cells.",
+  "optionText": {
+   "1": "Inhibition of calcineurin"
+  }
+ },
+ {
+  "id": "biochemistry-q839906",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The source PDF prints no explanation for this question.",
+    "replace": "**Von Gierke disease (1-c):** glucose-6-phosphatase deficiency; severe fasting hypoglycaemia with lactic acidosis. **Pompe disease (2-b):** lysosomal acid α-glucosidase (acid maltase) deficiency; glycogen collects in lysosomes, with cardiomegaly. **McArdle disease (3-d):** muscle phosphorylase deficiency; exercise intolerance and cramps. **Cori disease (4-a):** debranching enzyme deficiency; glycogen with short outer branches (limit dextrin) in the liver."
+   }
+  ],
+  "takeaway": "Von Gierke: hypoglycaemia with lactic acidosis. Pompe: lysosomal glycogen. McArdle: exercise intolerance. Cori: abnormal short-branched glycogen."
+ },
+ {
+  "id": "pathology-75-1",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "HPE image",
+    "replace": "A **plasma cell** is oval with an **eccentric nucleus**, clumped “clock-face” chromatin and basophilic cytoplasm with a pale **perinuclear halo (hof)**, where the Golgi apparatus lies. Fibroblasts are spindle-shaped, and mast cells have a central round nucleus with cytoplasm full of granules."
+   }
+  ]
+ },
+ {
+  "id": "pathology-76-5",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Pathological features",
+    "replace": "**Hypersegmented neutrophil:** six or more nuclear lobes (or many cells with five), seen in megaloblastic anaemia. **Hyposegmented neutrophil:** a bilobed “spectacle” nucleus, seen in Pelger-Huët anomaly. **Döhle bodies:** pale blue patches at the edge of the cytoplasm, seen in infection, burns and May-Hegglin anomaly. **Alder-Reilly anomaly:** coarse dark granules in the cytoplasm, seen in mucopolysaccharidoses."
+   }
+  ],
+  "takeaway": "Hypersegmented nuclei suggest megaloblastic anaemia; bilobed nuclei suggest Pelger-Huët anomaly."
+ },
+ {
+  "id": "pharmacology-21-50",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "P pathways.",
+    "replace": "**Omapatrilat** is a vasopeptidase inhibitor: it blocks both ACE and neprilysin. It lowers angiotensin II and raises natriuretic peptides, but bradykinin builds up, and the resulting angioedema stopped its development. Sacubitril inhibits neprilysin only, losartan blocks the AT1 receptor, and nesiritide is recombinant BNP."
+   }
+  ],
+  "takeaway": "Omapatrilat blocks both ACE and neprilysin; angioedema stopped its development."
+ },
+ {
+  "id": "pharmacology-16-17",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Electrolyte imbalance",
+    "replace": "Site A is the early distal convoluted tubule, where **thiazides** such as hydrochlorothiazide block the Na⁺-Cl⁻ cotransporter. Furosemide acts on the thick ascending limb, acetazolamide on the proximal tubule, and mannitol on the proximal tubule and descending limb. Thiazides can cause low potassium, low sodium and raised calcium."
+   }
+  ]
+ },
+ {
+  "id": "pharmacology-27-12",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Clomipramine",
+    "replace": "**Venlafaxine** is a serotonin and noradrenaline reuptake inhibitor (SNRI), as are duloxetine and desvenlafaxine. Fluoxetine, paroxetine and dapoxetine are SSRIs, which block serotonin reuptake only. Tricyclics such as clomipramine also block both, but they add antimuscarinic and other side effects."
+   }
+  ],
+  "takeaway": "Venlafaxine is an SNRI: it blocks the reuptake of both serotonin and noradrenaline."
+ },
+ {
+  "id": "physiology-7-18",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Microtubules: Role",
+    "replace": "**Statement ii is false:** channels that let small molecules and ions pass between cells are gap junctions, made of connexins, not microtubules. **Statement i is true:** microtubules, built of tubulin, support cilia and axons. **Statement iii is true:** they form the mitotic spindle and act as tracks along which kinesin and dynein carry vesicles and organelles."
+   }
+  ],
+  "takeaway": "Microtubules give support, form the spindle and act as transport tracks; gap junctions are the channels between cells."
+ },
+ {
+  "id": "physiology-24-14",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Statement Description",
+    "replace": "All four statements are correct. **Pulmonary ventilation** = tidal volume × rate = 400 × 16 = **6.4 L/min**. **Alveolar ventilation** = (400 − 150) × 16 = **4 L/min**, the air that reaches the exchange zone. **Perfusion** is the blood flow through the pulmonary capillaries, which equals the output of the right ventricle."
+   }
+  ],
+  "takeaway": "Pulmonary ventilation = tidal volume × rate; alveolar ventilation = (tidal volume − dead space) × rate."
+ },
+ {
+  "id": "physiology-38-4",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "The most plausible",
+    "replace": "**Sertoli cells** respond to **FSH** by supporting spermatogenesis and by making inhibin. Small testes with a high FSH mean that the Sertoli cells and seminiferous tubules are failing, so **FSH-driven support of spermatogenesis** is lost. Inhibin falls, which is why FSH rises. Testosterone comes from Leydig cells under LH, not from Sertoli cells."
+   }
+  ]
+ },
+ {
+  "id": "prepladder-anaesthesia-q846757",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "edits": [
+   {
+    "find": "Cormack-Lehane grading system",
+    "replace": "**Cormack-Lehane grade II:** only the posterior part of the glottis is seen. Grade I shows the whole glottis, grade III only the epiglottis, and grade IV neither glottis nor epiglottis."
+   }
+  ],
+  "takeaway": "Cormack-Lehane grade II means that only the posterior part of the glottis is visible."
+ },
+ {
+  "id": "pathology-13-43",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Turner syndrome (45,X):** neck webbing is what remains of a fetal cystic hygroma, and girls with a webbed neck have a higher risk of heart defects, above all **coarctation of the aorta** and bicuspid aortic valve. So webbing raises that risk; its absence does not. Noonan syndrome typically has pulmonary stenosis.",
+  "takeaway": "In Turner syndrome, neck webbing signals a higher risk of heart defects, above all coarctation of the aorta."
+ },
+ {
+  "id": "pathology-51-24",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "In **nephrotic syndrome** small proteins, above all albumin, leak into the urine while the very large α2-macroglobulin is kept and made in excess. The strip therefore shows a **low albumin peak and a tall α2 peak**, with low γ-globulin. Myeloma shows a narrow M spike in the γ region, cirrhosis shows β-γ bridging, and chronic infection such as tuberculosis shows a broad rise in γ-globulin.",
+  "takeaway": "Nephrotic syndrome on electrophoresis: low albumin peak and tall α2 peak."
+ },
+ {
+  "id": "pathology-22-3",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Both statements are true, but the reason does not explain the assertion.** CVID presents in teenagers and adults with recurrent sinus and chest infections, giardiasis and autoimmune disease; B cells are present but do not mature into plasma cells. A **BTK** defect blocks pre-B cells from maturing and causes a different disease, X-linked (Bruton) agammaglobulinaemia, in infant boys.",
+  "takeaway": "CVID is a failure of B cells to become plasma cells; a BTK defect causes X-linked agammaglobulinaemia instead."
+ },
+ {
+  "id": "pharmacology-24-1",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Paroxetine** is a **selective serotonin reuptake inhibitor (SSRI)**, like fluoxetine, sertraline, citalopram and escitalopram. SSRIs are first-line for major depression. Venlafaxine and duloxetine are SNRIs, amitriptyline and imipramine are tricyclics, and bupropion and mirtazapine are atypical antidepressants.",
+  "takeaway": "Paroxetine is a selective serotonin reuptake inhibitor (SSRI), a first-line class for major depression."
+ },
+ {
+  "id": "15-2",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Mousy:** phenylketonuria (1-d), from phenylacetate. **Fruity:** diabetic ketoacidosis (2-a), from acetone. **Cabbage-like:** type 1 tyrosinemia (3-e). **Swimming pool:** hawkinsinuria (4-b). **Oast house:** methionine malabsorption (5-c).",
+  "takeaway": "Mousy odour: PKU. Fruity: DKA. Cabbage: tyrosinemia. Swimming pool: hawkinsinuria. Oast house: methionine malabsorption."
+ },
+ {
+  "id": "physiology-q854800",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Both statements are true, but the reason does not explain the assertion.** Proteins and phosphates are large negative ions that stay inside the cell and help keep the inside negative at rest. The Nernst equation gives the diffusion (equilibrium) potential of a single ion from its concentrations on the two sides; it says nothing about the trapped ions.",
+  "takeaway": "Trapped proteins and phosphates help keep the cell negative; the Nernst equation gives the equilibrium potential of one ion."
+ },
+ {
+  "id": "prepladder-medicine-q851176",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "**Ticagrelor** reversibly blocks the platelet **P2Y12 ADP receptor** and does not need activation in the liver. Clopidogrel and prasugrel block the same receptor irreversibly, as prodrugs. Aspirin acetylates COX-1, and abciximab, eptifibatide and tirofiban block GP IIb/IIIa.",
+  "takeaway": "Ticagrelor blocks the platelet P2Y12 ADP receptor reversibly and is not a prodrug."
+ },
+ {
+  "id": "prepladder-anaesthesia-q856776",
+  "reason": "The source prints no explanation; this one was written for the app.",
+  "lead": "For an unresponsive adult found outside hospital: check that the scene is safe, check the response, **call for help** (ambulance and AED), then check breathing and the carotid pulse for no more than 10 seconds. With no pulse, start **CPR at 30:2** and **defibrillate** as soon as the AED arrives. Help is called first because early defibrillation decides survival in adults.",
+  "takeaway": "Unresponsive adult: call for help first, check breathing and pulse, start CPR and defibrillate as soon as possible."
+ },
+ {
+  "id": "anatomy-5-22",
+  "reason": "The statements lost their numbers.",
+  "stemEdits": [
+   {
+    "find": " Prevertebral ganglia are also known as collateral ganglia. Prevertebral ganglia are a part of the parasympathetic nervous system. Paravertebral ganglia supply the abdominal viscera. The celiac ganglion is a paravertebral ganglion.",
+    "replace": ""
+   }
+  ],
+  "stemTables": [
+   {
+    "columns": [
+     "Statements"
+    ],
+    "rows": [
+     [
+      "I. Prevertebral ganglia are also known as collateral ganglia."
+     ],
+     [
+      "II. Prevertebral ganglia are a part of the parasympathetic nervous system."
+     ],
+     [
+      "III. Paravertebral ganglia supply the abdominal viscera."
+     ],
+     [
+      "IV. The celiac ganglion is a paravertebral ganglion."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "27-5",
+  "reason": "The features lost their numbers. Stray text in the question. The page explains nothing.",
+  "stemTables": [
+   {
+    "columns": [
+     "Features"
+    ],
+    "rows": [
+     [
+      "1. Amnesia"
+     ],
+     [
+      "2. Confabulation"
+     ],
+     [
+      "3. Ophthalmoplegia"
+     ],
+     [
+      "4. Polyneuropathy"
+     ]
+    ]
+   }
+  ],
+  "stemEdits": [
+   {
+    "find": "Features of Korsakoff Psychosis are all except Amnesia Confabulation\nOpthalmoplegia Polyneuropathy",
+    "replace": "Features of Korsakoff psychosis are all except:"
+   }
+  ],
+  "rewrite": "**Korsakoff psychosis** is the chronic result of thiamine (vitamin B1) deficiency, usually in alcohol dependence. Its features are **amnesia** (new memories are not formed, and some old ones are lost) and **confabulation** (gaps in memory are filled with made-up accounts), while other thinking is largely kept.\n\n- **Ophthalmoplegia** (3) belongs to **Wernicke encephalopathy**, the acute stage: ophthalmoplegia, ataxia and confusion.\n- **Polyneuropathy** (4) belongs to **dry beriberi**. It can be present in the same patient but is not a feature of the psychosis.\n\nSo 3 and 4 are the exceptions.",
+  "takeaway": "Korsakoff psychosis is amnesia with confabulation; ophthalmoplegia belongs to Wernicke encephalopathy."
+ },
+ {
+  "id": "anatomy-29-29",
+  "reason": "The structures lost their numbers.",
+  "stemTables": [
+   {
+    "columns": [
+     "Structures"
+    ],
+    "rows": [
+     [
+      "1. Primary bronchus"
+     ],
+     [
+      "2. Bronchial artery"
+     ],
+     [
+      "3. Pulmonary vein"
+     ],
+     [
+      "4. Pulmonary artery"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathology-80-20",
+  "reason": "The export has no smear picture.",
+  "stemEdits": [
+   {
+    "find": " blasts, as seen below.",
+    "replace": " blasts."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-49-7",
+  "reason": "The table contradicted the key.",
+  "edits": [
+   {
+    "find": "Reaches the lower border of L3 at full term. (Option C)",
+    "replace": "Reaches the upper border of L3 at full term. (Option C) Sources vary between L2 and L3 at birth."
+   },
+   {
+    "find": "Child: The spinal cord terminates at the upper border of L3.",
+    "replace": "Child: The cord keeps rising after birth and reaches the adult level within the first months to two years."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-41-10",
+  "reason": "Palmar interossei do join dorsal expansions, and the lumbrical action was reversed.",
+  "edits": [
+   {
+    "find": "They do not directly contribute to the formation of the dorsal digital expansion on the dorsal side of the fingers.",
+    "replace": "They join the dorsal digital expansions of the index, ring and little fingers, but the middle finger has none, so they take no part in the expansion marked here."
+   },
+   {
+    "find": "They contribute to the extension of the fingers at the metacarpophalangeal joints and flexion at the interphalangeal joints.",
+    "replace": "They flex the metacarpophalangeal joints and extend the interphalangeal joints."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-5-25",
+  "reason": "Sensory loss at the level comes from the dorsal roots; option C as printed was also false.",
+  "edits": [
+   {
+    "find": "Due to injury to the ventral nerve roots.",
+    "replace": "Due to injury to the dorsal nerve roots."
+   }
+  ],
+  "optionText": {
+   "3": "Damage to the dorsal nerve roots at the T12 level results in loss of sensation."
+  }
+ },
+ {
+  "id": "physiology-33-21",
+  "reason": "The effect on voluntary movement is disputed; the printed key stays.",
+  "edits": [
+   {
+    "find": "This option is correct. Cutting the muscle spindle disrupts the sensory input from the spindle, leading to the loss of both voluntary Axn and the stretch reflex.",
+    "replace": "Cutting the spindle’s sensory input breaks the stretch reflex arc, so the **stretch reflex is lost**. Voluntary movement is the disputed part. The key follows the old experiments in which a limb without sensory input was no longer used. Later work shows that voluntary movement still exists, because the corticospinal pathway is intact, but it is clumsy; by that evidence option D would be right."
+   },
+   {
+    "find": "Cutting the muscle spindle interrupts the sensory input to the spinal cord, resulting in the loss of both voluntary Axn and the stretch reflex. Therefore, neither the voluntary Axn nor the stretch reflex would be present.",
+    "replace": "The stretch reflex cannot be present once the sensory input is cut."
+   },
+   {
+    "find": "This option is incorrect. When the muscle spindle is cut, the sensory input necessary for the stretch reflex is disrupted, resulting in the loss of the stretch reflex. Therefore, the stretch reflex would not be present.",
+    "replace": "Not the printed answer, though later experiments support it (see above)."
+   }
+  ]
+ },
+ {
+  "id": "7-24",
+  "reason": "Stray text in the question.",
+  "stemEdits": [
+   {
+    "find": "A patient presented to the OPD with liver damage. The picture depicts the\npatient having their eyes examined. Which of the following subsequent factors is\nresponsible for this condition?\nPrepladder X Qbank • Biochemistry                                            Page 163 of 966",
+    "replace": "A patient presented to the OPD with liver damage. The picture depicts the patient having their eyes examined. Which of the following subsequent factors is responsible for this condition?"
+   }
+  ]
+ },
+ {
+  "id": "7-44",
+  "reason": "Stray text in the question. The page misplaced how primaquine works and denied that glycolytic defects cause hemolysis.",
+  "stemEdits": [
+   {
+    "find": "In a patient who hails from a Mediterranean country and travels to Africa, they\ncontract malaria. After receiving treatment with primaquine, the patient\nsubsequently develops hemolytic anemia. Which pathway deficiency in the enzyme\ncould potentially be responsible for this condition?\nPrepladder X Qbank • Biochemistry                                            Page 170 of 966",
+    "replace": "In a patient who hails from a Mediterranean country and travels to Africa, they contract malaria. After receiving treatment with primaquine, the patient subsequently develops hemolytic anemia. Which pathway deficiency in the enzyme could potentially be responsible for this condition?"
+   }
+  ],
+  "rewrite": "The patient has **G6PD deficiency**, a defect of the **HMP (pentose phosphate) pathway**. G6PD makes NADPH, which keeps glutathione reduced and protects red cells from oxidants. Primaquine produces oxidant metabolites, so red cells without enough NADPH are damaged and break down. The deficiency is common in Mediterranean and African people and gives some protection against malaria.\n\n**Option A - Glycolysis:** pyruvate kinase deficiency does cause hemolytic anemia, but it is a chronic one and is not set off by oxidant drugs.\n\n**Option B - Gluconeogenesis:** defects cause fasting hypoglycemia.\n\n**Option D - Luebering-Rapoport pathway:** makes 2,3-BPG, which helps hemoglobin release oxygen.",
+  "takeaway": "Primaquine hemolysis means G6PD deficiency: the HMP pathway cannot make enough NADPH to protect red cells."
+ },
+ {
+  "id": "16-11",
+  "reason": "Stray text in the question.",
+  "stemEdits": [
+   {
+    "find": "Which of the following amino acids is responsible for buffering action in blood\nat physiological pH?\nPrepladder X Qbank • Biochemistry                                             Page 463 of 966",
+    "replace": "Which of the following amino acids is responsible for buffering action in blood at physiological pH?"
+   }
+  ]
+ },
+ {
+  "id": "21-39",
+  "reason": "Stray text in the question.",
+  "stemEdits": [
+   {
+    "find": "A patient was diagnosed with Ewing sarcoma with ESWR1 gene mutation. The\ntechnique shown in the image was performed to confirm the diagnosis. Identify the\ntechnique shown in the image.\nPrepladder X Qbank • Biochemistry                                            Page 652 of 966",
+    "replace": "A patient was diagnosed with Ewing sarcoma with ESWR1 gene mutation. The technique shown in the image was performed to confirm the diagnosis. Identify the technique shown in the image."
+   }
+  ]
+ },
+ {
+  "id": "27-41",
+  "reason": "Stray text in the question.",
+  "stemEdits": [
+   {
+    "find": "A 37 year old patient who is a chronic alcoholic presented with Muscle\nweakness tingling or numbness in the hands and feet, loss of muscle coordination,\nand difficulty in walking. Which of the following is least likely to cause Beriberi?\nPrepladder X Qbank • Biochemistry                                             Page 901 of 966",
+    "replace": "A 37 year old patient who is a chronic alcoholic presented with Muscle weakness tingling or numbness in the hands and feet, loss of muscle coordination, and difficulty in walking. Which of the following is least likely to cause Beriberi?"
+   }
+  ]
+ },
+ {
+  "id": "27-40",
+  "reason": "Stray text in the question. The page denied the role of copper in collagen cross-linking.",
+  "stemEdits": [
+   {
+    "find": "Allopurinol and Vitamin C- to reduce uric acid production and prevent gout-like\nsymptoms. Which among the following helps in the maturation of collagen?",
+    "replace": "Which among the following helps in the maturation of collagen?"
+   }
+  ],
+  "rewrite": "**Ascorbic acid (vitamin C)** is needed by prolyl and lysyl **hydroxylase**, because it keeps their iron in the ferrous form. Hydroxyproline holds the triple helix together and hydroxylysine allows cross-links. Without vitamin C the collagen is weak, which causes scurvy.\n\n**Option A - Proline:** a building block of collagen; it must first be hydroxylated, which needs vitamin C.\n\n**Option B - Copper and zinc:** copper is needed by **lysyl oxidase**, which makes the cross-links outside the cell, so copper also has a part in maturation. Zinc is needed by the collagenases that break collagen down. As a pair they are not the best answer.\n\n**Option D - Phenylalanine:** has no special role in collagen.",
+  "takeaway": "Vitamin C is the cofactor of prolyl and lysyl hydroxylase, which stabilize the collagen triple helix."
+ },
+ {
+  "id": "physiology-29-39",
+  "reason": "Stray text in the question. The question itself was missing, and the page explained only the answer.",
+  "stemEdits": [
+   {
+    "find": "[Question stem not represented in the PDF text layer; source page contains a visual/text prompt.]",
+    "replace": "What happens when the ventilation–perfusion (V/Q) ratio of an alveolus is infinity?"
+   }
+  ],
+  "rewrite": "**V/Q = infinity** means that the alveolus is ventilated but receives no blood, as in **pulmonary embolism**. With no blood passing, there is **no exchange of O₂ and CO₂**. The alveolus acts as **alveolar dead space**, and its gas stays like moist inspired air: PO₂ about 150 mmHg and PCO₂ about 0.\n\n**Option A - Partial pressure of O₂ becomes zero:** the PO₂ rises to that of inspired air; it is the PCO₂ that becomes almost zero.\n\n**Option C - CO₂ alone equilibrates with the venous blood:** when **V/Q is zero** (perfused but not ventilated), both gases equal those of venous blood (PO₂ 40, PCO₂ 45 mmHg).\n\n**Option D - Both remain normal:** normal values (PO₂ about 100, PCO₂ about 40 mmHg) need a V/Q of about 0.8.\n\nThe question text was missing in the source and was rebuilt from its explanation.",
+  "takeaway": "V/Q of infinity is dead space: no gas exchange, and alveolar gas is like inspired air (PO₂ 150, PCO₂ 0)."
+ },
+ {
+  "id": "21-29",
+  "reason": "Scrambled option.",
+  "stemEdits": [
+   {
+    "find": "Assertion: According to central dogma, information flows from DNA to RNA,\nwhich is then encoded into protein Reason: In retrovirus, reversal of central dogma\nhappens",
+    "replace": "Assertion: According to the central dogma, information flows from DNA to RNA, which is then translated into protein.\n\nReason: In retroviruses, reversal of the central dogma happens."
+   }
+  ],
+  "optionText": {
+   "2": "Both assertion and reason are true, but the reason is not the correct explanation of the assertion"
+  },
+  "takeaway": "The central dogma is DNA to RNA to protein; retroviruses use reverse transcriptase to go from RNA back to DNA."
+ },
+ {
+  "id": "physiology-32-7",
+  "reason": "Gastric stem cells do not make goblet or Paneth cells.",
+  "rewrite": "The **isthmus** (with the upper neck) of a gastric gland holds the **stem cells** of the stomach.\n\n- Cells that move **up** replace the surface mucous cells every few days.\n- Cells that move **down** replace mucous neck, parietal, chief and enteroendocrine cells much more slowly.\n\nGoblet and Paneth cells belong to the intestine, not to the normal stomach.\n\n**Option A - Chief cells:** mainly in the base of the gland; they secrete pepsinogen.\n\n**Option C - Parietal cells:** mainly in the upper part of the gland; they secrete hydrochloric acid and intrinsic factor.\n\n**Option D - Mucous cells:** surface and neck cells that secrete mucus and protect the mucosa from acid.",
+  "takeaway": "The isthmus of a gastric gland holds the stem cells that renew every other cell type of the gastric mucosa."
+ },
+ {
+  "id": "anatomy-29-30",
+  "reason": "Wrong segment.",
+  "rewrite": "Aspirated material usually enters the **right** main bronchus, which is wider, shorter and more vertical than the left. Where it goes next depends on posture.\n\n- **Supine:** the **superior (apical) segment of the right lower lobe**. Its bronchus is the first to open directly backwards.\n- **Supine, second usual site:** the posterior segment of the right upper lobe, especially when lying on the right side.\n- **Upright:** the basal segments of the right lower lobe, mainly the posterior basal segment.\n\n**Option A - Lingula:** part of the left upper lobe and lies in front, so it is not dependent when supine.\n\n**Option C - Right superior lobe:** only its posterior segment is dependent when supine, and it is the second usual site.\n\n**Option D - Right middle lobe:** lies in front; it is involved when a person aspirates while prone or leaning forward.",
+  "takeaway": "Aspiration while supine goes to the superior (apical) segment of the right lower lobe; while upright, to its posterior basal segment."
+ },
+ {
+  "id": "physiology-17-2",
+  "reason": "The page had the direction reversed: hypertonicity, not hypotonicity, releases vasopressin.",
+  "rewrite": "The most effective trigger for vasopressin (ADH) is a **rise in the tonicity (osmolality) of extracellular fluid**. Osmoreceptors in the hypothalamus respond to a rise of only about 1-2%. ADH then makes the collecting ducts reabsorb water, which brings the osmolality back down.\n\n**Option B - Hypertension:** high pressure stretches the baroreceptors and **reduces** ADH release.\n\n**Option C - Hypotension:** does release ADH, but only after a fall of about 10% in blood volume or pressure. It is less sensitive, although the response to a large fall is stronger.\n\n**Option D - Hypo-osmolality:** **switches off** ADH release, so that dilute urine is passed.\n\nThe source printed option A as \"Hypotonicity\", which is the opposite of the physiology.",
+  "optionText": {
+   "1": "Hypertonicity of extracellular fluid"
+  },
+  "takeaway": "A 1-2% rise in extracellular osmolality (hypertonicity) is the most sensitive trigger for vasopressin release."
+ },
+ {
+  "id": "physiology-17-37",
+  "reason": "The page named the answer \"Potassium ions\" and left two options unexplained.",
+  "rewrite": "**Isovolumic relaxation** is the start of ventricular diastole. The semilunar valves have just closed and the **AV valves are still closed**, so ventricular pressure falls while the volume does not change. It lasts about 0.06 s and ends when the AV valves open. The peak of the \"v\" wave of the jugular venous pulse comes at its end.\n\n**Option B - Corresponds to QT interval:** the QT interval covers ventricular depolarization and repolarization, that is, electrical systole.\n\n**Option C - \"C\" wave of JVP:** caused by the tricuspid valve bulging into the atrium during isovolumic **contraction**.\n\n**Option D - Semilunar valves open:** they are open only during ventricular ejection.",
+  "takeaway": "In isovolumic relaxation all four valves are closed: ventricular pressure falls and volume stays constant."
+ },
+ {
+  "id": "21-56",
+  "reason": "ApoB editing was placed in the liver; it happens in the intestine.",
+  "rewrite": "One ApoB gene gives two proteins because its mRNA is **edited** in one tissue and not in the other.\n\n- **Intestine:** the enzyme APOBEC-1 changes a CAA codon (glutamine) into UAA, a stop codon. Translation stops early and gives **ApoB-48**, used for chylomicrons.\n- **Liver:** the mRNA is not edited, so it is translated completely and gives **ApoB-100**, used for VLDL and LDL.\n\n**Option B - Gene splicing:** joins different exons to make isoforms; it is not how ApoB-48 is made.\n\n**Option C - Alternative polyadenylation:** gives mRNAs with different 3' ends.\n\n**Option D - Gene rearrangements:** make immunoglobulins and T-cell receptors in lymphocytes.",
+  "takeaway": "In the intestine, RNA editing changes CAA to the stop codon UAA and gives ApoB-48; the unedited liver mRNA gives ApoB-100."
+ },
+ {
+  "id": "16-44",
+  "reason": "Option letters did not match and the resin charge was described both ways.",
+  "rewrite": "HbA1c is commonly measured by **ion exchange chromatography (HPLC)**, which separates proteins by charge. Glucose attached to the N-terminal valine of the beta chain removes a positive charge, so HbA1c binds less tightly to a negatively charged (cation exchange) column and comes out **before** HbA0. Many haemoglobin variants can be seen as separate peaks, but some interfere with the result.\n\n**Option B - Affinity chromatography:** boronate binds the sugar of glycated haemoglobin. It is also used and is less affected by variants, but it measures all glycated haemoglobin and not HbA1c alone.\n\n**Option C - Isoelectric focusing:** separates proteins by isoelectric point; mainly used to identify haemoglobin variants.\n\n**Option D - Electrophoresis:** separates proteins by movement in an electric field; mainly used for haemoglobin variants.",
+  "takeaway": "HbA1c is separated from HbA0 by charge on ion exchange chromatography (HPLC)."
+ },
+ {
+  "id": "16-64",
+  "reason": "The page ran on into the next chapter, and phenylalanine was described wrongly.",
+  "rewrite": "Melanin is made from **tyrosine**. In melanocytes, the copper enzyme **tyrosinase** converts tyrosine to DOPA and then to dopaquinone, which polymerizes to melanin. Lack of tyrosinase causes albinism.\n\n**Option B - Tryptophan:** gives serotonin, melatonin and niacin. Melatonin is not melanin.\n\n**Option C - Phenylalanine:** is converted to tyrosine by phenylalanine hydroxylase, so it is only an indirect source. This is why untreated phenylketonuria causes fair skin and hair.\n\n**Option D - Alanine:** a glucogenic amino acid that carries nitrogen from muscle to liver.",
+  "takeaway": "Tyrosinase converts tyrosine to DOPA and dopaquinone, which polymerizes to melanin."
+ },
+ {
+  "id": "7-8",
+  "reason": "Snowflake cataract is diabetic, not inherited.",
+  "rewrite": "The picture shows an **oil drop cataract**, seen in infants with **galactosemia**. Aldose reductase turns the extra galactose into **galactitol**, which collects in the lens, draws in water and clouds it. It can improve if galactose is removed from the diet early.\n\n**Option A - Snowflake cataract:** white flakes under the lens capsule in poorly controlled **diabetes mellitus**, usually type 1.\n\n**Option C - Her's disease:** glycogen storage disease type VI (liver phosphorylase deficiency); it does not cause cataract.\n\n**Option D - Von Gierke's disease:** glycogen storage disease type I (glucose-6-phosphatase deficiency); it causes hypoglycemia and a large liver, not cataract.",
+  "takeaway": "Oil drop cataract in an infant points to galactosemia: galactitol collects in the lens."
+ },
+ {
+  "id": "11-18",
+  "reason": "The page left out its own explanation of HDL.",
+  "rewrite": "**HDL** protects the heart because it carries cholesterol from the tissues and arterial walls back to the liver (**reverse cholesterol transport**). LCAT esterifies this cholesterol. HDL also has antioxidant and anti-inflammatory effects. High HDL levels go with a lower risk of coronary disease.\n\n**Option A - LDL:** carries cholesterol from the liver to the tissues; high levels cause atherosclerosis.\n\n**Option B - VLDL:** carries triglycerides from the liver and is converted to IDL and LDL.\n\n**Option D - IDL:** a remnant of VLDL that is taken up by the liver or becomes LDL; it also promotes atherosclerosis.",
+  "takeaway": "HDL is cardioprotective: it carries cholesterol from the tissues back to the liver (reverse cholesterol transport)."
+ },
+ {
+  "id": "11-21",
+  "reason": "Rotor and Dubin-Johnson syndromes were separated by the wrong finding.",
+  "rewrite": "**Gilbert syndrome** is a mild, harmless reduction of UDP-glucuronosyltransferase (UGT1A1) activity. **Unconjugated** bilirubin rises slightly during illness, fasting or stress and then settles. Liver enzymes and blood count are normal, and no treatment is needed.\n\n**Option A - Dubin-Johnson syndrome:** **conjugated** bilirubin rises because of a defect in MRP2, which moves it into bile. The liver is black.\n\n**Option B - Crigler-Najjar type 1 syndrome:** UGT1A1 is absent. Severe unconjugated jaundice starts soon after birth, with a risk of kernicterus.\n\n**Option D - Rotor syndrome:** conjugated bilirubin rises, as in Dubin-Johnson syndrome, but the **liver is not pigmented** and total urinary coproporphyrin is raised.",
+  "takeaway": "Mild unconjugated jaundice that appears with illness or fasting and settles by itself is Gilbert syndrome."
+ },
+ {
+  "id": "21-32",
+  "reason": "The page did not say why the salvage pathway matters.",
+  "rewrite": "Hybridoma technology makes monoclonal antibodies by fusing antibody-making **B cells** with **myeloma cells**, then selecting the fused cells in **HAT medium** (hypoxanthine, aminopterin, thymidine).\n\n- Aminopterin blocks the de novo pathway, so cells must use the **salvage pathway** to make nucleotides from hypoxanthine and thymidine.\n- The myeloma cells used lack **HGPRT**, a salvage enzyme, so they die if they are not fused.\n- B cells that are not fused have HGPRT but do not live long in culture.\n- Fused cells (hybridomas) have HGPRT from the B cell and the endless growth of the myeloma cell, so only they survive.\n\n**Options A, B and D** (HMP shunt, TCA cycle, glycolysis) are not the basis of this selection.",
+  "takeaway": "HAT medium blocks de novo synthesis, so only hybridomas, which have HGPRT for the purine salvage pathway, keep growing."
+ },
+ {
+  "id": "21-35",
+  "reason": "The antigen test detects NS1, not envelope protein.",
+  "rewrite": "In the first days of dengue the **virus and its NS1 antigen** are in the blood. Antibodies come later: **IgM** appears about 4-5 days after the fever starts, and IgG after about a week in a first infection. An antibody ELISA on day 3 can therefore be falsely negative.\n\n**Option A - ELISA for antigen:** detects **NS1 antigen**, positive from the first day of fever.\n\n**Option B - Viral load:** viral RNA can be measured during the first week.\n\n**Option D - RT-PCR:** detects viral RNA, most useful in the first 5-7 days.",
+  "takeaway": "In the first 3 days of dengue use NS1 antigen or RT-PCR; IgM appears only from day 4-5."
+ },
+ {
+  "id": "26-14",
+  "reason": "The page said that the findings suggest folate deficiency, against its own answer.",
+  "rewrite": "Homocysteine is raised and methylmalonic acid (MMA) is normal, so **methionine synthase** is failing while methylmalonyl-CoA mutase works. Methionine synthase uses **methylcobalamin**. Its deficiency gives macrocytic anemia, developmental delay and nerve damage, and serum B12 can be normal because the defect is inside the cell.\n\n**Option B - Adenosylcobalamin deficiency:** affects methylmalonyl-CoA mutase, so **MMA is raised** and homocysteine is normal.\n\n**Option C - Folate deficiency:** gives the same homocysteine and MMA pattern with macrocytic anemia, but peripheral neuropathy is not typical of it. The nerve signs decide between the two.\n\n**Option D - Dietary vitamin B12 deficiency:** serum B12 is low, and **both** homocysteine and MMA are raised.",
+  "takeaway": "Raised homocysteine with normal MMA and nerve signs points to methylcobalamin deficiency; raised MMA points to adenosylcobalamin."
+ },
+ {
+  "id": "27-46",
+  "reason": "Vitamin D deficiency causes secondary hyperparathyroidism, not hypothyroidism.",
+  "rewrite": "Confusion, ataxia and eye signs (ophthalmoplegia, nystagmus) in a person with alcohol dependence are **Wernicke encephalopathy**, caused by acute **thiamine (vitamin B1)** deficiency. Alcohol lowers intake, absorption and storage of thiamine. Give thiamine **before or with glucose**, because glucose alone uses up the remaining thiamine. Untreated, it can lead to Korsakoff syndrome, with amnesia and confabulation.\n\n**Option B - Vitamin A deficiency:** night blindness, dry eyes, Bitot's spots and follicular hyperkeratosis.\n\n**Option C - Vitamin D deficiency:** low calcium and phosphate with **secondary hyperparathyroidism**, leading to rickets or osteomalacia.\n\n**Option D - Vitamin C deficiency:** scurvy, with bleeding gums, joint pain and poor wound healing.",
+  "takeaway": "Confusion, ataxia and ophthalmoplegia in alcohol dependence is Wernicke encephalopathy: give thiamine."
+ },
+ {
+  "id": "27-52",
+  "reason": "In B12 deficiency methylmalonic acid is raised; the question prints it as normal.",
+  "rewrite": "The answer is **vitamin B12 deficiency**, which fits a long-term vegetarian diet with macrocytic anemia. B12 is the cofactor of methionine synthase. Without it, folate is trapped as methyl-THF (**methyl folate trap**), DNA synthesis slows, and **homocysteine** rises.\n\n**Be careful with the lab values.** B12 is also the cofactor of methylmalonyl-CoA mutase, so B12 deficiency normally **raises methylmalonic acid**. Raised homocysteine with a **normal** methylmalonic acid, as printed here, is the pattern of **folate** deficiency, which is not among the options.\n\n**Option A - Vitamin B6 deficiency:** gives microcytic (sideroblastic) anemia.\n\n**Option B - Alcohol-induced macrocytosis:** there is no history of alcohol use.\n\n**Option D - Thiamine deficiency:** causes beriberi and Wernicke encephalopathy, not macrocytic anemia as a rule.",
+  "takeaway": "B12 deficiency raises both homocysteine and methylmalonic acid; folate deficiency raises homocysteine only."
+ },
+ {
+  "id": "27-67",
+  "reason": "Pyruvate dehydrogenase does use FAD.",
+  "rewrite": "Riboflavin (vitamin B2) forms **FAD**, the cofactor of **glutathione reductase**. The test measures this enzyme in red blood cells before and after FAD is added. A clear rise after adding FAD (activity coefficient above about 1.4) shows riboflavin deficiency.\n\n**Option A - Transketolase:** red cell transketolase tests for **thiamine (B1)** deficiency.\n\n**Option C - Kynureninase:** needs **vitamin B6**; its failure is the basis of the tryptophan load test.\n\n**Option D - Pyruvate dehydrogenase:** its complex does use FAD, beside thiamine, lipoic acid, CoA and NAD, but mature red cells have no mitochondria, so it cannot be measured there.",
+  "takeaway": "Red cell glutathione reductase activity tests for riboflavin (B2); red cell transketolase tests for thiamine (B1)."
+ },
+ {
+  "id": "physiology-12-30",
+  "reason": "The arithmetic of the page did not lead to its answer.",
+  "rewrite": "The lowest frequency that gives a complete tetanus is the one at which each new stimulus arrives at the end of the **contraction period**: frequency = 1 / contraction period.\n\n- The tuning fork makes 100 waves per second, so one wave lasts 0.01 s.\n- The contraction period (B to C on the trace) covers about 5 waves, which is 5 x 0.01 = 0.05 s.\n- Minimum tetanizing frequency = 1 / 0.05 = **20 per second**.\n\nThe latent period is A to B and the relaxation period is C to D; they are not used here.\n\n**Options A, B and C:** 25, 15 and 17 per second would need contraction periods of 0.04, 0.067 and 0.059 s.",
+  "takeaway": "Minimum tetanizing frequency = 1 / contraction period; here 1 / 0.05 s = 20 per second."
+ },
+ {
+  "id": "physiology-17-25",
+  "reason": "The notes on the other options carried the wrong letters.",
+  "rewrite": "The red segment is **phase 2, the plateau**, of the fast-response action potential of ventricular muscle. L-type calcium channels let Ca²⁺ in while potassium channels let K⁺ out. The two currents balance, so the potential stays nearly level. The plateau makes the refractory period long, so heart muscle cannot be tetanized.\n\n**Option A - Pacemaker potential:** the slow diastolic depolarization (phase 4) of SA and AV nodal cells, not of ventricular muscle.\n\n**Option C - Returning to the resting membrane potential:** phase 3, the downstroke after the plateau.\n\n**Option D - Resting membrane potential:** phase 4, the flat line at the end.",
+  "takeaway": "Phase 2 is the plateau: calcium entry through L-type channels is balanced by potassium leaving the cell."
+ },
+ {
+  "id": "physiology-23-3",
+  "reason": "The page dismissed the negative small molecules for the wrong reason.",
+  "rewrite": "The glomerular barrier sorts molecules by **size** and by **charge**. Its basement membrane and podocyte coat are **negatively charged**.\n\n- Molecules with a radius below about 1.8 nm pass freely.\n- Molecules above about 4.2 nm hardly pass.\n- Between these sizes, **positively charged** molecules pass more easily than neutral ones, and negatively charged ones pass least.\n\nA **small, positively charged** molecule therefore passes best.\n\n**Options A and D:** large molecules are held back by size whatever their charge.\n\n**Option C - Polyanionic small radius molecules:** the negative barrier repels them, so they pass less easily than positively charged molecules of the same size. Very small anions such as chloride still pass freely.",
+  "takeaway": "The glomerular barrier is negatively charged, so small, positively charged molecules are filtered best."
+ },
+ {
+  "id": "physiology-23-48",
+  "reason": "The page gave a different range from its answer.",
+  "rewrite": "**Anion gap = Na⁺ - (Cl⁻ + HCO₃⁻).** It shows the anions that are not measured, mainly albumin. Of the ranges offered, **6-12 mEq/L** is the normal one. Ranges depend on the laboratory: older methods gave about 8-16, and newer ones give lower values.\n\n- **Raised gap** acidosis: lactic acidosis, ketoacidosis, kidney failure, methanol, ethylene glycol or salicylate poisoning.\n- **Normal gap** acidosis: diarrhea and renal tubular acidosis.\n- The gap falls by about 2.5 for each 1 g/dL fall in albumin.",
+  "takeaway": "Anion gap = Na - (Cl + HCO3); about 6-12 mEq/L is normal."
+ },
+ {
+  "id": "physiology-37-17",
+  "reason": "The brain was explained with the wrong tissue and transporters.",
+  "rewrite": "**Adipose tissue** takes up glucose through **GLUT 4**, which insulin moves to the cell membrane. Resting skeletal muscle and heart muscle use GLUT 4 too.\n\n**Option A - RBC:** GLUT 1, which does not need insulin.\n\n**Option B - Pancreas:** beta cells use GLUT 2 (and GLUT 1 in humans), without insulin.\n\n**Option D - Brain:** GLUT 1 at the blood-brain barrier and GLUT 3 on neurons, without insulin.",
+  "takeaway": "GLUT 4, in adipose tissue and in skeletal and heart muscle, is the insulin-dependent glucose transporter."
+ },
+ {
+  "id": "physiology-37-41",
+  "reason": "A slip in an option.",
+  "optionText": {
+   "2": "SGLT 2"
+  }
+ },
+ {
+  "id": "anatomy-15-46",
+  "reason": "The page mixed up the second cleft with the second pouch.",
+  "rewrite": "A **branchial cyst** in front of the sternocleidomastoid, at the junction of its upper and middle thirds, comes from the **2nd pharyngeal cleft**. Normally the 2nd arch grows down over the 2nd, 3rd and 4th clefts. This closes them off as the **cervical sinus**, which then disappears. If part of it stays, it forms a cyst, or a fistula that can open into the tonsillar fossa.\n\n**Option A - 1st cleft:** forms the external auditory meatus; its remnants lie near the ear or the angle of the mandible.\n\n**Option C - 3rd cleft** and **Option D - 4th cleft:** remnants are rare and lie lower in the neck.\n\nThe tonsillar fossa itself comes from the 2nd **pouch**, not the cleft.",
+  "takeaway": "A branchial cyst at the anterior border of the upper sternocleidomastoid is a remnant of the 2nd pharyngeal cleft (cervical sinus)."
+ },
+ {
+  "id": "anatomy-25-2",
+  "reason": "The skin supply of the deep peroneal nerve was wrong.",
+  "rewrite": "The **saphenous nerve** runs beside the **great saphenous vein** in the leg, so it is easily injured in varicose vein surgery. It is the longest cutaneous branch of the femoral nerve (L3, L4). It supplies the medial side of the leg and the medial border of the foot as far as the ball of the great toe.\n\n**Option A - Sural nerve:** runs with the **small** saphenous vein; supplies the lower lateral leg and the lateral border of the foot.\n\n**Option B - Superficial peroneal nerve:** supplies the lower lateral leg and most of the dorsum of the foot; its muscles evert the foot.\n\n**Option C - Deep peroneal nerve:** supplies the skin of the **first web space** only; its muscles dorsiflex the foot.",
+  "takeaway": "The saphenous nerve runs with the great saphenous vein; its injury causes loss of sensation on the medial leg and foot."
+ },
+ {
+  "id": "anatomy-36-21",
+  "reason": "The page denied that the ascending and descending colon lie in this space.",
+  "rewrite": "The **anterior pararenal space** lies between the posterior parietal peritoneum and the anterior renal fascia. It contains the **pancreas**, the **second to fourth parts of the duodenum**, and the **ascending and descending colon**.\n\n**Option A** is the printed answer. **Option D is also in this space** by standard anatomy, so this question has two defensible answers. Learn both.\n\n**Option B - Adrenal gland, kidney, ureters:** the **perirenal** space, inside the renal fascia.\n\n**Option C - Aorta, inferior vena cava:** the **great vessel** space, in front of the vertebral bodies.\n\nThe **posterior** pararenal space contains only fat.",
+  "takeaway": "The anterior pararenal space holds the pancreas, the retroperitoneal duodenum, and the ascending and descending colon."
  }
 ]

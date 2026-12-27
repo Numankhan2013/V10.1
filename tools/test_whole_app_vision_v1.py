@@ -37,7 +37,7 @@ def main() -> None:
         "function nkConfirmMultiSubjectExam()",
         'aria-label="NK QBank"',
         "All Subjects · Random Practice",
-        "All Subjects CBT",
+        "All subjects test",
         'name="nk-multi-subject"',
         'id="nk-multi-scope-topics"',
         'class="nk-subject-svg"',
@@ -89,7 +89,7 @@ def main() -> None:
     if "openSessionBuilder(null,'exam')" in section(source, "function openTestBuilder", "function openModeBuilder"):
         raise SystemExit("App-level CBT still opens the active-subject-only builder")
     more = function_section(source, "function morePage()")
-    for duplicate in ("row('test','Timed CBT'", "row('chart','Insights'", "row('book','Topics'", "row('clock','Due review'", "row('book','Create module'"):
+    for duplicate in ("row('test','Timed test'", "row('chart','Insights'", "row('book','Topics'", "row('clock','Due review'", "row('book','Create module'"):
         if duplicate in more:
             raise SystemExit(f"More retained a duplicate launcher: {duplicate}")
     # Learning Insights replaced the expandable topic list with a capped, sortable one.

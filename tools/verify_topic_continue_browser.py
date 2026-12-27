@@ -51,6 +51,9 @@ def main():
                 page.evaluate('QB.openSessionReview()')
                 page.locator('#nk-session-review').get_by_role('button',name='Pause',exact=True).click()
                 page.wait_for_function('QB.getState().activeSession?.lifecycle==="paused"')
+                # Pause returns to the topic the session was opened from, not to Home.
+                page.locator('.nk-chapter-v114').wait_for();assert page.evaluate('location.hash').startswith('#chapter/')
+                page.evaluate("QB.nav('dashboard')")
                 expect(page.locator('.nk-home-focus-card')).to_contain_text(f"Question 2 of {len(original['questionIds'])}")
                 page.screenshot(path=str(out/f'todays-focus-{width}.png'))
                 # Persisted state, not the old heap, must power the Topics tray.

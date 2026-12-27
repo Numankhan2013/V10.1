@@ -100,7 +100,7 @@ def main() -> None:
             assert len(session["questionIds"]) == min(10, pool)
             assert all(str(qid).startswith("marrow__ANAT") for qid in session["questionIds"])
             assert session["originRoute"] == "tests"
-            assert "Anatomy · Marrow CBT" == session["title"]
+            assert "Anatomy · Marrow test" == session["title"]
             assert not errors, errors
             browser.close()
     finally:
