@@ -122,14 +122,16 @@
     const describe=(sessionId,ids,position,submitted)=>{
       const index=Math.max(0,Math.min(ids.length-1,Number(position)||0)),q=nkPracticeResumeQuestion(ids[index]);
       const topic=(record.topics||[]).find(t=>String(t.id)===String(q?.chapterId));
-      if(!topic)return null;
+      // Every question answered: nothing is left to resume there.
+      if(!topic||ids.every(id=>submitted?.[id]))return null;
       return {topicId:String(topic.id),sessionId:String(sessionId),index,total:ids.length,
         answered:ids.filter(id=>Boolean(submitted?.[id])).length};
     };
     const live=state.activeSession,ids=nkPracticeSessionIds(live);
     if(nkPracticeResumeEligible(live)&&ids.length&&ids.every(id=>matches(nkPracticeResumeQuestion(id)))){
       const current=String(live.questionIds?.[Number(live.index)||0]||''),mapped=ids.indexOf(current);
-      return describe(live.id,ids,mapped>=0?mapped:live.pausedIndex,live.submitted);
+      const result=describe(live.id,ids,mapped>=0?mapped:live.pausedIndex,live.submitted);
+      if(result)return result;
     }
     for(const cp of nkPracticeCheckpoints(false)){
       const saved=(cp.sessionQuestionIds||[]).map(String);

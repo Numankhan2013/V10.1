@@ -6920,7 +6920,7 @@ html :is(body,#nkg-root) button[data-nk-state] .nk-sb-label { animation: nkSbIn 
 .nk-sched-go:focus-visible, .nk-sched-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .nk-sched-field { display: block; margin-top: 12px; }
 .nk-sched-field span { display: block; margin-bottom: 6px; font-size: 12px; color: var(--nkg-fg-3, #737373); }
-.nk-sched-field input { width: 100%; min-height: 46px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--nkg-border, #e5e5e5); border-radius: 12px; background: var(--nkg-bg, #fff); color: var(--nkg-fg, #0a0a0a); font: 500 15px/1 var(--nkg-font-sans, inherit); font-variant-numeric: tabular-nums; color-scheme: light dark; }
+.nk-sched-field input { width: 100%; min-height: 46px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--nkg-border, #e5e5e5); border-radius: 12px; background: var(--nkg-bg, #fff); color: var(--nkg-fg, #0a0a0a); font: 500 15px/1 var(--nkg-font-sans, inherit); font-variant-numeric: tabular-nums; }
 .nk-sched-field input:focus-visible { outline: 2px solid var(--nkg-fg, #0a0a0a); outline-offset: 1px; }
 .nk-sched-rules { list-style: none; margin: 18px 0 0; padding: 14px; display: grid; gap: 10px; border-radius: 12px; background: var(--nkg-bg-subtle, #f5f5f5); }
 .nk-sched-rules li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 10px; align-items: start; font-size: 13px; line-height: 1.45; color: var(--nkg-fg-2, #525252); }
@@ -9031,3 +9031,21 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) :is(.nk-v114-session.is-practice, .
 
 /* "Mark for review" is plain until it is on. */
 html[data-nk-ui="geist"]:not([data-nk-uw]) :is(body,#nkg-root) .nk-exam-review-row button.nk-exam-review-toggle:not(.is-marked) { color: var(--nkg-fg-2) !important; background: var(--nkg-bg) !important; border-color: var(--nkg-border-strong) !important; }
+
+/* The Start bar of the UWorld test builder: the same strip of glass. The dock steps aside there, so it takes its place. */
+@media (max-width: 919px) {
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { flex-direction: row; align-items: center; gap: 12px; border: 0 !important; border-radius: 28px; padding: 6px 6px 6px 18px; background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: inset 0 0 0 1px var(--nkg-glass-rim), 0 0 0 .5px var(--nkg-glass-line), var(--nkg-glass-shadow) !important; left: 16px; right: 16px; bottom: max(12px, var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-launch-summary { flex: 1 1 0; }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-launch-summary small { color: var(--nkg-glass-fg); }
+  html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-start { width: auto; }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { background: var(--nkg-glass) !important; -webkit-backdrop-filter: saturate(180%) blur(22px) !important; backdrop-filter: saturate(180%) blur(22px) !important; } }
+}
+@media (max-width: 919px) and (prefers-reduced-transparency: reduce) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { background: var(--nkg-glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+@media (min-width: 768px) and (min-height: 600px) and (max-width: 919px) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock { left: calc(50% + 44px); right: auto; bottom: 24px; width: min(520px, calc(100vw - 128px)); max-width: none; margin: 0; transform: translateX(-50%); } }
+/* On the dark Start ticket the save line takes the ticket's own ink. */
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-sched-ticket:is(.is-open, .is-live) .nk-sched-save { color: color-mix(in srgb, var(--nkg-inverse-fg) 78%, transparent) !important; }
+/* "Past 12 months" fits its box. */
+@media (max-width: 699px) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-li-year-activity label { max-width: none; } html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-li-year-activity select { width: auto; max-width: none; padding-right: 22px; } }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-sched-save.is-saved:disabled { opacity: 1 !important; color: var(--nkg-fg-2) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-sched-ticket:is(.is-open, .is-live) .nk-sched-save.is-saved:disabled { color: color-mix(in srgb, var(--nkg-inverse-fg) 78%, transparent) !important; }
+@media (max-width: 480px) { html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-launch-summary small { display: none; } html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-launch-summary strong { font-size: 13px; line-height: 17px; } html[data-nk-ui="geist"] :is(body,#nkg-root) .nk-uwt-dock .nk-uwt-start { padding: 0 16px; } }

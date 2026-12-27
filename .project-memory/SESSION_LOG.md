@@ -3339,3 +3339,7 @@ Moved from STATE.md at the pause:
 ## 2026-12-26 — Claude Code (parent agent): learning release promoted
 - `409c6e8f` was judged ACCEPTABLE by the tester, fast-forwarded to `main` and promoted by run 52017927779 (deployed 22:49 UTC). Previous production commit, for a rollback: `b8ffc03c`.
 - The deployed copy's build stamp was checked; the production address itself sits behind a login. `main.nk-qbank.pages.dev` serves an old leftover page, not production.
+
+## 2026-12-27 — Claude Code (parent agent): first retest of the interface round on `e64591bf` (branch `fix/uworld-qbank-concrete`)
+- A page sliding in carried its fixed bars along: they sat against the page box (the strip jumped on tablets) and, on a slow open, the space kept free under the list was measured mid-slide (last row hidden). `slideIn` in `nk-feel.js` now moves the content around a fixed bar; the pin animation is gone. `tapped_into` in `verify_glass_dock_browser.py` watches the bar frame by frame, also at a sixth of the speed.
+- Numbered statements now really start on their own lines (`<br>`; plain line breaks collapsed). The topic strip no longer offers a finished session and names the section of a repeated title. A missed test that was moved and taken shows its score. The UWorld Start bar is glass.

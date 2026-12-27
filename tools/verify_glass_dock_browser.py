@@ -48,6 +48,39 @@ def ready(page, origin, theme):
     page.locator('.bottom-nav .nkg-nav-glide').wait_for(state='attached')
 
 
+def tapped_into(browser, origin):
+    """A bar above the dock stands still from its first frame, also when the page is entered by a tap on a slow
+    device, and the last row can be read and tapped above it."""
+    watch = """() => {window.__bars=[];const end=performance.now()+1400;(function look(){
+      const e=document.querySelector('aside.nk-continue-learning,.nkg-builder .nk-cbt-main-actions,.nk-uwt-dock');
+      if(e){const r=e.getBoundingClientRect();window.__bars.push([r.left,r.top,r.width].map(Math.round).join())}
+      if(performance.now()<end)requestAnimationFrame(look)})()}"""
+    last = """() => {const bar=document.querySelector('aside.nk-continue-learning,.nkg-builder .nk-cbt-main-actions,.nk-uwt-dock').getBoundingClientRect();
+      const rows=[...document.querySelectorAll('.nk-topic-row,.nkg-builder .nk-module-subject')].filter(e=>e.checkVisibility());
+      return [rows.length,Math.round(rows.at(-1).getBoundingClientRect().bottom-bar.top)]}"""
+    for width, height, slow in ((390, 844, 1), (390, 844, 6), (820, 1180, 1), (820, 1180, 6)):
+        context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
+        page = context.new_page()
+        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
+        ready(page, origin, 'light')
+        context.new_cdp_session(page).send('Emulation.setCPUThrottlingRate', {'rate': slow})
+        for bank in ('PrepLadder', 'Marrow', 'builder'):
+            page.evaluate("b=>b==='builder'?window.QB.nav('tests'):window.QB.nav('banks','Microbiology')", bank)
+            button = page.get_by_role('button', name='Build a test').first if bank == 'builder' else page.locator('main button').filter(has_text=bank).first
+            button.wait_for()
+            page.wait_for_timeout(500)
+            page.evaluate(watch)
+            button.click()
+            page.wait_for_timeout(1800)
+            places = page.evaluate('[...new Set(window.__bars)]')
+            assert len(places) == 1, (width, slow, bank, 'the bar moved', places)
+            page.evaluate('window.scrollTo(0,document.documentElement.scrollHeight)')
+            page.wait_for_timeout(200)
+            rows, over = page.evaluate(last)
+            assert rows and over <= 0, (width, slow, bank, 'last row under the bar', over)
+        context.close()
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT / 'build/web')))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -111,6 +144,7 @@ def main():
                 assert solid['blur'] == 'none' and solid['bg'].startswith('rgb('), solid
                 assert not errors, errors
                 context.close()
+        tapped_into(browser, origin)
         # A question takes the whole screen; the dock steps aside.
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         ready(page, origin, 'light')

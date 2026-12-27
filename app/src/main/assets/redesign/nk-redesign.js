@@ -50,7 +50,7 @@
       var moved = [];
       for (var i = 0; i < bars.length; i++) {
         var bar = bars[i];
-        if (bar.__nkgDockPin || bar.style.translate || getComputedStyle(bar).translate !== 'none') continue;
+        if (bar.style.translate || getComputedStyle(bar).translate !== 'none') continue;
         bar.style.translate = '0 0.01px'; moved.push(bar);
       }
       if (moved.length) window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {

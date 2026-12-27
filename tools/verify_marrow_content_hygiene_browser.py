@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import http.server
 import json
+import re
 import socketserver
 import threading
 from pathlib import Path
@@ -38,6 +39,11 @@ LEAK_MARKERS = (
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
+
+
+def stem_words(text: str) -> str:
+    """The stem as reviewed: a numbered statement starts on its own line on screen, every word stays the same."""
+    return re.sub(r"\n+(?=\(?(?:\d{1,2}|[A-Ha-h]|[ivx]{1,4})[.)])", " ", text.strip())
 
 
 def main() -> None:
@@ -124,12 +130,12 @@ def main() -> None:
                 )
                 if qid in expected_blocked:
                     require_incomplete(qid)
-                    prompt = page.locator(".nk-question-prompt").inner_text().strip()
+                    prompt = stem_words(page.locator(".nk-question-prompt").inner_text())
                     if prompt != expected_display["question"]:
                         raise SystemExit(f"{qid} incomplete-source clean prompt differs: {prompt!r}")
                     continue
                 rendered = {
-                    "question": page.locator(".question-text").inner_text().strip(),
+                    "question": stem_words(page.locator(".question-text").inner_text()),
                     "options": [
                         value.strip()
                         for value in page.locator(".option-text").all_inner_texts()

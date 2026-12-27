@@ -114,18 +114,20 @@
     const closes=Number(m.at)+nkSchedDurationMs(m);
     const doors=Number(m.at)+nkSchedDoorMs(m),makeup=status==='missed'?nkSchedMakeup(m):null;
     const madeUp=status==='missed'&&Boolean(m.makeupTestId||makeup),moved=status==='missed'&&!madeUp?nkSchedRebooked(m):null;
+    const movedTest=moved&&nkSchedStatus(moved)==='taken'?nkSchedTest(moved):null;
     const score=t=>typeof nkMockScore==='function'?nkMockScore(t):t?.total?Math.round(Number(t.correct||0)/Number(t.total)*100):0;
     const line=status==='upcoming'?`Opens ${nkSchedOn(m.at)} · in ${nkSchedIn(Number(m.at)-now)}`
       :status==='open'?`Doors close ${nkSchedWhen(doors,false)} · ${nkSchedIn(doors-now)} to start`
       :status==='live'?`In progress · ends ${nkSchedWhen(closes,false)}`
       :status==='taken'?`Taken ${nkSchedOn(m.at)}${test?.total?` · ${score(test)}%`:''}`
-      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:moved?`Missed · booked again for ${nkSchedOn(moved.at)}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
+      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:movedTest?`Missed · scored 0 · taken ${nkSchedOn(moved.at)}${movedTest.total?` · ${score(movedTest)}%`:''}`:moved?`Missed · ${nkSchedStatus(moved)==='missed'?'moved to':'booked again for'} ${nkSchedOn(moved.at)}${nkSchedStatus(moved)==='missed'?', missed again':''}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
     const arg=esc(JSON.stringify(String(m.id)));
     const action=status==='open'?`<button type="button" class="nk-sched-go" data-sched-id="${esc(m.id)}" onclick="window.QB.nkSchedStart(this.getAttribute('data-sched-id'))">Start ${navIcon('chevron',16)}</button>`
       :status==='live'?`<button type="button" class="nk-sched-go" onclick="window.QB.nav('exam')">Resume ${navIcon('chevron',16)}</button>`
       :status==='taken'&&test&&!test.noResult?`<button type="button" class="nk-sched-link" data-test-id="${esc(test.id)}" onclick="window.QB.nav('result',this.getAttribute('data-test-id'))">Result ${navIcon('chevron',15)}</button>`
       :status==='missed'&&!madeUp&&!moved?`<button type="button" class="nk-sched-go is-makeup" onclick="window.QB.nkSchedMakeupStart(${arg})">Sit it now ${navIcon('chevron',16)}</button>`
       :status==='missed'&&makeup&&!makeup.noResult?`<button type="button" class="nk-sched-link" data-test-id="${esc(makeup.id)}" onclick="window.QB.nav('result',this.getAttribute('data-test-id'))">Result ${navIcon('chevron',15)}</button>`
+      :movedTest&&!movedTest.noResult?`<button type="button" class="nk-sched-link" data-test-id="${esc(movedTest.id)}" onclick="window.QB.nav('result',this.getAttribute('data-test-id'))">Result ${navIcon('chevron',15)}</button>`
       :status==='upcoming'?`<span class="nk-sched-lock">${navIcon('clock',15)} Locked</span>`:'';
     const saved=typeof nkMockList==='function'&&nkMockList().some(x=>x.questionIds.length===m.questionIds.length&&x.questionIds.every((id,i)=>String(id)===String(m.questionIds[i])));
     const save=place==='tests'&&status!=='live'?`<button type="button" class="nk-sched-save${saved?' is-saved':''}" ${saved?'disabled':''} onclick="window.QB.nkSchedSaveMock(${arg})">${navIcon(saved?'check':'bookmark',13)}${saved?'Saved as mock':'Save as mock'}</button>`:'';

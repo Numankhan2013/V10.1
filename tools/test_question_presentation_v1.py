@@ -42,6 +42,8 @@ const assertNerve=q=>{
 };
 assertNerve(nerve);
 const lines=nkQuestionStemLines;
+// On screen the statements really are apart: plain line breaks collapse in the page.
+assert.equal(nkQuestionStemMarkup({id:'stem-lines',question:'Which are trace elements? 1. Selenium 2. Zinc 3. Iron',options:[{letter:'A',text:'1 and 2'},{letter:'B',text:'3 only'}],correctOption:1}),'<span class="nk-question-prompt">Which are trace elements?<br><br>1. Selenium<br>2. Zinc<br>3. Iron</span>');
 assert.equal(lines('Which are trace elements? 1. Selenium 2. Zinc 3. Iron'),'Which are trace elements?\n\n1. Selenium\n2. Zinc\n3. Iron');
 assert.equal(lines('Match them (Column A) with these (Column B). 1. CD-30 A. Seminoma 2. AFP B. Yolk sac tumour 3. PLAP C. Teratoma'),'Match them (Column A) with these (Column B).\n\n1. CD-30 A. Seminoma\n2. AFP B. Yolk sac tumour\n3. PLAP C. Teratoma');
 for(const same of ['Choose.\n\n1. Cavitation\n2. Compaction','He took 1.5 mg twice. 2. Then nothing.','Vitamin A. A child with grade 2. disease'])assert.equal(lines(same),same);
