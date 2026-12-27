@@ -115,8 +115,25 @@ def main() -> None:
             note.wait_for(state="visible")
             assert "My recall cue: compare the two fibres." in note.inner_text(), "Review did not show the note"
             note.get_by_role("button", name="Open my notes").click()
-            sheet.locator('.nk-nb[data-i="0"] .nk-nb-dots').click()
-            page.locator(".nk-nb-menu").get_by_role("menuitem", name="Delete", exact=True).click()
+            # The block menu opens with a short morph; a tap mid-morph can miss Delete, so retry
+            # until the tombstone is saved and the empty state appears (as Edit does above).
+            for attempt in range(3):
+                delete_item = page.locator(".nk-nb-menu:not(.is-ghost)").get_by_role("menuitem", name="Delete", exact=True)
+                if not delete_item.is_visible():
+                    sheet.locator('.nk-nb[data-i="0"] .nk-nb-dots').click()
+                try:
+                    delete_item.click(timeout=4000)
+                    page.wait_for_function(
+                        "id => window.QB.getState().questionNotes?.[id]?.deleted === true",
+                        arg=QUESTION_ID,
+                        timeout=4000,
+                    )
+                    sheet.locator(".nk-np-empty").wait_for(state="visible", timeout=4000)
+                    break
+                except Exception:
+                    if attempt == 2:
+                        raise
+                    page.wait_for_timeout(300)
             assert page.evaluate("id => window.QB.getState().questionNotes?.[id]?.deleted", QUESTION_ID), "Removing a note needs a sync tombstone"
             assert sheet.locator(".nk-np-empty").is_visible()
             sheet.get_by_role("button", name="Close notes").click()

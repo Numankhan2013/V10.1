@@ -18,6 +18,8 @@
     count: 20,
     secondsPerQuestion: NK_UWT_DEFAULT_PACE,
     selected: [],         // array of collection record.subject strings
+    chosen: null,         // the learner's own subjects and count, kept while a pool cannot show them
+    chosenCount: null,
     initialized: false,
     search: '',
     sort: 'az',           // 'az' | 'available' | 'weakest'
@@ -370,7 +372,7 @@
   function nkUwtRecentTests() {
     const tests = Array.isArray(typeof state !== 'undefined' ? state?.tests : null) ? state.tests : [];
     return tests
-      .filter(t => t && !t.noResult && (t.originRoute === 'uworld' || t.uworldTestMeta || String(t.title || '').startsWith('UWorld · ')))
+      .filter(t => t && !t.noResult && (t.originRoute === 'uworld' || t.uworldTestMeta || /^UWorld\s+(?:·|Incorrect|Marked|Not studied|Unused)\b/.test(String(t.title || ''))))
       .slice()
       .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
       .slice(0, 4);
@@ -379,8 +381,9 @@
   function nkUwtHubMarkup() {
     const { totals } = nkUwtAllStats();
     const done = totals.answered;
-    const correctPct = totals.total ? (totals.correct / totals.total) * 100 : 0;
-    const wrongPct = totals.total ? ((done - totals.correct) / totals.total) * 100 : 0;
+    const denom = totals.all || totals.total;
+    const correctPct = denom ? (totals.correct / denom) * 100 : 0;
+    const wrongPct = denom ? ((done - totals.correct) / denom) * 100 : 0;
     const recent = nkUwtRecentTests();
     const recentHtml = recent.length ? `<section class="nk-uwt-recent" aria-label="Recent UWorld tests"><div class="nk-uwt-section-head"><h3>Recent tests</h3><span>${recent.length}</span></div><div class="nk-uwt-recent-list">${recent.map(t => {
       const score = t.total ? Math.round((Number(t.correct || 0) / Number(t.total)) * 100) : 0;
@@ -393,7 +396,7 @@
       <div class="nk-uwt-hub-head">
         <div class="nk-uwt-hub-stat">
           <strong>${fmtNum(totals.unused)}</strong>
-          <span>unused of ${fmtNum(totals.total)}</span>
+          <span>unused of ${fmtNum(denom)}${totals.flagged ? ` · ${fmtNum(totals.flagged)} not studied` : ''}</span>
         </div>
         <button type="button" class="nk-uwt-cta" onclick="window.QB.nkUwtOpen()">${nkUwtIcon('plus', 17)}<span>Create test</span></button>
       </div>
@@ -481,7 +484,7 @@
     }).join('') + `<button type="button" class="nk-uwt-preset${plan.maxCount > 0 && plan.count === plan.maxCount && !NK_UWT_PRESETS.includes(plan.maxCount) ? ' is-active' : ''}" data-uwt-preset="max" ${plan.maxCount ? '' : 'disabled'} onclick="window.QB.nkUwtSetCount(${Math.max(1, plan.maxCount)})">Max${plan.maxCount ? ` (${plan.maxCount})` : ''}</button>`;
 
     const body = `<div class="nk-app-v114 nk-uwt-page" role="region" aria-label="Create UWorld Test">
-      <button type="button" class="nk-back-link" onclick="window.QB.nav('uworld')">${nkUwtIcon('back', 18)} My UWorld</button>
+      <button type="button" class="nk-back-link" aria-label="Back to My UWorld" onclick="window.QB.nav('uworld')">${nkUwtIcon('back', 18)} My UWorld</button>
       <header class="nk-uwt-header">
         <h1>Create Test</h1>
         <span class="nk-uwt-header-pool" data-uwt-total>${fmtNum(plan.available)} available</span>
@@ -521,9 +524,9 @@
                 <div class="nk-uwt-presets">${presetsHtml}</div>
               </div>
               <div class="nk-uwt-stepper" aria-label="Question count stepper">
-                <button type="button" aria-label="Decrease question count" onclick="window.QB.nkUwtStepCount(-1)">${nkUwtIcon('minus', 15)}</button>
-                <input type="number" inputmode="numeric" min="1" max="${Math.max(1, plan.maxCount)}" value="${plan.count}" aria-label="Questions count" data-uwt-count-input oninput="window.QB.nkUwtSetCount(this.value,true)" onblur="window.QB.nkUwtSetCount(this.value,false)" />
-                <button type="button" aria-label="Increase question count" onclick="window.QB.nkUwtStepCount(1)">${nkUwtIcon('plus', 15)}</button>
+                <button type="button" aria-label="Decrease question count" data-uwt-step="-1" ${plan.maxCount <= 0 ? 'disabled' : ''} onclick="window.QB.nkUwtStepCount(-1)">${nkUwtIcon('minus', 15)}</button>
+                <input type="number" inputmode="numeric" min="${plan.maxCount <= 0 ? 0 : 1}" max="${Math.max(0, plan.maxCount)}" value="${plan.count}" ${plan.maxCount <= 0 ? 'disabled' : ''} aria-label="Questions count" data-uwt-count-input oninput="window.QB.nkUwtSetCount(this.value,true)" onblur="window.QB.nkUwtSetCount(this.value,false)" onkeydown="if(event.key==='Enter')this.blur()" />
+                <button type="button" aria-label="Increase question count" data-uwt-step="1" ${plan.maxCount <= 0 ? 'disabled' : ''} onclick="window.QB.nkUwtStepCount(1)">${nkUwtIcon('plus', 15)}</button>
               </div>
             </div>
             <div class="nk-uwt-slider-wrap">
@@ -592,7 +595,7 @@
   function nkUwtPatchCreate() {
     const page = typeof document !== 'undefined' ? document.querySelector?.('.nk-uwt-page') : null;
     if (!page) { if (typeof render === 'function') render(); return; }
-    const { rows } = nkUwtEnsureDraft();
+    const { rows, totals } = nkUwtEnsureDraft();
     const pool = nkUwtDraft.pool;
     const plan = nkUwtPlan(rows);
     const selectedSet = new Set(nkUwtDraft.selected);
@@ -626,8 +629,14 @@
       btn.classList.toggle('is-active', on); btn.setAttribute('aria-checked', String(on));
     });
     page.querySelectorAll('[data-uwt-pool]').forEach(btn => {
-      const on = btn.getAttribute('data-uwt-pool') === pool;
-      btn.classList.toggle('is-active', on); btn.setAttribute('aria-checked', String(on));
+      const pid = btn.getAttribute('data-uwt-pool');
+      const on = pid === pool;
+      const pCount = Number(totals[pid] || 0);
+      btn.classList.toggle('is-active', on);
+      btn.classList.toggle('is-zero', pCount === 0 && pid !== 'all');
+      btn.setAttribute('aria-checked', String(on));
+      const badge = btn.querySelector('b');
+      if (badge) badge.textContent = fmtNum(pCount);
     });
     page.querySelectorAll('[data-uwt-strategy]').forEach(btn => {
       const on = btn.getAttribute('data-uwt-strategy') === nkUwtDraft.strategy;
@@ -647,9 +656,12 @@
       }
     });
 
+    page.querySelectorAll('[data-uwt-step]').forEach(btn => { btn.disabled = plan.maxCount <= 0; });
     const countInput = page.querySelector('[data-uwt-count-input]');
     if (countInput) {
-      countInput.max = String(Math.max(1, plan.maxCount));
+      countInput.disabled = plan.maxCount <= 0;
+      countInput.min = String(plan.maxCount <= 0 ? 0 : 1);
+      countInput.max = String(Math.max(0, plan.maxCount));
       if (document.activeElement !== countInput) countInput.value = String(plan.count);
     }
     const slider = page.querySelector('[data-uwt-slider]');
@@ -667,11 +679,15 @@
 
     const grid = page.querySelector('[data-uwt-grid]');
     if (grid) {
+      const focusedSubj = document.activeElement?.getAttribute?.('data-uwt-subj') || null;
       const ordered = nkUwtSortedRows(rows);
       grid.innerHTML = ordered.length
         ? ordered.map(r => nkUwtSubjectCardMarkup(r, pool, selectedSet.has(r.subject), plan.allocMap.get(r.subject) || 0, maxAlloc)).join('')
         : '<p class="nk-uwt-empty">No subjects match that filter.</p>';
-      void rowBySubj;
+      if (focusedSubj) {
+        const restore = [...grid.querySelectorAll('[data-uwt-subj]')].find(el => el.getAttribute('data-uwt-subj') === focusedSubj);
+        if (restore?.focus) restore.focus({ preventScroll: true });
+      }
     }
 
     const launchHtml = nkUwtLaunchInner(plan);
@@ -690,6 +706,8 @@
         nkUwtDraft.pool = match.pools.unused.length ? 'unused' : (match.pools.incorrect.length ? 'incorrect' : 'all');
         nkUwtDraft.count = Math.min(20, Math.max(1, match.pools[nkUwtDraft.pool].length));
         nkUwtDraft.mixSeed = nkUwtFreshSeed();
+        nkUwtDraft.chosen = null;
+        nkUwtDraft.chosenCount = nkUwtDraft.count;
       }
     }
     navigate('uworld-create');
@@ -713,9 +731,15 @@
     nkUwtDraft.pool = pool;
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     const { rows } = nkUwtEnsureDraft();
-    if (nkUwtDraft.selected.every(s => !(rows.find(r => r.subject === s)?.pools[pool].length))) {
-      nkUwtDraft.selected = rows.filter(r => r.pools[pool].length > 0).map(r => r.subject);
-    }
+    const withItems = rows.filter(r => r.pools[pool].length > 0).map(r => r.subject);
+    // Every pool starts from the learner's own choice. A pool with none of those subjects shows all it
+    // has instead, and the choice comes back with the next pool that can hold it.
+    if (!nkUwtDraft.chosen) nkUwtDraft.chosen = [...nkUwtDraft.selected];
+    if (nkUwtDraft.chosenCount == null) nkUwtDraft.chosenCount = nkUwtDraft.count;
+    const chosen = nkUwtDraft.chosen.filter(s => rows.some(r => r.subject === s));
+    nkUwtDraft.selected = withItems.length && !chosen.some(s => withItems.includes(s)) ? withItems : chosen;
+    const plan = nkUwtPlan(rows);
+    if (plan.maxCount > 0) nkUwtDraft.count = Math.min(Math.max(1, nkUwtDraft.chosenCount || 1), plan.maxCount);
     nkUwtPatchCreate();
   }
 
@@ -726,17 +750,22 @@
   }
 
   function nkUwtSetCount(val, fromInput) {
+    if (fromInput && String(val ?? '').trim() === '') return;
     const raw = Number(val);
     if (!Number.isFinite(raw) && fromInput) return;
     const { rows } = nkUwtEnsureDraft();
     const plan = nkUwtPlan(rows);
     if (plan.maxCount <= 0) { nkUwtDraft.count = 0; nkUwtPatchCreate(); return; }
     nkUwtDraft.count = Math.max(1, Math.min(Math.floor(raw || 1), plan.maxCount));
+    // Leaving the box without a change is not a new choice.
+    if (nkUwtDraft.count !== plan.count) nkUwtDraft.chosenCount = nkUwtDraft.count;
     nkUwtPatchCreate();
   }
 
   function nkUwtStepCount(delta) {
-    nkUwtSetCount((Number(nkUwtDraft.count) || 0) + Number(delta || 0), false);
+    const { rows } = nkUwtEnsureDraft();
+    const displayed = nkUwtPlan(rows).count;
+    nkUwtSetCount(displayed + Number(delta || 0), false);
   }
 
   function nkUwtToggleSubject(subject) {
@@ -747,6 +776,7 @@
     if (idx >= 0) nkUwtDraft.selected.splice(idx, 1);
     else if (rec.pools[nkUwtDraft.pool].length > 0) nkUwtDraft.selected.push(subject);
     else { if (typeof showToast === 'function') showToast(`No ${nkUwtPoolLabel(nkUwtDraft.pool).toLowerCase()} questions in ${rec.label}.`); return; }
+    nkUwtDraft.chosen = null;
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     nkUwtPatchCreate();
   }
@@ -756,12 +786,14 @@
     const q = nkUwtDraft.search.trim().toLowerCase();
     const matches = rows.filter(r => (!q || r.label.toLowerCase().includes(q)) && r.pools[nkUwtDraft.pool].length > 0).map(r => r.subject);
     nkUwtDraft.selected = [...new Set([...nkUwtDraft.selected, ...matches])];
+    nkUwtDraft.chosen = null;
     nkUwtDraft.mixSeed = nkUwtFreshSeed();
     nkUwtPatchCreate();
   }
 
   function nkUwtClearAll() {
     nkUwtDraft.selected = [];
+    nkUwtDraft.chosen = null;
     nkUwtPatchCreate();
   }
 
@@ -787,7 +819,7 @@
   }
 
   function nkUwtBuildTitle(pool, activeAlloc, count) {
-    const prefix = pool === 'incorrect' ? 'UWorld Incorrect' : pool === 'marked' ? 'UWorld Marked' : pool === 'flagged' ? 'UWorld Not studied' : 'UWorld';
+    const prefix = pool === 'incorrect' ? 'UWorld Incorrect' : pool === 'marked' ? 'UWorld Marked' : pool === 'flagged' ? 'UWorld Not studied' : pool === 'unused' ? 'UWorld Unused' : 'UWorld';
     if (activeAlloc.length === 1) return `${prefix} · ${activeAlloc[0].label} · ${count} Q`;
     if (activeAlloc.length >= nkUwtCollections().length) return `${prefix} · Mixed · ${count} Q`;
     return `${prefix} · ${activeAlloc.length} subjects · ${count} Q`;
@@ -821,13 +853,7 @@
     }
     const title = nkUwtBuildTitle(pool, result.allocation.filter(a => a.count > 0), chosenIds.length);
     const sessionMode = mode === 'timed' ? 'exam' : 'practice';
-    const before = state?.activeSession;
-    const started = startSession(chosenIds, sessionMode, title, 'normal');
-    if (started === false || !state?.activeSession || state.activeSession === before) return false;
-
-    const s = state.activeSession;
-    s.originRoute = 'uworld';
-    s.uworldTestMeta = {
+    const uworldTestMeta = {
       mode,
       pool,
       strategy,
@@ -835,19 +861,40 @@
       subjects: result.allocation.filter(a => a.count > 0).map(a => a.key),
       allocation: result.allocation.filter(a => a.count > 0).map(a => ({ subject: a.label, count: a.count }))
     };
+    const launchOptions = {
+      originRoute: 'uworld',
+      uworldTestMeta,
+      ...(sessionMode === 'exam'
+        ? {
+            timerEnabled: true,
+            timerMode: 'global',
+            secondsPerQuestion: secPerQ,
+            deadlineAt: Date.now() + chosenIds.length * secPerQ * 1000
+          }
+        : {
+            practiceContext: {
+              subject: 'UWorld',
+              bank: 'UWorld',
+              topicId: 'uworld-custom',
+              title,
+              questionIds: chosenIds.slice()
+            }
+          })
+    };
+    const before = state?.activeSession;
+    const started = startSession(chosenIds, sessionMode, title, 'normal', false, launchOptions);
+    if (started === false || !state?.activeSession || state.activeSession === before) return false;
+
+    const s = state.activeSession;
+    s.originRoute = 'uworld';
+    s.uworldTestMeta = uworldTestMeta;
     if (sessionMode === 'exam') {
       s.timerEnabled = true;
       s.timerMode = 'global';
       s.secondsPerQuestion = secPerQ;
-      s.deadlineAt = Date.now() + chosenIds.length * secPerQ * 1000;
+      s.deadlineAt = launchOptions.deadlineAt;
     } else {
-      s.practiceContext = {
-        subject: 'UWorld',
-        bank: 'UWorld',
-        topicId: 'uworld-custom',
-        title,
-        questionIds: chosenIds.slice()
-      };
+      s.practiceContext = launchOptions.practiceContext;
     }
     if (typeof saveState === 'function') saveState();
     if (typeof render === 'function') render();

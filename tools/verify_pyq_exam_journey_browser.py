@@ -14,7 +14,8 @@ import prepladder_qbank_bank as web_export
 PDF_BANKS = (('Anatomy', 14), ('Physiology', 20), ('Biochemistry', 19), ('Microbiology', 6), ('Pathology', 27), ('Pharmacology', 16))
 PYQ = {subject: web_export.shipped_counts(subject.lower())['pyq'] for subject, _ in PDF_BANKS}
 # The web-export subjects bring their own PYQ lessons.
-NEW_PYQ = [t for r in web_export.app_records() for t in r['topics'] if t.get('pyq')]
+from question_repeats import offered
+NEW_PYQ = [t for r in web_export.app_records() for t in offered(r)['topics'] if t.get('pyq')]
 ALL_TOPICS = 102 + len(NEW_PYQ)
 ALL_PYQ = 3293 + sum(PYQ.values()) - (475 + 451 + 492 + 610 + 615 + 650) + sum(t['questionCount'] for t in NEW_PYQ)
 
@@ -86,11 +87,11 @@ def main() -> None:
                     assert len(rows) <= 2 and all(abs(t['top'] - row[0]['top']) < 3 for row in rows for t in row), tools
                     if width >= 768:
                         assert len(rows) == 1, ('tablet keeps the topic tools on one row', tools)
-                    expect(toggle.locator('small')).to_have_text(f'{topics} topics · {questions:,} Q')
+                    expect(toggle.locator('small')).to_have_text(f'{topics:,} topics · {questions:,} Q')
                     before = page.locator('#nk-cbt-footer-count').inner_text()
                     toggle.click()
                     expect(toggle).to_have_attribute('aria-pressed', 'true')
-                    expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{topics} topics · {questions:,} questions')
+                    expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{topics:,} topics · {questions:,} questions')
                     toggle.click()
                     expect(toggle).to_have_attribute('aria-pressed', 'false')
                     # Turning PYQs off returns to the selection made before turning them on.
@@ -103,21 +104,22 @@ def main() -> None:
                 before_empty = page.locator('#nk-cbt-footer-count').inner_text()
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_be_disabled()
                 expect(page.locator('#nk-cbt-footer-count')).to_have_text(before_empty)
-                expect(page.locator('.nk-cbt-pyq-empty')).to_contain_text('Your draft is unchanged')
+                expect(page.locator('.nk-cbt-pyq-empty')).to_contain_text('no previous-year questions')
 
                 open_builder()
+                page.get_by_role('button', name='Select all').click()
                 page.get_by_role('button', name='Continue to topics').click()
                 expect(page.locator('#nk-cbt-pyq-toggle small')).to_have_text(f'{ALL_TOPICS} topics · {ALL_PYQ:,} Q')
                 page.locator('#nk-cbt-pyq-toggle').click()
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_have_attribute('aria-pressed', 'true')
-                expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{ALL_TOPICS} topics · {ALL_PYQ:,} questions')
+                expect(page.locator('#nk-cbt-footer-count')).to_have_text(f'{ALL_TOPICS:,} topics · {ALL_PYQ:,} questions')
                 page.screenshot(path=str(output / f'pyq-topics-{width}.png'), full_page=True)
                 page.get_by_role('button', name='Continue to questions').click()
                 page.locator('#nk-cbt-custom-count').fill('2')
-                page.get_by_role('button', name='Start timed CBT').click()
+                page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 session = page.evaluate('window.QB.getState().activeSession')
-                assert session['title'] == 'PYQ CBT' and len(session['questionIds']) == 2, session
+                assert session['title'] == 'Previous year questions test' and len(session['questionIds']) == 2, session
                 assert page.locator('.option-list .correct').count() == 0
                 first = session['questionIds'][0]
                 wrong = page.evaluate('''id=>{
@@ -130,7 +132,7 @@ def main() -> None:
                 page.evaluate('window.QB.submitExam(false)')
                 page.wait_for_function("location.hash.startsWith('#result') && !window.QB.getState().activeSession")
                 test = page.evaluate('window.QB.getState().tests.at(-1)')
-                assert test['title'] == 'PYQ CBT' and test['answers'][first] == wrong
+                assert test['title'] == 'Previous year questions test' and test['answers'][first] == wrong
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 page.get_by_role('button', name='Review Solutions', exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='review'")
@@ -142,7 +144,7 @@ def main() -> None:
                 page.locator('#qb-question-navigator').get_by_role('button', name='End Review', exact=True).click()
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 page.evaluate("window.QB.nav('tests')")
-                expect(page.locator('.nk-test-history')).to_contain_text('PYQ CBT')
+                expect(page.locator('.nk-test-history')).to_contain_text('Previous year questions test')
                 page.evaluate('id=>window.QB.nav(\'result\',id)', test['id'])
                 page.get_by_role('button', name='Practise missed questions').click()
                 page.wait_for_function("window.QB.getState().activeSession?.context==='cbt-followup'")
@@ -156,20 +158,20 @@ def main() -> None:
                 page.locator('#nk-cbt-pyq-toggle').click()
                 regular = page.locator('.nk-cbt-topic-group .nk-cbt-topic').filter(has_not_text='· PYQs').first
                 regular.click()
-                selected_count = int(page.locator('#nk-cbt-footer-count').inner_text().split(' topics')[0])
+                selected_count = int(page.locator('#nk-cbt-footer-count').inner_text().split(' topics')[0].replace(',', ''))
                 assert selected_count == 15
                 expect(page.locator('#nk-cbt-pyq-toggle')).to_have_attribute('aria-pressed', 'true')
                 page.get_by_role('button', name='Continue to questions').click()
                 pool = int(page.locator('.nk-cbt-summary > div').nth(1).locator('strong').inner_text().split()[0].replace(',', ''))
                 page.locator('#nk-cbt-custom-count').fill(str(pool))
-                page.get_by_role('button', name='Start timed CBT').click()
+                page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 mixed = page.evaluate('window.QB.getState().activeSession')
-                assert mixed['title'] != 'PYQ CBT' and len(mixed['questionIds']) == pool
+                assert mixed['title'] != 'Previous year questions test' and len(mixed['questionIds']) == pool
                 page.evaluate('window.QB.submitExam(false)')
                 expect(page.get_by_role('heading', name='Topic breakdown')).to_be_visible()
                 saved = page.evaluate('window.QB.getState().tests.at(-1)')
-                assert saved['title'] != 'PYQ CBT' and saved['total'] == pool
+                assert saved['title'] != 'Previous year questions test' and saved['total'] == pool
                 assert page.locator('.nk-cbt-analysis-row').count() >= 2
                 page.screenshot(path=str(output / f'pyq-mixed-result-{width}.png'), full_page=True)
 

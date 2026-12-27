@@ -92,7 +92,10 @@ PHRASES = [
 ]
 WORD = re.compile(r'\b(' + '|'.join(map(re.escape, WORDS)) + r')\b')
 # "@UWorld", "@ UWO<ld", "e uworld", "uwend", "@l/Wortd": no English word starts with "uw".
-WATERMARK = re.compile(r'(?:(?<=\s)|^)(?:[@©�®]\s?Q?|e\s)?(?:[Uu][Ww][^\s"]*|l/W[^\s"]*)(?=\s|$)')
+WATERMARK = re.compile(
+    r'(?:(?<=\s)|^)(?:(?:[@©\ufffd®]\s?Q?|e\s)?(?:[Uu][Ww][^\s"]*|l/W[^\s"]*)|'
+    r'(?:<[0e]|[CQO©0c])?(?i:u(?:smle)?w(?:or[il]d|on[1i.]?d|ontd|0<1d|end|ord))(?:,\s+LLC)?)(?=\s|$|[.,;:])'
+)
 
 
 def clean(text):

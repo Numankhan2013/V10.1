@@ -52,7 +52,8 @@ def main() -> None:
             page.locator("button.nk-library-row").nth(17).click()
             page.wait_for_function("() => document.querySelectorAll('.option-list button').length===4", timeout=5000)
             page.locator(".option-list button").nth(3).click()
-            page.wait_for_timeout(120)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             support = page.locator(".nk-study-support").inner_text().lower()
             for marker in ("key takeaway", "medial umbilical ligaments", "superior vesical arteries", "median umbilical ligament"):
                 if marker not in support:

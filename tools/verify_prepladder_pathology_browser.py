@@ -2,10 +2,10 @@
 """Learner path for PrepLadder Pathology in a real browser.
 
 Home: Pathology sits in Second Prof beside Microbiology -> Pathology ->
-PrepLadder bank ("Text explanations") -> 90 lessons in the 22 sections of the study index, 27 PYQ
+PrepLadder bank -> 90 lessons in the 22 sections of the study index, 27 PYQ
 lessons -> Cell Death Q3: stem figure -> Acute Inflammation Q3: answer, ordered
 text explanation with option analysis in bold and an explanation figure -> a
-PYQ question the source PDF prints no explanation for shows the plain note.
+PYQ question the source PDF prints no explanation for shows the one written for the app.
 
   python3 tools/verify_prepladder_pathology_browser.py [--web build/web]
 """
@@ -35,7 +35,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def lesson_count(slug: str, topic_id: str) -> int:
     """Questions a lesson lists: the PDF bank's plus those the web export added (prepladder_qbank_bank)."""
     import prepladder_qbank_bank as web  # noqa: PLC0415
-    merged = web.merged_record(slug, web.existing_bank(slug))
+    from question_repeats import offered
+    merged = offered(web.merged_record(slug, web.existing_bank(slug)))
     return next(t["questionCount"] for t in merged["topics"] if t["id"] == topic_id)
 
 
@@ -76,7 +77,7 @@ def main() -> None:
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
 
             card = page.locator(".nk-home-subjects button.nk-v3-subject-card").filter(has_text="Pathology")
-            if card.count() != 1 or "3,306" not in card.inner_text() or "Marrow" not in card.inner_text():
+            if card.count() != 1 or "3,281" not in card.inner_text() or "Marrow" not in card.inner_text():
                 fail(f"Pathology subject card missing or wrong: {card.all_inner_texts()!r}")
             if "is-pathology" not in (card.get_attribute("class") or ""):
                 fail("Pathology card has no subject identity class")
@@ -88,7 +89,7 @@ def main() -> None:
             # PrepLadder and Marrow sit side by side; this verifier walks PrepLadder.
             page.wait_for_function("() => document.querySelectorAll('button.nk-bank-card').length===2", timeout=8000)
             bank = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
-            if "1,939 questions" not in bank.inner_text() or "Text explanations" not in bank.inner_text():
+            if "1,914 questions" not in bank.inner_text() or "PDF explanations" in bank.inner_text():
                 fail(f"PrepLadder card wrong: {bank.inner_text()!r}")
             bank.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===90", timeout=8000)
@@ -133,7 +134,7 @@ def main() -> None:
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             explanation = page.locator(".nk-marrow-ordered")
             text = explanation.inner_text()
@@ -158,8 +159,10 @@ def main() -> None:
             open_question(page, 30, "calcification")
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
-            if "The source PDF prints no explanation for this question." not in page.locator(".nk-marrow-ordered").inner_text():
-                fail("missing explanation is not marked")
+            # The source prints none; one was written for the app (data/source_corrections.json).
+            written = page.locator(".nk-marrow-ordered").inner_text()
+            if "prints no explanation" in written or "myocardial infarction" not in written:
+                fail("the written explanation is not shown")
 
             if errors:
                 fail("page errors: " + " | ".join(errors[:5]))

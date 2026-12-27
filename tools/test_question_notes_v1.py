@@ -27,7 +27,7 @@ def main() -> None:
         "function nkNoteImportPdf(",
         ".nk-note-viewer-stage",
         "else if(route.page==='notes') out=nkNotesPage();",
-        "${row('book','My notes',`${fmtNum(nkSavedQuestionNotes().length)} recall cues`,\"window.QB.nav('notes')\"",
+        "${row('book','My notes',nkSavedQuestionNotes().length?",
     ):
         assert marker in page, marker
 

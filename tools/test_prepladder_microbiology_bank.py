@@ -6,6 +6,7 @@ the edition merge (Version X IDs kept), figure inventory and app wiring.
 """
 from __future__ import annotations
 
+import copy
 import json
 import subprocess
 import sys
@@ -51,6 +52,9 @@ def main() -> None:
     pyq = [t for t in topics if t["pyq"]]
     assert [t["id"] for t in pyq] == [f"microbiology-{n}" for n in (6, 17, 26, 30, 37, 42)]
     assert all(t["title"] == "Previous Year Questions" for t in pyq)
+    from build_app_data import titled
+    names = [t["title"] for t in titled(copy.deepcopy(record))["topics"] if t["title"].startswith("Previous Year Questions")]
+    assert len(names) == len(set(names)) == len(pyq) and names[0] == "Previous Year Questions: General Microbiology", names
     assert sum(t["questionCount"] for t in pyq) == 610
     # Lessons follow the owner's study index (build_prepladder_microbiology_bank.INDEX).
     assert [(t["section"], t["id"]) for t in topics] == [(s, f"microbiology-{n}") for s, lessons in INDEX for n in lessons]
@@ -117,7 +121,7 @@ def main() -> None:
 
     page = assemble((ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8"))
     for marker in (
-        '<script defer src="prepladder_microbiology_visual_metadata.js"></script>',
+        '<script async src="prepladder_microbiology_visual_metadata.js"></script>',
         "function nkTextExplained(q)",
         "record.bank==='PrepLadder'&&record.subject&&!SUBJECT_BY_NAME[record.subject]",
         "if(b.type==='heading')return",

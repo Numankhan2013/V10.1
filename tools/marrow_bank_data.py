@@ -11,6 +11,7 @@ import base64
 import copy
 import hashlib
 import json
+import re
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -310,7 +311,95 @@ def apply_explanation_source_cleanup(merged: dict[str, dict]) -> dict[str, dict]
             clone["displayTables"] = tables
         cleaned[qid] = clone
     print(f"MARROW_EXPLANATION_SOURCE_CLEANUP_OK questions={len(questions)}")
-    return cleaned
+    return finish_explanations(apply_explanation_corrections(cleaned))
+
+
+EXPLANATION_CORRECTIONS_PATH = DATA / "note_corrections_v1.json"
+
+
+def apply_explanation_corrections(explanations: dict[str, dict]) -> dict[str, dict]:
+    """Apply the reviewed fact corrections to takeaways, option notes and explanation text.
+
+    Each edit names the text it replaces ("find", or the SHA-256 of a whole
+    note), so an upstream change fails the build instead of leaving a false
+    statement on screen. The approved batches stay byte-identical.
+    """
+    record = json.loads(EXPLANATION_CORRECTIONS_PATH.read_text(encoding="utf-8"))
+    questions = record.get("questions", {})
+    if record.get("schemaVersion") != 1 or not questions:
+        fail("explanation corrections identity mismatch")
+    corrected = dict(explanations)
+    edits = 0
+    for qid, entry in questions.items():
+        if qid not in explanations:
+            fail(f"explanation correction targets unknown ID {qid}")
+        cfg = dict(explanations[qid], rationales=dict(explanations[qid].get("rationales", {})))
+        for field, edit in entry["notes"].items():
+            holder, key = (cfg, "takeaway") if field == "takeaway" else (cfg["rationales"], field)
+            old = str(holder.get(key, ""))
+            if hashlib.sha256(old.encode("utf-8")).hexdigest() != edit.get("replacesSha256"):
+                fail(f"explanation correction is stale for {qid} {field}")
+            if not str(edit.get("text", "")).strip():
+                fail(f"explanation correction is empty for {qid} {field}")
+            holder[key] = edit["text"]
+            # The explanation opens by repeating the takeaway; both must say the same.
+            if field == "takeaway" and old in str(cfg.get("displayText", "")):
+                cfg["displayText"] = cfg["displayText"].replace(old, edit["text"], 1)
+            edits += 1
+        for edit in entry.get("displayText", []):
+            text = str(cfg.get("displayText", ""))
+            if not edit.get("find") or text.count(edit["find"]) != 1:
+                fail(f"explanation correction text not found exactly once for {qid}: {edit.get('find', '')[:60]}")
+            cfg["displayText"] = re.sub(r"\n{3,}", "\n\n", text.replace(edit["find"], edit["replace"])).strip()
+            edits += 1
+        if "emphasis" in entry:
+            cfg["emphasis"] = entry["emphasis"]
+        if cfg.get("displayText") and any(str(p) not in cfg["displayText"] for p in cfg.get("emphasis", [])):
+            fail(f"explanation correction dropped an emphasis anchor for {qid}")
+        corrected[qid] = cfg
+    print(f"MARROW_EXPLANATION_CORRECTIONS_OK questions={len(questions)} edits={edits}")
+    return corrected
+
+
+EXPLANATION_REWRITES_PATH = DATA / "explanation_rewrites_v1.json"
+
+
+def finish_explanations(explanations: dict[str, dict]) -> dict[str, dict]:
+    """Add the explanations written for questions that only had raw text, then word every note for the learner.
+
+    data/marrow/explanation_rewrites_v1.json holds `added` (new entries), `rewritten` (fields replaced whole;
+    `replacesTextSha256` pins the explanation they were written against), `tables` (tables set out anew) and
+    `swapped` (entries whose one-line summary and long explanation sat in each other's place).
+    """
+    from marrow_wording import polish
+    record = json.loads(EXPLANATION_REWRITES_PATH.read_text(encoding="utf-8"))
+    out = dict(explanations)
+    for qid in record["swapped"]:
+        first, _, rest = out[qid]["displayText"].partition("\n\n")
+        long = out[qid]["takeaway"]
+        if len(long) <= len(first):
+            fail(f"explanation swap is stale for {qid}")
+        out[qid] = dict(out[qid], takeaway=first, displayText=f"{long}\n\n{rest}".strip())
+    for qid, entry in record["rewritten"].items():
+        old = str(out[qid].get("displayText") or "")
+        if hashlib.sha256(old.encode("utf-8")).hexdigest() != entry["replacesTextSha256"]:
+            fail(f"explanation rewrite is stale for {qid}")
+        out[qid] = {**out[qid], **{k: entry[k] for k in ("takeaway", "displayText", "emphasis") if k in entry}}
+    for qid, tables in record["tables"].items():
+        if any(len(row) != len(t["columns"]) for t in tables for row in t["rows"]):
+            fail(f"explanation table shape for {qid}")
+        out[qid] = dict(out[qid], displayTables=tables)
+    for qid, entry in record["added"].items():
+        if qid in out:
+            fail(f"added explanation already exists: {qid}")
+        out[qid] = entry
+    out = {qid: polish(cfg) for qid, cfg in out.items()}
+    for qid, cfg in out.items():
+        if cfg.get("displayText") and any(str(p) not in cfg["displayText"] for p in cfg.get("emphasis", [])):
+            if qid in record["added"] or qid in record["rewritten"]:
+                fail(f"emphasis anchor absent for {qid}")
+    print(f"MARROW_EXPLANATION_FINISH_OK added={len(record['added'])} rewritten={len(record['rewritten'])} tables={len(record['tables'])}")
+    return out
 
 
 def apply_source_record_cleanup(records: list[dict]) -> None:
@@ -404,6 +493,7 @@ CONTENT_OVERRIDE_PATHS=(
     DATA/"content_hygiene_phys_ch11_12_v1.json",
     DATA/"content_hygiene_phys_watermark_v1.json",
     DATA/"content_hygiene_glyphs_v1.json",
+    DATA/"content_hygiene_answer_key_v1.json",
 )
 CONTENT_OVERRIDE_RANGES={
     "content_hygiene_nerve_ch6_q01_17_v1.json":((6,1,17),),

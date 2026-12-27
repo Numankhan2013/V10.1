@@ -76,7 +76,8 @@ def main() -> None:
 
             # Q10 answer A (4th arch) reveals the source structured table.
             page.locator(".option-list button").nth(0).click()
-            page.wait_for_timeout(160)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             tables = page.locator(".nk-gold-explanation .nk-marrow-table")
             if tables.count() < 1:
                 raise SystemExit("Anatomy Ch5 Q10 structured explanation table did not render")

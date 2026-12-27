@@ -36,7 +36,7 @@
   function nkExamSettingsMarkup(){
     const x=nkExamSettings(),active=nkExamPresetId(x),open=state.examSettingsOpen?' open':'';
     return `<details class="nk-exam-settings"${open} ontoggle="window.QB.nkExamToggle(this.open)">
-      <summary><span class="nk-exam-settings-icon">${navIcon('more',18)}</span><span class="nk-exam-settings-copy"><strong>Exam settings</strong><small id="nk-exam-summary">${nkExamSummary(x)}</small></span><span class="nk-exam-settings-chev" aria-hidden="true">${navIcon('chevron',16)}</span></summary>
+      <summary><span class="nk-exam-settings-icon">${navIcon('settings',18)}</span><span class="nk-exam-settings-copy"><strong>Exam settings</strong><small id="nk-exam-summary">${nkExamSummary(x)}</small></span><span class="nk-exam-settings-chev" aria-hidden="true">${navIcon('chevron',16)}</span></summary>
       <div class="nk-exam-settings-body">
         <fieldset><legend>Marking</legend>
           <div class="nk-exam-chips" role="radiogroup" aria-label="Marking scheme">${NK_EXAM_PRESETS.map(p=>`<button type="button" role="radio" aria-checked="${active===p.id}" class="${active===p.id?'is-selected':''}" onclick="window.QB.nkExamPreset('${p.id}')">${esc(p.label)}</button>`).join('')}<button type="button" role="radio" aria-checked="${active==='custom'}" class="${active==='custom'?'is-selected':''}" onclick="document.getElementById('nk-exam-correct')?.focus()">Custom</button></div>

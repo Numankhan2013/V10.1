@@ -528,6 +528,7 @@ class Converter:
         rows: list[list[str]] = []
         heads: list[bool] = []
         spans: list[int] = []  # each kept row's first-cell colspan
+        merged: list[list[int]] = []  # [row, column, rows down, columns across]
 
         carried: dict[int, int] = {}  # column -> rows a merged cell above still covers
 
@@ -562,6 +563,8 @@ class Converter:
                         span = int(span) if span.isdigit() and 0 < int(span) <= 12 else 1
                         if down > 1:
                             carried.update({len(cells) + k: down - 1 for k in range(span)})
+                        if down > 1 or span > 1:
+                            merged.append([len(rows), len(cells), down, span])
                         cells.append(bare if (cell.tag == "th") else text)
                         cells.extend([""] * (span - 1))
                     skip_merged()
@@ -571,6 +574,9 @@ class Converter:
                         first = next((x for x in c.children if not isinstance(x, str) and x.tag in ("td", "th")), None)
                         wide = (first.attrs.get("colspan") or "1") if first is not None else "1"
                         spans.append(int(wide) if wide.isdigit() else 1)
+                    else:
+                        # The empty row is dropped, so cells merged across it are one row shorter.
+                        merged[:] = [[r, c0, d - (r < len(rows) < r + d), w] for r, c0, d, w in merged if r < len(rows)]
                 elif c.tag in ("thead", "tbody", "tfoot"):
                     collect(c)
                 elif c.tag == "table":  # nested table: read it as its own table
@@ -599,7 +605,13 @@ class Converter:
         else:
             columns, body = [""] * width, rows
         table_id = f"{self.qid}_T{len(self.tables) + 1}"
-        self.tables.append({"table_id": table_id, "title": title, "columns": columns, "rows": body})
+        # Merged cells as [row, column, rows down, columns across], row -1 being the column heads: the
+        # app draws them merged, so a value the source prints once for several rows is not a gap in the rest.
+        shift = bool(title) + (body is not rows)
+        kept = [[r - shift, c0, min(d, len(body) + shift - r), min(w, width - c0)] for r, c0, d, w in merged if r - shift >= -1]
+        kept = [m for m in kept if (m[2] > 1 or m[3] > 1) and (m[0] >= 0 or body is not rows)]
+        self.tables.append({"table_id": table_id, "title": title, "columns": columns, "rows": body,
+                            **({"spans": kept} if kept else {})})
         blocks.append({"type": "table", "table_id": table_id})
 
 

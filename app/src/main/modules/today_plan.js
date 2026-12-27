@@ -97,7 +97,7 @@
     let band='';
     try{const focus=nkLatestPracticeContext();band=nkTodayFocusBand(focus,nkHomeFocusModule(focus))||'';}catch(_error){band='';}
     const minutes=Math.max(1,Math.round(plan.left*1.1));
-    const lead=complete?(plan.answered?`Done for today · ${fmtNum(plan.answered)} answered`:'Nothing scheduled. Pick any topic to study.'):`${fmtNum(plan.left)} questions left · about ${minutes<60?`${fmtNum(minutes)} min`:`${Math.floor(minutes/60)} h ${minutes%60} min`}`;
+    const lead=complete?(plan.answered?`Done for today · ${fmtNum(plan.answered)} answered`:'Nothing scheduled. Pick any topic to study.'):`${fmtNum(plan.left)} question${Number(plan.left)===1?'':'s'} left · about ${minutes<60?`${fmtNum(minutes)} min`:`${Math.floor(minutes/60)} h ${minutes%60} min`}`;
     const fill=plan.total?Math.round(plan.done/plan.total*100):complete?100:0;
     return `<section class="nk-home-revision nk-today${complete?' is-complete':''}${band?' has-focus':''}" aria-labelledby="nk-today-title">${band}
       <div class="nk-today-body">

@@ -41,7 +41,8 @@
   // Every measure reads active attempts through this one function.
   const nkAbOriginalActive=nkFsrsActiveAttempts;
   nkFsrsActiveAttempts=function(qid){
-    const list=nkAbOriginalActive.apply(this,arguments),ids=nkAbIds();
+    const list=nkAbOriginalActive.apply(this,arguments);if(!list.length)return list;
+    const ids=nkAbIds();
     if(!ids.size||!list.some(a=>a?.sessionId&&ids.has(String(a.sessionId))))return list;
     return list.filter(a=>!(a?.sessionId&&ids.has(String(a.sessionId))));
   };
@@ -175,8 +176,12 @@
     });
     return touched;
   }
+  // In practice a choice counts once it is submitted; a timed test has no Submit per question.
+  function nkAbAnswered(s,id){
+    return Boolean(s.answers?.[id]&&(s.mode==='exam'||s.submitted?.[id]))||(Array.isArray(s.roundHistory?.[id])&&s.roundHistory[id].some(r=>r?.submitted));
+  }
   function nkAbHistoryEntry(s,now){
-    const ids=nkAbSessionIds(s),answered=ids.filter(id=>s.answers?.[id]||(Array.isArray(s.roundHistory?.[id])&&s.roundHistory[id].some(r=>r?.submitted))).length,first=nkAbQuestion(ids[0]);
+    const ids=nkAbSessionIds(s),answered=ids.filter(id=>nkAbAnswered(s,id)).length,first=nkAbQuestion(ids[0]);
     return nkAbClean({sessionId:String(s.id),title:s.practiceContext?.title||s.title||(s.mode==='exam'?'Timed test':'Practice'),mode:s.mode,kind:nkAbSessionKind(s),
       subject:first?.bank==='UWorld'?'My UWorld':String(first?.subject||''),total:ids.length,answered,startedAt:Number(s.startedAt||0),abandonedAt:now,updatedAt:now});
   }
@@ -189,11 +194,11 @@
     return true;
   }
   function nkAbDestination(s){
-    if(s.mode==='exam')return 'tests';
+    if(s.mode==='exam')return s.originRoute==='uworld'?'uworld':'tests';
     if(s.studyModuleId)return 'dashboard';
     if(typeof nkRevisionSessionKind==='function'&&nkRevisionSessionKind(s))return 'quick-revision';
     const origin=String(s.originRoute||'');
-    return ['topics','dashboard','study-library','notes','question-search','quick-revision','fsrs','tests'].includes(origin)?origin:'dashboard';
+    return ['topics','dashboard','study-library','notes','question-search','quick-revision','fsrs','tests','uworld'].includes(origin)?origin:'dashboard';
   }
   // The single place a session is abandoned. Confirmation happens before this.
   function nkAbandonCommit(s,options={}){
@@ -218,7 +223,7 @@
     if(typeof closeSessionReview==='function')closeSessionReview();
     if(options.navigate!==false){
       navigate(nkAbDestination(s));
-      showToast(s.mode==='exam'?'Test abandoned. Nothing from it was saved.':'Session abandoned. Nothing from it was saved.');
+      showToast(s.mode==='exam'?'Test abandoned. Its answers don’t count anywhere.':'Session abandoned. Its answers don’t count anywhere.');
     }
     return true;
   }
@@ -228,7 +233,7 @@
   // shells). Everywhere else (PWA, browsers, older shells): an in-app alert sheet.
   function nkAbHaptic(kind){try{window.NKFeel?.haptics?.(kind);}catch(_){}}
   function nkAbCopy(s){
-    const exam=s.mode==='exam',ids=nkAbSessionIds(s),answered=ids.filter(id=>s.answers?.[id]||(Array.isArray(s.roundHistory?.[id])&&s.roundHistory[id].some(r=>r?.submitted))).length;
+    const exam=s.mode==='exam',ids=nkAbSessionIds(s),answered=ids.filter(id=>nkAbAnswered(s,id)).length;
     return {title:exam?'Abandon this test?':'Abandon this session?',
       body:`Your answers won’t be saved or counted. Nothing from this ${exam?'test':'session'} reaches your reviews, mistakes or stats.`,
       meta:`${answered} of ${ids.length} answered`,confirm:'Abandon',cancel:'Cancel'};

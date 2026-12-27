@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Learner path for PrepLadder Microbiology in a real browser.
 
-Microbiology -> PrepLadder bank (beside Marrow, "Text explanations") -> 42
+Microbiology -> PrepLadder bank (beside Marrow) -> 42
 lessons in six sections -> lesson 1 Q1: stem figure, answer, ordered text
 explanation (headings, table, option analysis in bold) -> lesson 2 Q11: the
 stem's matching table renders as a table -> a PYQ lesson lists its 47 questions.
@@ -34,7 +34,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def merged():
     """The bank as the app ships it: the PDF bank plus the questions the web export added (prepladder_qbank_bank)."""
     import prepladder_qbank_bank as web  # noqa: PLC0415
-    return web.merged_record("microbiology", web.existing_bank("microbiology"))
+    from question_repeats import offered
+    return offered(web.merged_record("microbiology", web.existing_bank("microbiology")))
 
 
 def fail(message: str) -> None:
@@ -74,7 +75,7 @@ def main() -> None:
             card = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
             bank = merged()
             pyq = next(t["questionCount"] for t in bank["topics"] if t["id"] == "microbiology-6")
-            if f"{len(bank['questions']):,} questions" not in card.inner_text() or "Text explanations" not in card.inner_text():
+            if f"{len(bank['questions']):,} questions" not in card.inner_text() or "PDF explanations" in card.inner_text():
                 fail(f"PrepLadder card wrong: {card.inner_text()!r}")
             card.click()
             page.wait_for_function("() => document.querySelectorAll('button.nk-topic-row').length===42", timeout=8000)
@@ -93,7 +94,7 @@ def main() -> None:
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             explanation = page.locator(".nk-marrow-ordered")
             text = explanation.inner_text()

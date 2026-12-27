@@ -230,6 +230,27 @@ window.QB.nkUwtSetCount(9);
 const mixHtml = ctx.nkUworldCreatePage();
 assert(mixHtml.includes('Balanced: 4 get 2, 1 gets 1'), 'must use singular "1 gets 1": ' + (mixHtml.match(/Balanced:[^<]+/) || ['none'])[0]);
 
+// 14. A pool without the chosen subjects never loses them, or the count
+{
+  const chosenNow = () => [...ctx.nkUworldCreatePage().matchAll(/role="checkbox" aria-checked="true"[^>]*data-uwt-subj="([^"]+)"/g)].map(m => m[1]).sort();
+  const countNow = () => Number(ctx.nkUworldCreatePage().match(/value="(\d+)"[^>]*data-uwt-count-input/)[1]);
+  window.QB.nkUwtSetPool('unused');window.QB.nkUwtSelectAll();
+  const all = chosenNow();
+  const inPool = pool => { window.QB.nkUwtClearAll();window.QB.nkUwtSetPool(pool);window.QB.nkUwtSelectAll();return chosenNow(); };
+  const wrong = inPool('incorrect'), only = all.find(s => !wrong.includes(s));
+  assert(only && wrong.length, 'fixture needs a subject with no incorrect questions');
+  window.QB.nkUwtSetPool('unused');window.QB.nkUwtClearAll();window.QB.nkUwtToggleSubject(only);window.QB.nkUwtSetCount(5);
+  const count = countNow();assert(count > 1, 'fixture needs a count above one, got ' + count);
+  window.QB.nkUwtSetPool('incorrect');
+  assert.deepStrictEqual(chosenNow(), wrong, 'a pool without the chosen subject shows what it has');
+  window.QB.nkUwtSetCount(countNow());
+  window.QB.nkUwtSetPool('marked');window.QB.nkUwtSetPool('unused');
+  assert.deepStrictEqual(chosenNow(), [only], 'the chosen subject comes back');
+  assert.strictEqual(countNow(), count, 'the chosen count comes back');
+  window.QB.nkUwtSetPool('incorrect');window.QB.nkUwtToggleSubject(wrong[0]);
+  if (wrong.length > 1) { window.QB.nkUwtSetPool('unused');assert(!chosenNow().includes(only), 'a new choice made in the other pool is the one kept'); }
+}
+
 console.log('UWORLD_TEST_BUILDER_V1_OK');
 """
 
@@ -254,7 +275,7 @@ def main() -> None:
     assert "route.page==='uworld-create'" in page, "uworld-create route must be registered"
     assert "nkUworldCreatePage" in page, "nkUworldCreatePage must be referenced"
     assert "uworld:'My UWorld'" in page, "resultPage Back label must map uworld to My UWorld"
-    assert "origin==='uworld'?'My UWorld':origin" in page, "refined_analysis backLabel must map uworld to My UWorld"
+    assert "({uworld:'My UWorld','question-search':'search'" in page, "refined_analysis backLabel must map uworld to My UWorld"
     assert "totalSec%60?" in page, "examPage subtitle must format non-whole minutes accurately"
 
     css = CSS.read_text(encoding="utf-8")

@@ -92,6 +92,8 @@ def main():
                     key = int(page.evaluate('id=>window.QB.__completeness(id).correctOption', qid))
                     page.locator('.option-list button').nth(key - 1).click()
                     page.locator('.option-list .correct').wait_for(state='visible')
+                    # The explanation downloads on demand; read it once it has arrived.
+                    page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
                     saved = page.evaluate('id=>{const s=window.QB.getState().activeSession;return {answer:s.answers[id],submitted:s.submitted[id]};}', qid)
                     require(saved['answer'] == key and saved['submitted'] is True, f'{qid} correct DOM answer was not saved: {saved}')
                     correct_indices = page.locator('.option-list .option').evaluate_all(

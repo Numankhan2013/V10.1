@@ -396,7 +396,7 @@
       const groupAction=active.length>1?`<button type="button" class="nk-module-group-action" onclick="window.QB.nkSetModuleBankTopics(${subjectIndex})">${count===topics.length?`Clear ${topics.length}`:`Select ${topics.length}`}</button>`:'';
       return `<section class="nk-module-topic-group" data-subject-index="${subjectIndex}"><header><span class="is-${nkAppSubjectMeta(record.subject).key}">${nkAppSubjectIcon(record.subject,20)}</span><div><strong class="nk-module-group-title">${esc(record.subject)} · ${esc(bank)}</strong><small class="nk-module-group-count">${count} of ${topics.length} selected</small></div>${groupAction}</header><div class="nk-module-topic-list">${topics.map((topic,topicIndex)=>{
         const picked=selected.has(nkModuleTopicKey(record.subject,topic.id,bank)),pyq=nkModuleTopicHasCollection(record,topic.id,'pyq');
-        return `<button type="button" class="nk-module-topic ${picked?'is-selected':''}" data-subject-index="${subjectIndex}" data-topic-index="${topicIndex}" aria-pressed="${picked}" onclick="window.QB.nkToggleModuleTopic(${subjectIndex},${topicIndex})"><span class="nk-module-topic-copy"><strong>${esc(topic.title)}</strong><small>${fmtNum(Number(topic.questionCount)>0?Number(topic.questionCount):(record.questions||[]).filter(question=>String(question.chapterId)===String(topic.id)).length)} questions${pyq?' · PYQs':''}</small></span><span class="nk-module-check" aria-hidden="true">${picked?navIcon('check',16):''}</span></button>`;
+        return `<button type="button" class="nk-module-topic ${picked?'is-selected':''}" data-subject-index="${subjectIndex}" data-topic-index="${topicIndex}" aria-pressed="${picked}" onclick="window.QB.nkToggleModuleTopic(${subjectIndex},${topicIndex})"><span class="nk-module-topic-copy"><strong>${esc(topic.title)}</strong><small>${(n=>`${fmtNum(n)} question${n===1?'':'s'}`)(Number(topic.questionCount)>0?Number(topic.questionCount):(record.questions||[]).filter(question=>String(question.chapterId)===String(topic.id)).length)}${pyq?' · PYQs':''}</small></span><span class="nk-module-check" aria-hidden="true">${picked?navIcon('check',16):''}</span></button>`;
       }).join('')}</div></section>`;
     }).join('');
     return `<div class="nk-module-topic-intro"><strong>${fmtNum(total)} topics in ${fmtNum(active.length)} selected bank${active.length===1?'':'s'}</strong><span id="nk-module-selected-count">${selected.size} topic${selected.size===1?'':'s'} selected</span></div><label class="nk-module-topic-search"><span>Search topics</span><input type="search" placeholder="Search by chapter or topic name" autocomplete="off" oninput="window.QB.nkFilterModuleTopics(this.value)"></label><div class="nk-module-select-tools"><button type="button" onclick="window.QB.nkSetAllModuleTopics(true)">Select all</button><button type="button" onclick="window.QB.nkSelectModulePyqTopics()">Add PYQ topics</button><button type="button" onclick="window.QB.nkSetAllModuleTopics(false)">Clear all</button></div><div id="nk-module-search-status" class="nk-module-search-status" role="status"></div><div class="nk-module-topic-groups">${groups}</div><p id="nk-module-search-empty" class="nk-module-search-empty" hidden>No topics match this search.</p>`;
@@ -405,7 +405,7 @@
   function nkModuleBuilderPool(){
     const available=nkQuestionsForModuleDraft().length,requested=Math.max(1,Number(studyModuleDraft.questionCount||20));
     const scopes=nkModuleScopeLabels(studyModuleDraft),subjectCount=new Set(nkModuleSelectedRecords(studyModuleDraft).map(record=>record.subject)).size;
-    const scopeSummary=`<div class="nk-module-scope-summary"><div><strong>Study scope · ${fmtNum(subjectCount)} subject${subjectCount===1?'':'s'}, ${fmtNum(scopes.length)} bank${scopes.length===1?'':'s'}</strong><p>${esc(scopes.join(' · '))}</p><small>${fmtNum(available)} questions match this scope and pool</small></div><div class="nk-module-scope-actions"><button onclick="window.QB.nkModuleBuilderStep(1)">Change banks</button><button onclick="window.QB.nkModuleBuilderStep(2)">Change topics</button></div></div>`;
+    const scopeSummary=`<div class="nk-module-scope-summary"><div><strong>Study scope · ${fmtNum(subjectCount)} subject${subjectCount===1?'':'s'}, ${fmtNum(scopes.length)} bank${scopes.length===1?'':'s'}</strong><p>${esc(scopes.join(' · '))}</p><small>${fmtNum(available)} question${Number(available)===1?' matches':'s match'} this scope and pool</small></div><div class="nk-module-scope-actions"><button onclick="window.QB.nkModuleBuilderStep(1)">Change banks</button><button onclick="window.QB.nkModuleBuilderStep(2)">Change topics</button></div></div>`;
     const types=[['all','All questions','The complete selected topics'],['unattempted','Unattempted','Questions you have not answered'],['wrong','Wrong','Questions missed before'],['bookmarked','Bookmarked','Questions you saved'],['mixed','Mixed','Prioritises wrong and unattempted']];
     const countButtons=[10,20,30].map(count=>`<button class="${studyModuleDraft.countMode===count?'is-selected':''}" onclick="window.QB.nkSetModuleCount(${count})">${count}</button>`).join('');
     const warning=!available?'No eligible questions are available for the selected topics and question type.':requested>available?`You requested ${requested}. ${available} eligible questions are currently available. The module will use all ${available}.`:`${available} eligible questions are currently available.`;
@@ -414,7 +414,7 @@
 
   function nkModuleBuilderReview(){
     const available=nkQuestionsForModuleDraft().length,requested=Math.max(1,Number(studyModuleDraft.questionCount||20)),actual=Math.min(requested,available),autoName=nkStudyModuleAutoName();
-    return `<label class="nk-module-name"><span>Module name</span><input maxlength="80" value="${esc(studyModuleDraft.name||autoName)}" placeholder="${esc(autoName)}" oninput="window.QB.nkSetModuleName(this.value)"></label><div class="nk-module-review-card"><div><small>Study scope</small><strong>${esc(nkModuleScopeLabels(studyModuleDraft).join(' + '))}</strong><p>${fmtNum(studyModuleDraft.topicIds.length)} topic${studyModuleDraft.topicIds.length===1?'':'s'} selected</p></div><div><small>Question pool</small><strong>${esc(nkStudyModulePoolLabel(studyModuleDraft.questionPoolType))}</strong><p>${fmtNum(actual)} questions</p></div></div>${requested>available?`<div class="nk-module-warning">Only ${fmtNum(available)} eligible questions are available. You can create this module with all ${fmtNum(actual)} questions.</div>`:''}`;
+    return `<label class="nk-module-name"><span>Name</span><input maxlength="80" value="${esc(studyModuleDraft.name||autoName)}" placeholder="${esc(autoName)}" oninput="window.QB.nkSetModuleName(this.value)"></label><div class="nk-module-review-card"><div><small>Study scope</small><strong>${esc(nkModuleScopeLabels(studyModuleDraft).join(' + '))}</strong><p>${fmtNum(studyModuleDraft.topicIds.length)} topic${studyModuleDraft.topicIds.length===1?'':'s'} selected</p></div><div><small>Question pool</small><strong>${esc(nkStudyModulePoolLabel(studyModuleDraft.questionPoolType))}</strong><p>${fmtNum(actual)} question${Number(actual)===1?'':'s'}</p></div></div>${requested>available?`<div class="nk-module-warning">Only ${fmtNum(available)} eligible questions are available. You can create this study set with ${Number(actual)===1?'the 1 question':`all ${fmtNum(actual)} questions`}.</div>`:''}`;
   }
 
   function studyModuleBuilderPage(){
@@ -422,7 +422,7 @@
     const step=studyModuleDraft.step||1,titles=['Choose question banks','Choose topics','Build question pool','Name and create'];
     const content=step===1?nkModuleBuilderSubjects():step===2?nkModuleBuilderTopics():step===3?nkModuleBuilderPool():nkModuleBuilderReview();
     const available=nkQuestionsForModuleDraft().length,canCreate=available>0&&studyModuleDraft.topicIds.length>0;
-    const description=step===2?'Search or scroll, then tap the topics you want in this module.':'Build a focused set that stays stable while you work through it.';
+    const description=step===2?'Search or scroll, then tap the topics you want in this study set.':'Build a focused set that stays stable while you work through it.';
     const actions=step===2?`<div class="nk-module-builder-actions nk-module-topic-actions"><span id="nk-module-footer-count">${studyModuleDraft.topicIds.length} topic${studyModuleDraft.topicIds.length===1?'':'s'} selected</span><button id="nk-module-topics-continue" class="is-primary" ${studyModuleDraft.topicIds.length?'':'disabled'} onclick="window.QB.nkModuleBuilderStep(3)">Continue to questions</button></div>`:step<4?`<div class="nk-module-builder-actions"><button class="is-primary" onclick="window.QB.nkModuleBuilderStep(${step+1})">Continue</button></div>`:`<div class="nk-module-builder-actions"><div class="nk-module-final-actions"><button ${canCreate?'':'disabled'} onclick="window.QB.nkCreateStudyModule(false)">Save for later</button><button class="is-primary" ${canCreate?'':'disabled'} onclick="window.QB.nkCreateStudyModule(true)">Start now</button></div></div>`;
     return shell(`<div class="nk-app-v114 nk-module-builder ${step===2?'is-topics':''}"><button class="nk-back-link" onclick="${step===1?"window.QB.nav('dashboard')":`window.QB.nkModuleBuilderStep(${step-1})`}">${navIcon('back',18)} ${step===1?'Home':'Back'}</button>${nkAppPageHead(`CUSTOM STUDY · STEP ${step} OF 4`,titles[step-1],description)}<div class="nk-module-stepper">${[1,2,3,4].map(n=>`<span class="${n===step?'is-current':n<step?'is-done':''}"${n===step?' aria-current="step"':` tabindex="0" aria-label="Go to ${['Banks','Topics','Questions','Finish'][n-1]}" onclick="window.QB.nkModuleBuilderStep(${n})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`}><i>${n<step?navIcon('check',12):n}</i><b>${['Banks','Topics','Questions','Finish'][n-1]}</b></span>`).join('')}</div><section class="nk-module-builder-card">${content}</section>${actions}</div>`,'dashboard');
   }
@@ -433,18 +433,18 @@
     if(!questionIds.length){showToast('No eligible questions are available. Change your filters.','bad');return;}
     const module=nkNormalizeStudyModule({id,name:(studyModuleDraft.name||nkStudyModuleAutoName()).trim(),subjectIds:[...studyModuleDraft.subjectIds],scopeIds:[...studyModuleDraft.scopeIds],topicIds:[...studyModuleDraft.topicIds],questionPoolType:studyModuleDraft.questionPoolType,collectionFilter:studyModuleDraft.collectionFilter,questionIds,totalQuestions:questionIds.length,completedQuestionIds:[],currentPosition:0,answers:{},submitted:{},questionTimes:{},createdAt:now,lastOpenedAt:now,completedAt:null,isCompleted:false,resultTestId:null,syncEpoch:`epoch_${now}`,updatedAt:now});
     state.studyModules=[...nkStudyModuleList(),module].slice(-100);studyModuleDraft=null;saveState();
-    if(startNow)startStudyModule(module.id);else{showToast('Study module saved.','good');navigate('dashboard');}
+    if(startNow)startStudyModule(module.id);else{showToast('Study set saved.','good');navigate('dashboard');}
   }
 
   function startStudyModule(id){
     const module=nkFindStudyModule(id);if(!module)return;
     if(module.isCompleted){
       if(module.resultTestId&&(state.tests||[]).some(t=>String(t.id)===String(module.resultTestId))){navigate('result',module.resultTestId);return;}
-      showToast('This module’s saved result is no longer available. Use Restart to take it again.');
+      showToast('This study set’s saved result is no longer available. Use Restart to take it again.');
       return false;
     }
     const ids=nkModuleValidQuestionIds(module);
-    if(!ids.length){showToast('The questions in this module are no longer available.','bad');return;}
+    if(!ids.length){showToast('The questions in this study set are no longer available.','bad');return;}
     const live=state.activeSession;
     if(live?.mode==='exam'){
       if(nkTimedSessionExpired(live)){
@@ -463,7 +463,7 @@
   }
 
   function exitStudyModule(){
-    const s=state.activeSession;if(!s?.studyModuleId)return;nkSyncModuleFromSession();state.activeSession=null;saveState();navigate('dashboard');showToast('Module progress saved.','good');
+    const s=state.activeSession;if(!s?.studyModuleId)return;nkSyncModuleFromSession();state.activeSession=null;saveState();navigate('dashboard');showToast('Study set progress saved.','good');
   }
 
   function nkCompleteStudyModule(moduleId,test){
@@ -485,14 +485,14 @@
   function restartStudyModule(id){
     const module=nkFindStudyModule(id);if(!module)return false;
     const ids=nkModuleValidQuestionIds(module);
-    if(!ids.length){showToast('The questions in this module are no longer available.','bad');return false;}
+    if(!ids.length){showToast('The questions in this study set are no longer available.','bad');return false;}
     const live=state.activeSession;
     if(live?.mode==='exam'){
       if(nkTimedSessionExpired(live)){
         if(live.timerMode==='per-question')nkExpireTopicQuestion();else submitExam(true);
         return false;
       }
-      showToast('Finish or leave your current timed test before restarting a module.','bad');
+      showToast('Finish or leave your current timed test before restarting a study set.','bad');
       return false;
     }
     if(!confirm(`Restart ${module.name}? Its saved question set will stay the same, but module progress will reset.`))return false;
@@ -501,12 +501,12 @@
   }
 
   function renameStudyModule(id){
-    const module=nkFindStudyModule(id);if(!module)return;const name=prompt('Rename study module',module.name);if(name===null)return;const clean=String(name).trim().slice(0,80);if(!clean){showToast('Module name cannot be empty.','bad');return;}module.name=clean;module.lastOpenedAt=Date.now();saveState();render();
+    const module=nkFindStudyModule(id);if(!module)return;const name=prompt('Rename study set',module.name);if(name===null)return;const clean=String(name).trim().slice(0,80);if(!clean){showToast('The name cannot be empty.','bad');return;}module.name=clean;module.lastOpenedAt=Date.now();saveState();render();
   }
 
   function deleteStudyModule(id){
     const module=nkFindStudyModule(id);if(!module)return;if(!confirm(`Delete ${module.name}? Your question attempt history will remain.`))return;
-    state.studyModules=nkStudyModuleList().filter(item=>String(item.id)!==String(id));if(state.activeSession?.studyModuleId===id)state.activeSession=null;saveState();render();showToast('Study module deleted.');
+    state.studyModules=nkStudyModuleList().filter(item=>String(item.id)!==String(id));if(state.activeSession?.studyModuleId===id)state.activeSession=null;saveState();render();showToast('Study set deleted.');
   }
 
   function nkPriorityStudyModule(){
@@ -518,24 +518,24 @@
     const hasResult=Boolean(module.resultTestId&&(state.tests||[]).some(t=>String(t.id)===String(module.resultTestId)));
     const statusText=module.isCompleted?(progress.remaining?`${progress.remaining} omitted`:'Completed'):`${progress.remaining} question${progress.remaining===1?'':'s'} left`;
     const idArg=esc(JSON.stringify(String(module.id)));
-    const action=focused?'':module.isCompleted&&!hasResult?`<button class="nk-study-set-action" onclick="window.QB.restartStudyModule(${idArg})">Restart module ${navIcon('chevron',16)}</button>`:`<button class="nk-study-set-action" onclick="window.QB.startStudyModule(${idArg})">${module.isCompleted?'View results':'Continue'} ${navIcon('chevron',16)}</button>`;
+    const action=focused?'':module.isCompleted&&!hasResult?`<button class="nk-study-set-action" onclick="window.QB.restartStudyModule(${idArg})">Restart study set ${navIcon('chevron',16)}</button>`:`<button class="nk-study-set-action" onclick="window.QB.startStudyModule(${idArg})">${module.isCompleted?'View results':'Continue'} ${navIcon('chevron',16)}</button>`;
     return `<article class="nk-study-set-card"><div class="nk-study-set-main"><span class="nk-study-set-icon">${navIcon('book',19)}</span><div><strong>${esc(module.name)}</strong><small>${esc(nkStudyModuleTopicSummary(module))}</small><em>${esc(nkStudyModulePoolLabel(module.questionPoolType))}${module.collectionFilter==='pyq'?' · PYQs':''}</em></div><details><summary aria-label="Manage ${esc(module.name)}">${navIcon('more',18)}</summary><div><button onclick="window.QB.renameStudyModule(${idArg})">Rename</button><button onclick="window.QB.restartStudyModule(${idArg})">Restart</button><button class="is-danger" onclick="window.QB.deleteStudyModule(${idArg})">Delete</button></div></details></div><div class="nk-study-set-progress"><span><b>${progress.completed} / ${progress.total}</b> completed</span><span>${statusText}</span></div><span class="nk-line-progress"><i style="width:${pct}%"></i></span>${progress.missing?`<p>${progress.missing} unavailable question${progress.missing===1?' was':'s were'} skipped.</p>`:''}${action}</article>`;
   }
 
   function nkStudySetsSection(focusModuleId=''){
     const modules=nkStudyModuleList().slice().sort((a,b)=>Number(b.lastOpenedAt||b.createdAt||0)-Number(a.lastOpenedAt||a.createdAt||0));
-    const create=modules.length?`<button class="nk-text-link" onclick="window.QB.openStudyModuleBuilder()">Create module ${navIcon('chevron',15)}</button>`:'';
-    return `<section class="nk-section nk-study-sets"><div class="nk-section-head"><div><div class="nk-kicker">Intentional study</div><h2>My study sets</h2></div>${create}</div>${modules.length?`<div class="nk-study-set-list">${modules.slice(0,4).map(module=>nkStudyModuleCard(module,String(module.id)===String(focusModuleId))).join('')}</div>`:`<div class="nk-study-set-empty"><span>${navIcon('book',22)}</span><div><strong>Build your first focused module</strong><p>Choose banks, topics, PYQs, mistakes, or unseen questions.</p></div><button onclick="window.QB.openStudyModuleBuilder()">Create module</button></div>`}</section>`;
+    const create=modules.length?`<button class="nk-text-link" onclick="window.QB.openStudyModuleBuilder()">Create study set ${navIcon('chevron',15)}</button>`:'';
+    return `<section class="nk-section nk-study-sets"><div class="nk-section-head"><div><div class="nk-kicker">Intentional study</div><h2>My study sets</h2></div>${create}</div>${modules.length?`<div class="nk-study-set-list">${modules.slice(0,4).map(module=>nkStudyModuleCard(module,String(module.id)===String(focusModuleId))).join('')}</div>`:`<div class="nk-study-set-empty"><span>${navIcon('book',22)}</span><div><strong>No study sets yet</strong><p>Choose banks, topics, PYQs, mistakes, or unseen questions.</p></div><button onclick="window.QB.openStudyModuleBuilder()">Create study set</button></div>`}</section>`;
   }
 
   function nkStudyModuleSessionContext(s){
     const module=nkFindStudyModule(s.studyModuleId),progress=module?nkModuleProgress(module):{remaining:0};
-    return `<div class="nk-module-session-context"><span>${navIcon('book',18)}</span><div><small>STUDY MODULE</small><strong>${esc(module?.name||s.title)}</strong></div><em>${s.index+1} of ${s.questionIds.length}</em></div>`;
+    return `<div class="nk-module-session-context"><span>${navIcon('book',18)}</span><div><small>STUDY SET</small><strong>${esc(module?.name||s.title)}</strong></div><em>${s.index+1} of ${s.questionIds.length}</em></div>`;
   }
 
   function nkModuleResultExtras(test,module){
     const rows=new Map();
     (test.questionIds||[]).forEach(id=>{const q=BY_ID[id];if(!q)return;const key=`${q.subject||'Biochemistry'}::${q.chapterId}`,row=rows.get(key)||{title:q.chapter,total:0,correct:0};row.total++;if(test.answers?.[id]&&Number(test.answers[id])===Number(q.correctOption))row.correct++;rows.set(key,row);});
-    return `<section class="nk-section nk-module-result"><div class="nk-section-head"><div><div class="nk-kicker">Study module complete</div><h2>${esc(module.name)}</h2></div></div><div class="nk-module-result-actions"><button onclick="window.__QB_OPEN_REVIEW(${esc(JSON.stringify(String(test.id)))})">Review Solutions</button><button onclick="window.QB.restartStudyModule(${esc(JSON.stringify(String(module.id)))})">Restart module</button><button onclick="window.QB.nav('dashboard')">Return Home</button></div><div class="nk-performance-list">${[...rows.values()].map(row=>`<div class="nk-module-topic-result"><span><strong>${esc(row.title)}</strong><small>${row.correct} of ${row.total} correct</small></span><b>${fmtPct(row.total?row.correct/row.total*100:0)}</b></div>`).join('')}</div></section>`;
+    return `<section class="nk-section nk-module-result"><div class="nk-section-head"><div><div class="nk-kicker">Study set complete</div><h2>${esc(module.name)}</h2></div></div><div class="nk-module-result-actions"><button onclick="window.__QB_OPEN_REVIEW(${esc(JSON.stringify(String(test.id)))})">Review Solutions</button><button onclick="window.QB.restartStudyModule(${esc(JSON.stringify(String(module.id)))})">Restart study set</button><button onclick="window.QB.nav('dashboard')">Return Home</button></div><div class="nk-performance-list">${[...rows.values()].map(row=>`<div class="nk-module-topic-result"><span><strong>${esc(row.title)}</strong><small>${row.correct} of ${row.total} correct</small></span><b>${fmtPct(row.total?row.correct/row.total*100:0)}</b></div>`).join('')}</div></section>`;
   }
 /* NK_CUSTOM_STUDY_MODULES_V1_END */

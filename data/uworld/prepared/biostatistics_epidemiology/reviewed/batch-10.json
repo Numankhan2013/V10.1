@@ -1,0 +1,1042 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_1270",
+      "source_record_sha256": "acfc9158eb7c61910b72b5bb42c0b07ebbbc60e76c5d14657e69e5a92f5a78dc",
+      "reviewed_pages": [
+        422,
+        423,
+        424,
+        425
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A state's population for 2016 was estimated at 4,000,000. At the beginning of the same year, the state reported having 20,000 cases of a rare and fatal neurodegenerative condition. At the end of 2016, the state reported 7,000 new cases, as well as 1,000 deaths attributable to this condition. Another 40,000 deaths from all other causes were also reported at the end of the year. What was the cumulative incidence of the disease in 2016?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "1,000 / 4,000,000",
+          "selection_percent": 0
+        },
+        {
+          "letter": "B",
+          "text": "6,000 / 3,980,000",
+          "selection_percent": 2
+        },
+        {
+          "letter": "C",
+          "text": "6,000 / 4,000,000",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "7,000 / 3,980,000",
+          "selection_percent": 52
+        },
+        {
+          "letter": "E",
+          "text": "7,000 / 4,000,000",
+          "selection_percent": 30
+        },
+        {
+          "letter": "F",
+          "text": "26,000 / 3,959,000",
+          "selection_percent": 12
+        },
+        {
+          "letter": "G",
+          "text": "41,000 / 4,000,000",
+          "selection_percent": 0
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Cumulative incidence (CI) is calculated as the total number of new cases of a disease (eg, neurodegenerative condition) over a specific period (eg, during 2016) divided by the number of people at risk at the beginning of the period. It does not account for deaths in the period under study because the patients who died were, at some point in the intervening period, still considered part of the baseline population at risk for the disease."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, there were 3,980,000 people at risk (ie, 4,000,000 − 20,000 already with the disease) at the beginning of 2016, and 7,000 new cases of the disease occurred over the 1-year period being analyzed. Therefore, the CI is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "CI = 7,000 / (4,000,000 − 20,000) = 7,000 / 3,980,000"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unlike incidence rate (which is typically reported as the number of cases per person-year), CI does not incorporate time into the denominator; it is simply the proportion of at-risk individuals who contract the disease over the specified period."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) The disease-specific mortality (in this example: 1,000 / 4,000,000) is the number of deaths attributable to a disease per year divided by the total population."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The CI does not account for deaths in the period under study."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the numerator is 7,000, not 6,000."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) The rate of increase of a disease (ie, the increase in disease prevalence) is the number of new cases per year minus the number of deaths (or cures) attributable to the disease per year, divided by the total population. This yields (7,000 − 1,000) / 4,000,000."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) The CI is calculated by taking into consideration the population at risk at the beginning of the period under study."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the denominator must be reduced by the number of cases reported at the beginning of the year 2016 (ie, 4,000,000 − 20,000 = 3,980,000)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice F) The prevalence of disease at the end of 2016 takes into consideration the prevalent cases at the beginning of the year, the incident cases throughout the year, and all the deaths reported by the end of the year."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the prevalence at the closing of 2016 is: ([20,000 + 7,000] − 1,000) / (4,000,000 − [40,000 + 1,000])."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice G) The mortality rate is the number of deaths per year divided by the total population. This yields 41,000 / 4,000,000."
+        }
+      ],
+      "educational_objective": "The cumulative incidence of a disease is the number of new cases of a disease over a specific period divided by the total population at risk at the beginning of the study (ie, the proportion of at-risk individuals who contract the disease over the specified period).",
+      "statistics": {
+        "answered_correctly_percent": 52,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 0,
+          "B": 2,
+          "C": 1,
+          "D": 52,
+          "E": 30,
+          "F": 12,
+          "G": 0
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1204",
+      "source_record_sha256": "390dc160aed1f7a82c631e97961c2c0731b762aed6944094dc6315c49ea4b3d9",
+      "reviewed_pages": [
+        426,
+        427,
+        428
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study determines that the mean blood cholesterol level is 195 mg/dL in 200 non-diabetic hospitalized patients and 210 mg/dL in 180 diabetic hospitalized patients. The probability that the observed difference is due to chance alone is reported to be 5%. There is also a 20% probability of concluding that there is no difference in blood cholesterol level when there is one in reality. What is the power of the study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.05",
+          "selection_percent": 7
+        },
+        {
+          "letter": "B",
+          "text": "0.20",
+          "selection_percent": 6
+        },
+        {
+          "letter": "C",
+          "text": "0.50",
+          "selection_percent": 3
+        },
+        {
+          "letter": "D",
+          "text": "0.80",
+          "selection_percent": 72
+        },
+        {
+          "letter": "E",
+          "text": "0.95",
+          "selection_percent": 10
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The power of a study is the ability of a study to detect a difference between groups when such a difference truly exists. Power is related to type II error (β), which is the probability of concluding there is no difference between groups when one truly exists. Mathematically, power is given by: Power = 1 − β"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, the power of the study is the probability of detecting a difference in blood cholesterol level between diabetics and non-diabetics if there is a real difference. The probability of concluding that there is no difference in blood cholesterol level when in reality there is one is given as 20%; this corresponds to the definition of β (ie, β = 0.20 in this example). Therefore: Power = 1 − β = 1 − 0.20 = 0.80"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) Type I error (α) describes the probability of seeing a difference when there is no difference in reality. The value of α is generally compared to the probability that the observed difference is due to chance alone (a simplified explanation of the p-value). In this example, the probability that the observed difference between diabetic and non-diabetic patients is due to chance alone is given as 5% (0.05)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices B and E) Type II error (β) is 0.20, as explained above. The value 0.95 corresponds to (1 − α), but power is given by (1 − β)."
+        }
+      ],
+      "educational_objective": "The power of a study indicates the probability of seeing a difference when there is one. The formula is Power = 1 − β, where β is the type II error rate.",
+      "statistics": {
+        "answered_correctly_percent": 72,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 7,
+          "B": 6,
+          "C": 3,
+          "D": 72,
+          "E": 10
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1171",
+      "source_record_sha256": "161cf1a2fb26b93060cb30fb5318e3a845139d23221c102443618ee228b42709",
+      "reviewed_pages": [
+        429,
+        430,
+        431
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A 73-year-old man comes to the office for follow-up. He was diagnosed with chronic lymphocytic leukemia (CLL) 3 years ago when routine laboratory testing revealed a markedly elevated leukocyte count. He feels well. On examination, he has stable lymphadenopathy. He has been reading about management options should his CLL progress and inquires about an experimental drug that selectively binds malignant lymphocytes. The drug has been shown to significantly prolong survival in patients with stage 3 and 4 CLL, without curing the malignancy. If this new drug were widely used, what changes would be expected in the number of incident and prevalent cases of CLL?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "The number of incident cases will decrease, the number of prevalent cases will decrease",
+          "selection_percent": 0
+        },
+        {
+          "letter": "B",
+          "text": "The number of incident cases will increase, the number of prevalent cases will not change",
+          "selection_percent": 1
+        },
+        {
+          "letter": "C",
+          "text": "The number of incident cases will decrease, the number of prevalent cases will increase",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "The number of incident cases will not change, the number of prevalent cases will increase",
+          "selection_percent": 91
+        },
+        {
+          "letter": "E",
+          "text": "The number of incident cases will not change, the number of prevalent cases will not change",
+          "selection_percent": 4
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Incident cases represent new cases diagnosed in a given period of time. Prevalent cases are the total number of cases (both old and new) at a particular point in time. For a non-transmissible condition such as chronic lymphocytic leukemia (CLL), the number of incident cases will not be changed by any kind of treatment because the disease has already developed when the treatment is started (and treatment of existing patients will not prevent new patients from developing CLL). Any treatment that prolongs survival but does not cure the disease will increase the number of prevalent cases due to an increase in the number of afflicted (but still living) individuals over time."
+        },
+        {
+          "type": "paragraph",
+          "text": "Differences in terminology may lead to confusion. Incident cases and prevalent cases are often referred to as simply \"incidence\" and \"prevalence.\" Incidence can also represent the number of new cases divided by the population at risk over a period of time and can be converted into a rate (eg, annual incidence per 10,000 population). Prevalence typically refers to point prevalence (total number of cases at a particular point in time) as opposed to period prevalence (over a period of time). The specific meaning is often clear from the context."
+        }
+      ],
+      "educational_objective": "Incident cases represent new cases diagnosed in a given period of time. Prevalent cases are the total number of cases (both old and new) at a particular point in time. Any treatment that prolongs survival but does not cure the disease will increase prevalence due to an increase in the number of afflicted (but still living) individuals over time.",
+      "statistics": {
+        "answered_correctly_percent": 91,
+        "time_spent_seconds": 19,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 91,
+          "E": 4
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1231",
+      "source_record_sha256": "fca2f495332ed995c78b5e9baa9f0ecc3963eb875e2c2e0cd79f2ae82338c1cb",
+      "reviewed_pages": [
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Zeracizumab is an experimental angiogenesis inhibitor targeting vascular endothelial growth factor that is being tested for the treatment of advanced, chemotherapy-naive, non-squamous non-small cell lung cancer (NSCLC). Part of the drug company's evaluation process is to analyze the 1-year survival after treatment to determine the clinical efficacy of the experimental treatment. The results are given in the table below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Zeracizumab-containing regimen",
+            "Standard chemotherapy"
+          ],
+          "rows": [
+            [
+              "Alive at 1 year",
+              "40",
+              "51"
+            ],
+            [
+              "Dead at 1 year",
+              "60",
+              "69"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following best represents the number needed to harm for the zeracizumab-containing regimen?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "2",
+          "selection_percent": 14
+        },
+        {
+          "letter": "B",
+          "text": "25",
+          "selection_percent": 16
+        },
+        {
+          "letter": "C",
+          "text": "40",
+          "selection_percent": 59
+        },
+        {
+          "letter": "D",
+          "text": "72",
+          "selection_percent": 6
+        },
+        {
+          "letter": "E",
+          "text": "94",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Unfortunately, not all interventions or new treatments end up helping patients. The number needed to harm (NNH) represents the number of people who must be treated before 1 additional adverse event occurs. It is calculated in a manner similar to the number needed to treat (NNT) but using the absolute risk increase (attributable risk) instead of the absolute risk reduction:"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNH = 1 / Absolute risk increase"
+        },
+        {
+          "type": "paragraph",
+          "text": "To determine the absolute risk increase, first calculate the adverse event rate (eg, death) in the experimental and control groups. In this case, the adverse event of interest is death at 1 year. There were 40 + 60 = 100 people treated with the experimental treatment (ie, zeracizumab-containing regimen); of those, 60 were dead at 1 year. Similarly, there were 51 + 69 = 120 people treated with standard chemotherapy; of those, 69 were dead at 1 year. Therefore:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adverse event rate in experimental group = 60 / 100 = 0.60 (ie, 60%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adverse event rate in control group = 69 / 120 = 0.575 (ie, 57.5%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The absolute risk increase can then be calculated by subtracting the adverse event rate in the control group from the adverse event rate in the treatment group:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Absolute risk increase = 0.60 − 0.575 = 0.025 (ie, 2.5%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The absolute risk increase attributable to the treatment is 2.5% (60% risk of being dead at 1 year in the treatment group compared to 57.5% in the control group). The NNH then is simply the inverse of the absolute risk increase:"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNH = 1 / 0.025 = 40"
+        },
+        {
+          "type": "paragraph",
+          "text": "This result indicates that, on average, 40 patients need to be treated with a zeracizumab-containing regimen for 1 additional person to experience an adverse event (ie, death in 1 year)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note that the data is NOT presented in the standard format of a contingency (2 × 2) table, so care should be exercised in selecting the appropriate values and applying the formulas (see alternate solution)."
+        },
+        {
+          "type": "figure",
+          "page": 436,
+          "bbox": [
+            412,
+            221,
+            938,
+            502
+          ],
+          "role": "explanation"
+        }
+      ],
+      "educational_objective": "The number needed to harm (NNH) represents the number of people who must be treated before 1 additional adverse event occurs. In order to calculate NNH, the absolute risk increase between the treatment and control groups must be known: NNH = 1 / Absolute risk increase.",
+      "statistics": {
+        "answered_correctly_percent": 59,
+        "time_spent_seconds": 6,
+        "version_year": null,
+        "selection_percent": {
+          "A": 14,
+          "B": 16,
+          "C": 59,
+          "D": 6,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1281",
+      "source_record_sha256": "980447f7cbcdaa557889bc248e8826f7341cfc084be7838a7b32eeea7b8e634c",
+      "reviewed_pages": [
+        437,
+        438,
+        439
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A 65-year-old man with a history of congestive heart failure is hospitalized with chest pain and hypotension requiring admission to the cardiac care unit. An intra-arterial line is placed for direct blood pressure monitoring. Consecutive readings of his intra-arterial blood pressure are 75, 110, 80, 90, 75, and 110 mm Hg. Which of the following represents the median of these blood pressure readings?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "80 mm Hg",
+          "selection_percent": 2
+        },
+        {
+          "letter": "B",
+          "text": "85 mm Hg",
+          "selection_percent": 88
+        },
+        {
+          "letter": "C",
+          "text": "90 mm Hg",
+          "selection_percent": 7
+        },
+        {
+          "letter": "D",
+          "text": "100 mm Hg",
+          "selection_percent": 0
+        },
+        {
+          "letter": "E",
+          "text": "110 mm Hg",
+          "selection_percent": 0
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "It is important to understand the difference between the median, mean, and mode, which are 3 measures of central tendency. The median of an ordered dataset is the number that separates the right half of the data from the left half. The dataset MUST be ordered before the median is determined. If the number of observations in the dataset is even, finding the median requires adding the middle 2 values together and dividing that sum by 2."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ordered dataset in this case is {75, 75, 80, 90, 110, 110}. There are 6 observations, which is an even number of observations. The median value splits the dataset in half; it lies between 80 and 90 (3 values on the left and 3 values on the right). The median is (80 + 90) / 2 = 85 mm Hg."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now, assume one of the values is missing and the ordered dataset includes the following 5 observations (odd number of observations): {75, 80, 90, 110, 110}. In this case, the median value would be 90 mm Hg, which splits the dataset in half (2 values on the left and 2 values on the right)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and D) The values 80 and 100 mm Hg are not measures of the center of the dataset."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) To find the mean of a dataset, add all of the observations and divide that sum by the number of observations."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the mean is (75 + 75 + 80 + 90 + 110 + 110) / 6 = 90 mm Hg."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Another measure of the center of a dataset is the mode. Finding the mode is easy because it is the most frequent value of a dataset. In our scenario, the dataset is \"bimodal\" because 75 and 110 mm Hg are each listed twice."
+        }
+      ],
+      "educational_objective": "The median is the value that is located in the precise center of an ordered dataset. It separates the right half of the data from the left half.",
+      "statistics": {
+        "answered_correctly_percent": 88,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 2,
+          "B": 88,
+          "C": 7,
+          "D": 0,
+          "E": 0
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19022",
+      "source_record_sha256": "ea2012f9c2c6591ffe2db437d81f92e1b16c273eef0d2ed024f9477b844ea365",
+      "reviewed_pages": [
+        440,
+        441,
+        442,
+        443,
+        444,
+        445
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Blood pressure measurements are obtained from a sample of individuals with no known medical conditions. For systolic blood pressure (SBP), the mean measurements and associated standard deviations (SDs) are shown by age group for men and women:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Age group",
+            "Men: mean SBP (mm Hg) ± SD",
+            "Women: mean SBP (mm Hg) ± SD"
+          ],
+          "rows": [
+            [
+              "35-44",
+              "120 ± 20",
+              "124 ± 18"
+            ],
+            [
+              "45-54",
+              "131 ± 21",
+              "137 ± 24"
+            ],
+            [
+              "55-64",
+              "141 ± 19",
+              "140 ± 20"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If hypertension is defined as SBP >140 mm Hg, approximately what percentage of men age 35-44 in this sample will be classified as having hypertension, assuming a normal (Gaussian) distribution?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "16%",
+          "selection_percent": 83
+        },
+        {
+          "letter": "B",
+          "text": "34%",
+          "selection_percent": 8
+        },
+        {
+          "letter": "C",
+          "text": "50%",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "68%",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "84%",
+          "selection_percent": 1
+        },
+        {
+          "letter": "F",
+          "text": "95%",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "A normal (Gaussian) distribution refers to a symmetrical, bell-shaped distribution with a fixed proportion of observations lying within a certain distance of the mean. This distance is called the standard deviation (SD) and reflects the degree of dispersion from the mean. According to the properties of this distribution, 68% of observations lie within 1 SD on either side of the mean, with half (ie, 68/2 = 34%) above and half (34%) below the mean. The remaining 32% (= 100% − 68%) lie outside 1 SD from the mean, with half (ie, 32/2 = 16%) above and the other half (16%) below 1 SD from the mean. In addition, 95% of all observations lie within 2 SDs of the mean, and 99.7% of all observations lie within 3 SDs of the mean. This is the 68-95-99.7 rule."
+        },
+        {
+          "type": "paragraph",
+          "text": "For men age 35-44 in this sample, the mean systolic blood pressure (SBP) is 120 mm Hg with an SD of 20 mm Hg. Therefore, subjects with SBP >140 mm Hg (to fit the proposed definition of hypertension) represent observations >1 SD above the mean. Based on the 68-95-99.7 rule, 32% of observations (= 100% − 68%) lie outside 1 SD from the mean, with half (16%) above and half (16%) below 1 SD from the mean. Therefore, 16% of men age 35-44 have SBP >140 mm Hg."
+        },
+        {
+          "type": "figure",
+          "page": 442,
+          "bbox": [
+            386,
+            158,
+            939,
+            563
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "figure",
+          "page": 445,
+          "bbox": [
+            492,
+            261,
+            844,
+            447
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices B, C, D, and E) Based on the 68-95-99.7 rule, 34% of subjects lie either 1 SD above the mean or 1 SD below the mean. In men age 35-44:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 34% have SBP 100-120 mm Hg, 34% have SBP 120-140 mm Hg, and 68% have SBP 100-140 mm Hg."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Half (50%) have SBP above the mean (ie, >120 mm Hg) and half have SBP below the mean (<120 mm Hg)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Given that 84% = 50% + 34%, this could represent the sum of those with SBP 100-120 mm Hg (34%) and those with SBP >120 mm Hg (50%): in other words, those with SBP >100 mm Hg."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice F) Based on the 68-95-99.7 rule, 95% of observations lie within 2 SDs (eg, 2 × 20 = 40 mm Hg) of the mean (eg, 120 mm Hg) (ie, SBP between 80 mm Hg [= 120 − 40] and 160 mm Hg [= 120 + 40])."
+        }
+      ],
+      "educational_objective": "In a normal (bell-shaped) distribution, 68% of all values are within 1 standard deviation (SD) of the mean; 95% are within 2 SD of the mean; and 99.7% are within 3 SD of the mean.",
+      "statistics": {
+        "answered_correctly_percent": 83,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 83,
+          "B": 8,
+          "C": 1,
+          "D": 2,
+          "E": 1,
+          "F": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_20086",
+      "source_record_sha256": "60f1f8ee773333cd1d7bdfda05734010c11bc9ca5ba9a0301c615b79232ff8c3",
+      "reviewed_pages": [
+        446,
+        447,
+        448,
+        449,
+        450
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "The population pyramid of a certain country is shown below.",
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 447,
+          "bbox": [
+            474,
+            214,
+            866,
+            497
+          ],
+          "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on the diagram, which of the following best characterizes this population?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "High mortality rate",
+          "selection_percent": 72
+        },
+        {
+          "letter": "B",
+          "text": "Long life expectancy",
+          "selection_percent": 3
+        },
+        {
+          "letter": "C",
+          "text": "Low birth rate",
+          "selection_percent": 0
+        },
+        {
+          "letter": "D",
+          "text": "Shrinking population",
+          "selection_percent": 7
+        },
+        {
+          "letter": "E",
+          "text": "Stable population",
+          "selection_percent": 16
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "A population pyramid displays the percentage of individuals in each age cohort to describe the current population profile, and to project how the population will increase/decrease in the future. Every population pyramid is unique, but most fit into one of three general categories."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Expansive populations have high birth and mortality rates and short life expectancies. Therefore, they show a larger percentage of people in younger cohorts (ie, graph has a broad bottom and narrow top). These populations are young and growing, and their pyramids characterize many developing countries."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Stationary populations have declining birth rates, low mortality rates, and long life expectancies. Therefore, they show a somewhat equal percentage of people in each age cohort (ie, graph has a somewhat rectangular shape). These populations are stable (ie, neither growing nor shrinking), and their pyramids are characteristic of many developed countries."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Constrictive populations have significantly low birth and mortality rates, and long life expectancies. Therefore, they show a smaller percentage of people in younger cohorts (ie, graph has a narrower bottom). These populations are shrinking, and their pyramids are characteristic of very advanced countries with a high level of literacy, easy access to birth control measures, and exceptional health and medical resources."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this question, the population pyramid has a broad bottom, indicating a high birth rate, and a narrow top, indicating a higher mortality rate that results in a short life expectancy (Choices B and C). Populations with high birth rates are populations that are young and growing (Choices D and E). Therefore, the population pyramid is characteristic of many developing countries."
+        },
+        {
+          "type": "figure",
+          "page": 449,
+          "bbox": [
+            419,
+            185,
+            913,
+            531
+          ],
+          "role": "explanation"
+        }
+      ],
+      "educational_objective": "There are three types of population pyramids: expansive (ie, young and growing population; high birth and mortality rates), stationary (ie, stable population; declining birth rates and low mortality rates), and constrictive (ie, shrinking population; significantly low birth and mortality rates).",
+      "statistics": {
+        "answered_correctly_percent": 72,
+        "time_spent_seconds": 11,
+        "version_year": null,
+        "selection_percent": {
+          "A": 72,
+          "B": 3,
+          "C": 0,
+          "D": 7,
+          "E": 16
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_108895",
+      "source_record_sha256": "08b84a86a9ff3396a1aab422c60e8eeeeef776cd53b882dce2d8fd9e92b12e74",
+      "reviewed_pages": [
+        451,
+        452,
+        453,
+        454
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers are studying a specific gene in rats. This gene has 2 allelic variants, A and C. Rats with the AA and AC genotypes manifest the dominant trait, and rats with the CC genotype develop the recessive trait. In a population of 300 rats, the researchers observe the genotype distribution shown below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Genotype",
+            "Number of rats"
+          ],
+          "rows": [
+            [
+              "AA",
+              "100"
+            ],
+            [
+              "AC",
+              "120"
+            ],
+            [
+              "CC",
+              "80"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following represents the frequency of the C allele currently in this population?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "80/300",
+          "selection_percent": 13
+        },
+        {
+          "letter": "B",
+          "text": "120/300",
+          "selection_percent": 6
+        },
+        {
+          "letter": "C",
+          "text": "200/300",
+          "selection_percent": 30
+        },
+        {
+          "letter": "D",
+          "text": "120/600",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "160/600",
+          "selection_percent": 4
+        },
+        {
+          "letter": "F",
+          "text": "280/600",
+          "selection_percent": 36
+        }
+      ],
+      "correct_label": "F",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The frequency of an allele (eg, C) in a population is equal to the number of that specific allele divided by the total number of alleles (eg, A + C) in the population."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study, the frequency of the C allele is calculated as follows:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• The number of C alleles is the sum of C alleles in CC rats (2 C alleles in each of 80 CC rats, or 160) and C alleles in AC rats (1 C allele in each of 120 AC rats). This is 280 C alleles."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Because each rat has 2 alleles, there are 600 total alleles in this population of 300 rats. Therefore, the frequency of the C allele is 280/600 (Choices C, D, and E)."
+        },
+        {
+          "type": "figure",
+          "page": 453,
+          "bbox": [
+            457,
+            258,
+            874,
+            458
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) The values 80/300 and 120/300 represent the frequencies of the CC and AC genotypes, respectively, in this population, not the frequency of a specific allele."
+        }
+      ],
+      "educational_objective": "The frequency of an allele is equal to the number of that specific allele divided by the total number of alleles in the population.",
+      "statistics": {
+        "answered_correctly_percent": 36,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 13,
+          "B": 6,
+          "C": 30,
+          "D": 3,
+          "E": 4,
+          "F": 36
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1275",
+      "source_record_sha256": "6626d16e755ca1837dcbd296bf3650c8c8ac7bf9309d8aeed5cd11a0b62b2a95",
+      "reviewed_pages": [
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A hospital wants to estimate the prevalence of diabetic nephropathy in the surrounding population of adults with type 2 diabetes. Kidney biopsy samples are obtained from 500 adult patients with diabetes who receive care at the hospital. The samples are then interpreted by 10 different pathologists, 5 of whom work at the hospital and 5 of whom work at nearby institutions. A preliminary analysis shows that the pathologists who work for the hospital are 3 times more likely to interpret the biopsy samples as diabetic nephropathy compared to those who do not work for the hospital. Which of the following most likely explains this difference in interpretation?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Confounding",
+          "selection_percent": 6
+        },
+        {
+          "letter": "B",
+          "text": "Lead-time bias",
+          "selection_percent": 0
+        },
+        {
+          "letter": "C",
+          "text": "Observer bias",
+          "selection_percent": 78
+        },
+        {
+          "letter": "D",
+          "text": "Recall bias",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "Selection bias",
+          "selection_percent": 11
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Observer bias (also known as expectancy bias) occurs when investigators misclassify data due to preconceived expectations or prior knowledge concerning the study or its participants. This type of bias is particularly important when outcomes are subjective (ie, involve personal interpretation of clinical, microscopic, or radiographic findings)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the pathologists who work at the hospital where the study is being conducted may know that the study is investigating diabetic nephropathy, or they may have access to additional medical records that indicate diabetes status. Conversely, the pathologists at other institutions are more likely to be blinded to the study's objectives and the patients' medical history."
+        },
+        {
+          "type": "figure",
+          "page": 459,
+          "bbox": [
+            384,
+            256,
+            937,
+            473
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) A confounder is an extraneous variable that is related to the exposure under investigation but that is also an independent risk factor for a disease. Confounding distorts the relationship between the exposure and the disease. For example, fatty food intake is a potential confounder in a study evaluating the association between physical activity and obesity, as people who do not exercise regularly may be more likely to consume a high-fat diet."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Lead-time bias refers to the apparent prolongation of survival in patients who undergo a screening test that allows for earlier diagnosis but does not actually improve prognosis. For example, a patient with pancreatic cancer presents with metastases at age 58 for which he receives treatment, but he dies at age 60. Had the same patient been screened and diagnosed with pancreatic cancer at age 55, he would have received earlier treatment, but the disease could have progressed such that he would have still died at age 60 (ie, age at death would not have been affected by screening)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Recall bias results from inaccurate recall of past exposure by people in a study; it applies most often to retrospective designs such as case-control studies. People who have experienced an adverse outcome are more likely to recall previous risk factors than people who have not experienced an adverse outcome."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Selection bias can occur with inappropriate (ie, nonrandom) selection methods or through selective attrition of the study participants. For example, many patients drop from a clinical trial due to the severity of side effects associated with the treatment. This type of attrition is selective (ie, different attrition rates between groups) and reduces the generalizability of the study."
+        }
+      ],
+      "educational_objective": "Observer bias occurs when the investigator's evaluation is affected by preconceived expectations or prior knowledge, typically leading to overestimation of the disease association or treatment effects. This type of bias can be reduced by conducting a blinded study in which observers are unaware of study details and patient characteristics that could unduly influence them.",
+      "statistics": {
+        "answered_correctly_percent": 78,
+        "time_spent_seconds": 4,
+        "version_year": null,
+        "selection_percent": {
+          "A": 6,
+          "B": 0,
+          "C": 78,
+          "D": 3,
+          "E": 11
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1189",
+      "source_record_sha256": "0e62dc5be144d9eae8174b6b18e92f6ca81c26a3292b6160766a975ff129f2fb",
+      "reviewed_pages": [
+        460,
+        461,
+        462,
+        463
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers are interested in the association between colorectal carcinoma and nonsteroidal anti-inflammatory drug use. They first interview a group of patients with biopsy-proven colorectal carcinoma and then interview a group consisting of the patients' neighbors who are of similar age and race. The analysis is based on comparing the results of pairs of individuals (one from each of the 2 groups) who have similar characteristics. This design technique best helps address which of the following potential problems with this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ascertainment bias",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "Confounding",
+          "selection_percent": 45
+        },
+        {
+          "letter": "C",
+          "text": "Observer bias",
+          "selection_percent": 2
+        },
+        {
+          "letter": "D",
+          "text": "Recall bias",
+          "selection_percent": 5
+        },
+        {
+          "letter": "E",
+          "text": "Selection bias",
+          "selection_percent": 43
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Matching is a method generally used in the design stage of case-control studies to control confounding (ie, when a perceived association between an exposure and an outcome is actually explained by a confounding variable associated with both the exposure and the outcome)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The initial step in matching involves selecting variables that could be confounders (eg, age, race). Cases and controls are then selected based on the matching variables so that both groups have a similar distribution in accordance with the variables."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this scenario, the \"cases\" (patients with colorectal cancer) were matched with neighborhood \"controls\" of similar age and race. Selecting neighbors as controls has another advantage of matching the cases to controls by variables that are difficult to measure (eg, socioeconomic status, environmental factors). Gender and smoking status are other common confounders."
+        },
+        {
+          "type": "figure",
+          "page": 463,
+          "bbox": [
+            460,
+            113,
+            870,
+            602
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, C, D, and E) Observer bias and ascertainment bias result from mislabeling exposed/unexposed or cases/controls. Recall bias could be a limitation of this study as the interviewed participants with colorectal cancer may be more likely to recall certain exposures. Selection bias is a potential problem in this study because the controls selected may not reflect the exposure experience of the general population. However, although these biases may be present, matching best addresses confounding rather than any of these biases."
+        }
+      ],
+      "educational_objective": "Matching is used in case-control studies in order to control confounding. Matching variables should always be the potential confounders of the study (eg, age, race). Cases and controls are then selected based on the matching variables so that both groups have a similar distribution in accordance with the variables.",
+      "statistics": {
+        "answered_correctly_percent": 45,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 3,
+          "B": 45,
+          "C": 2,
+          "D": 5,
+          "E": 43
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

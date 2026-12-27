@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var doc = document.documentElement;
-  if (doc.getAttribute('data-nk-ui') !== 'geist') return;
+  if (doc.getAttribute('data-nk-ui') !== 'geist' || window.NKFeel) return;
 
   var M = window.Motion || null;
   var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -38,6 +38,15 @@
         var list = target.length != null && !target.style ? target : [target];
         var props = Object.keys(kf);
         a.finished.then(function () { window.setTimeout(function () { each(list, function (n) { if (n && n.style) props.forEach(function (p) { n.style[p] = ''; }); }); }, 32); }, function () {});
+      }
+      /* A screen that stops drawing frames would leave the first pose (invisible, shifted) on the page: put the content back by the clock. An endless loop (the streak flame) is not an entrance and keeps running. */
+      if (a && !keep && !opts.repeat) {
+        var over = false; if (a.finished) a.finished.then(function () { over = true; }, function () { over = true; });
+        window.setTimeout(function () {
+          if (over) return;
+          try { a.cancel ? a.cancel() : a.stop && a.stop(); } catch (e) {}
+          each(target.length != null && !target.style ? target : [target], function (n) { if (n && n.style) Object.keys(kf).forEach(function (p) { n.style[p] = ''; }); });
+        }, 1500);
       }
       return a;
     } catch (e) { return null; }
@@ -476,7 +485,8 @@
       if (seen > 0 || n === 1) {
         var tile = card.querySelector('.nk-home-streak-flame');
         anim(tile, { transform: ['scale(.6)', 'scale(1)'] }, { type: 'spring', stiffness: 380, damping: 14 });
-        if (numEl) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
+        /* Counting 0 to 1 only flashes a wrong number. */
+        if (numEl && n - seen > 1) { figMemo['streak'] = seen; numEl.__nkgCounted = false; countUp(numEl, 'streak', false); }
         window.setTimeout(function () { haptic('success'); }, 120);
       }
     } else if (n < seen) lsSet('nkg.streak.seen', String(n));
@@ -1168,74 +1178,30 @@
     if (at >= 0) { navStack = navStack.slice(0, at + 1); return 'pop'; }
     navStack.push(key); return 'push';
   }
-  /* Enter motion transforms the page, which then becomes the containing block
-     for fixed descendants: a bottom action bar would resolve against the page
-     box (its own bottom edge, far below the fold) and leave the screen for the
-     whole slide. A constant companion translate of the same duration keeps a
-     fixed bottom bar visibly pinned; the individual translate property composes
-     with the bar's own transform centering, its clock is aligned to the page
-     motion, and it is dropped the moment that motion ends. */
-  var DOCK_PIN_SELECTOR = '.nk-cbt-main-actions, .nk-module-topic-actions, .nk-module-builder-actions, .nk-continue-learning, .nk-session-footer';
+  /* A moving element becomes the containing block of the fixed bars inside it: they would sit against the page
+     box instead of the screen, and the space kept free for them would be measured wrong. So the content moves
+     and a fixed bar (with everything that holds one) stays exactly where it is. */
+  var FIXED_BARS = '.nk-continue-learning, .nk-session-footer, .nk-uwt-dock, .nk-fsrs-settings-save, .nk-module-topic-actions, .nk-module-builder-actions, .nk-cbt-actions, .nk-cbt-main-actions, .fixed-actions, .review-fixed-actions';
   var ENTER_EASING = 'cubic-bezier(.16, 1, .3, 1)';
-  function collectEnterDocks(node) {
+  function movingParts(node) {
     var bars = [];
-    if (!node.getBoundingClientRect) return bars;
-    each(node.querySelectorAll(DOCK_PIN_SELECTOR), function (bar) {
-      if (getComputedStyle(bar).position !== 'fixed') return;
-      var r = bar.getBoundingClientRect();
-      if (!r.height || r.top < window.innerHeight * 0.5) return;
-      bars.push(bar);
-    });
-    return bars;
-  }
-  function pinDocksForEnter(node, bars, enter, dy, duration) {
-    var pins = [];
-    each(bars, function (bar) {
-      if (bar.__nkgDockPin) bar.__nkgDockPin.cancel();
-      var pin = bar.animate([{ translate: '0 ' + dy + 'px' }, { translate: '0 ' + dy + 'px' }], { duration: duration, easing: ENTER_EASING });
-      bar.__nkgDockPin = pin;
-      pins.push({ bar: bar, pin: pin });
-    });
-    /* The page box can settle to a different height in the first frames (a fixed
-       dock's reservation is measured off while a transform is on the page), so
-       re-point the pin at the box it is actually riding before it matters. */
-    var settle = function (n) {
-      window.requestAnimationFrame(function () {
-        if (node.isConnected) {
-          var next = Math.round(window.innerHeight - node.getBoundingClientRect().bottom);
-          if (next !== dy) {
-            dy = next;
-            each(pins, function (p) {
-              if (p.bar.__nkgDockPin === p.pin) p.pin.effect.setKeyframes([{ translate: '0 ' + dy + 'px' }, { translate: '0 ' + dy + 'px' }]);
-            });
-          }
-        }
-        if (n < 2) settle(n + 1);
+    each(node.querySelectorAll(FIXED_BARS), function (bar) { if (getComputedStyle(bar).position === 'fixed') bars.push(bar); });
+    if (!bars.length) return [node];
+    var parts = [];
+    (function walk(parent) {
+      each(parent.children, function (child) {
+        if (bars.indexOf(child) >= 0) return;
+        if (bars.some(function (bar) { return child.contains(bar); })) walk(child); else parts.push(child);
       });
-    };
-    settle(0);
-    var drop = function () {
-      each(pins, function (p) {
-        if (p.bar.__nkgDockPin === p.pin) { p.pin.cancel(); p.bar.__nkgDockPin = null; }
-      });
-    };
-    enter.ready.then(function () {
-      each(pins, function (p) {
-        try { if (enter.startTime != null) p.pin.startTime = enter.startTime; } catch (e) { /* parallel clocks already cover it */ }
-      });
-    }, drop);
-    enter.onfinish = drop;
-    enter.oncancel = drop;
+    })(node);
+    return parts;
   }
   function slideIn(node, dir) {
     if (!node) return;
     if (!motionOK() || !node.animate) return;
     /* The individual translate property: legacy rules pin transform with !important on some pages. */
     var x = dir === 'pop' ? -22 : 22;
-    var bars = collectEnterDocks(node);
-    var dy = Math.round(window.innerHeight - node.getBoundingClientRect().bottom);
-    var enter = node.animate([{ opacity: 0, translate: x + 'px 0' }, { opacity: 1, translate: '0 0' }], { duration: 340, easing: ENTER_EASING });
-    if (bars.length && dy) pinDocksForEnter(node, bars, enter, dy, 340);
+    movingParts(node).forEach(function (part) { part.animate([{ translate: x + 'px 0' }, { translate: '0 0' }], { duration: 340, easing: ENTER_EASING }); });
   }
   function pageEnter(app, page, session) {
     var key = page + (session ? ':s' : '');
@@ -1257,7 +1223,7 @@
       var main = app.querySelector('main.page');
       if (!main) return;
       pageEnter.cur = { dir: dir, t: performance.now(), main: main };
-      if (dir === 'tab') { if (!staggerPage(main)) anim(main, { opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); return; }
+      if (dir === 'tab') { if (!staggerPage(main)) movingParts(main).forEach(function (part) { anim(part, { transform: ['translateY(6px)', 'none'] }, { duration: 0.26 }); }); return; }
       slideIn(main, dir);
     });
   }
@@ -1347,15 +1313,12 @@
   function practiceScreen(app) {
     var card = app.querySelector('.qbank-session-page .question-card');
     if (!card) return;
-    var count = app.querySelector('.nk-session-count');
-    var m = count && count.textContent.replace(/\s+/g, ' ').match(/(\d+)\s*\/\s*(\d+)/);
+    var text = card.querySelector('.question-text[data-question-ref]');
     var eb = card.querySelector(':scope > .nkg-q-eyebrow');
-    var label = m ? 'Question ' + m[1] + ' of ' + m[2] : '';
+    var label = text ? text.getAttribute('data-question-ref') : '';
     if (label && (!eb || eb.getAttribute('data-l') !== label)) {
       if (!eb) { eb = el('div', 'nkg-q-eyebrow'); card.insertBefore(eb, card.firstChild); }
       eb.setAttribute('data-l', label); eb.textContent = label;
-      var bank = app.querySelector('.nk-uworld-stem') ? 'UWorld' : '';
-      if (bank) eb.insertAdjacentHTML('beforeend', '<i>' + bank + '</i>');
     }
     var list = card.querySelector('.option-list');
     if (list) list.classList.toggle('nkg-answered', !!list.querySelector('.option.correct, .option.wrong'));
@@ -1374,7 +1337,8 @@
   function activeSessionId() {
     try { var a = window.QB && window.QB.getState && window.QB.getState().activeSession; return a ? String(a.id || a.startedAt || 'a') : null; } catch (e) { return null; }
   }
-  /* Next / Previous: the question slides in from the side it came from, the counter rolls. */
+  /* Next / Previous: the question slides in from the side it came from, the counter rolls.
+     The question is never faded or blurred: its text is there from the first frame, whatever the motion does. */
   function questionMotion(app) {
     var strong = app.querySelector('.nk-session-count strong');
     if (!strong) { qMemo.key = null; return; }
@@ -1382,15 +1346,17 @@
     var bar = app.querySelector('.nk-session-progress > i');
     var pct = bar ? parseFloat(bar.style.width) : NaN;
     var same = key && qMemo.key === key;
-    if (same && qMemo.idx != null && idx !== qMemo.idx && isFinite(idx)) {
+    /* The UWorld workspace shows the next item and the explanation at once, like the real one: a fade reads as a blank pane. */
+    var plain = !!app.querySelector('.nk-uw-session');
+    if (!plain && same && qMemo.idx != null && idx !== qMemo.idx && isFinite(idx)) {
       var dir = idx > qMemo.idx ? 1 : -1;
       var card = app.querySelector('.question-shell');
-      if (card) anim(card, { opacity: [0, 1], transform: ['translateX(' + (dir * 26) + 'px)', 'none'], filter: ['blur(3px)', 'blur(0px)'] }, { duration: 0.3 });
-      anim(strong, { opacity: [0, 1], transform: ['translateY(' + (dir * 60) + '%)', 'none'], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 0.28 });
+      if (card) anim(card, { transform: ['translateX(' + (dir * 22) + 'px)', 'none'] }, { duration: 0.28 });
+      anim(strong, { transform: ['translateY(' + (dir * 40) + '%)', 'none'] }, { duration: 0.28 });
     }
     if (bar && same && qMemo.pct != null && isFinite(pct) && pct !== qMemo.pct) anim(bar, { width: [qMemo.pct + '%', pct + '%'] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1], keep: true });
     var answered = !!app.querySelector('.question-card .option:is(.correct, .wrong)');
-    if (same && idx === qMemo.idx && qMemo.answered === false && answered) answerReveal(app);
+    if (!plain && same && idx === qMemo.idx && qMemo.answered === false && answered) answerReveal(app);
     qMemo.key = key; qMemo.idx = isFinite(idx) ? idx : null; qMemo.pct = isFinite(pct) ? pct : null; qMemo.answered = answered;
   }
   /* Answer reveal: the mark draws itself, a wrong pick shakes once, the right one gets a light sweep. */
@@ -1409,7 +1375,7 @@
     var right = app.querySelector('.question-card .option.correct');
     if (right) { right.classList.remove('nkg-sweep'); void right.offsetWidth; right.classList.add('nkg-sweep'); window.setTimeout(function () { right.classList.remove('nkg-sweep'); }, 1100); }
     var extra = app.querySelectorAll('.question-card :is(.nk-answer-outcome, .nk-key-takeaway, .nk-question-note, .nk-source-section, .feedback-body)');
-    if (extra.length) anim(extra, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.05, { startDelay: 0.08 }) : 0.08 });
+    if (extra.length) anim(extra, { transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.05, { startDelay: 0.08 }) : 0.08 });
   }
   /* Bookmark: the icon springs and a small ring of dots bursts out when a question is saved. */
   function burst(r) {
@@ -1427,12 +1393,13 @@
     window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
       var nb = document.querySelector('.bookmark-toggle'); if (!nb) return;
       var now = nb.classList.contains('bookmarked');
-      if (now === was) return;
+      /* A labelled mark (UWorld) would shrink its words with the icon. */
+      if (now === was || nb.classList.contains('nk-uw-mark')) return;
       anim(nb, { transform: ['scale(.72)', 'scale(1)'] }, { type: 'spring', stiffness: 620, damping: 15 });
       if (now) burst(r);
     }); });
   }, true);
-  /* Bottom bar: one pill glides to the active tab. Its spot is remembered per tab and
+  /* The dock: one pill glides to the active tab. Its spot is remembered per tab and
      session state (a session hides the bar) until a resize, so a render reads no layout.
      Even window.innerWidth would force one here, while the new page is still unstyled. */
   var navX = null, navSpots = {}, NAV_SPRING = 'linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.077 24.8%, 1.073 27.4%, 1.019 34.7%, 0.994 41.3%, 0.998 54.5%, 1)';
@@ -1444,7 +1411,7 @@
     var key = idx + '|' + items.length + '|' + doc.hasAttribute('data-nkg-session') + '|' + !!document.querySelector('.nk-v114-session');
     var spot = navSpots[key];
     if (!spot) {
-      var act = idx < 0 ? null : items[idx].querySelector('.nav-icon-wrap');
+      var act = idx < 0 ? null : items[idx];
       if (!nav.getClientRects().length || getComputedStyle(nav).display === 'none') spot = { hidden: true };
       else if (!act) spot = { none: true };
       else {
@@ -1472,18 +1439,19 @@
   }
   window.addEventListener('resize', function () { navSpots = {}; navGlide(); });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { navSpots = {}; navGlide(); });
-  /* Route entrance: the page's sections rise in sequence instead of fading as one block. */
+  /* Route entrance: the page's sections rise in sequence. They are never hidden or blurred first:
+     on a slow device that left a finished page blank for seconds. */
   function staggerPage(main) {
     var secs = [].slice.call(main.querySelectorAll(':scope > section, :scope > div > section, :scope > div > header, :scope > header')).filter(function (n) { var r = n.getBoundingClientRect(); return r.height && r.top < window.innerHeight; }).slice(0, 7);
     if (secs.length < 2) return false;
-    anim(secs, { opacity: [0, 1], transform: ['translateY(10px)', 'none'], filter: ['blur(2px)', 'blur(0px)'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
+    anim(secs, { transform: ['translateY(10px)', 'none'] }, { duration: 0.36, delay: M.stagger ? M.stagger(0.045) : 0 });
     var cta = main.querySelector('.nk-home-focus-card :is(.nk-focus-primary, .nk-home-focus-action)');
     if (cta && motionOK()) { cta.classList.remove('nkg-shine'); void cta.offsetWidth; cta.classList.add('nkg-shine'); window.setTimeout(function () { cta.classList.remove('nkg-shine'); }, 1800); }
     return true;
   }
   /* Result: the score card arrives first (grown from the Submit button), then its ring sweeps
      while the number counts up, then the outcome counts, timings and actions settle in one
-     short cascade. A strong score closes with a single ring bloom instead of confetti. */
+     short cascade. Every figure is readable from the first frame. A strong score closes with a single ring bloom instead of confetti. */
   var ringMemo = null;
   function resultMotion(app) {
     var ring = app.querySelector('.nk-na-summary .nk-na-ring, .nk-na-ring');
@@ -1497,14 +1465,11 @@
     var pct = m ? +m[1] : (function () { var x = /(\d+) correct, (\d+) incorrect, (\d+) omitted/.exec(ring.getAttribute('aria-label') || ''); if (!x) return 0; var t = +x[1] + +x[2] + +x[3]; return t ? x[1] / t * 100 : 0; })();
     var rest = [].slice.call(app.querySelectorAll('.nk-na-outcome-counts > div, .nk-na-metrics > article, .nk-na-actions, .nk-na-followup, .nk-na-save-mock, .nk-rs-strip-card, .nk-na-analysis-grid > section'))
       .filter(function (n) { var r = n.getBoundingClientRect(); return r.height && r.top < window.innerHeight; });
-    /* Held at their start pose until the card has landed, so nothing pops in early. */
-    each(rest, function (n) { n.style.opacity = '0'; });
     /* The ring sweeps from the first frame (it rides the morph); the rest waits for the card to land. */
     ring.classList.remove('nkg-ring-in'); void ring.offsetWidth; ring.classList.add('nkg-ring-in');
     if (b) countUp(b, 'ring-' + sig, true);
     var start = function () {
-      anim(rest, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.035, { startDelay: 0.12 }) : 0.12 });
-      window.setTimeout(function () { each(rest, function (n) { n.style.opacity = ''; }); }, 900);
+      anim(rest, { transform: ['translateY(8px)', 'none'] }, { duration: 0.32, delay: M.stagger ? M.stagger(0.035, { startDelay: 0.12 }) : 0.12 });
       if (pct >= 80) window.setTimeout(function () { ring.classList.remove('nkg-ring-bloom'); void ring.offsetWidth; ring.classList.add('nkg-ring-bloom'); }, 500);
     };
     if (reveal.on) { var wait = function () { if (reveal.on && performance.now() - reveal.at < 1500) window.requestAnimationFrame(wait); else start(); }; window.requestAnimationFrame(wait); }
@@ -1978,4 +1943,5 @@
   /* Outcome haptics for app code that confirms a decision outside a render
      (e.g. Abandon session): the same native bridge / vibration / iOS switch path. */
   window.NKFeel = { render: render, haptic: haptic, haptics: function (kind) { Haptics.play(kind); }, toast: toastShow };
+  if (window.NKQ_UI && window.NKQ_UI.refresh) window.NKQ_UI.refresh();
 })();

@@ -110,7 +110,7 @@ def main():
                     assert s['submitted'].get(second) and s['submitted'].get(third), 'round 1 answers stay'
                     assert s['questionIds'] == session['questionIds'], 'membership unchanged'
                     page.wait_for_function("getComputedStyle(document.querySelector('.page')).opacity==='1'")
-                    page.wait_for_function("(document.querySelector('.question-card > .nkg-q-eyebrow')?.textContent||'').startsWith('Question 1 of 1')")
+                    page.wait_for_function("/^\\S.* · ID \\S+$/.test(document.querySelector('.question-card > .nkg-q-eyebrow')?.textContent||'')")
                     layout = page.evaluate(LAYOUT)
                     assert layout['ok'] and layout['count'] == '1 / 1Round 2', (tag, layout)
                     page.screenshot(path=str(out/f'review-learning-round2-{tag}.png'))

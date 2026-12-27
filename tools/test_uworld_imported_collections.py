@@ -57,7 +57,7 @@ def main():
     from uworld_collections import COLLECTIONS
     auto = sum(len(m.OWNER.load_source()[1]) for m in COLLECTIONS if getattr(getattr(m, 'OWNER', None), 'AUTO', False))
     assert len(banks) == len(COLLECTIONS) >= 6
-    assert len(ids) == len(set(ids)) == 388 + auto
+    assert len(ids) == len(set(ids)) == 449 + auto
     _, rows = male.load_source()
     assert [r['question_number'] for r in rows if r['block_number'] == 1] == list(range(1, 40))
     assert all(male.reviewed_documents()[f'UWORLD_{id}']['statistics']['selection_percent'][

@@ -116,7 +116,7 @@ def main() -> None:
 
     page = assemble((ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8"))
     for marker in (
-        '<script defer src="prepladder_anatomy_visual_metadata.js"></script>',
+        '<script async src="prepladder_anatomy_visual_metadata.js"></script>',
         "(record.subject==='Physiology'||record.subject==='Anatomy')&&TEXT_EDITION(record.subject)",
         # Staircase tables (27-6 lung impressions, 22-6 sciatic foramina) read as headed lists.
         "rows.every(r=>(r||[]).filter(filled).length<=1)",

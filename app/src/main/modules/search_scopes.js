@@ -9,14 +9,17 @@
     if(depth>6||value==null)return '';
     if(typeof value==='string')return value;
     if(Array.isArray(value))return value.map(item=>nkSearchPlainText(item,depth+1)).join(' ');
-    if(typeof value==='object')return Object.entries(value).filter(([key])=>!/^(src|image|images|url|href|asset|id|type|style|width|height|page|pages)$/i.test(key)).map(([,item])=>nkSearchPlainText(item,depth+1)).join(' ');
+    if(typeof value==='object')return Object.entries(value).filter(([key])=>!/^(src|image|images|url|href|asset|id|type|style|width|height|page|pages|layout|role|spans|table_id|table_index|pearl_id|review_status|source_\w+|raw_source\w+)$/i.test(key)).map(([,item])=>nkSearchPlainText(item,depth+1)).join(' ');
     return '';
   }
   function nkSearchClean(text){
     return String(text||'').replace(/<[^>]+>/g,' ').replace(/\{\{[^}]*\}\}/g,' ').replace(/\*\*|__|`/g,'').replace(/&(amp|lt|gt|quot|#39|nbsp);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",nbsp:' '})[k]).replace(/\s+/g,' ').trim();
   }
   function nkSearchIndexExplanation(id,fields){
-    const raw=nkSearchClean([fields?.explanation,nkSearchPlainText(fields?.structuredExplanation)].filter(Boolean).join(' '));
+    const doc=fields?.uworldDocument;
+    const objective=doc?.educational_objective||fields?.uworldSource?.explanation?.educational_objective||'';
+    const captions=Array.isArray(doc?.explanation)?doc.explanation.filter(n=>n?.type==='figure'&&n.caption).map(n=>n.caption).join(' '):'';
+    const raw=nkSearchClean([fields?.explanation,objective,captions,nkSearchPlainText(fields?.structuredExplanation)].filter(Boolean).join(' '));
     if(raw)nkSearchText.set(String(id),{raw,folded:nkQuestionSearchFold(raw)});
   }
   function nkSearchScopeEntries(){

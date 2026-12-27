@@ -143,11 +143,11 @@ assert.equal(confirmed,1);
 assert.equal(state.activeSession.studyModuleId,'m2');
 assert.notEqual(state.activeSession.id,'prac-m2','old practice session cleared before wiping and relaunching');
 
-// D23: completed module without a saved result shows omitted/Completed status and Restart module CTA.
+// D23: completed module without a saved result shows omitted/Completed status and Restart study set CTA.
 state.tests=[];m2.isCompleted=true;m2.completedQuestionIds=[];m2.resultTestId='gone-result';
 assert.equal(run("startStudyModule('m2')"),false);
 const card=run("nkStudyModuleCard(nkFindStudyModule('m2'))");
-assert.ok(card.includes('1 omitted')&&card.includes('Restart module')&&!card.includes('View results'));
+assert.ok(card.includes('1 omitted')&&card.includes('Restart study set')&&!card.includes('View results'));
 m2.completedQuestionIds=['anat-1'];
 assert.ok(run("nkStudyModuleCard(nkFindStudyModule('m2'))").includes('Completed'));
 

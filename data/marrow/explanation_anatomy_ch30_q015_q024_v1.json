@@ -111,7 +111,7 @@
     },
     "marrow__ANAT_CH30_Q019": {
       "takeaway": "Dorsal nasal artery arises from ophthalmic, not facial artery.",
-      "displayText": "The dorsal nasal artery is not a branch of the facial artery; it is a branch of the ophthalmic artery. The facial artery runs a tortuous course in the carotid triangle above the origin of the lingual artery and crosses the anterior border of masseter to reach the face. Source table: ascending palatine artery is accompanied by tonsillar nerve and is related to face; tonsillar artery by superior constrictor/inferior alveolar?; submental artery by lateral nasal artery; branch to submandibular gland by angular artery. (Some source table relationships are presentation-oriented and should be checked against the rendered source.)",
+      "displayText": "The dorsal nasal artery is not a branch of the facial artery; it is a branch of the ophthalmic artery. The facial artery runs a tortuous course in the carotid triangle above the origin of the lingual artery and crosses the anterior border of masseter to reach the face.",
       "emphasis": [
         "dorsal nasal artery",
         "not a branch of the facial artery",
@@ -121,6 +121,15 @@
         "a": "Alar nasal branch is a facial artery branch and is affected by facial ligation.",
         "b": "Superior labial branch arises from facial artery and would be affected.",
         "c": "Premasseteric artery is a facial artery branch and would be affected; dorsal nasal comes from ophthalmic artery."
+      },
+      "reconstruction": {
+        "status": "resolved_reconstruction",
+        "sourceProblem": "The imported explanation ended with a guessed prose version of the branch table, with wrong pairings and a note to the importer.",
+        "reconstructedContent": "That paragraph is left out; the native table of facial artery branches under the explanation carries the same facts correctly.",
+        "evidenceBasis": [
+          "Marrow ED8 Anatomy, source pages 550-551 (solution and branch table)"
+        ],
+        "reviewNote": "Reported by the retest on edfd3c2d and compared with the table shown below the text."
       },
       "audit": {
         "reviewedAgainst": "full Anatomy source record, stable ID, case/stem, options, answer key, complete explanation and structured metadata",

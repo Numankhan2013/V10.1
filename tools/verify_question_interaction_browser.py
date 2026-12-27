@@ -123,7 +123,10 @@ def main():
                     settle(page)
                     assert session(page)['id'] == original['id']
                     assert session(page)['questionIds'] == ids
-                    assert session(page)['index'] == position
+                    # Resume opens the paused question, or the next unanswered one when it was already answered.
+                    done = session(page)['submitted']
+                    expected = next((i % len(ids) for i in range(position, position + len(ids)) if not done.get(ids[i % len(ids)])), position)
+                    assert session(page)['index'] == expected
                     if selected:
                         assert page.locator('.option-list .selected').count() == 1
                         assert page.locator('.option-list .correct,.option-list .wrong').count() == 0
@@ -307,7 +310,8 @@ def main():
                 fail_storage(page, False)
                 # Two taps in one frame: the first closes the review at once, the second must not submit again.
                 # The sheet redraws a frame after the failed save; find and double-click in the same call.
-                page.wait_for_function("(()=>{const b=[...document.querySelectorAll('#nk-session-review button')].find(n=>n.textContent.trim()==='Submit Test');if(!b)return false;b.click();b.click();return true;})()")
+                # A slow machine can lose the first answer of this poll, so the page remembers that it tapped.
+                page.wait_for_function("(()=>{if(window.__nkTappedTwice)return true;const b=[...document.querySelectorAll('#nk-session-review button')].find(n=>n.textContent.trim()==='Submit Test');if(!b)return false;window.__nkTappedTwice=true;b.click();b.click();return true;})()")
                 page.wait_for_function('!window.QB.getState().activeSession')
                 assert page.evaluate('id=>window.QB.getState().tests.filter(t=>t.id===`exam_${id}`).length', cbt['id']) == 1
                 assert page.evaluate('id=>window.QB.getState().attempts[id].at(-1).source', cbt_qid) == 'exam'

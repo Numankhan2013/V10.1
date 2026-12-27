@@ -117,8 +117,8 @@
     return size;
   }
   function nkCbtFreshDraft(){
-    const records=nkCbtRecords();
-    return {step:1,bankKeys:records.map(nkCbtRecordKey),topicKeys:records.flatMap(record=>nkCbtRecordInfo(record).keys),pyqSelected:false,count:20,openGroups:{},query:'',queryText:''};
+    // Nothing is ticked at first: with every bank on, picking one meant clearing 59.
+    return {step:1,bankKeys:[],topicKeys:[],pyqSelected:false,count:20,openGroups:{},query:'',queryText:''};
   }
   // A reload keeps the draft for this tab only (sessionStorage), never across visits.
   const NK_CBT_DRAFT_KEY='nk.cbt.draft';
@@ -228,7 +228,7 @@
       if(status&&status.textContent!==label)status.textContent=label;
       if(action&&action.textContent!==verb)action.textContent=verb;
     });
-    const pool=nkCbtPoolSize(),label=`${selected.size} topic${selected.size===1?'':'s'} · ${fmtNum(pool)} question${pool===1?'':'s'}`;
+    const pool=nkCbtPoolSize(),label=`${fmtNum(selected.size)} topic${selected.size===1?'':'s'} · ${fmtNum(pool)} question${pool===1?'':'s'}`;
     for(const id of ['nk-cbt-selected-count','nk-cbt-footer-count']){
       const node=document.getElementById(id);if(node)node.textContent=label;
     }
@@ -289,11 +289,11 @@
     if(result)result.textContent=`${fmtNum(actual)} question${actual===1?'':'s'} · ${fmtNum(actual)} minute${actual===1?'':'s'} total`;
   }
   function nkCbtTitle(questions=[]){
-    if(questions.length&&questions.every(q=>Array.isArray(q.studyCollections)&&q.studyCollections.includes('pyq')))return 'PYQ CBT';
+    if(questions.length&&questions.every(q=>Array.isArray(q.studyCollections)&&q.studyCollections.includes('pyq')))return 'Previous year questions test';
     const records=nkCbtSelectedRecords();
-    if(records.length===1)return `${records[0].subject} · ${records[0].bank} CBT`;
+    if(records.length===1)return `${records[0].subject} · ${records[0].bank} test`;
     const subjects=[...new Set(records.map(record=>record.subject))];
-    return subjects.length===1?`${subjects[0]} · Mixed Banks CBT`:'Mixed Subjects CBT';
+    return subjects.length===1?`${subjects[0]} · Mixed banks test`:'Mixed subjects test';
   }
   function nkCbtStart(){
     const pool=nkCbtPool();if(!pool.length){showToast('Choose a topic with questions.','bad');return false;}
@@ -320,7 +320,7 @@
     return nkCbtRecords().map((record,recordIndex)=>{
       if(!nkCbtDraft.bankKeys.includes(nkCbtRecordKey(record)))return'';
       if(nkCbtDraft.query&&!nkCbtMatchingTopics(record).length)return'';
-      const keys=nkCbtRecordInfo(record).keys,count=keys.filter(key=>selected.has(key)).length,open=nkCbtGroupOpen(recordIndex),name=`${record.subject} · ${record.bank}`;
+      const keys=nkCbtRecordInfo(record).keys,count=keys.filter(key=>selected.has(key)).length,open=nkCbtGroupOpen(recordIndex),name=/^UWorld · /.test(record.subject)?record.subject:`${record.subject} · ${record.bank}`;
       return `<section class="nk-module-topic-group nk-cbt-topic-group ${open?'':'is-collapsed'}" data-record-index="${recordIndex}"><header><span class="is-${nkAppSubjectMeta(record.subject).key}">${nkAppSubjectIcon(record.subject,20)}</span><div onclick="window.QB.nkCbtToggleOpen(${recordIndex})" style="cursor:pointer"><strong class="nk-module-group-title">${esc(name)}</strong><small class="nk-module-group-count">${count} of ${keys.length} selected</small></div><button type="button" class="nk-module-group-action" onclick="window.QB.nkCbtToggleGroup(${recordIndex})">${count===keys.length?`Clear ${keys.length}`:`Select ${keys.length}`}</button><button type="button" class="nkg-group-toggle nk-cbt-group-toggle" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} ${esc(name)} topics" onclick="window.QB.nkCbtToggleOpen(${recordIndex})">${caret}</button></header><div class="nk-module-topic-list">${open?nkCbtTopicRowsMarkup(record,recordIndex):''}</div></section>`;
     }).join('');
   }
@@ -328,16 +328,16 @@
     const selected=new Set(nkCbtDraft.topicKeys),active=nkCbtSelectedRecords();
     const total=active.reduce((sum,record)=>sum+nkCbtRecordInfo(record).topics.length,0),pool=poolLength===undefined?nkCbtPoolSize():poolLength;
     const search=nkCbtSearchStatus(),pyqTopics=nkCbtVerifiedPyqTopics(),pyqQuestions=pyqTopics.reduce((sum,{record,topic})=>sum+nkCbtTopicCount(record,topic),0);
-    return `<div class="nk-module-topic-intro"><strong>${fmtNum(total)} topics in ${active.length} selected bank${active.length===1?'':'s'}</strong><span id="nk-cbt-selected-count">${selected.size} topics · ${fmtNum(pool)} questions</span></div><label class="nk-module-topic-search"><span>Search topics</span><input type="search" placeholder="Search by chapter or topic name" autocomplete="off" value="${esc(nkCbtDraft.queryText||'')}" oninput="window.QB.nkCbtFilterTopics(this.value)"></label><div class="nk-module-select-tools nk-cbt-topic-tools"><button type="button" onclick="window.QB.nkCbtSetTopics(true)">Select all</button><button type="button" onclick="window.QB.nkCbtSetTopics(false)">Clear all</button><button type="button" id="nk-cbt-pyq-toggle" class="nk-cbt-pyq-toggle ${nkCbtDraft.pyqSelected?'is-selected':''}" aria-pressed="${Boolean(nkCbtDraft.pyqSelected)}" aria-label="Only verified PYQ topics, ${pyqTopics.length} eligible topics, ${fmtNum(pyqQuestions)} questions" ${pyqTopics.length?'':'disabled'} onclick="window.QB.nkCbtSelectVerifiedPyqs()"><span>Only PYQ</span><small>${fmtNum(pyqTopics.length)} topics · ${fmtNum(pyqQuestions)} Q</small></button></div>${pyqTopics.length?'':'<p class="nk-cbt-pyq-empty" role="status">No verified PYQ topics in the selected banks. Your draft is unchanged.</p>'}<div id="nk-cbt-search-status" class="nk-module-search-status" role="status">${esc(search.label)}</div><div class="nk-module-topic-groups">${nkCbtTopicGroupsMarkup()}</div><div id="nk-cbt-search-empty" class="nk-module-search-empty" ${search.empty?'':'hidden'}>No topics match your search.</div>`;
+    return `<div class="nk-module-topic-intro"><strong>${fmtNum(total)} topics in ${active.length} selected bank${active.length===1?'':'s'}</strong><span id="nk-cbt-selected-count">${selected.size} topic${selected.size===1?'':'s'} · ${fmtNum(pool)} question${pool===1?'':'s'}</span></div><label class="nk-module-topic-search"><span>Search topics</span><input type="search" placeholder="Search by chapter or topic name" autocomplete="off" value="${esc(nkCbtDraft.queryText||'')}" oninput="window.QB.nkCbtFilterTopics(this.value)"></label><div class="nk-module-select-tools nk-cbt-topic-tools"><button type="button" onclick="window.QB.nkCbtSetTopics(true)">Select all</button><button type="button" onclick="window.QB.nkCbtSetTopics(false)">Clear all</button><button type="button" id="nk-cbt-pyq-toggle" class="nk-cbt-pyq-toggle ${nkCbtDraft.pyqSelected?'is-selected':''}" aria-pressed="${Boolean(nkCbtDraft.pyqSelected)}" aria-label="Only verified PYQ topics, ${pyqTopics.length} eligible topics, ${fmtNum(pyqQuestions)} questions" ${pyqTopics.length?'':'disabled'} onclick="window.QB.nkCbtSelectVerifiedPyqs()"><span>Only PYQ</span><small>${fmtNum(pyqTopics.length)} topics · ${fmtNum(pyqQuestions)} Q</small></button></div>${pyqTopics.length?'':'<p class="nk-cbt-pyq-empty" role="status">The banks you chose have no previous-year questions.</p>'}<div id="nk-cbt-search-status" class="nk-module-search-status" role="status">${esc(search.label)}</div><div class="nk-module-topic-groups">${nkCbtTopicGroupsMarkup()}</div><div id="nk-cbt-search-empty" class="nk-module-search-empty" ${search.empty?'':'hidden'}>No topics match your search.</div>`;
   }
   function nkCbtQuestionsMarkup(poolLength){
     const pool=poolLength===undefined?nkCbtPoolSize():poolLength,actual=Math.min(nkCbtDraft.count,pool),records=nkCbtSelectedRecords();
     const banksBySubject=new Map();records.forEach(record=>{
       const list=banksBySubject.get(record.subject)||[];list.push(record.bank);banksBySubject.set(record.subject,list);
     });
-    const bankSummary=[...banksBySubject].map(([subject,banks])=>`${esc(subject)} · ${banks.map(esc).join(' + ')}`).join('<br>');
+    const bankSummary=[...banksBySubject].map(([subject,banks])=>/^UWorld · /.test(subject)?esc(subject):`${esc(subject)} · ${banks.map(esc).join(' + ')}`).join('<br>');
     const presets=[10,20,50,100].filter(number=>number<=pool);if(!presets.length)presets.push(pool);
-    return `<div class="nk-cbt-summary"><div><small>Question banks</small><strong>${bankSummary}</strong></div><div><small>Available pool</small><strong>${fmtNum(pool)} questions</strong><p>${nkCbtDraft.topicKeys.length} selected topics</p></div></div><div class="nk-cbt-count"><h2>How many questions?</h2><p>Questions are randomly drawn from the topics you selected.</p><div class="nk-cbt-count-grid">${presets.map(number=>`<button type="button" class="nk-cbt-count-preset ${nkCbtDraft.count===number?'is-selected':''}" data-count="${number}" onclick="window.QB.nkCbtSetCount(${number})">${number}</button>`).join('')}</div><label for="nk-cbt-custom-count">Custom amount</label><input id="nk-cbt-custom-count" type="number" inputmode="numeric" min="1" max="${pool}" value="${nkCbtDraft.count}" oninput="window.QB.nkCbtSetCount(this.value,true)" onchange="window.QB.nkCbtSetCount(this.value)"></div><div class="nk-cbt-timing"><span>${navIcon('clock',20)}</span><div><strong id="nk-cbt-count-result">${fmtNum(actual)} questions · ${fmtNum(actual)} minutes total</strong><p>One minute per question. Answers and explanations appear after submission.</p></div></div>`;
+    return `<div class="nk-cbt-summary"><div><small>Question banks</small><strong>${bankSummary}</strong></div><div><small>Available pool</small><strong>${fmtNum(pool)} question${pool===1?'':'s'}</strong><p>${fmtNum(nkCbtDraft.topicKeys.length)} selected topic${nkCbtDraft.topicKeys.length===1?'':'s'}</p></div></div><div class="nk-cbt-count"><h2>How many questions?</h2><p>Questions are randomly drawn from the topics you selected.</p><div class="nk-cbt-count-grid">${presets.map(number=>`<button type="button" class="nk-cbt-count-preset ${nkCbtDraft.count===number?'is-selected':''}" data-count="${number}" onclick="window.QB.nkCbtSetCount(${number})">${number}</button>`).join('')}</div><label for="nk-cbt-custom-count">Custom amount</label><input id="nk-cbt-custom-count" type="number" inputmode="numeric" min="1" max="${pool}" value="${nkCbtDraft.count}" oninput="window.QB.nkCbtSetCount(this.value,true)" onchange="window.QB.nkCbtSetCount(this.value)"></div><div class="nk-cbt-timing"><span>${navIcon('clock',20)}</span><div><strong id="nk-cbt-count-result">${fmtNum(actual)} question${Number(actual)===1?'':'s'} · ${fmtNum(actual)} minutes total</strong><p>One minute per question. Answers and explanations appear after submission.</p></div></div>`;
   }
   function nkCbtBuilderPage(){
     if(!nkCbtDraft)nkCbtDraft=nkCbtRestoredDraft()||nkCbtFreshDraft();
@@ -347,9 +347,9 @@
        re-walking every selected question's topic. */
     const poolLength=step>1?nkCbtPoolSize():0;
     const content=step===1?nkCbtBanksMarkup():step===2?nkCbtTopicsMarkup(poolLength):nkCbtQuestionsMarkup(poolLength);
-    const action=step===2?`<div class="nk-module-builder-actions nk-module-topic-actions nk-cbt-actions"><span id="nk-cbt-footer-count">${nkCbtDraft.topicKeys.length} topics · ${fmtNum(poolLength)} questions</span><button id="nk-cbt-topics-continue" class="is-primary" ${poolLength?'':'disabled'} onclick="window.QB.nkCbtSetStep(3)">Continue to questions</button></div>`:step===1?`<div class="nk-cbt-main-actions"><button id="nk-cbt-banks-continue" class="is-primary" ${nkCbtDraft.bankKeys.length?'':'disabled'} onclick="window.QB.nkCbtSetStep(2)">Continue to topics</button></div>`:`<div class="nk-cbt-main-actions"><button class="is-primary" onclick="window.QB.nkCbtStart()">Start timed CBT</button></div>`;
+    const action=step===2?`<div class="nk-module-builder-actions nk-module-topic-actions nk-cbt-actions"><span id="nk-cbt-footer-count">${fmtNum(nkCbtDraft.topicKeys.length)} topic${nkCbtDraft.topicKeys.length===1?'':'s'} · ${fmtNum(poolLength)} question${poolLength===1?'':'s'}</span><button id="nk-cbt-topics-continue" class="is-primary" ${poolLength?'':'disabled'} onclick="window.QB.nkCbtSetStep(3)">Continue to questions</button></div>`:step===1?`<div class="nk-cbt-main-actions"><button id="nk-cbt-banks-continue" class="is-primary" ${nkCbtDraft.bankKeys.length?'':'disabled'} onclick="window.QB.nkCbtSetStep(2)">Continue to topics</button></div>`:`<div class="nk-cbt-main-actions"><button class="is-primary" onclick="window.QB.nkCbtStart()">Start test</button></div>`;
     const description=step===1?'Choose the question banks you want to study.':step===2?'Search or scroll, then tap the topics you want to test.':'Set the number of questions. Your time limit updates with it.';
-    return shell(`<main class="nk-app-v114 nk-module-builder nk-cbt-builder ${step===2?'is-topics':step===3?'is-questions':'is-banks'}" aria-label="Build timed test"><button class="nk-back-link" onclick="${step===1?"window.QB.nav('tests')":`window.QB.nkCbtSetStep(${step-1})`}">${navIcon('back',18)} ${step===1?'Tests':'Back'}</button>${nkAppPageHead(`TIMED CBT · STEP ${step} OF 3`,titles[step-1],description)}${nkTimedResumeCard('builder')}<div class="nk-module-stepper">${[1,2,3].map(n=>`<span class="${n===step?'is-current':n<step?'is-done':''}"${n===step?' aria-current="step"':` tabindex="0" aria-label="Go to ${['Banks','Topics','Questions'][n-1]}" onclick="window.QB.nkCbtSetStep(${n})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`}><i>${n<step?navIcon('check',12):n}</i><b>${['Banks','Topics','Questions'][n-1]}</b></span>`).join('')}</div><section class="nk-module-builder-card">${content}</section>${action}</main>`,'tests');
+    return shell(`<main class="nk-app-v114 nk-module-builder nk-cbt-builder ${step===2?'is-topics':step===3?'is-questions':'is-banks'}" aria-label="Build timed test"><button class="nk-back-link" onclick="${step===1?"window.QB.nav('tests')":`window.QB.nkCbtSetStep(${step-1})`}">${navIcon('back',18)} ${step===1?'Tests':'Back'}</button>${nkAppPageHead(`TIMED TEST · STEP ${step} OF 3`,titles[step-1],description)}${nkTimedResumeCard('builder')}<div class="nk-module-stepper">${[1,2,3].map(n=>`<span class="${n===step?'is-current':n<step?'is-done':''}"${n===step?' aria-current="step"':` tabindex="0" aria-label="Go to ${['Banks','Topics','Questions'][n-1]}" onclick="window.QB.nkCbtSetStep(${n})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`}><i>${n<step?navIcon('check',12):n}</i><b>${['Banks','Topics','Questions'][n-1]}</b></span>`).join('')}</div><section class="nk-module-builder-card">${content}</section>${action}</main>`,'tests');
   }
   openTestBuilder=nkCbtOpenBuilder;
   openMultiSubjectTestBuilder=nkCbtOpenBuilder;

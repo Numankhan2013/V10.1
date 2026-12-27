@@ -1,0 +1,1288 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_19798",
+      "source_record_sha256": "2c9bdeb09df7f2d625fc55baeeb79af424d0b0d6e8bcbb10fa9dfc8f51596fa0",
+      "reviewed_pages": [
+        376,
+        377,
+        378,
+        379
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study is conducted to evaluate the properties of a new test for diagnosing ovarian cancer. The study enrolled 200 patients who truly have ovarian cancer and 300 patients who truly do not. Study results showed that the test is 80% sensitive and 70% specific. Based on this information, which of the following is the approximate number of false negative test results found in this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "40",
+          "selection_percent": 78
+        },
+        {
+          "letter": "B",
+          "text": "90",
+          "selection_percent": 12
+        },
+        {
+          "letter": "C",
+          "text": "160",
+          "selection_percent": 6
+        },
+        {
+          "letter": "D",
+          "text": "200",
+          "selection_percent": 1
+        },
+        {
+          "letter": "E",
+          "text": "210",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Diagnostic test performance",
+          "columns": [
+            "",
+            "Positive condition",
+            "Negative condition",
+            ""
+          ],
+          "rows": [
+            [
+              "Positive test result",
+              "TP",
+              "FP",
+              "PPV = TP / (TP + FP)"
+            ],
+            [
+              "Negative test result",
+              "FN",
+              "TN",
+              "NPV = TN / (TN + FN)"
+            ],
+            [
+              "",
+              "Sensitivity = TP / (TP + FN)",
+              "Specificity = TN / (TN + FP)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = false negative; FP = false positive; NPV = negative predictive value; PPV = positive predictive value; TN = true negative; TP = true positive."
+        },
+        {
+          "type": "paragraph",
+          "text": "Of the individuals who truly have a disease (ie, \"positive condition\" in the 2 × 2 table), some will have a positive test result for the disease (ie, true positive [TP]) whereas others will have a negative test result despite truly having the disease (ie, false negative [FN]). The number of FN is equal to the number of individuals who truly have the disease (ie, TP + FN) minus the number of TP:"
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = (TP + FN) − TP"
+        },
+        {
+          "type": "paragraph",
+          "text": "Given that 200 patients truly have ovarian cancer (\"positive condition\"), this means that (TP + FN) = 200. To calculate TP (and subsequently determine FN), it is possible to use the sensitivity of the test (ie, a test's ability to correctly identify individuals with the disease), given by:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sensitivity = TP / (TP + FN)"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the sensitivity of the test is TP / (TP + FN) = 80% (or 0.80). Using this information, the number of TPs can be calculated:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sensitivity = TP / (TP + FN); 0.80 = TP / 200; TP = 160"
+        },
+        {
+          "type": "paragraph",
+          "text": "Now the number of FN can be determined:"
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = (TP + FN) − TP = 200 − 160 = 40"
+        },
+        {
+          "type": "paragraph",
+          "text": "The number of TP and FN can be more quickly calculated using the following equations:"
+        },
+        {
+          "type": "paragraph",
+          "text": "TP = (Sensitivity) × (Number of patients who truly have the disease)"
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = (1 − Sensitivity) × (Number of patients who truly have the disease)"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices B, C, and E) 90 is the number of false positives (FP), 160 is the number of TP, and 210 is the number of true negatives (TN) found in the study."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) 200 is the number of individuals who truly have ovarian cancer (ie, TP + FN) in the study."
+        }
+      ],
+      "educational_objective": "False negatives (FN) refer to individuals who test negative for a disease but who truly have the disease. The number of FN can be calculated using the number of individuals who truly have the disease and the sensitivity of the test, or by using the formula: FN = (1 − Sensitivity) × (Number of patients who truly have the disease).",
+      "statistics": {
+        "answered_correctly_percent": 78,
+        "time_spent_seconds": 38,
+        "version_year": null,
+        "selection_percent": {
+          "A": 78,
+          "B": 12,
+          "C": 6,
+          "D": 1,
+          "E": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19496",
+      "source_record_sha256": "e432d116688bd43f4480beeee44cd7481b0dfedd39359687e3ea90b949fc63ae",
+      "reviewed_pages": [
+        380,
+        381,
+        382,
+        383
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study is conducted to assess the effectiveness of a new medication X added to standard antihypertensive therapy compared to standard antihypertensive therapy alone for preventing the development of proteinuria in patients recently diagnosed with essential hypertension. Five years after diagnosis, 97 of 100 patients on the medication X + standard antihypertensive therapy regimen have not developed proteinuria, and 90 of 100 patients on a standard antihypertensive therapy regimen have not developed proteinuria. According to these results, which of the following represents the approximate number of patients with essential hypertension who need to be treated with medication X to prevent an additional patient from developing proteinuria within 5 years?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "3",
+          "selection_percent": 6
+        },
+        {
+          "letter": "B",
+          "text": "7",
+          "selection_percent": 15
+        },
+        {
+          "letter": "C",
+          "text": "10",
+          "selection_percent": 5
+        },
+        {
+          "letter": "D",
+          "text": "15",
+          "selection_percent": 69
+        },
+        {
+          "letter": "E",
+          "text": "70",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Common measures of therapeutic efficacy",
+          "columns": [
+            "Term",
+            "Definition",
+            "Calculation"
+          ],
+          "rows": [
+            [
+              "Absolute risk reduction (ARR)",
+              "Percentage indicating the actual difference in event rate between control & treatment groups",
+              "ARR = control rate − treatment rate"
+            ],
+            [
+              "Relative risk reduction (RRR)",
+              "Percentage indicating relative reduction in the treatment event rate compared to the control group",
+              "RRR = ARR / control rate"
+            ],
+            [
+              "Relative risk (RR)",
+              "Ratio of the probability of an event occurring in the treatment group compared to the control group",
+              "RR = treatment rate / control rate"
+            ],
+            [
+              "Number needed to treat (NNT)",
+              "Number of individuals who need to be treated to prevent a negative outcome in 1 patient",
+              "NNT = 1 / ARR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The number needed to treat (NNT) is the number of patients who need to be treated with a specific drug (eg, medication X) to prevent an additional negative event (eg, 1 fewer patients with essential hypertension who develop proteinuria within 5 years of diagnosis) when compared with a control group (eg, standard antihypertensive therapy). NNT is the inverse of the absolute risk reduction (ARR):"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT = 1 / ARR"
+        },
+        {
+          "type": "paragraph",
+          "text": "The ARR describes the difference in risk of an unfavorable event (eg, development of proteinuria within 5 years of hypertension diagnosis) between the treatment group (eg, medication X + standard antihypertensive therapy) and the control group (eg, standard antihypertensive therapy):"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR = (Risk_{control} − Risk_{treatment})"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this question, 100 − 90 = 10 out of 100 patients in the control group developed proteinuria within 5 years of hypertension diagnosis, so Risk_{control} is 10/100 = 0.10. Similarly, 100 − 97 = 3 out of 100 patients in the treatment group developed proteinuria within 5 years of hypertension diagnosis, so Risk_{treatment} is 3/100 = 0.03. Therefore, the ARR for development of proteinuria within 5 years of hypertension diagnosis in the treatment group is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR = (Risk_{control} − Risk_{treatment}) = (0.10 − 0.03) = 0.07"
+        },
+        {
+          "type": "paragraph",
+          "text": "and the NNT is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT = 1 / ARR = 1 / 0.07 = 14.3 ≈ 15"
+        },
+        {
+          "type": "paragraph",
+          "text": "NNTs are always rounded up to the nearest whole number, so approximately 15 patients need to be treated with medication X + standard therapy to prevent 1 additional case of proteinuria within 5 years of hypertension diagnosis."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and C) 3 and 10 represent the number of patients in the treatment group and in the control group, respectively, who developed proteinuria within 5 years of diagnosis."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) 7 represents the ARR expressed as a percentage, calculated as: ARR = 100 × (Risk_{control} − Risk_{treatment}) = 100(0.10 − 0.03) = 7."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) 70 represents the relative risk reduction (RRR) expressed as a percentage. The RRR describes the relative decrease in the risk of an adverse event in the treatment group compared to a control group; it is calculated as: RRR = 100 × [(Risk_{control} − Risk_{treatment}) / Risk_{control}] = 100[(0.10 − 0.03) / 0.10] = 70."
+        }
+      ],
+      "educational_objective": "The number needed to treat (NNT) is the number of patients who need to be treated with a specific treatment to avoid an additional negative event. NNT is the inverse of the absolute risk reduction.",
+      "statistics": {
+        "answered_correctly_percent": 69,
+        "time_spent_seconds": 5,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 6,
+          "B": 15,
+          "C": 5,
+          "D": 69,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19621",
+      "source_record_sha256": "68c04dc4f5af5973d3e97c996f86ebfed8ad36a8bd5040d70452a1dc93ae79e7",
+      "reviewed_pages": [
+        384,
+        385,
+        386,
+        387
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study is conducted examining the effect of a low-carbohydrate diet compared to a low-fat diet on body weight. Researchers enroll 150 overweight but otherwise healthy adults from a large city in the study and randomly assign them in a 1:1 ratio to either the low-carbohydrate (40 g/d) or the low-fat (<7% saturated fat) diet. At 12 months, a greater body weight change was reported in the low-carbohydrate diet group compared to the low-fat diet group, with a mean difference in body weight change of −3.5 kg (p = 0.01, predetermined significance level = 0.05). Which of the following is the most accurate interpretation of the results of this study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "The observed mean difference in body weight change of −3.5 kg is not statistically significant",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "The probability of observing a mean difference in body weight change of −3.5 kg is 0.01",
+          "selection_percent": 5
+        },
+        {
+          "letter": "C",
+          "text": "There is a 1% chance of observing a mean difference in body weight change of at least −3.5 kg when no difference between groups is assumed",
+          "selection_percent": 57
+        },
+        {
+          "letter": "D",
+          "text": "There is a 1% chance that an adult on a low-carbohydrate diet will have a body weight change of at least −3.5 kg at 12 months after starting the diet",
+          "selection_percent": 9
+        },
+        {
+          "letter": "E",
+          "text": "There is a 1% chance that the mean difference in body weight change is biased in favor of the low-carbohydrate diet group",
+          "selection_percent": 24
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Statistical tests contrast a null hypothesis (H₀) and an alternative hypothesis (Hₐ), in this case:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• H₀ is a claim of no difference between populations (eg, no difference in mean body weight between the low-carbohydrate population and the low-fat population)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Hₐ is a claim of a difference between populations (eg, difference in mean body weight between the 2 populations)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Statistical inference uses data from samples (eg, 75 adults in the low-carbohydrate sample, 75 adults in the low-fat sample) to draw conclusions about underlying populations. Sample estimates or differences (eg, sample mean, difference in mean between 2 samples) generally vary with distinct samples (eg, if a different sample of 75 adults was chosen for each group) and may be close but not equal to the underlying population value."
+        },
+        {
+          "type": "paragraph",
+          "text": "One way to account for sampling variation is to calculate the p-value, which is the probability of obtaining a sample value at least as large as the one observed when the population value claimed in H₀ is assumed to be true. The magnitude of the p-value compared to a predetermined significance level (eg, 0.05 [or 5%] commonly used as the threshold) determines whether there is convincing evidence against H₀."
+        },
+        {
+          "type": "paragraph",
+          "text": "• A low p-value (eg, <0.05) occurs when the sample value significantly disagrees with the population value claimed in H₀ and provides convincing evidence against H₀ (ie, H₀ is probably wrong). Results are considered statistically significant."
+        },
+        {
+          "type": "paragraph",
+          "text": "• A high p-value (eg, ≥0.05) occurs when the sample value is close to the population value claimed in H₀ and provides convincing evidence in favor of H₀ (ie, H₀ might be correct). Results are considered not statistically significant."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the given p-value = 0.01; therefore, there is a 1% chance (ie, 0.01) of observing a mean difference in body weight change (ie, sample estimate) of at least −3.5 kg between the low-fat and the low-carbohydrate samples when no difference between the populations is assumed (ie, H₀ is assumed to be true) (Choice B)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, D, and E) The p-value of 0.01 is less than 0.05; therefore, the observed mean difference is statistically significant at the 5% level. The p-value is not associated with individual observations in a sample. It accounts for sampling variation (ie, random variation) not bias (ie, systematic variation)."
+        }
+      ],
+      "educational_objective": "The p-value is the probability of obtaining a result (ie, sample estimate) at least as large as the one observed when the population value claimed in the null hypothesis is assumed to be true. A p-value <0.05 typically indicates that results are statistically significant.",
+      "statistics": {
+        "answered_correctly_percent": 57,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 3,
+          "B": 5,
+          "C": 57,
+          "D": 9,
+          "E": 24
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1271",
+      "source_record_sha256": "f09cfd5834a8a20f01d75bb2725a1a75a71d7277fbb279859f678a2f745acbef",
+      "reviewed_pages": [
+        388,
+        389,
+        390,
+        391,
+        392,
+        393
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers are developing an enzyme-linked immunosorbent assay test for diagnosing rheumatoid arthritis. The test is designed to detect the presence of serum antibodies against citrullinated proteins. Two test populations with a differing prevalence of rheumatoid arthritis are selected. The researchers plan to assess the test's performance in the 2 populations by comparing a number of diagnostic test parameters. Which of the following performance measures is most likely to be different between the 2 test populations?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Negative likelihood ratio",
+          "selection_percent": 1
+        },
+        {
+          "letter": "B",
+          "text": "Positive likelihood ratio",
+          "selection_percent": 8
+        },
+        {
+          "letter": "C",
+          "text": "Positive predictive value",
+          "selection_percent": 80
+        },
+        {
+          "letter": "D",
+          "text": "Sensitivity",
+          "selection_percent": 6
+        },
+        {
+          "letter": "E",
+          "text": "Specificity",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Predictive values are performance measures of diagnostic tests that are dependent on the prevalence of disease in a population of interest. The positive predictive value (PPV) is the probability that someone who tests positive actually has the disease. It is calculated by dividing the number of true-positive results by the total number of positive results (ie, TP / [TP + FP]). The number of true-positive results depends on the sensitivity, and the number of false-positive results depends on the specificity; the relative proportion of each is determined by the prevalence of disease in the population. Populations with a lower disease prevalence have fewer true-positive results and higher numbers of false positives, so the PPV decreases. As disease prevalence increases, the number of true positives also increases, while the number of false positives decreases, resulting in a higher PPV. Similarly, the negative predictive value increases as the disease prevalence decreases."
+        },
+        {
+          "type": "figure",
+          "page": 390,
+          "bbox": [
+            380,
+            195,
+            944,
+            525
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "figure",
+          "page": 392,
+          "bbox": [
+            301,
+            113,
+            1030,
+            457
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "figure",
+          "page": 393,
+          "bbox": [
+            382,
+            152,
+            940,
+            560
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and B) Positive and negative likelihood ratios indicate how a particular positive or negative test result influences the pretest probability of having a disease. Likelihood ratios >1 indicate that the test result is associated with the presence of the disease; likelihood ratios <1 mean that the test result is associated with the absence of the disease. Because positive and negative likelihood ratios are based on sensitivity and specificity, they are not affected by disease prevalence."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices D and E) Sensitivity and specificity are not affected by disease prevalence. This is because sensitivity is calculated using true positives and false negatives (only people with the disease), and specificity is calculated using true negatives and false positives (only people without the disease)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the same test (with the same sensitivity and specificity characteristics) has been used on 2 different populations with a differing prevalence."
+        }
+      ],
+      "educational_objective": "Various parameters are used to evaluate the accuracy and usefulness of diagnostic tests. Positive and negative predictive values are influenced by disease prevalence in the target population; sensitivity, specificity, and likelihood ratios are not prevalence-dependent.",
+      "statistics": {
+        "answered_correctly_percent": 80,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 1,
+          "B": 8,
+          "C": 80,
+          "D": 6,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1229",
+      "source_record_sha256": "7d68946192c96f2e6a8a9f9533f905e102f6a48133d0b5746bc73bb2c57dde14",
+      "reviewed_pages": [
+        394,
+        395,
+        396,
+        397,
+        398
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study investigating a new test for diagnosing acute myocardial infarction (AMI) has just been initiated. The sensitivity of the test is estimated at 75% and the specificity at 80%. The study enrolls 600 patients, of whom 200 are confirmed AMI cases as determined by the diagnostic gold standard. How many false negatives are to be expected in the study?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "50",
+          "selection_percent": 53
+        },
+        {
+          "letter": "B",
+          "text": "80",
+          "selection_percent": 20
+        },
+        {
+          "letter": "C",
+          "text": "120",
+          "selection_percent": 11
+        },
+        {
+          "letter": "D",
+          "text": "150",
+          "selection_percent": 11
+        },
+        {
+          "letter": "E",
+          "text": "400",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "figure",
+          "page": 396,
+          "bbox": [
+            443,
+            256,
+            886,
+            465
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "The sensitivity of a test determines how well the test categorizes patients who have the disease of interest. Tests with higher sensitivity have an increased probability of assigning a positive test result to those patients who truly have the disease; these are considered true positives (rightmost part of the curve). Conversely, patients who test negative even though they have the disease are considered false negatives (leftmost part of the curve)."
+        },
+        {
+          "type": "paragraph",
+          "text": "True positives (TP) and false negatives (FN) are complementary (ie, an increase in one parameter is exactly offset by a decrease in the other, such that the total is always equal to the number of confirmed patients). As such, the test sensitivity and number of patients with the disease can be used to calculate the number of each:"
+        },
+        {
+          "type": "paragraph",
+          "text": "TP = (Sensitivity) × (Number of patients with the disease)"
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = (1 − Sensitivity) × (Number of patients with the disease)"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, the sensitivity of the test is 75% and the total number of patients with confirmed acute myocardial infarction is 200. Therefore, a test that is 75% sensitive will correctly classify 75% of the patients as positive (TP) and incorrectly classify 25% of the patients (1 − Sensitivity) as negative (FN)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Using this information, the number of FN can be calculated as follows (alternate method):"
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = (1 − Sensitivity) × (Number of patients with the disease) = (1 − 0.75) × 200 = 50"
+        },
+        {
+          "type": "figure",
+          "page": 398,
+          "bbox": [
+            457,
+            117,
+            873,
+            602
+          ],
+          "role": "explanation"
+        }
+      ],
+      "educational_objective": "When undergoing diagnostic testing, patients with the disease can test positive (true positive, TP) or negative (false negative, FN). The sensitivity of a test determines the proportion of patients that are correctly classified: TP = (Sensitivity) × (Number of patients with the disease); FN = (1 − Sensitivity) × (Number of patients with the disease).",
+      "statistics": {
+        "answered_correctly_percent": 53,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 53,
+          "B": 20,
+          "C": 11,
+          "D": 11,
+          "E": 3
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1208",
+      "source_record_sha256": "ecee60f5447c009af8d15fcd07597960009c9397401f511c88a47f1a3f7cca99",
+      "reviewed_pages": [
+        399,
+        400,
+        401
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A suburban hospital is undergoing an annual review by a health care accreditation organization. As part of the process, iatrogenic infection rates are assessed for all major hospital services. Inpatient surgical infection statistics for the last year are shown below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Surgical infection",
+            "Number of fatal cases",
+            "% of all fatal cases",
+            "Number of nonfatal cases",
+            "% of all nonfatal cases"
+          ],
+          "rows": [
+            [
+              "Cl difficile",
+              "2",
+              "3",
+              "14",
+              "6"
+            ],
+            [
+              "S aureus, methicillin-sensitive",
+              "10",
+              "13",
+              "25",
+              "11"
+            ],
+            [
+              "S aureus, methicillin-resistant",
+              "40",
+              "53",
+              "70",
+              "32"
+            ],
+            [
+              "E coli",
+              "10",
+              "13",
+              "50",
+              "23"
+            ],
+            [
+              "Cl perfringens",
+              "1",
+              "1",
+              "1",
+              "<1"
+            ],
+            [
+              "S epidermidis",
+              "2",
+              "3",
+              "30",
+              "14"
+            ],
+            [
+              "Other",
+              "10",
+              "13",
+              "30",
+              "14"
+            ],
+            [
+              "Total",
+              "75",
+              "100",
+              "220",
+              "100"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What is the case-fatality rate for methicillin-resistant S aureus surgical infections in this hospital?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "40/70",
+          "selection_percent": 6
+        },
+        {
+          "letter": "B",
+          "text": "40/110",
+          "selection_percent": 80
+        },
+        {
+          "letter": "C",
+          "text": "40/75",
+          "selection_percent": 9
+        },
+        {
+          "letter": "D",
+          "text": "53/100",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "70/220",
+          "selection_percent": 0
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Case-fatality rate (CFR) is a measure of the severity of a disease or condition. It is defined as the proportion of reported cases of a specific disease or condition (eg, methicillin-resistant S aureus [MRSA]) that are fatal within the population affected by the disease or condition over a specific time. The CFR can be calculated as the number of fatal cases of disease or condition divided by the total number of people with the disease or condition."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this scenario, 40 fatal and 70 nonfatal cases of MRSA infection are reported. Therefore, the CFR is:"
+        },
+        {
+          "type": "paragraph",
+          "text": "CFR = 40 / (40 + 70) = 40 / 110"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) This choice describes the ratio of fatal to nonfatal MRSA infection cases (40/70)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and D) These choices describe the proportion of MRSA deaths out of all surgical infection deaths (40/75 = 53/100)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) This choice describes the proportion of nonfatal cases of MRSA infection out of all nonfatal surgical infection cases (70/220)."
+        }
+      ],
+      "educational_objective": "Case-fatality rate is calculated by dividing the number of fatal cases of a disease or condition by the total number of people with that disease or condition.",
+      "statistics": {
+        "answered_correctly_percent": 80,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 6,
+          "B": 80,
+          "C": 9,
+          "D": 2,
+          "E": 0
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_108029",
+      "source_record_sha256": "b67f8ffa804d0db00ef27bdaeec0831188f06957871f847c14b3d55e15da4fb7",
+      "reviewed_pages": [
+        402,
+        403,
+        404,
+        405,
+        406
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A researcher selects a random sample of 100 men age 18-24 and determines their mean serum total cholesterol is 180 mg/dL with a standard deviation of 40 mg/dL. According to national statistics, cholesterol levels for the population of men age 18-24 follow a normal (gaussian) distribution. Based on this information, approximately 50% of the men in the sample will have which of the following serum total cholesterol levels?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "100-260 mg/dL",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "<140 mg/dL or >220 mg/dL",
+          "selection_percent": 9
+        },
+        {
+          "letter": "C",
+          "text": "140-220 mg/dL",
+          "selection_percent": 45
+        },
+        {
+          "letter": "D",
+          "text": "<180 mg/dL",
+          "selection_percent": 41
+        },
+        {
+          "letter": "E",
+          "text": ">260 mg/dL",
+          "selection_percent": 0
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "figure",
+          "page": 404,
+          "bbox": [
+            385,
+            233,
+            934,
+            492
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "A normal distribution refers to a symmetric, bell-shaped distribution pattern with a fixed proportion of observations lying within specific distances from the mean. For a normal distribution, mean equals median. The median divides a distribution of data in half, so for a normal distribution about 50% of observations lie below the mean and 50% of observations lie above the mean."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, a researcher took a random sample of men age 18-24 and estimated their mean serum total cholesterol at 180 mg/dL with a standard deviation of 40 mg/dL. Therefore, approximately 50% of men age 18-24 in the sample will have serum total cholesterol levels <180 mg/dL."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, B, C, and E) According to the 68-95-99.7 rule for normal distributions, the distribution of serum total cholesterol levels should have the following pattern:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 68% of serum total cholesterol values will be within 1 SD from the mean, calculated as being between [180 − (1 × 40)] = 140 mg/dL and [180 + (1 × 40)] = 220 mg/dL, and (100% − 68%) = 32% will be <140 mg/dL or >220 mg/dL."
+        },
+        {
+          "type": "paragraph",
+          "text": "• 95% of serum total cholesterol values will be within 2 SDs from the mean, calculated as being between [180 − (2 × 40)] = 100 mg/dL and [180 + (2 × 40)] = 260 mg/dL, and (100% − 95%) = 5% will be <100 mg/dL or >260 mg/dL."
+        },
+        {
+          "type": "paragraph",
+          "text": "• 99.7% of serum total cholesterol will be within 3 SDs from the mean, calculated as being between [180 − (3 × 40)] = 60 mg/dL and [180 + (3 × 40)] = 300 mg/dL, and (100% − 99.7%) = 0.3% will be <60 mg/dL or >300 mg/dL."
+        },
+        {
+          "type": "figure",
+          "page": 406,
+          "bbox": [
+            386,
+            158,
+            939,
+            563
+          ],
+          "role": "explanation"
+        }
+      ],
+      "educational_objective": "In a normal distribution, the mean is equal to the median; 50% of observations lie below the mean and 50% of observations lie above the mean.",
+      "statistics": {
+        "answered_correctly_percent": 41,
+        "time_spent_seconds": 5,
+        "version_year": null,
+        "selection_percent": {
+          "A": 3,
+          "B": 9,
+          "C": 45,
+          "D": 41,
+          "E": 0
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_10443",
+      "source_record_sha256": "85f13128feb0d72c3aa2e7b57a5c4b4242d5ced8bc1a8d0ddac44bed94920a43",
+      "reviewed_pages": [
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A residency program organized a barbecue at the beginning of the academic year to welcome the new class of first-year residents. The total number of attendees was 100, including faculty, administrative staff, and residents. Hamburgers, hotdogs, and potato salad were served. The following day, 28 of the attendees had diarrhea and vomiting. All of the attendees were questioned about what they had eaten, and the following table was obtained:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Food item or combination of items",
+            "Number of attendees who ate food item or combination of items",
+            "Number of attendees who developed diarrhea and vomiting"
+          ],
+          "rows": [
+            [
+              "Hamburgers only",
+              "15",
+              "2"
+            ],
+            [
+              "Hotdogs only",
+              "12",
+              "1"
+            ],
+            [
+              "Potato salad only",
+              "10",
+              "3"
+            ],
+            [
+              "Hamburgers and potato salad",
+              "25",
+              "5"
+            ],
+            [
+              "Hotdogs and potato salad",
+              "8",
+              "3"
+            ],
+            [
+              "Hamburgers, hotdogs, and potato salad",
+              "30",
+              "14"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Which of the following best describes the attack rate among all of the attendees who had potato salad?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "8%",
+          "selection_percent": 0
+        },
+        {
+          "letter": "B",
+          "text": "11%",
+          "selection_percent": 1
+        },
+        {
+          "letter": "C",
+          "text": "13%",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "20%",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "28%",
+          "selection_percent": 5
+        },
+        {
+          "letter": "F",
+          "text": "30%",
+          "selection_percent": 15
+        },
+        {
+          "letter": "G",
+          "text": "34%",
+          "selection_percent": 69
+        },
+        {
+          "letter": "H",
+          "text": "47%",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "G",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "There appears to be an outbreak as almost a third of the attendees (28/100) developed diarrhea and vomiting; this is clearly a larger number than expected. The attack rate is the ratio of the number of individuals who become ill divided by the number of individuals who are at risk of contracting that illness; it is often used in outbreak investigations. The attack rate for potato salad corresponds to the proportion of attendees who became ill out of the total number of attendees who had potato salad (alone or in combination with other food items)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Total number of attendees who had potato salad = Number of attendees who had potato salad only + number of attendees who had hamburgers and potato salad + number of attendees who had hotdogs and potato salad + number of attendees who had hamburgers, hotdogs, and potato salad = 10 + 25 + 8 + 30 = 73"
+        },
+        {
+          "type": "paragraph",
+          "text": "Among those, the number who became ill was 25 (3 out of the 10 who had potato salad only + 5 out of the 25 who had hamburgers and potato salad + 3 out of the 8 who had hotdogs and potato salad + 14 out of the 30 who had hamburgers, hotdogs, and potato salad = 25). Therefore, the attack rate for potato salad was: (25/73) × 100 = 34%."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) There were 27 attendees who did not eat potato salad: the 15 who had hamburgers only and the 12 who had hotdogs only. Of those, a total of 3 (2 out of the 15 who ate hamburgers only + 1 out of the 12 who ate hotdogs only = 3) became ill. Therefore, the attack rate among those who did not eat potato salad was: (3/27) × 100 = 11%. Despite the fact that these individuals only ate hotdogs and hamburgers, a percentage of them still became ill, probably as a result of some contamination of these food items with the potato salad."
+        },
+        {
+          "type": "paragraph",
+          "text": "For the sake of completion, the attack rates for the other individual food items or combinations of food items are shown in the following table (they do not need to be calculated to arrive at the correct answer):"
+        },
+        {
+          "type": "table",
+          "caption": "Attack rates by food item",
+          "columns": [
+            "Group",
+            "Food item or combination of items",
+            "Number of attendees who ate food item or combination of items",
+            "Number of attendees who developed diarrhea and vomiting",
+            "Attack rate"
+          ],
+          "rows": [
+            [
+              "Did not have potato salad = 27 (attack rate 11%)",
+              "Hamburgers only",
+              "15",
+              "2",
+              "(2/15) × 100 = 13% (Choice C)"
+            ],
+            [
+              "Did not have potato salad = 27 (attack rate 11%)",
+              "Hotdogs only",
+              "12",
+              "1",
+              "(1/12) × 100 = 8% (Choice A)"
+            ],
+            [
+              "Had potato salad = 73 (attack rate 34%)",
+              "Potato salad only",
+              "10",
+              "3",
+              "(3/10) × 100 = 30% (Choice F)"
+            ],
+            [
+              "Had potato salad = 73 (attack rate 34%)",
+              "Hamburgers and potato salad",
+              "25",
+              "5",
+              "(5/25) × 100 = 20% (Choice D)"
+            ],
+            [
+              "Had potato salad = 73 (attack rate 34%)",
+              "Hotdogs and potato salad",
+              "8",
+              "3",
+              "(3/8) × 100 = 38%"
+            ],
+            [
+              "Had potato salad = 73 (attack rate 34%)",
+              "Hamburgers, hotdogs, and potato salad",
+              "30",
+              "14",
+              "(14/30) × 100 = 47% (Choice H)"
+            ],
+            [
+              "Overall",
+              "",
+              "100",
+              "28",
+              "(28/100) × 100 = 28% (Choice E)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The food item responsible for an outbreak often (though not always) has the largest attack rate and the largest difference in attack rates between those who consumed the item and those who did not. In this example, as calculated above, the difference in attack rate between those who had potato salad and those who did not was: 34% − 11% = 23%. The differences in attack rates were smaller for hamburgers (7%) and hotdogs (16%). It is possible that potato salad is the source of the outbreak."
+        }
+      ],
+      "educational_objective": "The attack rate is the ratio of the number of people who contract an illness divided by the number of people who are at risk of contracting that illness.",
+      "statistics": {
+        "answered_correctly_percent": 69,
+        "time_spent_seconds": 13,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 0,
+          "B": 1,
+          "C": 1,
+          "D": 2,
+          "E": 5,
+          "F": 15,
+          "G": 69,
+          "H": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1302",
+      "source_record_sha256": "f13daac7a127b9458969c6ea73eb803fc07b35999cb6ec15020c2b5fe72dfbed",
+      "reviewed_pages": [
+        414,
+        415,
+        416
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A researcher studying physician behavior is interested in how often primary care physicians take the sexual histories of patients during clinic visits. As part of the study, patients who attend a primary care clinic are asked to fill out a questionnaire immediately following a visit with their physician. Once the physicians become aware that their own behavior is being studied, which of the following is most likely to be a potential problem?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Berkson's bias",
+          "selection_percent": 9
+        },
+        {
+          "letter": "B",
+          "text": "Hawthorne effect",
+          "selection_percent": 69
+        },
+        {
+          "letter": "C",
+          "text": "Lead-time bias",
+          "selection_percent": 2
+        },
+        {
+          "letter": "D",
+          "text": "Pygmalion effect",
+          "selection_percent": 15
+        },
+        {
+          "letter": "E",
+          "text": "Recall bias",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "B",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "The Hawthorne effect (observer effect) is the tendency of study subjects to change their behavior as a result of their awareness that they are being studied. This can impact the observed outcomes, thereby seriously affecting the validity of the study. The Hawthorne effect is commonly seen in studies concerning behavioral outcomes or outcomes that can be influenced by behavioral changes."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, physicians (not patients) are the subjects of the study; those physicians who are aware that they are being studied may modify their behavior and start taking sexual histories."
+        },
+        {
+          "type": "paragraph",
+          "text": "To minimize the Hawthorne effect, study subjects can be kept unaware that they are being studied, but this can occasionally pose ethical problems."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) Berkson's bias refers to selection bias created by choosing hospitalized patients as the control group."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) Lead-time bias refers to the apparent prolongation of survival after applying a screening test that detects a disease earlier than it would have been otherwise detected but without any real effect on prognosis."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Pygmalion effect describes the fact that a researcher's beliefs in the efficacy of treatment can potentially affect the outcome. In the classic classroom experiment that first described the Pygmalion effect, a group of students were randomly assigned high intelligence quotient (IQ) scores; their teachers were then told of these artificial results and had higher expectations of this group as a result. The students with the randomly assigned high IQ scores actually performed better, likely because their teachers unconsciously behaved in a manner that would facilitate their success."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Recall bias results from inaccurate recall of past exposures by patients. Although recall bias is possible whenever questionnaires are administered, it is unlikely in this case as the patients fill out a form immediately upon leaving the doctor's office."
+        }
+      ],
+      "educational_objective": "The Hawthorne effect (observer effect) is the tendency of study subjects to change their behavior as a result of their awareness that they are being studied.",
+      "statistics": {
+        "answered_correctly_percent": 69,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 9,
+          "B": 69,
+          "C": 2,
+          "D": 15,
+          "E": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19199",
+      "source_record_sha256": "5d807d193d748b5e016000212299a036ec0548f9714219d1e9db4073a9c6c877",
+      "reviewed_pages": [
+        417,
+        418,
+        419,
+        420,
+        421
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A pediatric cardiologist decides to determine whether there is a relationship between body composition and blood pressure in a random sample of children and adolescents age 5-15. He used standard procedures to collect anthropometric measurements that included weight, height, hip circumference (HC), and waist circumference (WC). Systolic blood pressure (SBP) and diastolic pressure (DBP) readings were taken at least 3 times at 5-minute intervals after the participants had been seated, and average SBP and DBP readings were calculated based on these measurements. Which of the following statistical tests is adequate to determine whether there is a relationship between WC and average DBP?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Analysis of variance",
+          "selection_percent": 5
+        },
+        {
+          "letter": "B",
+          "text": "Chi-square test",
+          "selection_percent": 9
+        },
+        {
+          "letter": "C",
+          "text": "Correlation analysis",
+          "selection_percent": 55
+        },
+        {
+          "letter": "D",
+          "text": "Meta-analysis",
+          "selection_percent": 1
+        },
+        {
+          "letter": "E",
+          "text": "Two-sample t-test",
+          "selection_percent": 27
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Choosing a statistical test",
+          "columns": [
+            "",
+            "Dependent variable: qualitative (categorical)",
+            "Dependent variable: quantitative"
+          ],
+          "rows": [
+            [
+              "Independent variable: qualitative (categorical)",
+              "Chi-square, logistic regression*",
+              "t test, ANOVA, linear regression"
+            ],
+            [
+              "Independent variable: quantitative",
+              "Logistic regression*",
+              "Correlation, linear regression"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "*Dependent variable must be dichotomous. ANOVA = analysis of variance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Variables are broadly classified as qualitative (ie, categorical) or quantitative (ie, continuous) based on their scale of measurement. Qualitative variables (eg, type of treatment, blood type) represent categories or groups whereas quantitative variables (eg, temperature, glucose levels) represent numerical values. The scale of measurement of the dependent (eg, outcome) and independent (eg, exposures, risk factors) variables in a study determines the correct statistical test for any given situation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Correlation analysis is a statistical technique used to assess the strength and direction of a linear relationship between 2 quantitative variables (often, but not always, a dependent and an independent variable)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this study:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• The quantitative dependent variable was diastolic pressure (DBP)."
+        },
+        {
+          "type": "paragraph",
+          "text": "• The quantitative independent variable was waist circumference (WC)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Correlation analysis can determine whether there is a relationship between DBP and WC. A statistically significant correlation coefficient indicates that DBP and WC have a linear relationship (ie, the null hypothesis is rejected) that is either positive (as WC increases, DBP increases) or negative (as WC increases, DBP decreases)."
+        },
+        {
+          "type": "figure",
+          "page": 421,
+          "bbox": [
+            384,
+            266,
+            943,
+            454
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) The analysis of variance (ANOVA) test compares the mean of a quantitative variable of ≥3 independent groups, as in a study comparing serum ferritin concentrations (ie, quantitative variable) in children (age 0-12), adolescents (age 13-17), adults (age 18-59), and seniors (age ≥60)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The chi-square test evaluates the association between 2 categorical variables, as in a study evaluating the association between sex (ie, \"male\" and \"female\") and myocardial infarction (ie, presence of myocardial infarction, absence of myocardial infarction)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Meta-analysis is a quantitative statistical technique used to combine and analyze data from several studies to conduct an analysis with a greater statistical power than that of the individual studies."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) The two-sample t-test compares the mean of a quantitative variable between 2 groups, as in a study comparing serum ferritin concentrations (ie, quantitative variable) in male and female patients."
+        }
+      ],
+      "educational_objective": "Correlation analysis is a statistical technique used to describe the strength and direction of a linear relationship between 2 quantitative variables.",
+      "statistics": {
+        "answered_correctly_percent": 55,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 5,
+          "B": 9,
+          "C": 55,
+          "D": 1,
+          "E": 27
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

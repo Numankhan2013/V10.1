@@ -69,7 +69,8 @@ def main() -> None:
                 raise SystemExit(f'{STABLE_ID} reconstructed table cells changed: {labels!r} {values!r}')
 
             page.locator(".option-list button").nth(3).click()
-            page.wait_for_timeout(120)
+            # The explanation downloads on demand; read it once it has arrived.
+            page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             support = page.locator(".nk-study-support").inner_text()
             support_lc = support.lower()
             for marker in (
@@ -78,8 +79,8 @@ def main() -> None:
                 "primitive ventricle",
                 "primitive atrium",
                 "sinus venosus",
-                "contextual reconstruction",
-                "not a transcription",
+                "the order is therefore 1-4-3-2",
+                "was rebuilt from its answer",
             ):
                 if marker not in support_lc:
                     raise SystemExit(f"{STABLE_ID} learner explanation missing {marker!r}")

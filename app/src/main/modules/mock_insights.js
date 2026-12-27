@@ -21,7 +21,9 @@
         const pace=answered?(times.length?times.reduce((a,b)=>a+b,0)/times.length:(Number(t.totalTimeMs)||0)/answered)/1000:null;
         const marks=t.marking&&!nkExamIsPlain(t.marking)?nkExamMarks(t):null;
         const missed=Boolean(t.missed);
-        return {t,total,correct,incorrect,answered,blank,timeup,marks,missed,makeup:Boolean(t.makeupFor),booked:Boolean(t.scheduledMockId),
+        // Once a missed mock is made up, that sitting's own row carries the score and the zero drops out.
+        const replaced=missed&&typeof nkSchedReplacement==='function'?nkSchedReplacement((state.scheduledMocks||[]).find(m=>String(m.id)===String(t.scheduledMockId))):null;
+        return {t,total,correct,incorrect,answered,blank,timeup,marks,missed,replaced:Boolean(replaced),makeup:Boolean(t.makeupFor),booked:Boolean(t.scheduledMockId),
           limit:Number(t.secondsPerQuestion)||60,
           // With negative marking the score is marks earned out of the paper's maximum, as in the exam.
           score:marks&&Number(marks.max)>0?Math.max(0,Math.round(Number(marks.score)/Number(marks.max)*100)):Math.round(correct/total*100),accuracy:answered?Math.round(correct/answered*100):null,
@@ -29,7 +31,7 @@
       });
   }
   function nkMiValue(r,metric){
-    if(metric==='score')return r.missed?0:r.score;
+    if(metric==='score')return r.missed?(r.replaced?null:0):r.score;
     if(r.missed)return null;
     return metric==='accuracy'?r.accuracy:metric==='answered'?r.answeredPct:r.pace;
   }
@@ -137,15 +139,15 @@
     return `<footer class="nk-mt-foot"><p>${esc(facts)}</p>${att.booked?`<p><b>${att.streak?`${fmtNum(att.streak)} kept in a row`:'Attendance streak broken'}</b>${att.best>1?` · best run ${fmtNum(att.best)}`:''}</p><span class="nk-sched-attend-dots" aria-hidden="true">${dots}</span>`:''}</footer>`;
   }
   function nkMiTable(rows){
-    return `<div class="nk-sr"><table><caption>Timed tests in this chart</caption><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Answered</th><th>Seconds per answer</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t.title||'Timed test')}${r.missed?' (missed)':''}</td><td>${esc(fmtDate(r.t.createdAt))}</td><td>${nkMiFormat(nkMiValue(r,'score'),'score')}</td><td>${nkMiFormat(nkMiValue(r,'accuracy'),'accuracy')}</td><td>${nkMiFormat(nkMiValue(r,'answered'),'answered')}</td><td>${nkMiFormat(nkMiValue(r,'pace'),'pace')}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="nk-sr"><table><caption>Timed tests in this chart</caption><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Answered</th><th>Seconds per answer</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t.title||'Timed test')}${r.replaced?' (missed, made up)':r.missed?' (missed)':''}</td><td>${esc(fmtDate(r.t.createdAt))}</td><td>${nkMiFormat(nkMiValue(r,'score'),'score')}</td><td>${nkMiFormat(nkMiValue(r,'accuracy'),'accuracy')}</td><td>${nkMiFormat(nkMiValue(r,'answered'),'answered')}</td><td>${nkMiFormat(nkMiValue(r,'pace'),'pace')}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function nkMockInsightsSection(){
     const rows=nkMiRows(),metric=nkMi.metric;
     const head=`<div class="nk-section-head"><h2>Mock tests</h2></div>`;
     if(!rows.length)return `<section class="nk-section nk-mock-in">${head}<div class="nk-mt-empty"><p>Sit a timed test or book a mock. Score, accuracy, pace and where your marks go will build up here.</p><button type="button" onclick="window.QB.nav('tests')">Go to Tests ${navIcon('chevron',16)}</button></div></section>`;
     if(nkMi.pinned!=null&&(nkMi.pinned>=rows.length||nkMiValue(rows[nkMi.pinned],metric)==null))nkMi.pinned=null;
-    const legend=metric==='score'&&rows.some(r=>r.missed||r.booked||r.makeup)?`<div class="nk-mt-legend"><span><i></i>Timed test</span>${rows.some(r=>r.booked)?'<span><i class="is-booked"></i>Booked mock</span>':''}${rows.some(r=>r.makeup)?'<span><i class="is-makeup"></i>Make-up</span>':''}${rows.some(r=>r.missed)?'<span><i class="is-missed"></i>Missed · 0</span>':''}</div>`
-      :metric!=='score'&&rows.some(r=>r.missed)?`<p class="nk-mt-note">Missed mocks count only toward score.</p>`:'';
+    const legend=metric==='score'&&rows.some(r=>r.missed||r.booked||r.makeup)?`<div class="nk-mt-legend"><span><i></i>Timed test</span>${rows.some(r=>r.booked)?'<span><i class="is-booked"></i>Booked mock</span>':''}${rows.some(r=>r.makeup)?'<span><i class="is-makeup"></i>Make-up</span>':''}${rows.some(r=>r.missed&&!r.replaced)?'<span><i class="is-missed"></i>Missed · 0</span>':''}</div>`
+      :metric!=='score'&&rows.some(r=>r.missed)?`<p class="nk-mt-note">Missed mocks count only toward score, until you make them up.</p>`:'';
     return `<section class="nk-section nk-mock-in" data-metric="${metric}">${head}
       <div class="nk-mt-card">
         <div class="nk-mt-metrics" role="radiogroup" aria-label="Measure">${Object.entries(NK_MI_METRICS).map(([k,m])=>`<button type="button" role="radio" aria-checked="${k===metric}" class="${k===metric?'is-on':''}" onclick="window.QB.nkMockInsightSet('${k}')">${m.label}</button>`).join('')}</div>

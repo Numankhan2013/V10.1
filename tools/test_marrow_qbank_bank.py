@@ -43,7 +43,7 @@ def texts(q: dict):
 def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "tools/marrow_qbank_bank.py"), "--check"], check=True)
     page = (ROOT / "app/src/main/assets/index.html").read_text(encoding="utf-8")
-    assert '<script defer src="marrow_qbank_visual_metadata.js"></script>' in page
+    assert '<script async src="marrow_qbank_visual_metadata.js"></script>' in page
     assert "marrow_qbank_records()" in (ROOT / "tools/build_app_data.py").read_text(encoding="utf-8")
     assert "release_marrow_qbank()" in (ROOT / "tools/build_app_data.py").read_text(encoding="utf-8")
     assert "marrow_qbank_visual_metadata.js" in (ROOT / "tools/build_web_dist.py").read_text(encoding="utf-8")

@@ -94,13 +94,13 @@ def main() -> None:
             }""")
             assert start_bounds["top"] >= 0 and start_bounds["bottom"] <= start_bounds["navTop"] - 8, start_bounds
             page.screenshot(path=str(output / "cbt-builder-questions-phone.png"), full_page=True)
-            page.get_by_role("button", name="Start timed CBT").click()
+            page.get_by_role("button", name="Start test").click()
             page.wait_for_function("location.hash==='#exam' && window.QB.getState().activeSession?.mode==='exam'")
             session = page.evaluate("window.QB.getState().activeSession")
             assert len(session["questionIds"]) == min(10, pool)
             assert all(str(qid).startswith("marrow__ANAT") for qid in session["questionIds"])
             assert session["originRoute"] == "tests"
-            assert "Anatomy · Marrow CBT" == session["title"]
+            assert "Anatomy · Marrow test" == session["title"]
             assert not errors, errors
             browser.close()
     finally:

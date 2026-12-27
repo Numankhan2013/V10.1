@@ -26,7 +26,7 @@
         "neuromuscular junction"
       ],
       "rationales": {
-        "a": "The source keys all four numbered relationships; this option includes only a subset of them.",
+        "a": "The answer is all four numbered relationships; this option includes only a subset of them.",
         "b": "This option omits one of the source-supported numbered relationships.",
         "d": "This option also omits one of the source-supported numbered relationships, so it is incomplete."
       },
@@ -87,8 +87,8 @@
       }
     },
     "marrow__PHYS_CH09_Q005": {
-      "takeaway": "GABA is an amino-acid neurotransmitter, not a monoamine; the stored 'DOPA' option makes this source item potentially ambiguous.",
-      "displayText": "GABA is synthesized from glutamate and is classified as an amino-acid neurotransmitter, not a monoamine. Canonical monoamine neurotransmitters include dopamine, norepinephrine, epinephrine, serotonin and histamine.\n\nThe imported option C reads 'DOPA'. L-DOPA is a catecholamine precursor rather than a canonical neurotransmitter, so as stored the item contains a second problematic option. The source key A is preserved, but the option text should be checked against the original page in case 'DOPA' is an OCR/truncation of 'dopamine'.",
+      "takeaway": "GABA is an amino-acid neurotransmitter, not a monoamine.",
+      "displayText": "GABA is synthesized from glutamate and is classified as an amino-acid neurotransmitter, not a monoamine. Canonical monoamine neurotransmitters include dopamine, norepinephrine, epinephrine, serotonin and histamine.\n\nNote: L-DOPA itself is a catecholamine precursor rather than a neurotransmitter; option C most likely means dopamine.",
       "emphasis": [
         "GABA",
         "amino-acid neurotransmitter",
@@ -97,7 +97,7 @@
       ],
       "rationales": {
         "b": "Norepinephrine is a catecholamine monoamine neurotransmitter.",
-        "c": "As stored, L-DOPA is a precursor rather than a canonical monoamine neurotransmitter; this makes the item ambiguous and warrants source-page review.",
+        "c": "DOPA is the precursor of dopamine, a catecholamine; the option most likely means dopamine, which is a monoamine.",
         "d": "Serotonin (5-HT) is an indoleamine monoamine neurotransmitter."
       },
       "reconstruction": {
@@ -153,7 +153,7 @@
       "rationales": {
         "a": "Glutamate is predominantly excitatory in the CNS.",
         "b": "Acetylcholine has excitatory or modulatory actions depending on receptor and circuit; it is not the principal inhibitory brain transmitter.",
-        "d": "Glycine is an important inhibitory transmitter, especially in spinal cord/brainstem, but GABA is the source-keyed major inhibitory brain transmitter."
+        "d": "Glycine is an important inhibitory transmitter, especially in spinal cord/brainstem, but GABA is the major inhibitory brain transmitter."
       }
     },
     "marrow__PHYS_CH09_Q009": {
@@ -203,7 +203,7 @@
     },
     "marrow__PHYS_CH09_Q012": {
       "takeaway": "A fast EPSP is commonly produced by net inward Na+ current.",
-      "displayText": "An excitatory postsynaptic potential depolarizes the postsynaptic membrane toward threshold. Opening excitatory cation channels commonly produces net Na+ influx, making the cell interior less negative.\n\nEPSPs can also be enhanced by reduced K+ or Cl− conductance, but among the listed ions Na+ influx is the source-keyed mechanism.",
+      "displayText": "An excitatory postsynaptic potential depolarizes the postsynaptic membrane toward threshold. Opening excitatory cation channels commonly produces net Na+ influx, making the cell interior less negative.\n\nEPSPs can also be enhanced by reduced K+ or Cl− conductance, but among the listed ions Na+ influx is the mechanism.",
       "emphasis": [
         "EPSP",
         "net Na+ influx",
@@ -228,7 +228,7 @@
       "rationales": {
         "a": "Na+ influx depolarizes the postsynaptic cell and favors an EPSP.",
         "b": "K+ efflux—not K+ influx—is a common inhibitory mechanism.",
-        "c": "Ca2+ influx generally participates in excitation/signaling rather than producing the source-keyed fast IPSP."
+        "c": "Ca2+ influx generally participates in excitation/signaling rather than producing the fast IPSP."
       }
     },
     "marrow__PHYS_CH09_Q014": {
@@ -304,7 +304,7 @@
         "Purkinje cells"
       ],
       "rationales": {
-        "a": "The medulla contains inhibitory circuits, but it is not the source-keyed classic example here.",
+        "a": "The medulla contains inhibitory circuits, but it is not the classic example here.",
         "b": "The pituitary gland is not the classic neural feedforward-inhibition circuit asked for.",
         "d": "Renshaw cells mediate recurrent feedback inhibition, not feedforward inhibition."
       }
@@ -321,7 +321,7 @@
       "rationales": {
         "a": "Na+ channels generate the upstroke but prolonged Na+ opening is not the source mechanism of presynaptic facilitation.",
         "b": "The classic facilitation mechanism reduces/closes K+ conductance rather than prolonging K+ channel opening.",
-        "d": "Cl− channels are associated more with inhibitory mechanisms than the source-keyed facilitation pathway."
+        "d": "Cl− channels are associated more with inhibitory mechanisms than the facilitation pathway."
       }
     },
     "marrow__PHYS_CH09_Q020": {
@@ -385,8 +385,8 @@
       }
     },
     "marrow__PHYS_CH09_Q024": {
-      "takeaway": "Enkephalins preferentially act at δ-opioid receptors; the source receptor symbols are OCR-corrupted.",
-      "displayText": "Endogenous opioid peptides have overlapping receptor actions but characteristic preferences: enkephalins have high affinity for δ receptors, dynorphins preferentially activate κ receptors, and β-endorphin has strong μ (and also δ) activity.\n\nThe imported Greek receptor symbols are corrupted. The source key for enkephalin–δ is consistent with standard pharmacology, so the learner-facing explanation restores the receptor names rather than preserving unreadable symbols.",
+      "takeaway": "Enkephalins preferentially act at δ-opioid receptors.",
+      "displayText": "Endogenous opioid peptides have overlapping receptor actions but characteristic preferences: enkephalins have high affinity for δ receptors, dynorphins preferentially activate κ receptors, and β-endorphin has strong μ (and also δ) activity.\n\nEnkephalin–δ is the correct pair.",
       "emphasis": [
         "enkephalins",
         "δ receptors",
@@ -395,7 +395,7 @@
       ],
       "rationales": {
         "b": "Dynorphins preferentially activate κ rather than the receptor shown in the corrupted source option.",
-        "c": "β-Endorphin is strongly active at μ receptors; the source option's corrupted symbol does not represent the keyed enkephalin–δ pairing.",
+        "c": "β-Endorphin is strongly active at μ receptors.",
         "d": "Because the individual B/C pairings are not both correct, the combined option is incorrect."
       },
       "reconstruction": {

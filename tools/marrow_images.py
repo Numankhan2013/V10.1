@@ -229,7 +229,7 @@ def validate(registry):
         assert len(src['region'])==4 and src['region'][0]<src['region'][2] and src['region'][1]<src['region'][3]
         assert all(isinstance(n,(float,int)) and __import__('math').isfinite(n) for n in src['region'])
         assert src['region'][0]>=0 and src['region'][1]>=0
-        assert asset['method'] in {'native-jpeg-stream','region-render','svg-reconstruction','hybrid-overlay','conservative-processing'}
+        assert asset['method'] in {'native-jpeg-stream','region-render','svg-reconstruction','hybrid-overlay','conservative-processing','open-model-replacement'}
         for binding in asset['bindings']:
             assert qs[binding['questionId']]['subject']==asset['subject']
             assert binding['role'] in {'question','explanation'}
@@ -279,7 +279,12 @@ def release(registry):
         for b in a['bindings']:
             if not binding_is_released(a,b):
                 continue
-            runtime.setdefault(b['questionId'],[]).append({'id':a['id'],'role':b['role'],
+            shown=runtime.setdefault(b['questionId'],[])
+            # One picture is shown once per question, with the question if it belongs to both parts.
+            if any(r['src']==rel and (r['role']=='question' or r['role']==b['role']) for r in shown):
+                continue
+            shown[:]=[r for r in shown if r['src']!=rel]
+            shown.append({'id':a['id'],'role':b['role'],
                  'order':b['order'],'src':rel,'alt':b.get('alt','Source figure'),
                  'status':a['status'],'width':p['width'],'height':p['height']})
     for rows in runtime.values():

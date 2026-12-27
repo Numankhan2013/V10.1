@@ -1,0 +1,1194 @@
+{
+  "schema_version": 1,
+  "source_pdf_sha256": "82c97582c1a6fd7ac47570183cc80c7cd232ad3557203e3cc4b4d2c6a55b16c9",
+  "records": [
+    {
+      "id": "UWORLD_19406",
+      "source_record_sha256": "b004db96abc64e3244b2f66f1d1989edf9271cd23dcc46a5032c4d0f94c03b5f",
+      "reviewed_pages": [
+        464,
+        465,
+        466
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "An investigator is conducting a randomized, double-blind, placebo-controlled clinical trial of a new drug for the treatment of peripheral neuropathy in adults with multiple myeloma (MM). One hundred fifty patients with MM are enrolled in the trial and randomized to receive either the new drug (n = 75) or placebo (n = 75). Trial protocol requires that patients in both groups take 1 pill per day and keep a pain diary. After 3 months of treatment, each patient is interviewed, and the pain diaries are reviewed; 9 patients taking the new drug and 3 patients taking placebo did not take the pills as instructed. The investigator decides to conduct an intention-to-treat analysis of the study data. Which of the following best describes how the data pertaining to all patients who did not adhere to protocol should be treated?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Conduct separate analyses of the 12 nonadherent patients and the 138 adherent patients",
+          "selection_percent": 12
+        },
+        {
+          "letter": "B",
+          "text": "Exclude all 12 nonadherent patients from analysis",
+          "selection_percent": 28
+        },
+        {
+          "letter": "C",
+          "text": "Exclude the 3 nonadherent patients in the group taking placebo from analysis",
+          "selection_percent": 1
+        },
+        {
+          "letter": "D",
+          "text": "Exclude the 9 nonadherent patients in the group taking the new drug from analysis",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "Keep all 12 nonadherent patients in their respective groups for analysis",
+          "selection_percent": 55
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "An intention-to-treat (ITT) analysis compares treatment groups in a randomized trial by including all subjects as initially allocated after randomization regardless of what happens during the study period. The rationale is that if subjects have such a poor treatment response (or are so inconvenienced by treatment administration or side effects) as to not follow protocol specifications or drop out of the study, then their outcomes should be attributed to that intervention (ie, nonadherence is related to the practical benefits of treatment). ITT analysis also helps avoid the effects of attrition (eg, loss to follow-up, dropout) and crossover (eg, switching to another assigned intervention), which may disrupt the benefit of randomization and introduce bias in the estimation of the effect of the intervention."
+        },
+        {
+          "type": "paragraph",
+          "text": "ITT analysis may lead to a more conservative estimate of the effect of the intervention. If attrition or crossover is significant, ITT analysis may be less likely to identify a statistically significant difference between treatments (ie, shift toward the null hypothesis). However, results will reflect the expected effect of the intervention in a practical clinical setting."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, C, and D) In accordance with ITT analysis, the investigator in this case should keep the 12 nonadherent patients in their respective groups for analysis."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) An analysis that includes only those patients who strictly adhered to a research protocol (ie, excluding all nonadherent patients from analysis) follows a per-protocol (PP) principle. In PP analysis, the benefit of randomization can be lost with significant subject attrition (eg, sicker subjects selectively dropping out, introducing bias). PP analysis can also overestimate the effect of the intervention in a practical clinical setting, particularly when the treatment is somehow aversive to patients."
+        }
+      ],
+      "educational_objective": "Intention-to-treat analysis includes each subject in their initial randomization group even if subjects stop the intervention or shift to a different intervention. This approach tends to provide a conservative but more valid estimate of the intervention effect in real-world scenarios (ie, clinical settings).",
+      "statistics": {
+        "answered_correctly_percent": 55,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 12,
+          "B": 28,
+          "C": 1,
+          "D": 3,
+          "E": 55
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1207",
+      "source_record_sha256": "47df3f6cf3d0bf98b64a92bc75e6dbfcc1425a1d25ca51e269a3c3ae8611f422",
+      "reviewed_pages": [
+        467,
+        468,
+        469,
+        470,
+        471
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study evaluated the role of angiotensin-converting enzyme (ACE) inhibitors in the prevention of coronary events in patients with diabetes. During 5 years of follow-up, 120 out of 400 diabetic patients who had taken an ACE inhibitor developed an acute coronary event. Over the same time, 100 out of 300 diabetic patients who had not taken an ACE inhibitor experienced coronary events. What was the relative risk of developing a coronary event in diabetic patients who were taking ACE inhibitors compared to diabetic patients who were not taking ACE inhibitors?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "(120x100)/(280x200)",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "(120x200)/(100x280)",
+          "selection_percent": 11
+        },
+        {
+          "letter": "C",
+          "text": "(120x280)/(100x200)",
+          "selection_percent": 4
+        },
+        {
+          "letter": "D",
+          "text": "(120/220)/(280/480)",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "(120/400)/(100/300)",
+          "selection_percent": 77
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "It is important to know how to calculate some basic measures of association when given raw data. The first step is to organize the data into a 2 × 2 (contingency) table as shown below. The standard format includes the exposures in the rows (with \"exposure present\" listed above \"exposure absent\") and the outcomes in the columns (with \"outcome present\" listed before \"outcome absent\")."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Coronary event",
+            "No coronary event",
+            ""
+          ],
+          "rows": [
+            [
+              "ACE inhibitor",
+              "120 (a)",
+              "280 (b)",
+              "400"
+            ],
+            [
+              "No ACE inhibitor",
+              "100 (c)",
+              "200 (d)",
+              "300"
+            ],
+            [
+              "",
+              "220",
+              "480",
+              "700"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The relative risk (RR) represents the risk of an outcome (eg, coronary event) in the exposed (eg, angiotensin-converting enzyme [ACE] inhibitor) divided by the risk of that outcome in the unexposed (eg, no ACE inhibitor). For cohort studies, it is calculated using the following formula:"
+        },
+        {
+          "type": "paragraph",
+          "text": "RR = [a/(a + b)] / [c/(c + d)] = (120/400)/(100/300) = 0.90"
+        },
+        {
+          "type": "paragraph",
+          "text": "Understanding the values calculated (rather than memorizing several formulas) would prevent errors that could occur if the standard format for the 2 × 2 table is not followed. By definition, RR = risk among the exposed/risk among the unexposed. In this example, 400 diabetic patients were taking ACE inhibitors (exposed) and 120 of those had a coronary event. Therefore, the risk among the exposed is 120/400. Similarly, 300 diabetic patients were not taking ACE inhibitors (unexposed) and 100 of those had a coronary event. Therefore, the risk among the unexposed is 100/300. The RR is the ratio of those 2 values: RR = (120/400)/(100/300)."
+        },
+        {
+          "type": "table",
+          "caption": "Standard 2 × 2 (contingency) table",
+          "columns": [
+            "",
+            "Outcome/disease present",
+            "Outcome/disease absent",
+            ""
+          ],
+          "rows": [
+            [
+              "Exposure/risk factor present",
+              "a",
+              "b",
+              "a + b"
+            ],
+            [
+              "Exposure/risk factor absent",
+              "c",
+              "d",
+              "c + d"
+            ],
+            [
+              "",
+              "a + c",
+              "b + d",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The odds ratio (OR) is calculated using the following formula: OR = ad/bc. The OR is often calculated in case-control studies where RR cannot be obtained because such studies do not follow patients over time to determine the incidence of a new outcome."
+        }
+      ],
+      "educational_objective": "The relative risk (RR) represents the risk of an outcome in the exposed divided by the risk of that outcome in the unexposed. Applying the correct formula for RR calculations depends on the proper formatting of a 2 × 2 (contingency) table.",
+      "statistics": {
+        "answered_correctly_percent": 77,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 3,
+          "B": 11,
+          "C": 4,
+          "D": 3,
+          "E": 77
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19511",
+      "source_record_sha256": "491307412eb7d473c7781b973ca509b5b90a6cbe85334cee78b3116e33e41834",
+      "reviewed_pages": [
+        472,
+        473,
+        474,
+        475
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Drugs A and B are 2 new experimental drugs being tested for the treatment of a novel respiratory viral infection that causes acute respiratory failure and death in children. Part of the testing process is to analyze the 2-week survival after treatment to determine the clinical efficacy of the experimental drugs. A total of 60 children recently diagnosed with the disease are randomly assigned in a 1:1:1 ratio to receive Drug A, Drug B, or placebo. The absolute risk reduction of Drug A compared to placebo was found to be 0.05, whereas the absolute risk reduction of Drug B compared to placebo was found to be 0.20. Based on these results, which of the following statements comparing the effectiveness of Drugs A and B in treating children infected with the novel virus is most appropriate?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Drugs A and B require treating the same number of children to prevent 1 additional death, so they are equally effective",
+          "selection_percent": 0
+        },
+        {
+          "letter": "B",
+          "text": "Drug A requires treating fewer children to prevent 1 additional death compared to Drug B, so Drug A is less effective than Drug B",
+          "selection_percent": 1
+        },
+        {
+          "letter": "C",
+          "text": "Drug A requires treating fewer children to prevent 1 additional death compared to Drug B, so Drug A is more effective than Drug B",
+          "selection_percent": 11
+        },
+        {
+          "letter": "D",
+          "text": "Drug A requires treating more children to prevent 1 additional death compared to Drug B, so Drug A is less effective than Drug B",
+          "selection_percent": 84
+        },
+        {
+          "letter": "E",
+          "text": "Drug A requires treating more children to prevent 1 additional death compared to Drug B, so Drug A is more effective than Drug B",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Common measures of therapeutic efficacy",
+          "columns": [
+            "Term",
+            "Definition",
+            "Calculation"
+          ],
+          "rows": [
+            [
+              "Absolute risk reduction (ARR)",
+              "Percentage indicating the actual difference in event rate between control & treatment groups",
+              "ARR = control rate − treatment rate"
+            ],
+            [
+              "Relative risk reduction (RRR)",
+              "Percentage indicating relative reduction in the treatment event rate compared to the control group",
+              "RRR = ARR / control rate"
+            ],
+            [
+              "Relative risk (RR)",
+              "Ratio of the probability of an event occurring in the treatment group compared to the control group",
+              "RR = treatment rate / control rate"
+            ],
+            [
+              "Number needed to treat (NNT)",
+              "Number of individuals who need to be treated to prevent a negative outcome in 1 patient",
+              "NNT = 1 / ARR"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The absolute risk reduction (ARR) describes the efficacy of a treatment (eg, Drug A) compared to a control group (eg, placebo); it is the difference in the risk (or rate) of a negative event (eg, death) between treatment and control groups:"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR = (Risk_{control} − Risk_{treatment})"
+        },
+        {
+          "type": "paragraph",
+          "text": "ARR expressed as a percentage describes the number of negative events (eg, deaths) prevented in 100 patients. For example, an ARR of 0.05 indicates that 5 of 100 patients treated with a treatment (eg, Drug A) would be prevented from developing a negative event. Therefore, to prevent 1 patient from developing a negative event, it would be necessary to treat 100 / 5 = 1 / 0.05 = 20 patients. This is the number needed to treat (NNT)."
+        },
+        {
+          "type": "paragraph",
+          "text": "NNT is the number of patients who need to be treated with a treatment (eg, Drug A) to prevent 1 additional negative event (eg, death) compared to a control group (eg, placebo); NNT is the inverse of the ARR: NNT = 1 / ARR"
+        },
+        {
+          "type": "paragraph",
+          "text": "A lower NNT indicates more effective treatments because fewer patients would need to be treated to prevent 1 additional negative outcome."
+        },
+        {
+          "type": "paragraph",
+          "text": "NNTs can be used to compare the effectiveness of different treatments within a single study or between similar studies (eg, similar patient characteristics, control groups, duration of follow-up)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this example, a single study is testing 2 treatments (ie, Drugs A and B) against placebo (ie, control group) to prevent death (ie, negative effect) in recently diagnosed children randomized to treatment groups with a similar follow-up (ie, 2-week survival):"
+        },
+        {
+          "type": "paragraph",
+          "text": "• Drug A versus placebo: ARR = 0.05, so NNT = 1 / 0.05 = 20"
+        },
+        {
+          "type": "paragraph",
+          "text": "• Drug B versus placebo: ARR = 0.20, so NNT = 1 / 0.20 = 5"
+        },
+        {
+          "type": "paragraph",
+          "text": "Drug A requires treating more children to prevent 1 additional death compared to Drug B (20 vs 5). A higher NNT indicates a lower effectiveness; therefore, Drug A is less effective compared to Drug B (Choices A, B, C, and E)."
+        }
+      ],
+      "educational_objective": "The number needed to treat (NNT) is the number of patients who need to receive a treatment to prevent 1 additional negative event. NNT is the inverse of the absolute risk reduction. The lower the NNT, the more effective the treatment because fewer patients need be treated to prevent 1 additional negative event.",
+      "statistics": {
+        "answered_correctly_percent": 84,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 0,
+          "B": 1,
+          "C": 11,
+          "D": 84,
+          "E": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1185",
+      "source_record_sha256": "ddd4449b3bdb85992c361e02bed7caf51ed0a983f0beb590cb049fc003536eb2",
+      "reviewed_pages": [
+        476,
+        477,
+        478,
+        479,
+        480
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A 45-year-old man comes to the office for a routine visit. The patient has a first-degree relative with Alzheimer dementia and is concerned about his chances of developing the disease. He has read in the newspaper that decreased consumption of yellow and orange fruits and vegetables has been associated with Alzheimer disease and would like to know how likely he is to develop the disease. A medical literature review uncovers a recent cohort study that evaluated the association between blood carotene concentration and Alzheimer disease. The development of the disease was evaluated in a 20-year follow-up study of 200 middle-aged subjects who have a first-degree relative with Alzheimer disease. The results are as follows:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "Low carotene level",
+            "Normal carotene level",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Developed Alzheimer disease",
+              "18",
+              "42",
+              "60"
+            ],
+            [
+              "Did not develop Alzheimer disease",
+              "27",
+              "113",
+              "140"
+            ],
+            [
+              "Total",
+              "45",
+              "155",
+              "200"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Assuming the patient has low carotene levels, what is his 20-year risk of developing Alzheimer disease?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.19",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "0.23",
+          "selection_percent": 3
+        },
+        {
+          "letter": "C",
+          "text": "0.27",
+          "selection_percent": 4
+        },
+        {
+          "letter": "D",
+          "text": "0.30",
+          "selection_percent": 15
+        },
+        {
+          "letter": "E",
+          "text": "0.40",
+          "selection_percent": 73
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Risk is the probability of developing a disease or other health outcome over the study period. In this example, it represents the probability of developing Alzheimer disease over a 20-year period among middle-aged subjects who have a first-degree relative with the disease. To calculate this probability in subjects with low carotene levels, divide the number of subjects who develop Alzheimer disease in the low carotene group (18) by the overall number of subjects in the low carotene group (18 + 27 = 45)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Risk of developing Alzheimer disease among subjects with low carotene = 18 / (18 + 27) = 18 / 45 = 0.40"
+        },
+        {
+          "type": "paragraph",
+          "text": "This means that, among subjects with low carotene levels, there is a 40% probability of developing Alzheimer disease in 20 years."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note that this is different from the relative risk (RR) of Alzheimer disease in subjects with low carotene levels compared to those with normal carotene groups:"
+        },
+        {
+          "type": "paragraph",
+          "text": "RR = risk of developing Alzheimer disease among subjects with low carotene levels / risk of developing Alzheimer disease among subjects with normal carotene levels = 0.4 / [42 / (42 + 113)] = 0.4 / 0.27 = 1.48"
+        },
+        {
+          "type": "paragraph",
+          "text": "As the data is not presented in the standard 2 × 2 (contingency) table format, care must be taken to perform the calculations without relying on memorized formulas."
+        },
+        {
+          "type": "table",
+          "caption": "Standard 2 × 2 (contingency) table",
+          "columns": [
+            "",
+            "Outcome/disease present",
+            "Outcome/disease absent",
+            ""
+          ],
+          "rows": [
+            [
+              "Exposure/risk factor present",
+              "a",
+              "b",
+              "a + b"
+            ],
+            [
+              "Exposure/risk factor absent",
+              "c",
+              "d",
+              "c + d"
+            ],
+            [
+              "",
+              "a + c",
+              "b + d",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A and D) The prevalence of low carotene (exposure) among subjects who do not develop Alzheimer disease is 27 / (27 + 113) = 27 / 140 = 0.19 (19%). The prevalence of low carotene (exposure) among subjects who develop Alzheimer disease is 18 / (18 + 42) = 18 / 60 = 0.3 (30%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The prevalence of low carotene in the entire cohort is (18 + 27) / (18 + 42 + 27 + 113) = 45 / 200 = 0.23 (23%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) As noted in the RR calculation above, the 20-year risk of developing Alzheimer disease among subjects with normal carotene levels is 42 / (42 + 113) = 42 / 155 = 0.27 (27%)."
+        }
+      ],
+      "educational_objective": "Risk is the probability of developing a disease over a certain period of time. To calculate this probability, divide the number of affected subjects by the total number of subjects in the corresponding exposure group.",
+      "statistics": {
+        "answered_correctly_percent": 73,
+        "time_spent_seconds": 4,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 3,
+          "B": 3,
+          "C": 4,
+          "D": 15,
+          "E": 73
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1177",
+      "source_record_sha256": "4eb8c9f31de2986add7f2014f10ef7e854464d7dedd890beee402153c3c8b45c",
+      "reviewed_pages": [
+        481,
+        482,
+        483,
+        484,
+        485
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "The results of a study investigating a new diagnostic test for acute myocardial infarction (MI) are given in the table below.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "MI",
+            "No MI"
+          ],
+          "rows": [
+            [
+              "Test positive",
+              "75",
+              "20"
+            ],
+            [
+              "Test negative",
+              "25",
+              "80"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What is the sensitivity of the new diagnostic test?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "25%",
+          "selection_percent": 1
+        },
+        {
+          "letter": "B",
+          "text": "37.5%",
+          "selection_percent": 0
+        },
+        {
+          "letter": "C",
+          "text": "50%",
+          "selection_percent": 0
+        },
+        {
+          "letter": "D",
+          "text": "75%",
+          "selection_percent": 88
+        },
+        {
+          "letter": "E",
+          "text": "79%",
+          "selection_percent": 5
+        },
+        {
+          "letter": "F",
+          "text": "80%",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "D",
+      "explanation": [
+        {
+          "type": "table",
+          "caption": "Diagnostic test performance",
+          "columns": [
+            "",
+            "Positive condition",
+            "Negative condition",
+            ""
+          ],
+          "rows": [
+            [
+              "Positive test result",
+              "TP",
+              "FP",
+              "PPV = TP / (TP + FP)"
+            ],
+            [
+              "Negative test result",
+              "FN",
+              "TN",
+              "NPV = TN / (TN + FN)"
+            ],
+            [
+              "",
+              "Sensitivity = TP / (TP + FN)",
+              "Specificity = TN / (TN + FP)",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "FN = false negative; FP = false positive; NPV = negative predictive value; PPV = positive predictive value; TN = true negative; TP = true positive."
+        },
+        {
+          "type": "paragraph",
+          "text": "The data is presented in the standard 2 × 2 (contingency) table format. The sensitivity of a test refers to its ability to correctly identify individuals affected with a disease. It is the number of true positives divided by the total number of patients with the disease. Sensitivity should be high in screening tests in order to pick up all cases of a disease (decrease false negatives). Using the generic 2 × 2 (contingency) table: Sensitivity = TP / (TP + FN), where TP is true positives and FN is false negatives."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case: Sensitivity = 75 / (75 + 25) = 75/100 = 0.75 (or 75%)"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice A) The false negative rate is (1 − sensitivity) = 1 − 0.75 = 0.25 (or 25%). The false negative rate is not affected by disease prevalence."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) The value 37.5% is obtained by dividing the TP (75) by the total number of patients in the study (75 + 25 + 20 + 80 = 200)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice C) The number of patients with myocardial infarction (MI) based on the gold standard is 100 (= 75 + 25). The total number of patients in the study is 200 (= 75 + 25 + 20 + 80). Therefore, the prevalence of MI in this sample is 100/200 = 0.5 (or 50%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) The positive predictive value (PPV) of the test (the probability that a person has the disease given a positive test result) is given by: PPV = TP / (TP + FP), where FP is false positives."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, PPV = 75 / (75 + 20) = 75/95 = 0.79 (or 79%)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice F) The test specificity (its ability to correctly identify individuals without the disease) is 80 / (80 + 20) = 80/100 = 0.80 (or 80%)."
+        }
+      ],
+      "educational_objective": "Sensitivity = true positives / (true positives + false negatives). Screening tests should have high sensitivity.",
+      "statistics": {
+        "answered_correctly_percent": 88,
+        "time_spent_seconds": 9,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 88,
+          "E": 5,
+          "F": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19314",
+      "source_record_sha256": "65c25707b589508ff478a15bbcb48f31a5956567c3fbbfad1f5ec8adafceada4",
+      "reviewed_pages": [
+        486,
+        487,
+        488,
+        489,
+        490
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A study was conducted to assess the age at menarche among young female gymnasts. Based on commitment to the sport, gymnasts were divided into two groups: competitive gymnasts and recreational gymnasts.",
+      "question_blocks": [
+        {
+          "type": "table",
+          "caption": "Age at menarche",
+          "columns": [
+            "",
+            "Sample size (n)",
+            "Mean, y",
+            "Standard deviation, y"
+          ],
+          "rows": [
+            [
+              "Competitive",
+              "16",
+              "13.4",
+              "1.3"
+            ],
+            [
+              "Recreational",
+              "22",
+              "12.3",
+              "0.8"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Assuming that age at menarche is normally distributed, which of the following is closest to the probability that a randomly chosen competitive gymnast will have onset of menarche at age ≥16?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.997",
+          "selection_percent": 3
+        },
+        {
+          "letter": "B",
+          "text": "0.950",
+          "selection_percent": 7
+        },
+        {
+          "letter": "C",
+          "text": "0.680",
+          "selection_percent": 3
+        },
+        {
+          "letter": "D",
+          "text": "0.160",
+          "selection_percent": 4
+        },
+        {
+          "letter": "E",
+          "text": "0.025",
+          "selection_percent": 72
+        },
+        {
+          "letter": "F",
+          "text": "0.0015",
+          "selection_percent": 9
+        }
+      ],
+      "correct_label": "E",
+      "explanation": [
+        {
+          "type": "figure",
+          "page": 488,
+          "bbox": [
+            386,
+            158,
+            939,
+            563
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "A normal (Gaussian) distribution is a symmetrical, bell-shaped distribution with a fixed percentage of observations lying within a certain distance of the mean. This distance is called the standard deviation (SD) and represents the degree of dispersion from the mean. The 68-95-99.7 rule for normal distributions states that 68% of all observations lie within 1 SD of the mean, 95% of all observations lie within 2 SDs of the mean, and 99.7% of all observations lie within 3 SDs of the mean. For competitive gymnasts in this sample, the mean age at menarche is 13.4 years, with a SD of 1.3 years. Based on the 68-95-99.7 rule:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 68% of observations lie within 1 SD: 13.4 ± 1.3 = 12.1-14.7."
+        },
+        {
+          "type": "paragraph",
+          "text": "• 95% of observations lie within 2 SDs: 13.4 ± 2.6 = 10.8-16.0."
+        },
+        {
+          "type": "paragraph",
+          "text": "• 99.7% of observations lie within 3 SDs: 13.4 ± 3.9 = 9.5-17.3."
+        },
+        {
+          "type": "paragraph",
+          "text": "An onset of menarche at age ≥16 years is 2 SDs from the mean; therefore, 2.5% of the observations must lie above 16 years (with 2.5% of observations below 10.8 years). The probability that a random competitive gymnast will have an onset of menarche at age ≥16 years is 0.025."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices A, B, and C) The 68-95-99.7 rule states that 99.7% of observations lie within 3 SDs; therefore, 0.997 is the probability that a random competitive gymnast will have an onset of menarche between age 9.5 and 17.3 years. Similarly, 0.95 is the probability that a random competitive gymnast will have an onset of menarche between age 10.8 and 16.0 years (ie, within ± 2 SDs from the mean), and 0.68 is the probability that a random competitive gymnast will have an onset of menarche between age 12.1 and 14.7 years (ie, within ± 1 SD from the mean)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices D and F) Based on the 68-95-99.7 rule, 32% (ie, 100% − 68%) of observations lie outside 1 SD from the mean, with half (ie, 32/2 = 16%) above and half (16%) below 1 SD from the mean. Therefore, 0.160 is the probability that a random competitive gymnast will have an onset of menarche at either age ≤12.1 years (ie, ≥1 SD below the mean) or at age ≥14.7 years (ie, ≥1 SD above the mean). Similarly, 0.0015 is the probability that a random competitive gymnast will have an onset of menarche at either age ≤9.5 years (ie, ≥3 SDs below the mean) or at age ≥17.3 years (ie, ≥3 SDs above the mean)."
+        }
+      ],
+      "educational_objective": "In a normal (bell-shaped) distribution, 68% of all values are within 1 standard deviation (SD) of the mean; 95% are within 2 SDs of the mean; and 99.7% are within 3 SDs of the mean.",
+      "statistics": {
+        "answered_correctly_percent": 72,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 3,
+          "B": 7,
+          "C": 3,
+          "D": 4,
+          "E": 72,
+          "F": 9
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1190",
+      "source_record_sha256": "4167d8cde28f85d0ba04e556ec973e0c48937722c34277af6cc7bc790790a875",
+      "reviewed_pages": [
+        491,
+        492,
+        493
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A 45-year-old woman comes to the office with a palpable thyroid node. Medical history reveals that she was diagnosed with medulloblastoma during childhood and treated with chemotherapy and external beam radiation. Fine-needle aspiration of the thyroid shows no malignant cells. As the test results are explained to the patient, she asks, \"What are the chances that I really do not have thyroid cancer?\" Which of the following diagnostic test parameters would be most useful for answering this patient's question?",
+      "question_blocks": [],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Negative predictive value",
+          "selection_percent": 74
+        },
+        {
+          "letter": "B",
+          "text": "Positive predictive value",
+          "selection_percent": 2
+        },
+        {
+          "letter": "C",
+          "text": "Sensitivity",
+          "selection_percent": 9
+        },
+        {
+          "letter": "D",
+          "text": "Specificity",
+          "selection_percent": 11
+        },
+        {
+          "letter": "E",
+          "text": "Validity",
+          "selection_percent": 0
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Negative predictive value (NPV) is defined as the probability of not having a disease when the test result is negative. NPV is calculated as the proportion of true negatives divided by the total number of negative tests (true and false negatives); therefore, it varies with the prevalence of disease in the target population. The prevalence of a disease in a population may be used as an estimate for the pretest probability of having the disease in patients who closely resemble the population."
+        },
+        {
+          "type": "paragraph",
+          "text": "A patient with a high pretest probability will have a low NPV with a negative test, whereas a patient with a low pretest probability will have a high NPV with a negative test."
+        },
+        {
+          "type": "paragraph",
+          "text": "This patient has a high pretest probability for having thyroid cancer since she most likely received significant radiation exposure to the thyroid during childhood. As such, her negative cytology results would have a lower NPV when compared to another patient with no risk factors for thyroid malignancy who also tests negative."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Positive predictive value also varies according to the pretest probability but applies to positive test results."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and D) Sensitivity and specificity of a test are intrinsic characteristics of a test; their values are fixed and do not vary with the pretest probability of a disease. An ideal diagnostic test should be both highly sensitive and highly specific."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this case, fine-needle aspiration has a high sensitivity and specificity; however, the NPV is a better parameter for addressing the patient's question (ie, how likely is she to not have thyroid cancer given her negative test result?); in this case her NPV might be low given her prior radiation exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice E) Validity represents the accuracy of the test (ie, the test measures what it is supposed to measure). It does not depend on the pretest probability of the disease."
+        }
+      ],
+      "educational_objective": "Negative predictive value (NPV) is the probability of not having a disease when the test result is negative. The NPV will vary with the pretest probability of a disease. A patient with a high probability of having a disease will have a low NPV with a negative test, but a patient with a low probability of having a disease will have a high NPV with a negative test.",
+      "statistics": {
+        "answered_correctly_percent": 74,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 74,
+          "B": 2,
+          "C": 9,
+          "D": 11,
+          "E": 0
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1173",
+      "source_record_sha256": "e7e89dda945403b62738c28eaf513cd417268b04ade89e7867f33575eaea33be",
+      "reviewed_pages": [
+        494,
+        495,
+        496,
+        497,
+        498
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Researchers conduct a prospective study that demonstrates an association between alcohol consumption and transitional bladder carcinoma, with a relative risk (RR) of 1.81 and a p-value of 0.03. They then divide the study subjects into 2 groups, smokers and non-smokers, and again examine the association between alcohol consumption and bladder cancer:",
+      "question_blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "",
+            "RR",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "Smokers",
+              "0.95",
+              "0.87"
+            ],
+            [
+              "Non-smokers",
+              "1.03",
+              "0.96"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The discrepancy between the overall results and the stratified results is best explained by which of the following?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Confounding",
+          "selection_percent": 69
+        },
+        {
+          "letter": "B",
+          "text": "Effect modification",
+          "selection_percent": 17
+        },
+        {
+          "letter": "C",
+          "text": "Measurement bias",
+          "selection_percent": 5
+        },
+        {
+          "letter": "D",
+          "text": "Meta-analysis",
+          "selection_percent": 3
+        },
+        {
+          "letter": "E",
+          "text": "Observer bias",
+          "selection_percent": 2
+        },
+        {
+          "letter": "F",
+          "text": "Recall bias",
+          "selection_percent": 1
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Confounding occurs when the exposure-disease relationship is muddled by the effect of a confounding variable, an extraneous factor associated with both exposure and disease. An example is shown in the exhibit. In a primary school, it may appear on crude analysis that students with bigger shoe sizes have a higher level of intelligence. However, this association is actually a result of age, not shoe size: Older students tend to have bigger shoe sizes and also to be more intelligent. Age is a confounder because it is associated with both shoe size and intelligence and muddles the association between them. When study subjects are grouped by age (stratification), the association between shoe size and intelligence is no longer significant."
+        },
+        {
+          "type": "paragraph",
+          "text": "Similarly, initial crude analysis suggested that alcohol use was associated with bladder carcinoma (similar to shoe size being associated with intelligence), with a relative risk (RR) of 1.81 and a p-value <0.05. However, smoking is associated with both bladder carcinoma and alcohol use. Therefore, smoking is a potential confounder that may explain the association observed between alcohol use and bladder cancer (similar to age in the school example). Stratified analysis by smoking status shows that both smokers and non-smokers have an RR ~1 with large p-values (>0.05). The RR of 1.81 found on crude analysis disappears and there is no true association between alcohol consumption and bladder cancer."
+        },
+        {
+          "type": "figure",
+          "page": 496,
+          "bbox": [
+            405,
+            113,
+            928,
+            602
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice B) Effect modification results when an external variable positively or negatively impacts the observed effect of a risk factor on disease status. When analysis is performed based on stratification by this external variable, there will be a significant difference in risk between the stratified groups. For instance, aspirin use is associated with Reye syndrome in children but not adults; therefore, age modifies the effect of aspirin on Reye syndrome development. Effect modification can easily be confused with confounding; but stratified analysis can help distinguish between them. With confounding, there is usually no significant difference between the strata (as in this case with the smoker and non-smoker strata)."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choices C and E) Measurement bias and observer bias distort the strength of association by misclassifying exposed/unexposed and/or diseased/nondiseased subjects. The scenario does not describe any issues that could affect the classification process."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice D) Meta-analysis refers to compiling results from several studies to increase analysis power."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Choice F) Recall bias results from inaccurate recall of past exposure by people in the study and applies mostly to retrospective (eg, case-control) studies."
+        }
+      ],
+      "educational_objective": "Confounding occurs when the exposure-disease relationship is muddled by the effect of an extraneous factor associated with both exposure and disease. Confounding bias can result in the false association of an exposure with a disease.",
+      "statistics": {
+        "answered_correctly_percent": 69,
+        "time_spent_seconds": 3,
+        "version_year": null,
+        "selection_percent": {
+          "A": 69,
+          "B": 17,
+          "C": 5,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_1209",
+      "source_record_sha256": "40a263a25432ab6e673b60ed6a1a260085b12aa92f9f702958d0ce2e065ed9a3",
+      "reviewed_pages": [
+        499,
+        500,
+        501
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "A sample of children age 2-5 years is chosen at random from an outpatient clinic. The number of urinary tract infections (UTIs) over a 1-year period is given in the figure below.",
+      "question_blocks": [
+        {
+          "type": "figure",
+          "page": 499,
+          "bbox": [
+            238,
+            112,
+            553,
+            368
+          ],
+          "role": "question"
+        },
+        {
+          "type": "paragraph",
+          "text": "What was the average number of UTI episodes over 1 year for a child in this sample?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "Between 0 and 1",
+          "selection_percent": 75
+        },
+        {
+          "letter": "B",
+          "text": "1",
+          "selection_percent": 4
+        },
+        {
+          "letter": "C",
+          "text": "Between 1 and 2",
+          "selection_percent": 16
+        },
+        {
+          "letter": "D",
+          "text": "2",
+          "selection_percent": 1
+        },
+        {
+          "letter": "E",
+          "text": "Between 2 and 3",
+          "selection_percent": 2
+        }
+      ],
+      "correct_label": "A",
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "This bar graph illustrates the frequency of urinary tract infection (UTI) episodes in the sample. According to the figure, 50 children had 0 UTIs, 30 children had 1 UTI, 10 had 2 UTIs, and 10 had 3 UTIs."
+        },
+        {
+          "type": "paragraph",
+          "text": "In general, the average (or mean) of a dataset is the sum of the values divided by the total number of values. In this example, the average number of UTI episodes per child is the sum (ie, total number) of UTIs divided by the total sample size (ie, total number of children). The total sample size is: 50 + 30 + 10 + 10 = 100 children. The total number of UTIs is: (0 × 50) + (1 × 30) + (2 × 10) + (3 × 10) = 0 + 30 + 20 + 30 = 80 UTIs. The average is obtained by dividing the total number of UTIs (80) by the total sample size (100). Therefore, the average number of UTI episodes per year = 80/100 = 0.8 UTIs for a child in this sample."
+        },
+        {
+          "type": "paragraph",
+          "text": "In conclusion, children age 2-5 years in this clinic experienced between 0 and 1 UTI over 1 year on average."
+        }
+      ],
+      "educational_objective": "The average (or mean) of a dataset of values is the sum of the values divided by the total number of values.",
+      "statistics": {
+        "answered_correctly_percent": 75,
+        "time_spent_seconds": 6,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 75,
+          "B": 4,
+          "C": 16,
+          "D": 1,
+          "E": 2
+        }
+      },
+      "review_method": "native-page-review"
+    },
+    {
+      "id": "UWORLD_19800",
+      "source_record_sha256": "5e40b40f91eeb6df852ba69c0d8536d052b9c76efa6c1c412feea1711ded33b2",
+      "reviewed_pages": [
+        502,
+        503,
+        504,
+        505,
+        506
+      ],
+      "status": "verified",
+      "issues": [],
+      "question": "Results of a recent study on the association between levels of glycosylated hemoglobin (HbA1c) and levels of high-sensitivity C-reactive protein (hs-CRP) in patients with type II diabetes mellitus (T2DM) read as follows:",
+      "question_blocks": [
+        {
+          "type": "paragraph",
+          "text": "\"The results of our study show that levels of HbA1c positively correlated with the levels of hs-CRP (r = 0.80). The probability that these results were due to chance alone is 3%, with a 10% chance of concluding no relationship between HbA1c and hs-CRP when one truly exists.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on this information, which of the following most likely represents the p-value and the power of the correlation test in the study?"
+        }
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "text": "p-value 0.03; power 0.10",
+          "selection_percent": 6
+        },
+        {
+          "letter": "B",
+          "text": "p-value 0.03; power 0.80",
+          "selection_percent": 6
+        },
+        {
+          "letter": "C",
+          "text": "p-value 0.03; power 0.90",
+          "selection_percent": 79
+        },
+        {
+          "letter": "D",
+          "text": "p-value 0.05; power 0.10",
+          "selection_percent": 2
+        },
+        {
+          "letter": "E",
+          "text": "p-value 0.05; power 0.80",
+          "selection_percent": 1
+        },
+        {
+          "letter": "F",
+          "text": "p-value 0.05; power 0.90",
+          "selection_percent": 3
+        }
+      ],
+      "correct_label": "C",
+      "explanation": [
+        {
+          "type": "figure",
+          "page": 504,
+          "bbox": [
+            450,
+            287,
+            882,
+            423
+          ],
+          "role": "explanation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Power and p-value are related to the process of hypothesis testing. Research studies generally compare a null hypothesis (H₀) (typically of no difference or no association [eg, no correlation between glycosylated hemoglobin and high-sensitivity C-reactive protein levels]) against an alternative hypothesis (Hₐ) (typically of a difference or an association). Hypothesis testing may result in 1 of 4 possible outcomes:"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 2 correct decisions: fail to reject a true H₀ (ie, determine there is no correlation when one truly doesn't exist); reject a false H₀ (ie, determine there is a correlation when one truly exists)"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 2 incorrect decisions: Type I error: reject a true H₀ (ie, determine there is a correlation when one truly doesn't exist); Type II error: fail to reject a false H₀ (ie, determine there is no correlation when one truly exists)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The power of a test is the probability of making the correct decision of rejecting a false H₀. It is the complement of the probability of a type II error (β), which is the probability of failing to reject a false H₀; in other words, power = (1 − β). This study reported a 10% chance (ie, 0.10 probability) of concluding that there is no relationship (ie, no correlation) between the 2 variables under study when one truly exists: this is the probability of a type II error (β). Therefore, the power of the test (ie, probability of rejecting a false H₀: stating there is a correlation when one truly exists) is 1 − 0.10 = 0.90."
+        },
+        {
+          "type": "paragraph",
+          "text": "One way to determine whether to reject H₀ is to calculate the p-value, the probability of obtaining the observed result (or results more extreme) when H₀ is assumed to be true. The p-value is also informally interpreted as the probability that the observed results are due to chance (although this is not technically correct). In this case, researchers concluded that the probability that results were due to chance is 0.03; therefore, the p-value = 0.03."
+        }
+      ],
+      "educational_objective": "The power of a test is the probability of making the correct decision of rejecting a false H₀ (ie, determining there is a correlation when one truly exists). The p-value is the probability of obtaining the observed result (or results more extreme) when H₀ is assumed to be true; it is informally interpreted as the probability that the observed results are due to chance.",
+      "statistics": {
+        "answered_correctly_percent": 79,
+        "time_spent_seconds": 3,
+        "version_year": 2023,
+        "selection_percent": {
+          "A": 6,
+          "B": 6,
+          "C": 79,
+          "D": 2,
+          "E": 1,
+          "F": 3
+        }
+      },
+      "review_method": "native-page-review"
+    }
+  ]
+}

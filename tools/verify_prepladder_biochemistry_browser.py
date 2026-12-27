@@ -6,7 +6,7 @@ PYQ lessons -> a 2025 question that continues an earlier one (6-4): answer, the
 ordered text explanation without its "Correct answer C)" lead, references last
 -> a statement list the PDF ran together (5-10) shows as a numbered table -> the
 2025 visual-table solution for 15-2 renders instead of an empty explanation ->
-an earlier question the 2025 edition dropped (7-8) and one whose 2025 explanation
+an earlier question the 2025 edition dropped (7-13) and one whose 2025 explanation
 is unusable (21-29) keep their PDF-page explanations.
 
   python3 tools/verify_prepladder_biochemistry_browser.py [--web build/web]
@@ -53,7 +53,7 @@ def open_practice(page, question_id: str) -> None:
 
 def answer(page) -> None:
     page.locator(".option-list button").first.click()
-    page.wait_for_selector(".nk-study-support", timeout=8000)
+    page.wait_for_selector(".nk-study-support:not([data-nk-details-pending])", timeout=30000)
 
 
 def main() -> None:
@@ -93,7 +93,8 @@ def main() -> None:
             # mixed PYQ set previously rendered 19px cells with the numbers
             # hidden, so the whole map looked like a field of blank dots.
             import prepladder_qbank_bank as web_export  # noqa: PLC0415
-            long_topic = next(x["questionCount"] for x in web_export.merged_record("biochemistry", web_export.existing_bank("biochemistry"))["topics"] if x["id"] == "biochemistry-19")
+            from question_repeats import offered
+            long_topic = next(x["questionCount"] for x in offered(web_export.merged_record("biochemistry", web_export.existing_bank("biochemistry")))["topics"] if x["id"] == "biochemistry-19")
             page.evaluate("window.QB.openChapter('biochemistry-19')")
             page.wait_for_function(f"() => document.querySelectorAll('.nk-topic-map .nk-topic-cell').length === {long_topic}", timeout=8000)
             cells = page.locator(".nk-topic-map .nk-topic-cell")
@@ -116,7 +117,7 @@ def main() -> None:
             answer(page)
             page.wait_for_selector(".nk-marrow-ordered .nk-explain-refs", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             text = page.locator(".nk-marrow-ordered").inner_text()
             if not text.lstrip().startswith("Biotin is a crucial coenzyme for pyruvate carboxylase,"):
@@ -159,13 +160,21 @@ def main() -> None:
             page.screenshot(path=str(OUT / "plbiochem-04-table-explanation.png"))
 
             # Earlier questions keep their PDF-page explanations.
-            for qid in ("7-8", "21-29"):
+            for qid in ("7-13", "21-29"):
                 open_practice(page, qid)
                 answer(page)
                 if page.locator(".nk-marrow-ordered").count():
                     fail(f"{qid} should keep its PDF-page explanation")
                 page.wait_for_selector(".nk-web-pdf-segment", timeout=15000)
             page.screenshot(path=str(OUT / "plbiochem-04-earlier.png"), full_page=True)
+            # 7-8's page was wrong, so its rewritten explanation takes the page's place.
+            open_practice(page, "7-8")
+            answer(page)
+            rewritten = page.locator(".nk-marrow-ordered").inner_text(timeout=15000)
+            if "galactitol" not in rewritten or "was rewritten" not in rewritten or "Marrow" in rewritten:
+                fail(f"7-8 does not show its rewritten explanation: {rewritten[:200]!r}")
+            if page.locator(".nk-web-pdf-segment").count():
+                fail("7-8 still shows the wrong PDF page")
 
             if errors:
                 fail("page errors: " + " | ".join(errors[:5]))

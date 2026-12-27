@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import http.server
 import socketserver
 import sys
@@ -25,6 +26,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prepladder_qbank_bank as bank  # noqa: E402
+from build_app_data import titled  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "prepladder-qbank-checks"
@@ -88,7 +90,9 @@ def main() -> None:
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
             page.wait_for_function("() => typeof window.QB?.nkOpenSubjectLibrary === 'function'", polling=200, timeout=30000)
 
+            from question_repeats import offered
             for slug, record in records.items():
+                offered(record)
                 open_bank(page, record["subject"])
                 card = page.locator("button.nk-bank-card").filter(has_text="PrepLadder")
                 if card.count() != 1 or f"{len(record['questions']):,} questions" not in card.inner_text():
@@ -100,7 +104,7 @@ def main() -> None:
                 if [h.strip() for h in headings] != sections:
                     fail(f"{slug}: indexes not in the official app's order: {headings!r} vs {sections!r}")
                 rows = page.locator("button.nk-topic-row").all_inner_texts()
-                for row, topic in zip(rows, record["topics"]):
+                for row, topic in zip(rows, titled(copy.deepcopy(record))["topics"]):  # the names the build ships
                     if topic["title"] not in row:
                         fail(f"{slug}: lesson row {row!r} is not {topic['title']!r}")
             page.screenshot(path=str(OUT / "prepladder-qbank-01-topics.png"), full_page=True)

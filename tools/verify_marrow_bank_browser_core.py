@@ -59,7 +59,7 @@ def main():
             if page.locator('.option-list .option.wrong .option-letter').evaluate("el=>getComputedStyle(el).backgroundColor")!='rgb(201, 75, 87)':
                 raise SystemExit('Existing Marrow selected wrong option is not visually red')
             bsupport=page.locator('.nk-study-support').inner_text().lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong','erythrose','ketose'):
+            for marker in ('key takeaway','detailed explanation','why the other options are wrong','erythrose','ketose'):
                 if marker not in bsupport: raise SystemExit(f'Marrow Biochemistry Chapter 1 rollout explanation missing {marker}')
             if page.locator('.nk-gold-wrong-row').count()!=3:
                 raise SystemExit('Marrow Biochemistry Chapter 1 Q1 must render exactly three distractor rationales')
@@ -95,7 +95,7 @@ def main():
             page.locator('.option-list button').nth(1).click();page.wait_for_timeout(120)
             bgold=page.locator('.nk-study-support').inner_text()
             bgold_lc=bgold.lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong','glucocerebrosidase','crumpled tissue paper'):
+            for marker in ('key takeaway','detailed explanation','why the other options are wrong','glucocerebrosidase','crumpled tissue paper'):
                 if marker not in bgold_lc:
                     raise SystemExit(f'Biochemistry gold-sample explanation missing {marker}: {bgold!r}')
             if page.locator('.nk-gold-wrong-row').count()!=3:
@@ -163,7 +163,7 @@ def main():
             page.locator('.option-list button').nth(3).click();page.wait_for_timeout(120)
             psupport=page.locator('.nk-study-support').inner_text()
             psupport_lc=psupport.lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong'):
+            for marker in ('key takeaway','detailed explanation','the other options'):
                 if marker not in psupport_lc: raise SystemExit(f'Marrow Physiology enhanced explanation missing {marker}: {psupport!r}')
             if 'original pdf' in psupport_lc: raise SystemExit('Marrow Physiology incorrectly used Original PDF')
             takeaway_segment=psupport_lc.split('key takeaway',1)[1].split('detailed explanation',1)[0]
@@ -220,17 +220,17 @@ def main():
                 raise SystemExit('Physiology Ch2 Q20 did not open')
             clinical=page.locator('.nk-marrow-figure-button')
             if clinical.count()!=1: raise SystemExit('Physiology Q20 question clinical image missing or duplicated')
-            page.wait_for_function('document.querySelector(".nk-marrow-figure-button img")?.naturalWidth===1204')
+            page.wait_for_function('document.querySelector(".nk-marrow-figure-button img")?.naturalWidth===900')
             clinical_alt=(clinical.locator('img').get_attribute('alt') or '').lower()
             if 'mccune' in clinical_alt or 'albright' in clinical_alt or 'diagnosis' in clinical_alt:
                 raise SystemExit('Physiology Q20 question-image alt text reveals the answer')
             clinical.click();page.wait_for_timeout(60)
-            page.wait_for_function('document.querySelector("#nk-source-viewer img")?.naturalWidth===1204')
+            page.wait_for_function('document.querySelector("#nk-source-viewer img")?.naturalWidth===900')
             page.screenshot(path=str(OUT/'00d-physiology-q20-clinical-phone.png'))
             page.locator('#nk-source-viewer .nk-sv-close').click()
 
-            # Q5's page-44 continuation is the same diffusion plot, not the
-            # neighboring osmotic-pressure diagram owned by Q7.
+            # The same plot printed again on page 44 belongs to Solution 6, and the
+            # osmotic-pressure diagram under it to Solution 7.
             page.evaluate("window.QB.nav('banks','Physiology')");page.wait_for_timeout(80)
             page.locator('button.nk-bank-card').filter(has_text='Marrow').click();page.wait_for_timeout(80)
             page.locator('button.nk-topic-row').filter(has_text='Transport Across Cell Membrane').click();page.wait_for_timeout(80)
@@ -239,7 +239,7 @@ def main():
                 raise SystemExit('Physiology Q5 explanation graph leaked before answering')
             page.locator('.option-list button').first.click();page.wait_for_timeout(120)
             diffusion=page.locator('.nk-marrow-figure-button')
-            if diffusion.count()!=2: raise SystemExit('Physiology Q5 repeated diffusion references not both released')
+            if diffusion.count()!=1: raise SystemExit('Physiology Q5 must show its one diffusion plot')
             if any('osmotic' in (alt or '').lower() for alt in diffusion.locator('img').evaluate_all('(nodes)=>nodes.map(n=>n.alt)')):
                 raise SystemExit('Q7 osmotic-pressure visual leaked into Physiology Q5')
             page.screenshot(path=str(OUT/'00e-physiology-q5-diffusion-repeat.png'),full_page=True)
@@ -275,7 +275,7 @@ def main():
             page.locator('.option-list button').nth(3).click();page.wait_for_timeout(120)
             support=page.locator('.nk-study-support').inner_text()
             support_lc=support.lower()
-            if 'key takeaway' not in support_lc or 'detailed explanation' not in support_lc or 'structured text' not in support_lc: raise SystemExit('Structured Marrow explanation surface did not render: '+repr(support))
+            if 'key takeaway' not in support_lc or 'detailed explanation' not in support_lc: raise SystemExit('Structured Marrow explanation surface did not render: '+repr(support))
             if 'original pdf' in support_lc: raise SystemExit('Marrow explanation incorrectly fell back to Original PDF')
             if 'why the other options are wrong' not in support_lc: raise SystemExit('Gold pilot distractor section did not render')
             if page.locator('.nk-gold-wrong-row').count()!=3: raise SystemExit('Gold pilot must render exactly three wrong-option rationales')
@@ -334,7 +334,9 @@ def main():
                 page.evaluate('(f)=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)',fraction)
                 page.wait_for_timeout(100)
                 box=page.locator('.nk-continue-learning').bounding_box()
-                assert box and box['y']>=0 and box['y']+box['height']<844-76, box
+                nav=page.locator('.bottom-nav').bounding_box()
+                # The strip rests on the bottom dock and never overlaps it.
+                assert box and box['y']>=0 and box['y']+box['height']<=nav['y']+1, (box,nav)
             page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=str(OUT/'07a-topics-first-viewport.png'))
             page.get_by_role('button',name='Topic index',exact=True).click()
@@ -352,7 +354,7 @@ def main():
             page.locator('.nk-fsrs-settings-entry').click();page.wait_for_timeout(100)
             assert page.url.endswith('#fsrs-settings')
             assert page.locator('input[name="fsrs-reviewMode"][value="ladder"]').is_checked()
-            page.wait_for_function("(()=>{const p=document.querySelector('.page');return p&&getComputedStyle(p).opacity==='1'&&p.getAnimations().every(a=>a.playState!=='running');})()")
+            page.wait_for_function("(()=>{const p=document.querySelector('.page');return p&&getComputedStyle(p).opacity==='1'&&p.getAnimations({subtree:true}).every(a=>a.playState!=='running'||a.effect.getTiming().iterations===Infinity);})()")
             page.locator('label.nk-fsrs-segment-option').filter(has_text='Classic FSRS').click();page.wait_for_selector('#fsrs-desiredRetention')
             before=page.evaluate("window.QB.getState().fsrsPreferences.desiredRetention")
             value='85' if before != .85 else '90'

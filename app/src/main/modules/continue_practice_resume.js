@@ -84,7 +84,14 @@
     if(!nkPracticeResumeEligible(s))return null;
     if(!Array.isArray(s.sessionQuestionIds)||!s.sessionQuestionIds.length)s.sessionQuestionIds=[...(s.questionIds||[])].map(String);
     const identity=nkPracticeIdentity(s);
-    if(identity){const correctionOf=nkPracticeCorrectionParent(s);s.practiceContext={subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...identity.questionIds],...(correctionOf?{correctionOf}:{})};}
+    if(identity){
+      const correctionOf=nkPracticeCorrectionParent(s);
+      if(s.practiceContext?.topicId==='uworld-custom'){
+        s.practiceContext={...s.practiceContext,subject:'UWorld',bank:'UWorld',topicId:'uworld-custom',title:String(s.practiceContext.title||s.title||identity.title),questionIds:[...identity.questionIds],...(correctionOf?{correctionOf}:{})};
+      }else{
+        s.practiceContext={subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...identity.questionIds],...(correctionOf?{correctionOf}:{})};
+      }
+    }
     return identity;
   }
   function nkPracticeRemainingIds(s){
@@ -109,20 +116,27 @@
   // can never be "remaining" work, or Continue Practice would loop on them.
   function nkPracticeAnswerable(q){return Boolean(q)&&(typeof nkUworldEligible!=='function'||q.bank!=='UWorld'||nkUworldEligible(q))&&(typeof nkFsrsAnswerable!=='function'||nkFsrsAnswerable(q));}
   function nkPracticePendingIds(ids){return ids.filter(id=>!(typeof qAttempts==='function'&&qAttempts(id).length)&&nkPracticeAnswerable(nkPracticeResumeQuestion(id)));}
+  // Resuming opens the next question still to answer: the place itself if it is open, else the next open one, wrapping round.
+  function nkPracticeOpenIndex(ids,index,submitted){
+    for(let i=0;i<ids.length;i++){const at=(index+i)%ids.length;if(!submitted?.[ids[at]])return at;}
+    return index;
+  }
   function nkTopicPracticeContinuation(subject,bank){
     const record=nkPracticeRecord(subject,bank);if(!record||String(record.bank||'')!==String(bank))return null;
     const matches=q=>q&&String(q.subject||'')===String(subject)&&String(q.bank||'')===String(bank);
     const describe=(sessionId,ids,position,submitted)=>{
-      const index=Math.max(0,Math.min(ids.length-1,Number(position)||0)),q=nkPracticeResumeQuestion(ids[index]);
+      const index=nkPracticeOpenIndex(ids,Math.max(0,Math.min(ids.length-1,Number(position)||0)),submitted),q=nkPracticeResumeQuestion(ids[index]);
       const topic=(record.topics||[]).find(t=>String(t.id)===String(q?.chapterId));
-      if(!topic)return null;
+      // Every question answered: nothing is left to resume there.
+      if(!topic||ids.every(id=>submitted?.[id]))return null;
       return {topicId:String(topic.id),sessionId:String(sessionId),index,total:ids.length,
         answered:ids.filter(id=>Boolean(submitted?.[id])).length};
     };
     const live=state.activeSession,ids=nkPracticeSessionIds(live);
     if(nkPracticeResumeEligible(live)&&ids.length&&ids.every(id=>matches(nkPracticeResumeQuestion(id)))){
       const current=String(live.questionIds?.[Number(live.index)||0]||''),mapped=ids.indexOf(current);
-      return describe(live.id,ids,mapped>=0?mapped:live.pausedIndex,live.submitted);
+      const result=describe(live.id,ids,mapped>=0?mapped:live.pausedIndex,live.submitted);
+      if(result)return result;
     }
     for(const cp of nkPracticeCheckpoints(false)){
       const saved=(cp.sessionQuestionIds||[]).map(String);
@@ -131,11 +145,18 @@
       const result=describe(cp.sessionId,saved,mapped>=0?mapped:cp.position?.index,cp.submitted);
       if(result)return result;
     }
-    const topics=record.topics||[],remaining=t=>{
-      const qs=(record.questions||[]).filter(q=>String(q.chapterId)===String(t.id)&&nkPracticeAnswerable(q));
-      return {total:qs.length,done:qs.filter(q=>qAttempts(q.id).length).length};
-    };
-    const topic=topics.find(t=>{const s=remaining(t);return s.done>0&&s.done<s.total;})||topics.find(t=>{const s=remaining(t);return s.done<s.total;});
+    // Where you studied last, not the first topic of the book that was ever opened: the latest unfinished topic,
+    // else the next unfinished one after the topic just completed. A timed test or a review touches many topics
+    // at once and does not move the place.
+    const topics=record.topics||[],stats=new Map(topics.map(t=>[String(t.id),{total:0,done:0,last:0}]));
+    for(const q of record.questions||[]){
+      const row=stats.get(String(q.chapterId));if(!row||!nkPracticeAnswerable(q))continue;
+      row.total++;const list=qAttempts(q.id);if(!list.length)continue;row.done++;
+      for(const a of list)if(!a.isUndo&&a.mode!=='exam'&&!['exam','fsrs-review'].includes(a.source))row.last=Math.max(row.last,Number(a.at)||0);
+    }
+    const remaining=t=>stats.get(String(t.id)),open=t=>remaining(t).done<remaining(t).total,latest=list=>list.reduce((best,t)=>!best||remaining(t).last>remaining(best).last?t:best,null);
+    const place=latest(topics.filter(t=>remaining(t).last>0)),started=topics.filter(t=>remaining(t).done>0&&open(t));
+    const topic=(place&&(open(place)?place:topics.slice(topics.indexOf(place)+1).find(open)))||latest(started)||topics.find(open);
     return topic?{topicId:String(topic.id),sessionId:null,remaining:remaining(topic).total-remaining(topic).done}:null;
   }
   function nkPracticeLatestCompletedContext(){
@@ -212,7 +233,7 @@
     }
     const oldIndex=Math.max(0,Number(s.index)||0),current=String(s.questionIds?.[oldIndex]||'');
     const mappedIndex=base.indexOf(current),savedIndex=Math.max(0,Math.min(base.length-1,Number(s.pausedIndex)||0));
-    const targetIndex=mappedIndex>=0?mappedIndex:savedIndex;
+    const targetIndex=s.learningQueue||s.roundPass?(mappedIndex>=0?mappedIndex:savedIndex):nkPracticeOpenIndex(base,mappedIndex>=0?mappedIndex:savedIndex,s.submitted);
     s.questionIds=[...base];s.index=targetIndex;s.lifecycle='active';s.resumedAt=Date.now();s.questionEnteredAt=Date.now();
     if(identity)s.practiceContext={...s.practiceContext,subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...base]};
     nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(s,'active'));
@@ -227,7 +248,16 @@
     if(typeof savePracticeElapsed==='function')savePracticeElapsed();nkPracticePrepareSession(s);
     s.lifecycle='paused';s.pausedAt=Date.now();s.pausedIndex=Number(s.index)||0;
     nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(s,'paused'));
-    if(saveState()===false){state=before;return false;}nkPracticeCloseOverlays();navigate('dashboard');return true;
+    if(saveState()===false){state=before;return false;}nkPracticeCloseOverlays();navigate(...nkPracticePausePlace(s));return true;
+  }
+  // Pause goes back to the page the session was opened from; after a reload, to its topic.
+  function nkPracticePausePlace(s){
+    const from=typeof nkSessionEntry!=='undefined'&&nkSessionEntry?String(nkSessionEntry.from||''):'',cut=from.indexOf('/');
+    const page=cut<0?from:from.slice(0,cut);
+    if(page&&!['practice','exam','result'].includes(page)){let id=cut<0?'':from.slice(cut+1);try{id=decodeURIComponent(id);}catch(_){}return [page,id];}
+    const topics=new Set(nkPracticeSessionIds(s).map(id=>String(nkPracticeResumeQuestion(id)?.chapterId||''))),topic=[...topics][0];
+    if(!page&&String(s.originRoute||'topics')==='topics'&&topics.size===1&&topic&&typeof CHAPTER_BY_ID!=='undefined'&&CHAPTER_BY_ID?.[topic])return ['chapter',topic];
+    return ['dashboard'];
   }
   function nkSubmitPracticeSession(){
     const s=state.activeSession;if(!nkPracticeResumeEligible(s))return false;
@@ -250,7 +280,7 @@
       const title=String(cp.context?.title||'Practice'),subject=String(cp.context?.subject||'Practice'),bank=String(cp.context?.bank||'');
       const position=Math.min(total,Math.max(1,Number(cp.position?.index||0)+1)),pct=total?Math.round(done/total*100):0,ago=nkPracticeAgo(cp.pausedAt||cp.updatedAt||cp.startedAt);
       const icon=typeof nkSubjectGraphic==='function'?nkSubjectGraphic(subject,22):nkPracticeGlyph('book',22);
-      return `<article class="nk-saved-practice-row" data-session-id="${esc(id)}"><span class="nk-saved-practice-icon" aria-hidden="true">${icon}</span><div class="nk-saved-practice-copy"><strong>${esc(title)}</strong><small>${esc([subject,bank].filter(Boolean).join(' · '))}</small></div><div class="nk-saved-practice-progress"><span class="nk-saved-practice-bar" role="img" aria-label="${done} of ${total} answered"><i style="width:${pct}%"></i></span><small><span>Question ${position} of ${total}</span>${ago?`<span>${esc(ago)}</span>`:''}</small></div><div class="nk-saved-practice-actions"><button type="button" class="primary-btn" onclick="window.QB.nkResumePracticeById(${arg})">Resume</button><button type="button" class="ghost-btn nk-saved-practice-discard" aria-label="Discard" title="Discard session" onclick="window.QB.nkPracticeConfirmDiscard(${arg})">${nkPracticeGlyph('trash',18)||'Discard'}</button></div></article>`;
+      return `<article class="nk-saved-practice-row" data-session-id="${esc(id)}"><span class="nk-saved-practice-icon" aria-hidden="true">${icon}</span><div class="nk-saved-practice-copy"><strong>${esc(title)}</strong><small>${esc([subject,bank].filter(Boolean).join(' · '))}</small></div><div class="nk-saved-practice-progress"><span class="nk-saved-practice-bar" role="img" aria-label="${done} of ${total} answered"><i style="width:${pct}%"></i></span><small><span>${total&&done>=total?`All ${total} answered`:`Question ${position} of ${total}`}</span>${ago?`<span>${esc(ago)}</span>`:''}</small></div><div class="nk-saved-practice-actions"><button type="button" class="primary-btn" onclick="window.QB.nkResumePracticeById(${arg})">${total&&done>=total?'Finish':'Resume'}</button><button type="button" class="ghost-btn nk-saved-practice-discard" aria-label="Discard" title="Discard session" onclick="window.QB.nkPracticeConfirmDiscard(${arg})">${nkPracticeGlyph('trash',18)||'Discard'}</button></div></article>`;
     }).join('');
     const count=checkpoints.length;
     document.body.insertAdjacentHTML('beforeend',`<div class="modal-backdrop" id="nk-practice-sessions" onclick="if(event.target===this)this.remove()"><section class="modal card nk-practice-sessions-dialog" role="dialog" aria-modal="true" aria-labelledby="nk-practice-sessions-title"><header class="nk-practice-sessions-head"><div><h2 id="nk-practice-sessions-title">Paused Practice</h2><p>${count} ${count===1?'session':'sessions'} saved where you left off</p></div><button type="button" class="nk-modal-close" aria-label="Close" onclick="document.getElementById('nk-practice-sessions')?.remove()">${nkPracticeGlyph('close',20)||'×'}</button></header><div class="nk-saved-practice-list">${rows}</div><footer class="nk-practice-sessions-foot"><button type="button" class="ghost-btn" onclick="document.getElementById('nk-practice-sessions')?.remove();window.QB.nav('study-library')">${nkPracticeGlyph('book',18)}<span>Start a new topic</span></button></footer></section></div>`);
@@ -310,12 +340,13 @@
     const before=typeof nkStateClone==='function'?nkStateClone(state):JSON.parse(JSON.stringify(state));if(state.activeSession?.mode==='exam')state.activeSession=null;
     if(saveState()===false){state=before;return false;}
     if(pending?.studyModuleId)return pending.restart&&typeof restartStudyModule==='function'?restartStudyModule(pending.studyModuleId):startStudyModule(pending.studyModuleId);
-    return pending?nkStartSessionReliably(pending.questionIds,pending.mode,pending.title,pending.context,true):navigate('dashboard');
+    return pending?nkStartSessionReliably(pending.questionIds,pending.mode,pending.title,pending.context,true,pending.options||null):navigate('dashboard');
   }
   const nkPracticeOriginalStartSession=startSession;
-  function nkStartSessionReliably(questionIds,mode='practice',title='Practice Session',context='normal',replacementApproved=false){
+  function nkStartSessionReliably(questionIds,mode='practice',title='Practice Session',context='normal',replacementApproved=false,options=null){
     const ids=[...new Set((questionIds||[]).map(String))];if(!ids.length){showToast('No questions available for this session.','bad');return false;}
-    const pending={questionIds:ids,mode,title,context},live=state.activeSession;
+    const extra=options&&typeof options==='object'?options:null;
+    const pending={questionIds:ids,mode,title,context,options:extra},live=state.activeSession;
     if(live&&live.mode===mode&&live.title===title&&live.context===context&&live.lifecycle==='active'&&
        Number(Date.now()-Number(live.startedAt||0))<750&&nkPracticeSessionIds(live).join('\u001f')===ids.join('\u001f'))return true;
     if(live?.mode==='exam'){
@@ -329,8 +360,20 @@
       nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(live,String(live.lifecycle)));
     }
     state.activeSession={id:`s_${now}_${Math.random().toString(16).slice(2)}`,mode,title,questionIds:[...ids],index:0,answers:{},submitted:{},startedAt:now,lastTick:now,elapsedMs:0,questionEnteredAt:now,questionTimes:{},context};
-    state.activeSession.originRoute=context==='fsrs'||context==='spaced-review'?'fsrs':/bookmark/i.test(title)?'bookmarks':context==='wrong'||/wrong/i.test(title)?'wrong':mode==='exam'?'tests':'topics';
-    if(mode==='exam')state.activeSession.deadlineAt=now+ids.length*60000;
+    state.activeSession.originRoute=extra?.originRoute||(context==='fsrs'||context==='spaced-review'?'fsrs':/bookmark/i.test(title)?'bookmarks':context==='wrong'||/wrong/i.test(title)?'wrong':mode==='exam'?'tests':'topics');
+    if(extra?.uworldTestMeta)state.activeSession.uworldTestMeta=JSON.parse(JSON.stringify(extra.uworldTestMeta));
+    if(extra?.practiceContext)state.activeSession.practiceContext=JSON.parse(JSON.stringify(extra.practiceContext));
+    if(mode==='exam'){
+      state.activeSession.deadlineAt=now+ids.length*60000;
+      if(extra?.timerEnabled!==undefined)state.activeSession.timerEnabled=Boolean(extra.timerEnabled);
+      if(extra?.timerMode)state.activeSession.timerMode=String(extra.timerMode);
+      if(Number.isFinite(Number(extra?.secondsPerQuestion))&&Number(extra.secondsPerQuestion)>0){
+        const spq=Number(extra.secondsPerQuestion);
+        state.activeSession.secondsPerQuestion=spq;
+        state.activeSession.deadlineAt=now+ids.length*spq*1000;
+      }
+      if(Number.isFinite(Number(extra?.deadlineAt)))state.activeSession.deadlineAt=Number(extra.deadlineAt);
+    }
     if(normal){state.activeSession.lifecycle='active';state.activeSession.sessionQuestionIds=[...ids];}
     if(normal){nkPracticePrepareSession(state.activeSession);nkPracticeStoreCheckpoint(nkPracticeBuildCheckpoint(state.activeSession,'active'));}
     if(!state.studyStartedAt)state.studyStartedAt=now;
@@ -351,19 +394,19 @@
       const unattempted=Math.max(0,s.questionIds.length-attempted);if(typeof nkMarkSkippedFromSession==='function')nkMarkSkippedFromSession(s);
       const raw=now-Number(s.startedAt||now),totalTimeMs=strict?s.questionIds.reduce((total,id)=>total+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,(typeof nkExamTotalSeconds==='function'?nkExamTotalSeconds(s):Math.max(1,(s.questionIds||[]).length)*60)*1000);
       const testId=`exam_${String(s.id)}`;let test=(state.tests||[]).find(item=>String(item.id)===testId);
-      if(!test){test={id:testId,sessionId:String(s.id),title:s.title,questionIds:[...s.questionIds],answers:{...(s.answers||{})},questionTimes:qt,markedForReview:{...(s.markedForReview||{})},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:now,autoSubmitted:Boolean(auto),timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof s.context==='string'&&s.context.startsWith('cbt-retake:'))test.retakeOf=s.context.slice('cbt-retake:'.length);state.tests.push(test);state.tests=state.tests.slice(-100);}
+      if(!test){test={id:testId,sessionId:String(s.id),title:s.title,questionIds:[...s.questionIds],answers:{...(s.answers||{})},questionTimes:qt,markedForReview:{...(s.markedForReview||{})},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:now,autoSubmitted:Boolean(auto),timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{}),...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof s.context==='string'&&s.context.startsWith('cbt-retake:'))test.retakeOf=s.context.slice('cbt-retake:'.length);state.tests.push(test);state.tests=state.tests.slice(-100);}
       // Stamp the outcome on a scheduled-mock booking too (the page's own submitExam did; this owner had lost it).
       if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);
       s.lifecycle='submitted';s.submittedAt=now;state.activeSession=null;
       if(saveState()===false){state=before;return false;}
       document.querySelectorAll?.('#toast-root .toast').forEach(node=>node.remove());navigate('result',test.id);return true;
-    }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Timed CBT submission could not be completed',error);else showToast('Timed CBT could not be saved. Try again.','bad');return false;}
+    }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Timed test submission could not be completed',error);else showToast('Timed test could not be saved. Try again.','bad');return false;}
   };
 
   const nkPracticeResumeOriginalLatest=nkLatestPracticeContext;
   nkLatestPracticeContext=function(){
     const next=nkPracticeContinuation(),context=next.context;
-    if(next.kind==='choices')return {topic:`${next.checkpoints.length} saved Practices`,subject:'',live:true,savedCount:next.checkpoints.length};
+    if(next.kind==='choices')return {topic:`${next.checkpoints.length} paused sessions`,subject:'',live:true,savedCount:next.checkpoints.length};
     if(['paused','active','suspended'].includes(next.kind)&&next.session){const ids=nkPracticeSessionIds(next.session),liveId=String(next.session.questionIds?.[Number(next.session.index)||0]||''),mapped=ids.indexOf(liveId),idx=mapped>=0?mapped:Math.max(0,Math.min(ids.length-1,Number(next.session.pausedIndex)||0)),q=nkPracticeResumeQuestion(ids[idx]||context?.questionIds?.[0]);return q?{q,topic:context?.title||nkTopicTitleForQuestion(q),subject:context?.subject||q.subject||activeSubject,live:true,position:idx,total:ids.length,paused:next.kind!=='active'}:null;}
     if((next.kind==='topic-remaining'||next.kind==='next-topic')&&context){const q=nkPracticeResumeQuestion(context.questionIds?.[0]);return q?{q,topic:context.title,subject:context.subject,live:false,nextTopic:next.kind==='next-topic'}:null;}
     return null;
@@ -401,8 +444,14 @@
       Object.entries(answers).forEach(([id,selected])=>{if(!selected)return;attempted++;const q=nkPracticeResumeQuestion(id);if(q&&Number(q.correctOption)===Number(selected))correct++;else incorrect++;});
       const testId=`practice_${String(s.id)}`,complete=allIds.length>0&&allIds.every(id=>Boolean(s.submitted?.[id]));
       let test=(state.tests||[]).find(item=>String(item.id)===testId);
-      if(!test){test={id:testId,sessionId:String(s.id),originRoute:s.originRoute||'topics',title:s.title,kind:'practice',questionIds:[...allIds],answers,questionTimes:qt,correct,incorrect,unattempted:Math.max(0,allIds.length-attempted),total:allIds.length,attempted,totalTimeMs:Object.values(qt).reduce((sum,value)=>sum+Number(value||0),0),createdAt:now,autoSubmitted:false};state.tests.push(test);state.tests=state.tests.slice(-100);}
-      if(identity)test.practiceContext={subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...allIds],completed:complete};
+      if(!test){test={id:testId,sessionId:String(s.id),originRoute:s.originRoute||'topics',title:s.title,kind:'practice',questionIds:[...allIds],answers,questionTimes:qt,correct,incorrect,unattempted:Math.max(0,allIds.length-attempted),total:allIds.length,attempted,totalTimeMs:Object.values(qt).reduce((sum,value)=>sum+Number(value||0),0),createdAt:now,autoSubmitted:false,...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{})};state.tests.push(test);state.tests=state.tests.slice(-100);}
+      if(identity){
+        if(s.practiceContext?.topicId==='uworld-custom'){
+          test.practiceContext={...s.practiceContext,subject:'UWorld',bank:'UWorld',topicId:'uworld-custom',title:String(s.practiceContext.title||s.title||identity.title),questionIds:[...allIds],completed:complete};
+        }else{
+          test.practiceContext={subject:identity.subject,bank:identity.bank,topicId:identity.topicId,title:identity.title,questionIds:[...allIds],completed:complete};
+        }
+      }
       const correctionOf=nkPracticeCorrectionParent(s);if(correctionOf)test.correctionOf=correctionOf;
       // Submit attempted (practice_submit_attempted.js): the set was cut at the last answer.
       if(s.partialSubmit){const p=s.partialSubmit,rest=(p.remainingIds||[]).map(String);test.partial=true;test.sessionTotal=Number(p.total)||allIds.length+rest.length;test.skipped=(p.skippedIds||[]).length;if(test.practiceContext)test.practiceContext={...test.practiceContext,completed:false,remainingIds:rest};}
@@ -413,6 +462,24 @@
       navigate('result',test.id);return true;
     }catch(error){state=before;if(typeof nkStorageError==='function')nkStorageError('Practice submission could not be completed',error);else showToast('Practice submission could not be saved. Try again.','bad');return false;}
   };
+
+  // A right answer waits for its recall rating before it counts. One left waiting in a saved
+  // session (the app was closed or reloaded) counts as Good; its attempt id keeps it single.
+  function nkPracticeRecoverWaiting(){
+    if(typeof nkFsrsRecordAttempt!=='function')return false;
+    const live=state.activeSession;let any=false;
+    if(live?.pendingRating&&Object.keys(live.pendingRating).length&&(live.lifecycle==='paused'||route.page!=='practice')){nkFsrsRecoverPending();any=true;}
+    nkPracticeCheckpoints().forEach(cp=>{
+      const waiting=Object.entries(cp.pendingFsrsRatings||{});if(!waiting.length||String(cp.sessionId)===String(live?.id||''))return;
+      try{
+        // The attempt belongs to the saved session, not to whatever is open now.
+        state.activeSession={id:String(cp.sessionId),mode:'saved',roundHistory:cp.roundHistory||{}};
+        waiting.forEach(([qid,p])=>nkFsrsRecordAttempt(qid,p.selected,p.timeSpent,p.source,3,p.reviewedAt,p.id));
+      }finally{state.activeSession=live;}
+      nkPracticeStoreCheckpoint({...cp,pendingFsrsRatings:{},updatedAt:Date.now()});any=true;
+    });
+    return any;
+  }
 
   // again: progress replaced the boot state in place; check it without adding listeners twice.
   function nkReliabilityInit(again){
@@ -445,6 +512,7 @@
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(typeof nkFsrsRecoverPending==='function')nkFsrsRecoverPending();if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();}else if(document.visibilityState==='visible'){const active=state?.activeSession,s=typeof route==='undefined'||route?.page===active?.mode?active:null;if(s&&['practice','exam'].includes(s.mode)&&s.lifecycle!=='paused'&&s.lifecycle!=='suspended'){if(s.mode==='exam'&&s.timerMode==='per-question'&&!s.strictQuestionStartedAt)s.strictQuestionStartedAt=s.questionEnteredAt||s.startedAt;s.questionEnteredAt=Date.now();}}});
       window.addEventListener('pagehide',()=>{if(typeof nkFlushLifecycleState==='function')nkFlushLifecycleState();});
     }
+    if(nkPracticeRecoverWaiting())changed=true;
     nkPracticeCheckpoints(true).forEach(saved=>{if(!state.activeSession&&saved.lifecycle==='active'){nkPracticeStoreCheckpoint({...saved,lifecycle:'paused',updatedAt:Date.now()});changed=true;}});
     if(changed)saveState();
   }

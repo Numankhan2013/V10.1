@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     web = ROOT / 'build/web'
     html = built_page(web)
-    probe = 'window.__topicContinue={current:()=>nkCurrentQuestion(),context:()=>nkLatestPracticeContext(),record:(s,b)=>nkBankRecord(s,b)};\n'
+    probe = 'window.__topicContinue={current:()=>nkCurrentQuestion(),context:()=>nkLatestPracticeContext(),record:(s,b)=>nkBankRecord(s,b),next:(s,b)=>nkTopicPracticeContinuation(s,b)};\n'
     diagnostic = html.replace('  window.QB={', probe + '  window.QB={', 1).encode()
     class Handler(SimpleHTTPRequestHandler):
         def do_GET(self):
@@ -51,6 +51,9 @@ def main():
                 page.evaluate('QB.openSessionReview()')
                 page.locator('#nk-session-review').get_by_role('button',name='Pause',exact=True).click()
                 page.wait_for_function('QB.getState().activeSession?.lifecycle==="paused"')
+                # Pause returns to the topic the session was opened from, not to Home.
+                page.locator('.nk-chapter-v114').wait_for();assert page.evaluate('location.hash').startswith('#chapter/')
+                page.evaluate("QB.nav('dashboard')")
                 expect(page.locator('.nk-home-focus-card')).to_contain_text(f"Question 2 of {len(original['questionIds'])}")
                 page.screenshot(path=str(out/f'todays-focus-{width}.png'))
                 # Persisted state, not the old heap, must power the Topics tray.
@@ -73,11 +76,21 @@ def main():
                 page.locator('.nk-continue-learning button').click()
                 assert page.evaluate('QB.getState().activeSession.id')==original['id']
                 page.evaluate('QB.nkPausePractice()')
+                # The strip follows the topic studied last, not the first one ever opened, and a mixed test or a
+                # review does not move the place. A completed topic hands over to the one after it.
+                place=page.evaluate('''()=>{const s=QB.getState(),keep=JSON.stringify(s.attempts),r=__topicContinue.record('Anatomy','PrepLadder'),qs=n=>r.questions.filter(q=>String(q.chapterId)===String(r.topics[n].id));
+                  const put=(q,at,source='practice')=>{(s.attempts[q.id]=s.attempts[q.id]||[]).push({id:'p'+at,at,reviewedAt:at,correct:true,selected:Number(q.correctOption)||1,source})};
+                  put(qs(1)[0],1000);put(qs(4)[0],5000);put(qs(6)[0],9000,'exam');
+                  const seen=__topicContinue.next('Anatomy','PrepLadder').topicId;qs(4).forEach((q,i)=>put(q,6000+i));
+                  const after=__topicContinue.next('Anatomy','PrepLadder').topicId;s.attempts=JSON.parse(keep);
+                  return [seen,after,String(r.topics[4].id),String(r.topics[5].id)]}''')
+                assert place[:2]==place[2:],place
                 # Bank boundaries: PrepLadder must offer its own topic, never the
                 # paused Marrow session, even though the subject is identical.
                 page.evaluate('QB.openBank("Anatomy","PrepLadder")')
                 assert 'RESUME PRACTICE' not in page.locator('.nk-continue-learning').inner_text()
-                page.locator('.nk-continue-learning button').click()
+                # The whole strip is the target, not only its arrow.
+                page.locator('.nk-continue-learning strong').click()
                 page.locator('.nk-chapter-v114').wait_for()
                 assert page.locator('.nk-chapter-v114').count()==1
                 assert page.evaluate('QB.getState().activeSession.id')==original['id']

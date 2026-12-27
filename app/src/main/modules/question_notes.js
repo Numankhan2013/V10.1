@@ -113,7 +113,7 @@
   }
 
   function nkSavedQuestionNotes(){
-    const questions=typeof nkAllBankQuestions==='function'?nkAllBankQuestions():nkAllStudyQuestions();
+    const questions=typeof nkEveryBankQuestion==='function'?nkEveryBankQuestion():typeof nkAllBankQuestions==='function'?nkAllBankQuestions():nkAllStudyQuestions();
     const byId=new Map(questions.map(q=>[String(q.id),q]));
     return Object.entries(state.questionNotes||{}).flatMap(([id,note])=>
       nkNoteBlocks(note).length?[{id,note,q:byId.get(id)||null}]:[]
@@ -134,7 +134,7 @@
         const key=encodeURIComponent(id),search=esc(nkNoteFold(`${subject} ${bank} ${topic} ${q?.question||''} ${text}`));
         const strip=media.length&&typeof nkNoteMediaFrame==='function'?`<div class="nk-notes-item-media" aria-label="${media.length} image${media.length===1?'':'s'} in this note">${media.slice(0,4).map(block=>nkNoteMediaFrame(block,'thumb')).join('')}${media.length>4?`<span class="nk-notes-item-more">+${media.length-4}</span>`:''}</div>`:'';
         const voice=voices?`<div class="nk-notes-item-voice"><span aria-hidden="true">${NK_NOTE_ICON.mic}</span>${voices} voice clip${voices===1?'':'s'}</div>`:'';
-        return `<article class="nk-notes-item" data-note-search="${search}"><div class="nk-notes-item-meta">${esc(subject)}${bank?` · ${esc(bank)}`:''}${topic?` · ${esc(topic)}`:''}</div><p class="nk-notes-item-question">${q?esc(q.question):'This question is not in the current banks.'}</p>${text?`<div class="nk-notes-item-text">${esc(text)}</div>`:''}${strip}${voice}${q?`<button type="button" onclick="window.QB.nkOpenNotedQuestion(${esc(JSON.stringify(key))})">Practice question ${navIcon('chevron',16)}</button>`:''}</article>`;
+        return `<article class="nk-notes-item" data-note-search="${search}"><div class="nk-notes-item-meta">${esc([subject.replace(/^UWorld · /,''),bank].filter(Boolean).join(' · '))}${topic?` · ${esc(topic)}`:''}</div><p class="nk-notes-item-question">${q?esc(q.question):'This question is not in the current banks.'}</p>${text?`<div class="nk-notes-item-text">${esc(text)}</div>`:''}${strip}${voice}${q?`<button type="button" onclick="window.QB.nkOpenNotedQuestion(${esc(JSON.stringify(key))})">Practice question ${navIcon('chevron',16)}</button>`:''}</article>`;
       }).join('')}</div><p class="nk-notes-no-match" role="status" hidden>No notes match your search.</p>`:
       nkAppEmpty('book','No notes yet','After answering a question, add a recall cue below the answer. It will appear here.')}
     </div>`,'more');

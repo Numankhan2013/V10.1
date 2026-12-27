@@ -8,6 +8,25 @@ from marrow_images import DATA, binding_is_released, questions, validate, valida
 from stage_marrow_image_review import normalize_role, alt_text, binding_order
 from marrow_image_progress import build_progress
 
+def test_source_positions():
+    """A picture belongs to the question or solution heading printed before it, also when the page breaks between them."""
+    area=lambda r:(r[2]-r[0])*(r[3]-r[1])
+    overlap=lambda a,b:max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
+    pictures={};seen=set()
+    for subject,page,*region,role,qid in json.loads((DATA/'images/source_positions.json').read_text())['pictures']:
+        pictures.setdefault((subject,page),[]).append((region,role,qid))
+    for asset in json.loads((DATA/'images/registry.json').read_text())['assets']:
+        for b in asset['bindings']:
+            if not binding_is_released(asset,b):continue
+            source=b.get('source') or asset['source'];region=source['region']
+            hit=[(tuple(r),role,qid,source['page']) for r,role,qid in pictures.get((asset['subject'],source['page']),[]) if overlap(r,region)>.5*min(area(r),area(region))]
+            own=[h for h in hit if h[1:3]==(b['role'],b['questionId'])]
+            assert own or not hit,f"{b['questionId']} shows a picture that belongs to {hit[0][2]} ({hit[0][1]})"
+            seen.update(own)
+    missing=[(qid,role) for (subject,page),rows in pictures.items() for r,role,qid in rows if (tuple(r),role,qid,page) not in seen]
+    assert not missing,('questions without their own source picture',missing[:10],len(missing))
+
+
 def main():
     assert len(questions())==2711
     assert normalize_role('question-critical image')=='question'
@@ -52,6 +71,7 @@ def main():
             try:validate_svg(bad_svg)
             except AssertionError:pass
             else:raise AssertionError('Accepted unsafe SVG: '+name)
+    test_source_positions()
     print('MARROW_IMAGES_TEST_OK')
 
 if __name__=='__main__':main()

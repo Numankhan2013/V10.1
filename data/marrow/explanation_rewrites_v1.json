@@ -1,0 +1,739 @@
+{
+ "schemaVersion": 1,
+ "purpose": "Marrow explanations written or set out anew after the 2026-12-27 table and claim check. See finish_explanations in tools/marrow_bank_data.py.",
+ "added": {
+  "marrow__ANAT_CH13_Q013": {
+   "takeaway": "APUD cells are amine- and peptide-secreting neuroendocrine cells; type II alveolar cells, which make surfactant, are not among them.",
+   "displayText": "APUD stands for Amine Precursor Uptake and Decarboxylation. These cells take up amine precursors, decarboxylate them and store amines or peptide hormones.\n\nExamples:\n• Chromaffin cells of the adrenal medulla\n• Parafollicular C cells of the thyroid (calcitonin)\n• Enterochromaffin cells of the gut (serotonin)\n• Glomus (type I) cells of the carotid body\n\nType II alveolar cells are epithelial cells that secrete surfactant, a phospholipid mixture, so they do not belong to this system.",
+   "emphasis": [
+    "Amine Precursor Uptake and Decarboxylation",
+    "secrete surfactant"
+   ],
+   "rationales": {
+    "a": "This adds type II alveolar cells (3), which secrete surfactant and are not APUD cells.",
+    "b": "This adds type II alveolar cells (3) and leaves out the enterochromaffin cells (4).",
+    "c": "This adds type II alveolar cells (3) and leaves out the enterochromaffin and glomus cells (4 and 5)."
+   }
+  },
+  "marrow__ANAT_CH15_Q014": {
+   "takeaway": "Sinusoids are found in the liver, spleen, bone marrow and endocrine glands such as the adrenal medulla; the kidney has fenestrated capillaries instead.",
+   "displayText": "Sinusoids are wide, irregular capillaries with large gaps between the endothelial cells and an incomplete basement membrane. This lets large proteins and even blood cells pass through.\n\nThey are present in:\n• Liver\n• Spleen\n• Bone marrow\n• Endocrine glands, including the adrenal medulla and parathyroid\n• Carotid body\n\nThe kidney does not have sinusoids. Its glomerular capillaries are fenestrated and rest on a thick, continuous basement membrane.",
+   "emphasis": [
+    "incomplete basement membrane",
+    "glomerular capillaries are fenestrated"
+   ],
+   "rationales": {
+    "a": "This includes the kidney (2), whose glomerular capillaries are fenestrated, not sinusoidal.",
+    "c": "This includes the kidney (2) and leaves out the spleen (3), a classic site of sinusoids.",
+    "d": "This includes the kidney (2) and leaves out the liver (1), a classic site of sinusoids."
+   }
+  },
+  "marrow__ANAT_CH28_Q023": {
+   "takeaway": "Orbicularis oculi closes the eyelids, risorius retracts the angle of the mouth, mentalis wrinkles the chin, corrugator supercilii frowns and zygomaticus major smiles.",
+   "displayText": "The correct matches are:\n• Orbicularis oculi (1): closes the eyelids (C)\n• Risorius (2): retracts the angle of the mouth, the grinning muscle (E)\n• Mentalis (3): wrinkles the chin (D)\n• Corrugator supercilii (4): frowning (B)\n• Zygomaticus major (5): smiling and laughing (A)\n\nOther muscles worth knowing:\n• Orbicularis oris: closes the mouth\n• Depressor anguli oris: lowers the angle of the mouth\n• Levator labii superioris: raises the upper lip\n• Depressor labii inferioris: lowers the lower lip\n• Buccinator: the whistling muscle; presses the cheeks against the gums and teeth\n\nThe modiolus is the fibromuscular knot at the angle of the mouth where several of these muscles interlace.",
+   "emphasis": [
+    "the grinning muscle",
+    "wrinkles the chin",
+    "frowning",
+    "smiling and laughing"
+   ],
+   "rationales": {
+    "a": "It swaps orbicularis oculi and zygomaticus major: the first closes the eyelids (C) and the second smiles (A).",
+    "b": "Only orbicularis oculi is matched correctly here; risorius grins (E), mentalis wrinkles the chin (D), corrugator frowns (B) and zygomaticus major smiles (A).",
+    "d": "None of these matches is correct; for example, orbicularis oculi closes the eyelids (C), it does not smile (A)."
+   }
+  },
+  "marrow__ANAT_CH31_Q005": {
+   "takeaway": "Otic ganglion supplies the parotid, pterygopalatine the lacrimal gland, submandibular the submandibular and sublingual glands, and ciliary the sphincter pupillae.",
+   "displayText": "The four parasympathetic ganglia of the head and what they supply:\n• Otic (A): parotid gland (3), by the glossopharyngeal nerve\n• Pterygopalatine, or Meckel's (B): lacrimal gland (4) and the nasal and palatal glands, by the facial nerve\n• Submandibular (C): submandibular and sublingual glands (1), by the facial nerve through the chorda tympani\n• Ciliary (D): sphincter pupillae (2) and ciliary muscle, by the oculomotor nerve",
+   "emphasis": [
+    "Otic (A): parotid gland",
+    "lacrimal gland (4)",
+    "submandibular and sublingual glands (1)",
+    "sphincter pupillae (2)"
+   ],
+   "rationales": {
+    "a": "It gives the sphincter pupillae to the otic ganglion; the otic supplies the parotid (3) and the ciliary supplies the sphincter pupillae (2).",
+    "b": "It swaps the glands of the pterygopalatine and submandibular ganglia: the first supplies the lacrimal gland (4), the second the sublingual gland (1).",
+    "d": "It swaps the otic and ciliary ganglia: the otic supplies the parotid (3) and the ciliary the sphincter pupillae (2)."
+   }
+  },
+  "marrow__ANAT_CH35_Q003": {
+   "takeaway": "The weight of the upper limb passes through the coracoclavicular ligament to the clavicle, then through the costoclavicular and sternoclavicular ligaments to the first rib and sternum.",
+   "displayText": "The path of the weight is: upper limb → scapula → coracoclavicular ligament → clavicle → costoclavicular and sternoclavicular ligaments → first rib and sternum (axial skeleton).\n\n• Coracoclavicular ligament: hands the weight of the limb from the scapula to the clavicle. It is the strongest link between the two bones.\n• Costoclavicular ligament: ties the inner end of the clavicle to the first rib.\n• Sternoclavicular ligaments: tie the inner end of the clavicle to the sternum.\n\nIf the clavicle breaks, this path is lost and the arm drops.",
+   "emphasis": [
+    "Coracoclavicular ligament",
+    "Costoclavicular ligament",
+    "Sternoclavicular ligaments"
+   ],
+   "rationales": {
+    "b": "It leaves out the sternoclavicular ligament (5), which carries the weight from the clavicle to the sternum.",
+    "c": "The coracoacromial ligament (2) joins two parts of the same scapula, so it passes no weight to the axial skeleton; the coracoclavicular ligament (1) is missing.",
+    "d": "The coracoacromial (2) and acromioclavicular (4) ligaments are not the weight-bearing links; the coracoclavicular (1) and costoclavicular (3) are missing."
+   }
+  },
+  "marrow__ANAT_CH45_Q009": {
+   "takeaway": "The SA node lies in the upper part of the crista terminalis, where the superior vena cava opens into the right atrium.",
+   "displayText": "The sinoatrial (SA) node lies in the wall of the right atrium, in the upper part of the crista terminalis, just where the superior vena cava opens. This is also the junction between the smooth part of the atrium, from the sinus venosus, and the rough part, from the primitive atrium.\n\nStatements 1, 3 and 4 all describe this one place.\n\nThe lower interatrial septum near the opening of the coronary sinus is the site of the atrioventricular (AV) node.",
+   "emphasis": [
+    "upper part of the crista terminalis",
+    "where the superior vena cava opens",
+    "atrioventricular (AV) node"
+   ],
+   "rationales": {
+    "a": "It includes the lower interatrial septum (2), the site of the AV node, and the left atrium (5); the SA node is in the right atrium.",
+    "b": "It adds the lower interatrial septum near the coronary sinus (2), which is the site of the AV node.",
+    "c": "Neither fits: the area near the coronary sinus (2) holds the AV node, and the left atrium (5) does not contain the SA node."
+   }
+  },
+  "marrow__ANAT_CH48_Q002": {
+   "takeaway": "The transpyloric plane (L1) does not pass through the origin of the coeliac trunk (T12) or the lower end of a newborn's spinal cord (L3).",
+   "displayText": "The plane marked is the transpyloric (Addison's) plane, at the level of L1. It lies midway between the suprasternal notch and the upper border of the pubic symphysis.\n\nStructures at this level:\n• Pylorus of the stomach and first part of the duodenum\n• Duodenojejunal flexure\n• Neck of the pancreas, with the start of the portal vein behind it\n• Fundus of the gallbladder\n• Hilum of the left kidney (the right is slightly lower)\n• Origins of the superior mesenteric and renal arteries\n• Lower end of the adult spinal cord\n\nNot at this level:\n• Origin of the coeliac trunk: T12\n• Lower end of a newborn's spinal cord: L3",
+   "emphasis": [
+    "transpyloric (Addison's) plane",
+    "Origin of the coeliac trunk: T12",
+    "newborn's spinal cord: L3"
+   ],
+   "rationales": {
+    "b": "The fundus of the gallbladder (5) does lie in the transpyloric plane, so it should not be in the list.",
+    "c": "The pylorus (2), hilum of the left kidney (4) and fundus of the gallbladder (5) all lie in this plane.",
+    "d": "The hilum of the left kidney (4) lies in this plane, and the newborn spinal cord (3), which ends at L3, is left out."
+   }
+  },
+  "marrow__ANAT_CH48_Q005": {
+   "takeaway": "The root of the mesentery is about 15 cm long, runs from the duodenojejunal flexure to the right sacroiliac joint, crosses the midline and carries the superior mesenteric vessels.",
+   "displayText": "The root of the mesentery fixes the small intestine to the posterior abdominal wall.\n• Length: about 15 cm, so statement 1 (25 cm) is false\n• Course: from the duodenojejunal flexure, on the left of L2, down to the right sacroiliac joint. It therefore crosses the midline, so statement 3 is false\n• Crosses: third part of the duodenum, aorta, inferior vena cava, right ureter and right psoas major\n• Contents: superior mesenteric vessels with their jejunal and ileal branches, nerves, lymph nodes and fat. The inferior mesenteric vessels are not in it, so statement 5 is false\n\nThe free (intestinal) border is much longer, about 6 m, and the mesentery is about 20 cm broad.",
+   "emphasis": [
+    "about 15 cm",
+    "crosses the midline",
+    "superior mesenteric vessels"
+   ],
+   "rationales": {
+    "a": "Statement 4 is true: the root does cross the right ureter and right psoas major. Statement 5, which is false, is left out.",
+    "b": "Statements 2 and 4 are both true descriptions of its course.",
+    "d": "Statement 2 is true: it runs from the left of L2 to the right sacroiliac joint. Statement 3, which is false, is left out."
+   }
+  },
+  "marrow__ANAT_CH48_Q007": {
+   "takeaway": "The sigmoid mesocolon carries the sigmoid and superior rectal vessels; the ileocolic vessels run in the root of the mesentery and the right iliac region.",
+   "displayText": "The sigmoid mesocolon is an inverted V. It carries the sigmoid vessels, and the superior rectal vessels run in the root of its medial limb. Ileocolic vessels do not belong there.\n\nThe other pairs are correct:\n• Transverse mesocolon: middle colic vessels\n• Mesentery of the small intestine: superior mesenteric vessels with their jejunal and ileal branches\n• Lesser omentum: left and right gastric vessels along the lesser curvature; its free margin holds the portal vein, hepatic artery and bile duct",
+   "emphasis": [
+    "sigmoid vessels",
+    "superior rectal vessels"
+   ],
+   "rationales": {
+    "a": "Correctly matched: the middle colic vessels run in the transverse mesocolon.",
+    "b": "Correctly matched: the superior mesenteric vessels run in the mesentery of the small intestine.",
+    "c": "Correctly matched: the left and right gastric vessels run in the lesser omentum along the lesser curvature."
+   }
+  },
+  "marrow__ANAT_CH52_Q009": {
+   "takeaway": "Prostatic ducts open into the prostatic sinuses, the urethral crest is on the posterior wall, and prostatic secretion is slightly acidic.",
+   "displayText": "Statements 1, 2 and 5 are false:\n• The prostatic ducts open into the prostatic sinuses, the grooves on either side of the urethral crest. The utricle is a small blind pouch on the seminal colliculus.\n• The urethral crest is a midline ridge on the posterior wall of the prostatic urethra.\n• Prostatic secretion is slightly acidic. It contains acid phosphatase, amylase, prostate-specific antigen (PSA), fibrinolysin, citrate and zinc.\n\nStatements 3 and 4 are true:\n• The follicles are lined by simple or pseudostratified columnar epithelium and lie in fibromuscular stroma.\n• Small round eosinophilic bodies called corpora amylacea are often seen in the follicles and become more common with age.",
+   "emphasis": [
+    "open into the prostatic sinuses",
+    "posterior wall of the prostatic urethra",
+    "slightly acidic",
+    "corpora amylacea"
+   ],
+   "rationales": {
+    "a": "Statement 4 is true: corpora amylacea are seen in the follicles. Statements 1 and 5, which are false, are left out.",
+    "b": "Statements 2 and 5 are false, but so is statement 1: the ducts open into the prostatic sinuses, not the utricle.",
+    "c": "Statement 3 is true: the follicles are lined by simple or pseudostratified columnar epithelium. Statement 2, which is false, is left out."
+   }
+  },
+  "marrow__ANAT_CH55_Q018": {
+   "takeaway": "Chopart's (bifurcate) ligament has two limbs: calcaneocuboid and calcaneonavicular.",
+   "displayText": "Chopart's ligament is the bifurcate ligament, a strong Y-shaped band on the dorsum of the foot.\n• Stem: attached to the front of the upper surface of the calcaneus\n• Lateral limb: calcaneocuboid, to the cuboid\n• Medial limb: calcaneonavicular, to the navicular\n\nIt helps to hold the midtarsal (Chopart's) joint, which is made of the calcaneocuboid and talonavicular joints.",
+   "emphasis": [
+    "Y-shaped band",
+    "Lateral limb: calcaneocuboid",
+    "Medial limb: calcaneonavicular"
+   ],
+   "rationales": {
+    "a": "It has no part at the subtalar (2), ankle (4) or cuneonavicular (5) joints.",
+    "b": "It is not attached to the talus, so the talocalcaneal joint (2) is wrong; the calcaneonavicular part (3) is missing.",
+    "c": "The calcaneocuboid (1) and calcaneonavicular (3) parts are right, but it has no talocalcaneal part (2)."
+   }
+  },
+  "marrow__ANAT_CH62_Q006": {
+   "takeaway": "The central retinal, labyrinthine and segmental renal arteries and the vasa recta behave as end arteries; the posterior cerebral artery has anastomoses.",
+   "displayText": "End arteries are arteries whose branches do not anastomose adequately with their neighbours, so a blockage causes infarction.\n• Anatomical (true) end arteries have no anastomoses: central artery of the retina, labyrinthine (internal auditory) artery\n• Functional end arteries have anastomoses that are too small to help: segmental renal arteries, vasa recta of the small intestine\n\nThe posterior cerebral artery is not an end artery. It joins the circle of Willis through the posterior communicating artery and meets branches of the anterior and middle cerebral arteries on the surface of the brain.",
+   "emphasis": [
+    "Anatomical (true) end arteries",
+    "Functional end arteries",
+    "posterior communicating artery"
+   ],
+   "rationales": {
+    "a": "It includes the posterior cerebral artery (5), which has anastomoses, and leaves out the central artery of the retina (1), the classic end artery.",
+    "b": "It leaves out the vasa recta of the small intestine (4), which behave as end arteries.",
+    "c": "It leaves out the central artery of the retina (1), the classic true end artery."
+   }
+  },
+  "marrow__ANAT_CH62_Q010": {
+   "takeaway": "Lymphatic vessels, ending in the thoracic duct and right lymphatic duct, are the drainage system of coarse type.",
+   "displayText": "Tissue fluid is drained in two ways:\n• Drainage system of coarse type: the lymphatics. They take up larger particles such as proteins and particulate matter. They end in the thoracic duct (2) and the right lymphatic duct (4).\n• Drainage system of fine type: the veins. They take up water and small dissolved substances.",
+   "emphasis": [
+    "thoracic duct (2)",
+    "right lymphatic duct (4)",
+    "Drainage system of fine type: the veins"
+   ],
+   "rationales": {
+    "a": "The superior vena cava and portal vein are veins, the drainage system of fine type.",
+    "b": "The right lymphatic duct (4) is right, but the portal vein (3) is a vein; the thoracic duct (2) is missing.",
+    "d": "The azygos vein is a vein, part of the drainage system of fine type."
+   }
+  },
+  "marrow__BIOCHEM_CH13_Q020": {
+   "takeaway": "Without insulin, fat is broken down freely, oxaloacetate falls and acetyl-CoA is diverted into ketone bodies.",
+   "displayText": "In type 1 diabetes insulin is lacking, which favours ketone formation in several ways:\n• More fat is mobilised: hormone-sensitive lipase is no longer held back, so adipose tissue releases free fatty acids (statement 2).\n• The liver oxidises these fatty acids to acetyl-CoA.\n• Oxaloacetate falls: it is used for gluconeogenesis, and the high NADH/NAD+ ratio from β-oxidation turns it into malate (statement 3). Acetyl-CoA cannot enter the citric acid cycle fast enough and goes to ketone bodies.\n• β-hydroxybutyrate dehydrogenase works faster, turning acetoacetate into β-hydroxybutyrate (statement 4).\n\nStatement 1 is wrong because GLUT4 needs insulin: glucose uptake by skeletal muscle falls.",
+   "emphasis": [
+    "adipose tissue releases free fatty acids",
+    "Oxaloacetate falls",
+    "GLUT4 needs insulin"
+   ],
+   "rationales": {
+    "b": "It includes statement 1, but GLUT4 uptake of glucose falls when insulin is lacking.",
+    "c": "Statement 4 is right, but fat mobilisation (2) and low oxaloacetate (3) also cause ketosis.",
+    "d": "Statement 1 is wrong: without insulin, GLUT4 uptake falls. Statements 3 and 4 are left out."
+   }
+  },
+  "marrow__BIOCHEM_CH14_Q012": {
+   "takeaway": "Long-chain fatty acids are elongated mainly in the endoplasmic reticulum, and also in mitochondria.",
+   "displayText": "Fatty acids made in the cytosol stop at palmitate (C16). They are lengthened in two organelles:\n• Endoplasmic reticulum (microsomes): the main site. Malonyl-CoA gives the two carbons and NADPH is the reducing agent. It works on saturated and unsaturated fatty acids.\n• Mitochondria: a minor site. Acetyl-CoA gives the two carbons, largely as a reversal of β-oxidation.",
+   "emphasis": [
+    "Endoplasmic reticulum (microsomes)",
+    "Mitochondria: a minor site"
+   ],
+   "rationales": {
+    "a": "The Golgi apparatus (2) modifies and sorts proteins; it does not elongate fatty acids.",
+    "b": "Mitochondria (3) are right, but the nucleus (5) does not elongate fatty acids, and the endoplasmic reticulum (1), the main site, is missing.",
+    "c": "The Golgi apparatus (2) and lysosomes (4) do not elongate fatty acids, and the endoplasmic reticulum (1) is missing."
+   }
+  },
+  "marrow__BIOCHEM_CH14_Q018": {
+   "takeaway": "PGG2 and PGH2 are the unstable cyclic endoperoxides of the cyclooxygenase pathway.",
+   "displayText": "Cyclooxygenase (prostaglandin H synthase) has two activities:\n• Cyclooxygenase activity: arachidonic acid → PGG2\n• Peroxidase activity: PGG2 → PGH2\n\nPGG2 and PGH2 are cyclic endoperoxides. They are unstable and are quickly passed on. PGH2 is then turned by tissue-specific enzymes into the final products: PGE2, PGD2, PGF2α, prostacyclin (PGI2) and thromboxane A2.",
+   "emphasis": [
+    "PGG2 and PGH2 are cyclic endoperoxides",
+    "final products"
+   ],
+   "rationales": {
+    "b": "PGE2, PGI2 and thromboxane A2 are final products made from PGH2, not intermediates.",
+    "c": "PGH2 (2) is right, but PGI2 (4) is a final product and PGG2 (1) is missing.",
+    "d": "PGG2 (1) is right, but PGE2 (3) and thromboxane A2 (5) are final products and PGH2 (2) is missing. Thromboxane A2 is short-lived, yet it is an end product."
+   }
+  },
+  "marrow__BIOCHEM_CH15_Q003": {
+   "takeaway": "Glycerol can be used only by tissues with glycerol kinase; white adipose tissue lacks it.",
+   "displayText": "To use glycerol, a tissue must first turn it into glycerol 3-phosphate with glycerol kinase.\n• Glycerol kinase is present in: liver, kidney, intestine, brown adipose tissue and the lactating mammary gland\n• White adipose tissue has very little glycerol kinase, so the glycerol freed by lipolysis goes into the blood and is taken to the liver\n\nThis is why blood glycerol is a measure of fat breakdown.",
+   "emphasis": [
+    "glycerol kinase",
+    "White adipose tissue has very little glycerol kinase"
+   ],
+   "rationales": {
+    "a": "It includes white adipose tissue (4), which lacks glycerol kinase, and leaves out the liver (1), the main site.",
+    "c": "It includes white adipose tissue (4), which lacks glycerol kinase, and leaves out the kidney (2).",
+    "d": "It includes white adipose tissue (4), which lacks glycerol kinase."
+   }
+  },
+  "marrow__BIOCHEM_CH16_Q014": {
+   "takeaway": "Apolipoprotein A is found in HDL and chylomicrons.",
+   "displayText": "Apolipoprotein A (A-I, A-II and A-IV) is the main protein of HDL. Chylomicrons also carry it, because apo A is made in the intestine along with them and later passed to HDL.\n\nApo A-I activates LCAT, the enzyme that esterifies cholesterol in HDL.\n\nVLDL, IDL and LDL carry apo B-100 instead.",
+   "emphasis": [
+    "main protein of HDL",
+    "Chylomicrons also carry it",
+    "activates LCAT"
+   ],
+   "rationales": {
+    "a": "HDL and chylomicrons are right, but VLDL (3) carries apo B-100, C and E, not apo A.",
+    "c": "VLDL and LDL both carry apo B-100; neither carries apo A.",
+    "d": "Chylomicrons (2) are right, but IDL and LDL carry apo B-100, and HDL (1), the main carrier, is missing."
+   }
+  },
+  "marrow__BIOCHEM_CH17_Q012": {
+   "takeaway": "Abdominal pain, neuropathy and raised urine porphobilinogen and ALA without skin lesions mean acute intermittent porphyria.",
+   "displayText": "Acute intermittent porphyria (AIP) is caused by a deficiency of porphobilinogen deaminase (HMB synthase, uroporphyrinogen I synthase). ALA and porphobilinogen build up; both come before the porphyrins, so there is no photosensitivity.\n\nClues in this patient:\n• Attacks of abdominal pain, vomiting and constipation\n• Peripheral neuropathy (leg numbness)\n• Fast pulse and high blood pressure from autonomic involvement\n• Low sodium, from SIADH\n• Raised urine porphobilinogen and ALA; the urine darkens on standing\n• Normal faecal porphyrins and no skin lesions\n\nAttacks are set off by fasting, alcohol and drugs that induce cytochrome P450, such as barbiturates. Treatment is hemin and glucose, which switch off ALA synthase.",
+   "emphasis": [
+    "porphobilinogen deaminase",
+    "no photosensitivity",
+    "Raised urine porphobilinogen and ALA",
+    "hemin and glucose"
+   ],
+   "rationales": {
+    "a": "Hereditary coproporphyria (coproporphyrinogen oxidase deficiency) gives similar attacks, but faecal coproporphyrin is raised and skin lesions may occur.",
+    "c": "Porphyria cutanea tarda gives blisters on sun-exposed skin, without abdominal or nerve attacks and with normal porphobilinogen.",
+    "d": "Variegate porphyria (protoporphyrinogen oxidase deficiency) gives similar attacks, but with skin lesions and raised faecal porphyrins."
+   }
+  },
+  "marrow__BIOCHEM_CH27_Q012": {
+   "takeaway": "DNA methylation silences genes and remodels chromatin; it is not involved in RNA splicing or base excision repair.",
+   "displayText": "DNA methylation adds a methyl group to cytosine, mostly at CpG sites. It is an epigenetic change: gene expression changes but the base sequence does not.\n• Gene silencing: methylated promoters are not transcribed\n• Chromatin remodelling: methylated DNA attracts proteins that compact it into heterochromatin\n\nIt has no part in RNA splicing, which is done by snRNPs on the RNA, or in base excision repair, which uses DNA glycosylase and AP endonuclease. (In bacteria, methylation does mark the parent strand for mismatch repair, a different pathway.)",
+   "emphasis": [
+    "Gene silencing",
+    "Chromatin remodelling",
+    "no part in RNA splicing"
+   ],
+   "rationales": {
+    "a": "RNA splicing (2) is right, but gene silencing (1) is a main effect of DNA methylation.",
+    "b": "RNA splicing (2) is right, but DNA methylation does take part in chromatin remodelling (3).",
+    "c": "Base excision repair (4) is right, but gene silencing (1) is a main effect of DNA methylation."
+   }
+  },
+  "marrow__BIOCHEM_CH28_Q009": {
+   "takeaway": "Southern blotting: separate the DNA by electrophoresis, transfer it to a membrane, then hybridise with a labelled probe.",
+   "displayText": "Southern blotting finds a particular DNA sequence. The steps in order:\n1. DNA is cut with restriction enzymes and the fragments are separated by size on an agarose gel (3)\n2. The DNA is made single-stranded with alkali and transferred to a nylon membrane, which keeps the pattern of the gel (1)\n3. The membrane is soaked with a labelled probe that pairs with the matching sequence, and the band is seen by autoradiography or fluorescence (2)\n\nNorthern blotting does the same for RNA, and Western blotting detects protein with antibodies.",
+   "emphasis": [
+    "separated by size on an agarose gel",
+    "transferred to a nylon membrane",
+    "labelled probe"
+   ],
+   "rationales": {
+    "a": "The DNA cannot be transferred from the gel (1) before it has been separated on the gel (3).",
+    "b": "The probe (2) comes last, once the DNA is fixed on the membrane.",
+    "d": "The probe (2) comes last, after separation on the gel (3) and transfer (1)."
+   }
+  },
+  "marrow__PHYS_CH15_Q016": {
+   "takeaway": "The outputs of the basal ganglia are the globus pallidus interna and the substantia nigra pars reticulata.",
+   "displayText": "The two output nuclei of the basal ganglia are:\n• Globus pallidus interna (GPi)\n• Substantia nigra pars reticulata (SNr)\n\nBoth are inhibitory (GABAergic) and project to the ventral anterior and ventral lateral nuclei of the thalamus.\n\nThe striatum is the main input station: it receives fibres from the cortex. The subthalamic nucleus is a relay inside the circuit and excites the GPi and SNr with glutamate.",
+   "emphasis": [
+    "Globus pallidus interna (GPi)",
+    "Substantia nigra pars reticulata (SNr)",
+    "The striatum is the main input station"
+   ],
+   "rationales": {
+    "a": "The striatum (2) is the input nucleus, and the substantia nigra pars reticulata (4) is missing.",
+    "c": "It adds the striatum (2), which receives input rather than sending fibres out of the basal ganglia.",
+    "d": "It adds the striatum (2), the input nucleus, and the subthalamic nucleus (3), a relay inside the circuit."
+   }
+  },
+  "marrow__PHYSIO_CH23_Q017": {
+   "takeaway": "In COPD the FRC rises and the total lung capacity is normal or raised; FEV1 and the FEV1/FVC ratio fall.",
+   "displayText": "In COPD the airways narrow and close early on expiration, so air is trapped.\n• Functional residual capacity (FRC): increased. FRC = expiratory reserve volume + residual volume, the air left after a normal breath out.\n• Total lung capacity (TLC): increased in emphysema, usually normal in chronic bronchitis\n• FEV1 and FVC: both reduced, FEV1 more than FVC\n• FEV1/FVC ratio: reduced, below 0.7\n\nIn restrictive disease, by contrast, the volumes fall and the FEV1/FVC ratio is normal or raised.",
+   "emphasis": [
+    "Functional residual capacity (FRC): increased",
+    "Total lung capacity (TLC): increased in emphysema",
+    "FEV1/FVC ratio: reduced"
+   ],
+   "rationales": {
+    "a": "FRC (1) does rise, but total lung capacity (2) can rise as well, as in emphysema.",
+    "b": "FEV1 (4) falls in COPD because the airways are narrowed.",
+    "c": "The FEV1/FVC ratio (3) falls in COPD; that is what defines obstruction."
+   }
+  }
+ },
+ "rewritten": {
+  "marrow__ANAT_CH03_Q007": {
+   "takeaway": "Melanocytes, the cells behind malignant melanoma, come from neural crest cells.",
+   "displayText": "An irregular, unevenly pigmented lesion with an atypical pigment network suggests malignant melanoma, which arises from melanocytes. Melanocytes are derived from neural crest cells.\n\nAs the neural folds fuse, cells at their edges leave the neuroectoderm by epithelial-to-mesenchymal transition and migrate through the body. They form so many tissues that they are sometimes called the fourth germ layer.\n\nTrunk neural crest forms:\n• Melanocytes\n• Sensory (dorsal root) ganglia\n• Sympathetic and enteric neurons\n• Schwann cells\n• Adrenal medulla\n\nCranial neural crest forms:\n• Bones and cartilage of the face\n• Cranial nerve ganglia and their satellite cells\n• C cells of the thyroid\n• Odontoblasts\n• Conotruncal septum of the heart",
+   "emphasis": [
+    "Melanocytes are derived from neural crest cells",
+    "fourth germ layer",
+    "epithelial-to-mesenchymal transition"
+   ],
+   "replacesTextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "marrow__ANAT_CH01_Q010": {
+   "takeaway": "Maternal and paternal chromosomes assort at random in meiosis I, when the primary spermatocyte becomes a secondary spermatocyte.",
+   "displayText": "Independent assortment is the random sharing out of maternal and paternal chromosomes. It happens during meiosis I, as the primary spermatocyte divides into two secondary spermatocytes.\n\nHomologous pairs line up at the equator in metaphase I. Which way each pair faces is random, so each daughter cell gets its own mixture of maternal and paternal chromosomes. With 23 pairs, about 8 million (2²³) combinations are possible. Crossing over in prophase I adds more variety.\n\nMeiosis II then separates sister chromatids, much like mitosis.",
+   "emphasis": [
+    "during meiosis I",
+    "Homologous pairs line up at the equator in metaphase I"
+   ],
+   "replacesTextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "marrow__ANAT_CH03_Q013": {
+   "takeaway": "Meconium from the umbilicus means a patent vitelline duct, which joins the midgut to the yolk sac.",
+   "displayText": "Meconium discharge at the umbilicus suggests a vitelline fistula. It occurs when the vitelline duct, which joins the primitive gut to the yolk sac, stays open along its whole length.\n\nThe duct is also called the vitellointestinal or omphalomesenteric duct, or yolk stalk. It normally disappears completely by the 7th week.\n\nWhat may be left behind:\n• Vitelline fistula: the whole duct stays open, so bowel contents leak at the umbilicus.\n• Meckel's diverticulum: the intestinal end persists as an outpouching of the ileum in about 2% of people. It is usually silent, but gastric or pancreatic tissue in it can cause bleeding, ulceration or perforation.\n• Vitelline cyst (enterocystoma): the two ends become fibrous cords and the middle forms a cyst. The cords can cause obstruction, strangulation or volvulus.",
+   "emphasis": [
+    "vitelline fistula",
+    "vitelline duct",
+    "yolk sac",
+    "completely by the 7th week"
+   ],
+   "replacesTextSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "marrow__PHYSIO_CH43_Q013": {
+   "displayText": "At the start of heavy exercise the mean systemic filling pressure rises sharply, because:\n• Sympathetic stimulation contracts the veins\n• The tensed abdominal and other skeletal muscles squeeze the vessels inside them\n\nCardiac output:\n• Rises up to about 4-fold in an untrained runner and 7-fold in some marathon runners\n• Comes more from the rise in heart rate than from the rise in stroke volume\n\nVenous return rises because of:\n• The respiratory pump\n• The muscle pump\n• Higher venous tone\n• More blood flowing from arteries to veins\n\nSystolic and mean blood pressure rise in severe exercise because of:\n• Constriction of arterioles and small arteries in most tissues\n• Stronger pumping by the heart\n• The higher mean systemic filling pressure\n\nIn the figure, point A is the resting state. In exercise the curves shift and meet at point B, where cardiac output is about 4 times the resting value.",
+   "emphasis": [
+    "mean systemic filling pressure rises sharply",
+    "rise in heart rate"
+   ],
+   "replacesTextSha256": "2bed1a8713e7c4eac2c7a942daa71272181fcd4d8347b364e236453c9626b56c"
+  },
+  "marrow__BIOCHEM_CH20_Q011": {
+   "displayText": "The first hydroxylation of vitamin D takes place in the liver and forms 25-hydroxycholecalciferol. Cholecalciferol and ergocalciferol themselves have little activity; they are activated step by step:\n• Skin: ultraviolet light (290–315 nm) turns 7-dehydrocholesterol into cholecalciferol, without an enzyme.\n• Liver: 25-hydroxylase makes 25-hydroxycholecalciferol, the main form in the blood.\n• Kidney: 1α-hydroxylase makes 1,25-dihydroxycholecalciferol (calcitriol), the active form.\n\nCalcitriol acts on bone, intestine and kidney to keep calcium and phosphate normal. When less is needed, 24-hydroxylase in the kidney makes the inactive 24,25-dihydroxycholecalciferol instead.",
+   "emphasis": [
+    "takes place in the liver",
+    "calcitriol"
+   ],
+   "replacesTextSha256": "a6c8f07ff0600871be91f16fc1810f8c1de7fb553bbc120b8b40d29235743d1e"
+  },
+  "marrow__BIOCHEM_CH23_Q002": {
+   "displayText": "Free radicals are extremely reactive and short-lived, so they are not measured directly to judge the total body burden. The stable products of lipid peroxidation are measured instead:\n• FOX assay (ferrous oxidation in xylenol orange): measures lipid hydroperoxides\n• Dialdehydes such as malondialdehyde: measured by their reaction with thiobarbituric acid\n• Pentane and ethane in exhaled air (the option prints methane)\n\nLipid peroxides form when radicals damage the unsaturated fatty acids of cell membranes and plasma lipoproteins.",
+   "emphasis": [
+    "extremely reactive and short-lived",
+    "products of lipid peroxidation"
+   ],
+   "replacesTextSha256": "d92af2fd82175dfac1dc08e8a4dd0d6aaafc715f1c101092c2d4338ef13180f7"
+  },
+  "marrow__BIOCHEM_CH23_Q003": {
+   "displayText": "Vitamin E is a chain-breaking antioxidant. Antioxidants that limit lipid peroxidation fall into two classes:\n• Preventive: lower the rate at which chains start. Examples are catalase and glutathione peroxidase, which needs selenium.\n• Chain-breaking: stop chains that are already running. Vitamin E does this inside membranes by giving a hydrogen to the lipid peroxyl radical.\n\nThe vitamin E radical that is left is turned back into vitamin E by vitamin C.",
+   "emphasis": [
+    "chain-breaking antioxidant",
+    "giving a hydrogen to the lipid peroxyl radical"
+   ],
+   "replacesTextSha256": "3f06aec74514b5a56f490d41878ac8a6ce9ec0858e17b0c57165099486a475dc"
+  },
+  "marrow__BIOCHEM_CH24_Q008": {
+   "displayText": "Uracil is a pyrimidine base. The human salvage enzymes that add ribose phosphate from PRPP work on purine bases, so uracil is not salvaged this way.\n\nSalvage turns free purine bases into nucleotides in one step and costs less energy than de novo synthesis. It matters most in tissues that make few purines themselves, such as the brain and red cells.\n\nThe two enzymes:\n• Adenine phosphoribosyltransferase (APRT): adenine → AMP\n• Hypoxanthine-guanine phosphoribosyltransferase (HGPRT): hypoxanthine → IMP and guanine → GMP\n\nPyrimidines are salvaged mainly as nucleosides, for example uridine by uridine-cytidine kinase.",
+   "emphasis": [
+    "Uracil is a pyrimidine base",
+    "not salvaged this way"
+   ],
+   "replacesTextSha256": "113d73390eb81f25e84f976b521be22dbf6bdd7b6a3ae0bafeb75ed8ac96d18c"
+  },
+  "marrow__BIOCHEM_CH28_Q012": {
+   "displayText": "All of the listed options are applications of PCR.\n\nPCR is used to:\n• Detect infectious agents, especially latent viruses\n• Make prenatal genetic diagnoses\n• Detect allelic polymorphisms\n• Match tissue types for transplants\n• Study evolution, using DNA from archaeological samples\n• Identify people in forensic medicine from tiny samples\n• Measure RNA after it is copied into cDNA (RT-PCR)\n• Find where proteins bind DNA in cells (chromatin immunoprecipitation)",
+   "emphasis": [
+    "All of the listed options are applications of PCR"
+   ],
+   "replacesTextSha256": "b4bd8afbb238b287bff4efeac9a9997c8ac04ac4dc978979304e36beefbe06d7"
+  },
+  "marrow__PHYSIO_CH28_Q016": {
+   "displayText": "Electromechanical systole (QS2) is the time from the start of the Q wave (QRS complex) to the second heart sound. It covers both the electrical activation of the ventricles and their mechanical contraction.\n\nIt is measured by recording the ECG and the heart sounds (phonocardiogram) together. It is made of two parts:\n• Pre-ejection period: from the Q wave to the start of ejection\n• Left ventricular ejection time: from the opening to the closing of the aortic valve",
+   "emphasis": [
+    "from the start of the Q wave (QRS complex) to the second heart sound"
+   ],
+   "replacesTextSha256": "231231079d8a725c84a6803c994953f73d8c7979b25acce8e70df14aa165a0f3"
+  },
+  "marrow__PHYSIO_CH35_Q020": {
+   "displayText": "Free-water clearance is the amount of solute-free water the kidneys remove from the blood each minute. It is the urine flow minus the osmolar clearance.\n• Patient A: urine is more dilute than plasma, so extra water is being lost. Free-water clearance is positive.\n• Patient B: urine and plasma have the same concentration. Free-water clearance is zero.\n• Patient C: urine is more concentrated than plasma, so water is being saved. Free-water clearance is negative.\n\nADH makes free-water clearance negative; without ADH it becomes positive.",
+   "emphasis": [
+    "Free-water clearance is positive",
+    "Free-water clearance is negative"
+   ],
+   "replacesTextSha256": "a5254c259814077ba4979ac06eda1da8e9c0e0cbf8f53d4a98a4bd4f1e69ef2d"
+  },
+  "marrow__BIOCHEM_CH16_Q002": {
+   "displayText": "Cholesterol is made from acetyl-CoA in a long pathway with five stages:\n• Mevalonate is made from acetyl-CoA. HMG-CoA reductase controls this stage and the whole pathway.\n• Mevalonate is turned into isoprenoid units.\n• Six isoprenoid units join to form squalene.\n• Squalene is folded into a ring to give lanosterol, the first steroid.\n• Lanosterol is turned into cholesterol.\n\nAll nucleated cells can make cholesterol; most is made in the liver and intestine.",
+   "emphasis": [
+    "made from acetyl-CoA",
+    "HMG-CoA reductase",
+    "lanosterol, the first steroid"
+   ],
+   "replacesTextSha256": "aa27df0a23c4758367d1570d1265e66d5e0f1c1065f0240b905ec8a0196346a3"
+  },
+  "marrow__PHYSIO_CH34_Q004": {
+   "displayText": "At rest, the kidneys receive about 20–25% of the cardiac output, roughly 1–1.2 L/min, although they make up less than 0.5% of body weight.\n\nThis is far more than they need for their own oxygen use. The high flow is there to supply plasma for filtration.",
+   "emphasis": [
+    "about 20–25% of the cardiac output"
+   ],
+   "replacesTextSha256": "3dde54a6f0c12e6662980608f8f56966542865a828c316810c466173e6ffb5a6"
+  },
+  "marrow__BIOCHEM_CH15_Q014": {
+   "displayText": "A positive VDRL with a negative FTA-ABS test means a biological false-positive VDRL. Cardiolipin is the phospholipid behind it.\n\nThe VDRL antigen is a mixture of cardiolipin, cholesterol and lecithin. It detects the antibodies against cardiolipin that appear in infection with Treponema pallidum, so any other anticardiolipin antibody also reacts with it.\n\nThis patient, who has had a miscarriage, probably has anticardiolipin antibodies from antiphospholipid syndrome. FTA-ABS looks for antibodies against the organism itself; it is negative, so she does not have syphilis.",
+   "emphasis": [
+    "biological false-positive VDRL",
+    "Cardiolipin is the phospholipid behind it"
+   ],
+   "replacesTextSha256": "928dad691f180e1c66ffcdf07706e8e4caa5e28f90557d47367b118343580222"
+  },
+  "marrow__ANAT_CH06_Q002": {
+   "displayText": "From cranial to caudal, the primitive heart tube is made of:\n• Bulbus cordis (1)\n• Primitive ventricle (4)\n• Primitive atrium (3)\n• Sinus venosus (2)\n\nThe order is therefore 1-4-3-2. The arterial (outflow) end is cranial and the venous (inflow) end is caudal. When the tube loops, the ventricle comes to lie below the atrium.\n\nThe source left out the numbered list; the one in the question was rebuilt from its answer and explanation.",
+   "emphasis": [
+    "1-4-3-2",
+    "arterial (outflow) end is cranial"
+   ],
+   "replacesTextSha256": "7e0be99573649e3672dfce4fb2df0a5a277957b794aea677a7ee11331cd40685"
+  },
+  "marrow__ANAT_CH10_Q004": {
+   "displayText": "The tip of the ureteric bud widens into an ampulla and induces the metanephric tissue next to it. That tissue then passes through these stages:\n• Blastema (1)\n• Renal vesicle (4)\n• Comma-shaped body (2)\n• S-shaped body (3)\n\nThe order is therefore 1-4-2-3. The S-shaped body goes on to form the glomerular capsule and the tubule, up to the distal convoluted tubule.",
+   "emphasis": [
+    "1-4-2-3",
+    "S-shaped body"
+   ],
+   "replacesTextSha256": "45d71cd2c13215f58e355c2c276f53755cbd77a8c7c4649babe35b731e68b8af"
+  },
+  "marrow__ANAT_CH08_Q008": {
+   "displayText": "The eye develops from the forebrain in this order:\n• Optic sulcus (4): a groove in the neuroectoderm of the forebrain, the first sign of the eye\n• Optic vesicle (1): the groove pushes outwards\n• Optic stalk (2): the narrow connection that is left between the vesicle and the forebrain\n• Optic cup (3): the vesicle folds in on itself to form a double-walled cup\n\nThe order is therefore 4-1-2-3. The cup forms the retina, and the stalk becomes the optic nerve.",
+   "emphasis": [
+    "Optic sulcus (4)",
+    "4-1-2-3"
+   ],
+   "replacesTextSha256": "eb22b116fa6fc52f07ba7a44fa240df4f3336e2559759fab118ac2acd93542ba"
+  },
+  "marrow__ANAT_CH09_Q007": {
+   "takeaway": "The hypoglossal nucleus is motor and comes from the basal plate; the other listed nuclei come from the alar plate.",
+   "displayText": "The hypoglossal nucleus develops from the basal plate of the medulla, not the alar plate. It is a motor nucleus, and motor nuclei come from the basal plate.\n\nThe others come from the alar plate:\n• Inferior olivary nucleus: medulla\n• Substantia nigra: midbrain (as most anatomy texts describe it; newer work traces its dopamine neurons to the floor of the midbrain)\n• Dentate nucleus: cerebellum",
+   "emphasis": [
+    "basal plate of the medulla",
+    "motor nuclei come from the basal plate"
+   ],
+   "replacesTextSha256": "2aa6578972b32e10bc9822fa382bc7824964c872cdd7e01a1f4e7afecb502ab7"
+  },
+  "marrow__PHYS_CH11_Q009": {
+   "takeaway": "Bradykinin is the most potent pain-producing substance in this list.",
+   "displayText": "Bradykinin is released in damaged tissue and directly excites nociceptors. It is described as especially painful, so it is the answer here, although books differ on calling any one substance the most potent.\n\nOther substances that cause pain directly include serotonin, histamine, potassium ions, acids, acetylcholine and proteolytic enzymes.\n\nProstaglandins act differently: they sensitise the pain endings and strengthen the effect of bradykinin rather than causing much pain themselves. This is why aspirin-like drugs relieve pain. Substance P also takes part in pain transmission.",
+   "emphasis": [
+    "directly excites nociceptors",
+    "sensitise the pain endings"
+   ],
+   "replacesTextSha256": "20d1245fbc654bf855832e5ccc53c6f8cbdc06cd47983f6569f3c7eb0887364b"
+  },
+  "marrow__ANAT_CH15_Q002": {
+   "displayText": "The muscularis externa has an inner circular and an outer longitudinal layer of smooth muscle. It moves the food along by peristalsis. The strength of the gut wall comes mainly from the submucosa, because of its dense collagen; this is the layer a surgeon must include when suturing bowel.\n\nExceptions:\n• Upper oesophagus: striated muscle instead of smooth muscle\n• Stomach: a third, innermost oblique layer\n• Colon: the outer longitudinal layer is gathered into three bands, the taeniae coli",
+   "emphasis": [
+    "inner circular and an outer longitudinal layer",
+    "peristalsis",
+    "submucosa",
+    "taeniae coli"
+   ],
+   "replacesTextSha256": "5bc623d712a38c2ebc3d65832dc66cf2adcc3eca0a03089a8461432079492cb6"
+  }
+ },
+ "tables": {
+  "marrow__ANAT_CH31_Q011": [
+   {
+    "title": "Relations of the submandibular gland",
+    "columns": [
+     "Relations of the superficial part",
+     "Relations of the deep part"
+    ],
+    "rows": [
+     [
+      "Facial artery",
+      "Deep lingual vein"
+     ],
+     [
+      "Facial vein",
+      "Sublingual gland"
+     ],
+     [
+      "Deep lingual vein",
+      "Lingual nerve"
+     ],
+     [
+      "Submandibular ganglion",
+      "Hypoglossal nerve"
+     ],
+     [
+      "Cervical branch of the facial nerve",
+      ""
+     ],
+     [
+      "Glossopharyngeal nerve",
+      ""
+     ],
+     [
+      "Lingual nerve",
+      ""
+     ],
+     [
+      "Hypoglossal nerve",
+      ""
+     ]
+    ]
+   }
+  ],
+  "marrow__ANAT_CH40_Q001": [
+   {
+    "title": "Branches of the subclavian artery",
+    "columns": [
+     "Part",
+     "Branches"
+    ],
+    "rows": [
+     [
+      "1st part",
+      "Vertebral artery (largest branch)\nInternal thoracic artery → superior epigastric and musculophrenic arteries\nThyrocervical trunk → inferior thyroid, suprascapular and transverse cervical arteries"
+     ],
+     [
+      "2nd part",
+      "Costocervical trunk → superior intercostal and deep cervical arteries"
+     ],
+     [
+      "3rd part",
+      "Dorsal scapular artery"
+     ]
+    ]
+   }
+  ],
+  "marrow__ANAT_CH40_Q002": [
+   {
+    "title": "Parts and branches of the axillary artery",
+    "columns": [
+     "Part",
+     "Relation to pectoralis minor",
+     "Branches"
+    ],
+    "rows": [
+     [
+      "1st part",
+      "Proximal",
+      "Superior thoracic artery"
+     ],
+     [
+      "2nd part",
+      "Posterior (behind it)",
+      "Thoracoacromial trunk; lateral thoracic artery"
+     ],
+     [
+      "3rd part",
+      "Distal",
+      "Subscapular artery; anterior circumflex humeral artery; posterior circumflex humeral artery"
+     ]
+    ]
+   }
+  ],
+  "marrow__ANAT_CH40_Q016": [
+   {
+    "title": "Axillary lymph-node groups",
+    "columns": [
+     "Group",
+     "Location",
+     "Afferents",
+     "Efferents"
+    ],
+    "rows": [
+     [
+      "Humeral / lateral",
+      "Posteromedial to axillary vein",
+      "Whole limb except vessels accompanying cephalic vein",
+      "Central nodes; apical nodes; inferior deep cervical nodes"
+     ],
+     [
+      "Pectoral / anterior",
+      "Along lateral thoracic vessels",
+      "Skin and muscles of supraumbilical anterolateral body wall; breast",
+      "Central nodes; apical nodes"
+     ],
+     [
+      "Subscapular / posterior",
+      "Along subscapular vessels",
+      "Skin and muscles of inferior posterior neck, dorsal trunk and shoulder region",
+      "Central nodes; apical nodes"
+     ],
+     [
+      "Central",
+      "Embedded in axillary pad of fat",
+      "All preceding groups",
+      "Apical group"
+     ],
+     [
+      "Apical",
+      "Deep to clavipectoral fascia, along axillary vessels",
+      "Those accompanying cephalic vein and central-group drainage",
+      "Unite as subclavian trunk; right to right lymphatic duct, left to thoracic duct"
+     ]
+    ]
+   }
+  ],
+  "marrow__BIOCHEM_CH19_Q012": [
+   {
+    "title": "Lineweaver-Burk plots for enzyme inhibition",
+    "columns": [
+     "Inhibition",
+     "Km",
+     "Vmax",
+     "Plot compared with no inhibitor"
+    ],
+    "rows": [
+     [
+      "Competitive",
+      "Increased",
+      "Unaffected",
+      "Slope changes; y-intercept same"
+     ],
+     [
+      "Uncompetitive",
+      "Reduced",
+      "Reduced",
+      "Slope same; y-intercept changes"
+     ],
+     [
+      "Noncompetitive (pure)",
+      "Unaffected",
+      "Reduced",
+      "Slope and y-intercept change; x-intercept same"
+     ]
+    ]
+   }
+  ],
+  "marrow__BIOCHEM_CH19_Q013": [
+   {
+    "title": "Allosteric regulation of enzymes",
+    "columns": [
+     "Enzyme",
+     "Allosteric inhibitor",
+     "Allosteric activator"
+    ],
+    "rows": [
+     [
+      "ALA synthase",
+      "Heme",
+      "–"
+     ],
+     [
+      "Aspartate transcarbamoylase",
+      "CTP",
+      "ATP"
+     ],
+     [
+      "HMG CoA reductase",
+      "Cholesterol",
+      "–"
+     ],
+     [
+      "Phosphofructokinase",
+      "Citrate, ATP",
+      "AMP, F2,6P"
+     ],
+     [
+      "Acetyl CoA carboxylase",
+      "Acyl CoA",
+      "Citrate"
+     ],
+     [
+      "Citrate synthase",
+      "ATP",
+      "–"
+     ],
+     [
+      "Carbamoyl phosphate synthase-I",
+      "–",
+      "NAG"
+     ],
+     [
+      "Carbamoyl phosphate synthase-II",
+      "UTP",
+      "PRPP, ATP"
+     ]
+    ]
+   }
+  ]
+ },
+ "swapped": [
+  "marrow__PHYS_CH13_Q001",
+  "marrow__PHYS_CH13_Q002",
+  "marrow__PHYS_CH13_Q003",
+  "marrow__PHYS_CH13_Q004",
+  "marrow__PHYS_CH13_Q005",
+  "marrow__PHYS_CH13_Q006",
+  "marrow__PHYS_CH13_Q007",
+  "marrow__PHYS_CH13_Q008",
+  "marrow__PHYS_CH13_Q010",
+  "marrow__PHYS_CH13_Q011",
+  "marrow__PHYS_CH13_Q012",
+  "marrow__PHYS_CH13_Q013",
+  "marrow__PHYS_CH13_Q014",
+  "marrow__PHYS_CH13_Q015",
+  "marrow__PHYS_CH13_Q016",
+  "marrow__PHYS_CH13_Q017",
+  "marrow__PHYS_CH13_Q018",
+  "marrow__PHYS_CH13_Q019",
+  "marrow__PHYS_CH13_Q020",
+  "marrow__PHYS_CH13_Q021"
+ ]
+}

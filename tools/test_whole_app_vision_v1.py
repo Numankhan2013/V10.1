@@ -37,7 +37,7 @@ def main() -> None:
         "function nkConfirmMultiSubjectExam()",
         'aria-label="NK QBank"',
         "All Subjects · Random Practice",
-        "All Subjects CBT",
+        "All subjects test",
         'name="nk-multi-subject"',
         'id="nk-multi-scope-topics"',
         'class="nk-subject-svg"',
@@ -82,14 +82,14 @@ def main() -> None:
         raise SystemExit("Invalid subject-count copy returned")
     apply_subject = section(source, "function applySubject", "applySubject(activeSubject,activeBank)")
     all_banks = section(source, "function nkAllBankQuestionsBuild(", "function nkAllBankQuestions(")
-    if "BY_ID=Object.fromEntries(nkAllBankQuestions()" not in apply_subject or "Object.values(BANKS_BY_SUBJECT)" not in all_banks:
+    if "BY_ID=Object.fromEntries(nkEveryBankQuestion()" not in apply_subject or "Object.values(BANKS_BY_SUBJECT)" not in all_banks:
         raise SystemExit("Question lookup is still limited to the active subject")
     if '<span>Q</span><strong>${esc(title)}</strong>' in source:
         raise SystemExit("Legacy Q tile brand returned")
     if "openSessionBuilder(null,'exam')" in section(source, "function openTestBuilder", "function openModeBuilder"):
         raise SystemExit("App-level CBT still opens the active-subject-only builder")
     more = function_section(source, "function morePage()")
-    for duplicate in ("row('test','Timed CBT'", "row('chart','Insights'", "row('book','Topics'", "row('clock','Due review'", "row('book','Create module'"):
+    for duplicate in ("row('test','Timed test'", "row('chart','Insights'", "row('book','Topics'", "row('clock','Due review'", "row('book','Create module'"):
         if duplicate in more:
             raise SystemExit(f"More retained a duplicate launcher: {duplicate}")
     # Learning Insights replaced the expandable topic list with a capped, sortable one.

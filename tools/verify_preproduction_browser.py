@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAYLOAD = '<img src=x onerror="window.__auditXss=1"> learner note'
 # Geist pushes each screen in (a ~300 ms transform on main.page); measure geometry
 # only once that entrance animation has finished.
-SCREEN_SETTLED = "(() => {const p=document.querySelector('.page');return !!p && !p.getAnimations().some(a=>a.playState==='running'||a.playState==='pending')})()"
+SCREEN_SETTLED = "(() => {const p=document.querySelector('.page');return !!p && !p.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getTiming().iterations!==Infinity)})()"
 
 
 def main():

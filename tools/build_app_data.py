@@ -54,7 +54,8 @@ def asset_script(name: str) -> str:
     return (ASSETS / name).read_text(encoding="utf-8").strip()
 
 
-def marrow_data() -> str:
+def shipped_records() -> list[dict]:
+    """Every structured bank with its reviewed corrections, before layouts and folding."""
     from marrow_bank_data import app_marrow_records, load_expanded_bank, validate_biochemistry_batches
     records = app_marrow_records()
     # Explanation batches are keyed to the canonical source, which keeps the
@@ -82,15 +83,33 @@ def marrow_data() -> str:
     # Where a source would teach something wrong, the reviewed ledger corrects it.
     from source_corrections import apply_corrections
     print("SOURCE_CORRECTIONS_OK " + " ".join(f"{k}={v}" for k, v in apply_corrections(shipped).items()))
+    return shipped
+
+
+def marrow_data() -> str:
+    shipped = shipped_records()
+    # Run-on explanations get their headings, points and tables back (words unchanged).
+    from explanation_layout import apply_layouts
+    print(f"EXPLANATION_LAYOUTS_OK runs={apply_layouts(shipped)}")
+    from source_corrections import mend_key_labels
+    print(f"KEY_LABELS_OK mended={mend_key_labels(shipped)}")
+    # Tables with cells the source merged, left blank or shifted are made whole.
+    from table_fills import apply_fills
+    print("TABLE_FILLS_OK tables=%d picture_rows=%d" % apply_fills(shipped))
+    # A question printed twice is offered once; the repeat stays reachable by its ID.
+    from question_repeats import fold_repeats
+    print(f"QUESTION_REPEATS_OK folded={fold_repeats(shipped)}")
     return js_json({"records": shipped})
 
 
 ROMAN = re.compile(r"\b(?:Ii|Iii|Iv|Vi|Vii|Viii|Ix)\b")
 
+PYQ_TITLE = "Previous Year Questions"
+
 
 def titled(record: dict) -> dict:
     """PrepLadder lesson titles a learner can tell apart: "Part II" not "Part Ii", and a section's repeated
-    "Previous Year Questions" lessons numbered ", Part 1", ", Part 2" in their order."""
+    "Previous Year Questions" lessons named after it and numbered ", Part 1", ", Part 2" in their order."""
     topics = record.get("topics") or []
     before = {str(t["id"]): t["title"] for t in topics}
     names = {str(t["id"]): ROMAN.sub(lambda m: m.group(0).upper(), t["title"]) for t in topics}
@@ -101,6 +120,8 @@ def titled(record: dict) -> dict:
         if seen[key] > 1:
             part[key] += 1
             names[str(t["id"])] = f"{key[1]}, Part {part[key]}"
+        if names[str(t["id"])].startswith(PYQ_TITLE) and t.get("section"):
+            names[str(t["id"])] = names[str(t["id"])].replace(PYQ_TITLE, f"{PYQ_TITLE}: {t['section']}", 1)
         t["title"] = names[str(t["id"])]
     for q in record.get("questions") or []:
         cid = str(q.get("chapterId"))

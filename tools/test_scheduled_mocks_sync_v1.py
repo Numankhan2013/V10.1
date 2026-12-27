@@ -28,12 +28,13 @@ from app_page import app_page
 ROOT = Path(__file__).resolve().parents[1]
 SYNC = ROOT / "app/src/main/modules/cross_device_sync.js"
 SCHED = ROOT / "app/src/main/modules/scheduled_mocks.js"
+INSIGHTS = ROOT / "app/src/main/modules/mock_insights.js"
 
 PRELUDE = r'''
 const storage={};
 var localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(storage,k)?storage[k]:null,setItem:(k,v)=>storage[k]=String(v),removeItem:k=>delete storage[k]};
 var window={NK_QBANK_FIREBASE_CONFIG:{}};var navigator={onLine:true};var location={hostname:'qbank.local'};
-var document={querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[]};
+var document={addEventListener:()=>{},querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[]};
 var setTimeout=()=>0,clearTimeout=()=>{};
 const T0=Date.UTC(2026,10,21,6,30);let NOW=T0;Date.now=()=>NOW;
 const LS_KEY='qbank_state_v1';let state={};let activeSubject='Anatomy';const SUBJECT_BY_NAME={Anatomy:{}};
@@ -187,6 +188,23 @@ scenario('booking-sheet time is read as local time without engine-specific Date 
   assert(ipad("Number.isNaN(nkSchedParseLocal('2026-11-18T12:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T12:59:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T25:00'))"));
 });
 
+scenario('a made-up score replaces the zero in the average; a miss never made up stays 0',()=>{
+  const dev=device('avg'),avg=()=>dev("nkMiSummary(nkMiRows(),'score').avg"),n=()=>dev("nkMiSummary(nkMiRows(),'score').count");
+  const mock=(id,h,extra='')=>`{id:'${id}',name:'${id}',questionIds:['q1'],at:NOW-${h}*${H},createdAt:NOW-99*${H},missedAt:NOW-${h}*${H},marking:{correct:1,wrong:0,blank:0},seconds:60${extra}}`;
+  const zero=(id,h)=>`{id:'missed_${id}',missed:true,scheduledMockId:'${id}',correct:0,incorrect:0,total:10,createdAt:NOW-${h}*${H}}`;
+  dev(`state={...defaultState(),scheduledMocks:[${mock('a',90)},${mock('b',80)}],tests:[${zero('a',90)},${zero('b',80)},{id:'t',correct:6,incorrect:4,total:10,createdAt:NOW-70*${H}}]}`);
+  assert.strictEqual(avg(),20);assert.strictEqual(n(),3);
+  dev(`state.tests.push({id:'mk',makeupFor:'a',correct:9,incorrect:1,total:10,createdAt:NOW-60*${H}})`);
+  assert.strictEqual(avg(),50,'90, 0 and 60: the made-up score stands in for its zero');assert.strictEqual(n(),3);
+  assert(!dev('nkSchedTicket(state.scheduledMocks[0])').includes('scored 0'));
+  assert(dev('nkSchedTicket(state.scheduledMocks[1])').includes('scored 0'));
+  // Moved to another day, missed again, moved again and finally sat: one paper, one score.
+  dev(`state.scheduledMocks.push(${mock('b2',50,",fromId:'b'")},${mock('b3',40,",fromId:'b2'")});state.tests.push(${zero('b2',50)},{id:'late',scheduledMockId:'b3',correct:3,incorrect:7,total:10,createdAt:NOW-40*${H}})`);
+  assert.strictEqual(avg(),60);assert.strictEqual(n(),3);
+  // A make-up with every question marked not studied has no score, so the zero stays.
+  dev(`state.tests=state.tests.map(t=>t.id==='mk'?{...t,noResult:true,total:0,correct:0,incorrect:0}:t)`);
+  assert.strictEqual(avg(),30);assert.strictEqual(n(),3);
+});
 scenario('D8/D12/D13/D14/D15/D21: rollback, makeup stamp, custom score, deadline, disabled button and door text',()=>{
   // D8: nkSchedRecordMisses rolls back both state.tests and m.missedAt when saveState returns false.
   const dev=device('d8');
@@ -201,7 +219,7 @@ scenario('D8/D12/D13/D14/D15/D21: rollback, makeup stamp, custom score, deadline
   // D12: missed booking with makeupTestId stays made up even if makeup test aged out of state.tests.
   dev(`saveState=()=>true;state.scheduledMocks=[{id:'sm_cap',name:'Capped',questionIds:['q1'],at:NOW-4*${H},createdAt:NOW-5*${H},missedAt:NOW-3*${H},makeupTestId:'old_mk',marking:{correct:1,wrong:0,blank:0},seconds:60}];`);
   const capHtml=dev('nkSchedTicket(state.scheduledMocks[0],NOW)');
-  assert(capHtml.includes('made up')&&!capHtml.includes('Make up'));
+  assert(capHtml.includes('made up')&&!capHtml.includes('Sit it now'));
   // D13: nkSchedTicket uses nkMockScore when defined.
   dev(`nkMockScore=()=>42;state.scheduledMocks=[{id:'sm_sc',name:'Scored',questionIds:['q1'],at:NOW-4*${H},createdAt:NOW-5*${H},takenTestId:'t_sc',marking:{correct:4,wrong:-1,blank:0},seconds:60}];state.tests=[{id:'t_sc',scheduledMockId:'sm_sc',correct:1,total:1}];`);
   assert(dev('nkSchedTicket(state.scheduledMocks[0],NOW)').includes('42%%'));
@@ -215,6 +233,30 @@ scenario('D8/D12/D13/D14/D15/D21: rollback, makeup stamp, custom score, deadline
   dev("nkSchedOpen('mk1')");
   inserted=dev('__html');
   assert(!inserted.includes('15 minutes later')&&inserted.includes('Doors close '),'expected dynamic door text: '+inserted);
+});
+
+scenario('a mock that is over is never lost: sit it now, book it for another day, or retake it',()=>{
+  const dev=device('again');
+  dev(`nkExamSettings=()=>({correct:9,wrong:-9,blank:0,seconds:999});nkEveryStudyQuestion=()=>[{id:'q1'},{id:'q2'}];saveState=()=>true;navigate=()=>{};render=()=>{};
+    state={...defaultState(),scheduledMocks:[{id:'sm_m',name:'Missed paper',questionIds:['q1','q2'],at:NOW-4*${H},createdAt:NOW-9*${H},marking:{correct:4,wrong:-1,blank:0},seconds:60}]};nkSchedRecordMisses();`);
+  assert.strictEqual(dev('nkSchedAttendance().pending.length'),1);
+  let html=dev("nkSchedTicket(state.scheduledMocks[0],'tests')");
+  assert(html.includes('Sit it now')&&html.includes('Pick another day'),html);
+  dev(`document.getElementById=id=>id==='nk-sched-at'?{value:nkSchedLocalValue(NOW+48*${H}),focus(){}}:null;document.body={insertAdjacentHTML:(_p,h)=>{__html=h;}};nkSchedAgain('sm_m');`);
+  assert(dev('__html').includes('Pick another day')&&dev('__html').includes('Start it now instead'));
+  dev('nkSchedConfirm()');
+  const again=JSON.parse(dev('JSON.stringify(state.scheduledMocks[1])'));
+  assert.deepStrictEqual([again.name,again.questionIds,again.marking,again.seconds,again.fromId],['Missed paper',['q1','q2'],{correct:4,wrong:-1,blank:0},60,'sm_m'],'the same paper under its own marking');
+  assert.strictEqual(dev('nkSchedAttendance().pending.length'),0,'booked again: nothing is owed on Home');
+  html=dev("nkSchedTicket(state.scheduledMocks[0],'tests')");
+  assert(html.includes('booked again for')&&!html.includes('Sit it now'),html);
+  assert.strictEqual(dev('nkSchedClean(state.scheduledMocks[1]).fromId'),'sm_m','the link syncs');
+  dev(`startSession=(ids,mode,title)=>{state.activeSession={id:'r',mode,questionIds:ids,title};return true;};nkExamApply=x=>{applied=x;};var applied=null;
+    state.scheduledMocks=[{id:'sm_t',name:'Taken paper',questionIds:['q1'],at:NOW-4*${H},createdAt:NOW-9*${H},takenTestId:'t1',marking:{correct:4,wrong:-1,blank:0},seconds:75}];state.tests=[{id:'t1',scheduledMockId:'sm_t',correct:1,total:1}];`);
+  assert(dev("nkSchedTicket(state.scheduledMocks[0],'tests')").includes('Retake'));
+  dev("nkSchedAgain('sm_t')");assert.strictEqual(dev('nkSchedAgainNow()'),true);
+  assert.deepStrictEqual(JSON.parse(dev('JSON.stringify([state.activeSession.title,state.activeSession.makeupFor||"",applied.correct,applied.seconds])')),['Retake · Taken paper','',4,75]);
+  assert.strictEqual(dev('nkSchedStatus(state.scheduledMocks[0])'),'taken','the first result stays');
 });
 
 console.log('SCHEDULED_MOCKS_SYNC_OK '+results.length);results.forEach(r=>console.log('  ok · '+r));
@@ -245,7 +287,7 @@ def test_install_contract() -> None:
 
 
 def main() -> None:
-    src = PRELUDE + SYNC.read_text(encoding="utf-8") + "\n" + SCHED.read_text(encoding="utf-8")
+    src = PRELUDE + SYNC.read_text(encoding="utf-8") + "\n" + SCHED.read_text(encoding="utf-8") + "\n" + INSIGHTS.read_text(encoding="utf-8")
     print(run(SCENARIO % {"src": json.dumps(src)}))
     test_install_contract()
 

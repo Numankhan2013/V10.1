@@ -106,7 +106,7 @@ const context={
   ],
   localStorage:store,
   document:{querySelector:sel=>{const m=/data-nk-prof="(\w+)"/.exec(sel);return m&&groups[m[1]]?groups[m[1]]:null;}},
-  esc:String,fmtNum:value=>String(value),navIcon:()=>'',
+  esc:String,fmtNum:value=>String(value),fmtQs:n=>`${n} question${n===1?'':'s'}`,navIcon:()=>'',
   nkAppSubjectMeta:()=>({key:'subject'}),nkAppSubjectIcon:()=>'',
   nkBankRecords:()=>[],qAttempts:()=>[],
   nkSubjectStatsV3:()=>({topics:1,questions:2,pct:0})

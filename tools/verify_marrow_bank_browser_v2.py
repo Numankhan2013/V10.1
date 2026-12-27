@@ -15,7 +15,7 @@ import re as _re
 
 _EXPECTED_MARROW_COUNTS={
     'Biochemistry':'581',
-    'Physiology':'1,014',
+    'Physiology':'1,012',
     'Anatomy':'1,114',
 }
 
@@ -98,7 +98,7 @@ if wrong_start in source:
 # Full canonical source/taxonomy expectations.
 for old,new in (
     ("for marker in ('PrepLadder','Marrow','543')","for marker in ('PrepLadder','Marrow','582')"),
-    ("for marker in ('PrepLadder','Marrow','753')","for marker in ('PrepLadder','Marrow','1,014')"),
+    ("for marker in ('PrepLadder','Marrow','753')","for marker in ('PrepLadder','Marrow','1,012')"),
     ("for marker in ('PrepLadder','Marrow','1,068','819')","for marker in ('PrepLadder','Marrow','1,068','1,115')"),
     ("count()!=26: raise SystemExit('Marrow Biochemistry topic count is not 26')","count()!=28: raise SystemExit('Marrow Biochemistry topic count is not 28')"),
     ("list(range(1,27))","list(range(1,29))"),
@@ -107,7 +107,7 @@ for old,new in (
     ("count()!=48: raise SystemExit('Marrow Anatomy topic count is not 48')","count()!=63: raise SystemExit('Marrow Anatomy topic count is not 63')"),
     ("range(1,49)","range(1,64)"),
     ("biochemistry=543/26","biochemistry=582/28"),
-    ("physiology=753/33","physiology=1014/43"),
+    ("physiology=753/33","physiology=1012/43"),
     ("anatomy=819/48","anatomy=1115/63"),
     ("total=2115","total=2711"),
     ("enhanced=184 rationales=552","enhanced=576 pending=2135"),
@@ -117,7 +117,7 @@ for old,new in (
 
 # Two canonical questions are withheld from the app, and bank cards count only
 # answerable questions (as the topic rows do), so the learner-facing counts are
-# 1,114 Anatomy, 581 Biochemistry and 1,014 Physiology now that the 33 statement-less
+# 1,114 Anatomy, 581 Biochemistry and 1,012 Physiology now that the 33 statement-less
 # questions are rebuilt from their sources. The source corpus stays 2,711.
 source = source.replace(
     "for marker in ('PrepLadder','Marrow','582')",

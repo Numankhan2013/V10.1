@@ -52,10 +52,28 @@ for marker in ("runs-on: ubuntu-latest", "actions/setup-python@", "PyMuPDF Pillo
                "tools/verify_study_journey_browser.py",
                "tools/verify_marrow_content_hygiene_browser.py",
                "NK_MARROW_STRUCTURED_TABLE_RENDERER_V1",
-               "NK_QUESTION_PRESENTATION_V1_START",
+               "tools/verify_built_page_markers.py",
                "tools/test_app_source_parity.py", "tools/build_app_data.py"):
     if marker not in text:
         raise SystemExit(f"Full Linux/PDF verification requirement missing: {marker}")
+built_page = (ROOT / "tools/verify_built_page_markers.py").read_text(encoding="utf-8")
+for marker in ("NK_MARROW_STRUCTURED_TABLE_RENDERER_V1", "NK_QUESTION_PRESENTATION_V1_START"):
+    if marker not in built_page:
+        raise SystemExit(f"Built page marker check missing: {marker}")
+# The browser suites and the deploy each run on their own machine: every share of
+# the suites must run, and nothing may deploy before all of them pass.
+jobs = {m.group(1): m.group(0) for m in re.finditer(r"^  ([a-z-]+):\n(?:(?:    .*)?\n)+", text[text.index("\njobs:"):] + "\n", re.M)}
+shards = re.search(r"shard: \[([\d, ]+)\]", jobs["browser"])
+total = re.search(r"run_browser_suite\.py --shard \$\{\{ matrix\.shard \}\}/(\d+)", jobs["browser"])
+if not shards or not total or [int(n) for n in shards[1].split(",")] != list(range(1, int(total[1]) + 1)):
+    raise SystemExit("Browser suite shards do not cover the whole list")
+if "needs: build\n" not in jobs["browser"] or "needs: [build, browser]" not in jobs["deploy"]:
+    raise SystemExit("Deploying must wait for the build and every browser suite")
+if not (jobs["browser"].index("name: browser-pwa") < jobs["browser"].index("tools/link_tracked_media.py")
+        < jobs["browser"].index("tools/run_browser_suite.py")) or "name: V11.7-pwa" not in jobs["deploy"]:
+    raise SystemExit("The browser copy must be checked against the build before the suites; deploy uses the full build")
+if "pages deploy" in jobs["build"] or "pages deploy" in jobs["browser"]:
+    raise SystemExit("Only the deploy job may deploy")
 if not (text.index("PyMuPDF Pillow") < text.index("tools/verification_preflight.py --require-pdf")
         < text.index("tools/build_biochem_solution_map.py")):
     raise SystemExit("Strict PDF preflight must follow dependency installation and precede generation")

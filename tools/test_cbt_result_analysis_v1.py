@@ -54,7 +54,7 @@ const markup=vm.runInContext('nkCbtResultSection(state.tests[0])',context);
 assert(markup.includes('Prep topic')&&markup.includes('Marrow topic'));
 assert(markup.includes('1 incorrect · 0 unattempted'));
 assert(markup.includes('0 incorrect · 1 unattempted'));
-assert(markup.includes('Retake timed CBT'));
+assert(markup.includes('Retake timed test'));
 assert.equal(vm.runInContext('nkCbtRetake("saved1",{detail:2})',context),false);
 assert.equal(started,null);
 test.createdAt=Date.now();
@@ -80,7 +80,7 @@ assert.equal(vm.runInContext('nkCbtRetake("saved1")',context),false,'an incomple
 questions.push({id:'ph1',subject:'Physiology',bank:'Marrow',chapterId:'1',chapter:'Physiology topic',correctOption:1});
 const strict={...test,id:'strict',timerMode:'per-question'};context.state.tests.push(strict);
 assert.equal(vm.runInContext('nkCbtRetake("strict")',context),false);
-assert(!vm.runInContext('nkCbtResultSection(state.tests.at(-1))',context).includes('Retake timed CBT'));
+assert(!vm.runInContext('nkCbtResultSection(state.tests.at(-1))',context).includes('Retake timed test'));
 started=null;
 assert.equal(vm.runInContext('nkCbtPracticeMisses("saved1",{detail:2})',context),false);
 test.createdAt=Date.now();

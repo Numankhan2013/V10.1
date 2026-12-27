@@ -7,7 +7,7 @@
     return {total,answered:ids.filter(id=>Boolean(s.answers?.[id])).length,
       marked:ids.filter(id=>s.markedForReview?.[String(id)]===true).length,
       expired,strictMore,
-      kind:strict?'Topic test':'Timed CBT'};
+      kind:strict?'Topic test':'Timed test'};
   }
   function nkTimedFocusCard(){
     const s=state.activeSession;

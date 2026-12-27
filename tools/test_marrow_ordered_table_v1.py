@@ -46,6 +46,7 @@ const nkMarrowRich=x=>String(x??'');
 eval(grab('nkMarrowTableCellText'));
 eval(grab('nkNormalizeMarrowStructuredTable'));
 eval(grab('nkMarrowOrderedCell'));
+eval(grab('nkMarrowTableMerges'));
 eval(grab('nkRenderMarrowOrderedTable'));
 
 // 1. Object columns with object rows keyed by the column key.
@@ -81,7 +82,22 @@ const plain=nkRenderMarrowOrderedTable(plainTable);
 assert(plain.includes('one')&&plain.includes('two'),'the ordered renderer lost a plain table: '+plain);
 assert(!plain.includes('[object Object]'),'the ordered renderer printed an object token: '+plain);
 
-console.log('MARROW_ORDERED_TABLE_OK keyed_rows=flattened object_cells=flattened plain_cells=kept');
+// 4. Merged cells: the source's own merges, and the label column of a table whose PDF lost them.
+const merged=nkRenderMarrowOrderedTable({columns:['Drug','Dose',''],spans:[[-1,1,1,2],[0,2,2,1],[2,0,1,3]],rows:[['a','1','x'],['b','2',''],['Both','',''],['c','3','y']]});
+assert(merged.includes('<th colspan="2">Dose</th>')&&merged.includes('<td rowspan="2">x</td>')&&merged.includes('<tr class="is-group"><td colspan="3">Both</td></tr>'),'merges are not drawn: '+merged);
+assert(!merged.includes('<td></td>'),'a merged place is still an empty cell: '+merged);
+const grouped=nkRenderMarrowOrderedTable({columns:['Group','Part'],rows:[['Heading',''],['One','a'],['','b'],['','c'],['Two','d']]});
+assert(grouped.includes('<td rowspan="3">One</td>')&&grouped.includes('<td colspan="2">Heading</td>'),'a label is not drawn over its rows: '+grouped);
+const kept=nkRenderMarrowOrderedTable({columns:['A','B'],spans:[[0,1,2,1]],rows:[['1','x'],['2','text']]});
+assert(kept.includes('text')&&!kept.includes('rowspan'),'a merge hid text: '+kept);
+const twoHeads=nkRenderMarrowOrderedTable({columns:['Drug','Dose',''],spans:[[-1,0,2,1],[-1,1,1,2]],rows:[['','Adult','Child'],['a','1','2']]});
+assert(twoHeads.includes('<th rowspan="2">Drug</th>')&&twoHeads.includes('<th>Child</th></tr></thead>'),'the second head row is lost: '+twoHeads);
+const promoted=nkRenderMarrowOrderedTable({columns:['','',''],spans:[[1,1,1,2]],rows:[['','Type I','Type II'],['Myelin','Both','']]});
+assert(promoted.includes('<th>Type II</th></tr></thead>')&&promoted.includes('<td colspan="2">Both</td>'),'an unlabelled head row is not a head: '+promoted);
+const mixed=nkRenderMarrowOrderedTable({columns:['Group','Part','Note'],spans:[[0,2,2,1]],rows:[['One','a','n'],['','b','']]});
+assert(mixed.includes('<td rowspan="2">One</td>')&&mixed.includes('<td rowspan="2">n</td>'),'the label column is not merged beside a listed merge: '+mixed);
+
+console.log('MARROW_ORDERED_TABLE_OK keyed_rows=flattened object_cells=flattened plain_cells=kept merged_cells=drawn');
 """
 
 

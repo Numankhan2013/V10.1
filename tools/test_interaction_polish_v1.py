@@ -12,7 +12,7 @@ def main():
     assert result.index('NK_REFINED_ANALYSIS_V1_START')<result.index(core)<result.index('  window.QB={')
     assert "window.addEventListener('hashchange', () => { route = parseHash(); render(); });" not in result
     assert result.count("window.addEventListener('hashchange', () => {")==1,'one canonical route listener'
-    listener=result[result.index("window.addEventListener('hashchange'"):][:900]
+    listener=result[result.index("window.addEventListener('hashchange'"):][:1300]
     assert 'route = parseHash();\n    render();' in listener and 'resetScrollPosition()' in listener,'the route listener renders and resets scroll for new screens'
     assert 'nkInteractionRender=render;' in core
     for marker in ['pointercancel','pointermove','prefers-reduced-motion','preventScroll','nkPolishSubmitted','nkPolishPanels']:

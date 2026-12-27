@@ -52,7 +52,7 @@ def open_practice(page, question_id: str) -> None:
 
 def answer(page) -> None:
     page.locator(".option-list button").first.click()
-    page.wait_for_selector(".nk-study-support", timeout=8000)
+    page.wait_for_selector(".nk-study-support:not([data-nk-details-pending])", timeout=30000)
 
 
 def main() -> None:
@@ -95,9 +95,10 @@ def main() -> None:
             answer(page)
             page.wait_for_selector(".nk-marrow-ordered .nk-explain-refs", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             text = page.locator(".nk-marrow-ordered").inner_text()
+            # No key takeaway is shown here, so the opening line must stay in the explanation.
             if not text.lstrip().startswith("Tactile discrimination, which refers to"):
                 fail(f"explanation opening wrong: {text[:120]!r}")
             for junk in ("**", "Correct Answer", "Correct Option", "[object Object]", "data-", ""):

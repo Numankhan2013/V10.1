@@ -13,6 +13,7 @@
  */
 (function () {
   'use strict';
+  if (window.NKViewer) return;
   var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var lastSource = null;
   function geist() { return document.documentElement.getAttribute('data-nk-ui') === 'geist'; }

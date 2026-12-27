@@ -260,6 +260,7 @@
         if(switched||localStorage.getItem(NK_ACCOUNT_SWITCH_PENDING_KEY))try{nkRecoverAccountSwitch();}catch(recovery){nkAccountRecoveryError=String(recovery.message||recovery);}
         throw error;
       }
+      nkSyncMeta.fullPullAt=0;
       await nkInitialCloudSync();showToast(mode==='create'?'Account created and progress synchronized.':'Signed in and synchronized.','good');render();
     }catch(error){
       if(nkAuth){nkCloudReady=true;showToast(`Signed in, but sync is paused: ${String(error.message||error)}`,'bad');render();}
@@ -418,13 +419,13 @@
   function nkDocId(envelope){return encodeURIComponent(`${envelope.ownerDevice}--${envelope.entityId}`);}
   async function nkPushOutbox(token){
     const entries=Object.entries(nkSyncMeta.outbox||{});if(!entries.length)return 0;
-    let sent=0;
+    let sent=0,refused=null;
     for(let i=0;i<entries.length;i+=20){
       if(nkCloudResetting||localStorage.getItem(NK_RESET_PENDING_KEY))throw new Error('Account reset is in progress.');
       const batch=entries.slice(i,i+20);let batchSent=0;
       const results=await Promise.allSettled(batch.map(async ([key,envelope])=>{
         try{await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}/${encodeURIComponent(envelope.kind)}/${nkDocId(envelope)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(nkFirestoreDocument(envelope))});}
-        catch(error){throw new Error(`${envelope.kind} PATCH: ${error.message}`);}
+        catch(error){const wrapped=new Error(`${envelope.kind} PATCH: ${error.message}`);wrapped.status=error.status;throw wrapped;}
         // A save during the request may have queued a newer revision of this entity.
         if(nkSyncMeta.outbox[key]===envelope)delete nkSyncMeta.outbox[key];
         nkChooseWinner(envelope);
@@ -432,14 +433,28 @@
       }));
       if(batchSent)nkSaveSyncMeta();
       const failed=results.find(result=>result.status==='rejected');
-      if(failed)throw failed.reason;
+      // One record the server refuses must not hold back the ones after it.
+      if(failed){if([400,403,413].includes(failed.reason?.status)&&batchSent)refused=refused||failed.reason;else throw failed.reason;}
     }
+    if(refused)throw refused;
     return sent;
   }
-  async function nkPullKind(kind,token){
+  // A pull is billed per document read. Reading the whole account every few minutes can use up a
+  // day's allowance, and then nothing syncs. So automatic pulls read only recent edits, with an
+  // overlap for a device that studied offline; the whole account is read once a day, on Sync now,
+  // on sign-in, and whenever this device's progress is older than what it last pulled into.
+  const NK_PULL_FULL_EVERY=86400000,NK_PULL_OVERLAP=7200000,NK_PULL_BOOT_OVERLAP=3*86400000;
+  function nkPullSince(initial,silent){
+    const now=Date.now(),m=nkSyncMeta,last=Number(m.lastPullAt||0),full=Number(m.fullPullAt||0);
+    if((!initial&&!silent)||m.needsInitialPull||!last||!full||last>now||full>now||now-full>=NK_PULL_FULL_EVERY)return 0;
+    if(m.pullKinds!==NK_SYNC_KINDS.join()||Number(state.stateRevision||0)<Number(m.pulledRevision||0))return 0;
+    return Math.max(0,last-(initial?NK_PULL_BOOT_OVERLAP:NK_PULL_OVERLAP));
+  }
+  async function nkPullKind(kind,token,since=0){
     const cursor=Math.max(0,Number(nkSyncMeta.cursors[kind]||0)),structuredQuery={from:[{collectionId:kind}],orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'}]};
-    // Reconcile all device revisions: updatedAt is a client clock, not an upload cursor.
-    // An offline device can upload a revision older than the last downloaded timestamp.
+    if(since>0)structuredQuery.where={fieldFilter:{field:{fieldPath:'updatedAt'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(Math.trunc(since))}}};
+    // updatedAt is a client clock, not an upload cursor: an offline device can upload a revision
+    // older than the last downloaded timestamp. nkPullSince allows for that.
     let rows;
     try{rows=await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}:runQuery`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery})});}
     catch(error){throw new Error(`${kind} runQuery: ${error.message}`);}
@@ -594,7 +609,7 @@
     else if(active.kind==='savedMocks'){
       const list=Array.isArray(state.savedMocks)?state.savedMocks:[],index=list.findIndex(x=>String(x.id)===id);
       if(active.deleted){if(index>=0)list.splice(index,1);}
-      else if(payload&&payload.id&&Array.isArray(payload.questionIds)&&payload.questionIds.length){const mock={...payload,name:String(payload.name||'Timed CBT').slice(0,80),questionIds:payload.questionIds.map(String)};if(index<0)list.push(mock);else list[index]=mock;}
+      else if(payload&&payload.id&&Array.isArray(payload.questionIds)&&payload.questionIds.length){const mock={...payload,name:String(payload.name||'Timed test').slice(0,80),questionIds:payload.questionIds.map(String)};if(index<0)list.push(mock);else list[index]=mock;}
       state.savedMocks=list;
     }
     else if(active.kind==='modules'){
@@ -635,7 +650,7 @@
     if(isLatest)nkSyncMeta.localHashes[nkWinnerKey(active)]=nkHash({deleted:active.deleted,payload:active.payload});
     return true;
   }
-  async function nkPullCloud(token){
+  async function nkPullCloud(token,since=0){
     let count=0;nkCloudMergeChanged=false;
     const apply=callback=>{
       const before=nkStable({state,activeSubject});nkCloudApplying=true;
@@ -643,7 +658,8 @@
       if(before!==nkStable({state,activeSubject}))nkCloudMergeChanged=true;
     };
     for(const kind of NK_SYNC_KINDS){
-      const docs=await nkPullKind(kind,token);
+      const docs=await nkPullKind(kind,token,since);
+      if(since>0&&!docs.length)continue;
       apply(()=>{
         docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;});
         if(kind==='tests')state.tests=nkTrimSyncedList(state.tests,x=>Number(x?.createdAt||0));
@@ -651,7 +667,7 @@
         else if(kind==='modules')state.studyModules=nkTrimSyncedList(state.studyModules,nkEntityTimestamp);
       });
     }
-    apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
+    if(count||!since)apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
     nkSyncMeta.known.bookmarks=Object.keys(state.bookmarks||{});
     nkSyncMeta.known.modules=(state.studyModules||[]).map(module=>String(module.id));
     nkSyncMeta.known.savedMocks=(state.savedMocks||[]).map(mock=>String(mock.id));
@@ -686,9 +702,12 @@
       const resetCleared=await nkEnsureAccountGeneration(token);
       nkCaptureCloudChanges();
       stage='download';
-      const pulled=pushOnly?0:await nkPullCloud(token);
+      const pullStarted=Date.now(),since=pushOnly||resetCleared?0:nkPullSince(initial,silent);
+      const pulled=pushOnly?0:await nkPullCloud(token,since);
       const changed=resetCleared||(!pushOnly&&nkCloudMergeChanged);
       if(saveState()===false)throw new Error('merged state could not be saved locally');
+      // Only once the merged progress is saved: a pull that was lost must be read again.
+      if(!pushOnly){nkSyncMeta.lastPullAt=pullStarted;nkSyncMeta.pulledRevision=Number(state.stateRevision||0);nkSyncMeta.pullKinds=NK_SYNC_KINDS.join();if(!since)nkSyncMeta.fullPullAt=pullStarted;}
       if(initial)nkCloudReady=true;
       const firstPull=Boolean(nkSyncMeta.needsInitialPull);
       if(firstPull)nkSyncMeta.needsInitialPull=false;
@@ -722,15 +741,17 @@
   }
   function nkCloudStatusCopy(){if(state.normalPracticeConflict)return 'Practice conflict · resume or discard on this device';if(!navigator.onLine)return 'Offline · changes stay on this device';if(nkCloudBusy||nkSyncMeta.status==='syncing')return 'Synchronizing…';if(nkSyncMeta.status==='error')return `Sync paused · ${String(nkSyncMeta.lastError||'tap Sync now').slice(0,140)}`;if(nkSyncMeta.lastSyncAt)return `Synced ${fmtDate(nkSyncMeta.lastSyncAt)}`;return 'Ready to synchronize';}
   function nkCloudAccountCard(){
-    const pwa=location.hostname==='qbank.local'||window.QBankShell?'Android app':'Install from Safari with Share → Add to Home Screen.';
-    if(!nkCloudConfigured())return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="section-title"><span>QBank Sync</span><span class="sub">Not configured</span></div><p class="small-muted">This build keeps all progress locally. Add the Firebase public configuration to enable secure account sync.</p><div class="nk-cloud-pwa">${esc(pwa)}</div></div></section>`;
+    const installed=location.hostname==='qbank.local'||window.QBankShell||navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches;
+    const pwa=location.hostname==='qbank.local'||window.QBankShell?'Android app':/iPhone|iPad|iPod/.test(navigator.userAgent||'')||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'Install from Safari with Share → Add to Home Screen.':'Install from your browser’s menu.';
+    const install=installed?'':`<p class="nk-cloud-install">${esc(pwa)}</p>`;
+    if(!nkCloudConfigured())return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="section-title"><span>QBank Sync</span><span class="sub">Not configured</span></div><p class="small-muted">This build keeps all progress locally. Add the Firebase public configuration to enable secure account sync.</p></div></section>${install}`;
     if(!nkAuth){
       const form=nkAuthView==='create-email'?`<form class="nk-auth-step" onsubmit="window.QB.nkCloudAuthNext();return false"><div class="nk-auth-step-label">CREATE ACCOUNT · 1 OF 2</div><h3>Start with your email</h3><p class="small-muted">We’ll use this address for your private cross-device sync account.</p><label>Email<input id="nk-cloud-create-email" type="email" autocomplete="email" inputmode="email" value="${esc(nkPendingCreateEmail)}" placeholder="you@example.com" required></label><button class="primary-btn nk-auth-submit" type="submit">Next</button><button class="nk-auth-link" type="button" onclick="window.QB.nkCloudAuthBack()">Back to sign in</button></form>`:
         nkAuthView==='create-password'?`<form class="nk-auth-step" onsubmit="window.QB.nkCloudAuthenticate('create');return false"><div class="nk-auth-step-label">CREATE ACCOUNT · 2 OF 2</div><h3>Create a password</h3><p class="small-muted nk-auth-email">${esc(nkPendingCreateEmail)}</p><label>Password<input id="nk-cloud-create-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required></label><label>Confirm password<input id="nk-cloud-confirm-password" type="password" autocomplete="new-password" minlength="6" placeholder="Type your password again" required></label><button class="primary-btn nk-auth-submit" type="submit">Create account</button><button class="nk-auth-link" type="button" onclick="window.QB.nkCloudAuthBack()">Back</button></form>`:
         `<form class="nk-auth-step" onsubmit="window.QB.nkCloudAuthenticate('signin');return false"><div class="nk-auth-step-label">CROSS-DEVICE SYNC</div><h3>Sign in to QBank</h3><p class="small-muted">Use the same account on Android and iPad. Your existing progress is backed up before its first merge.</p><label>Email<input id="nk-cloud-email" type="email" autocomplete="username" inputmode="email" value="${esc(nkSignInEmail)}" placeholder="you@example.com" required></label><label>Password<input id="nk-cloud-password" type="password" autocomplete="current-password" minlength="6" placeholder="Your password" required></label><button class="primary-btn nk-auth-submit" type="submit">Sign in</button><div class="nk-auth-create-prompt"><span>New to QBank Sync?</span><button class="nk-auth-link" type="button" onclick="window.QB.nkCloudAuthStartCreate()">Create account</button></div></form>`;
-      return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="section-title"><span>QBank Sync</span><span class="sub">Private account</span></div>${form}<div class="nk-cloud-pwa">${esc(pwa)}</div></div></section>`;
+      return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="section-title"><span>QBank Sync</span><span class="sub">Private account</span></div>${form}</div></section>${install}`;
     }
-    return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="nk-cloud-user"><span class="nk-cloud-dot ${nkSyncMeta.status==='error'?'is-error':navigator.onLine?'is-online':''}"></span><div><strong>${esc(nkAuth.email||'QBank account')}</strong><small data-nk-cloud-status>${esc(nkCloudStatusCopy())}</small></div></div><details class="nk-cloud-error" ${nkSyncMeta.lastError?'':'hidden'}><summary>Sync error details</summary><p>${esc(nkSyncMeta.lastError||'')}</p></details><p class="small-muted">Attempts, bookmarks, tests, modules, active sessions, review eligibility and study preferences merge without replacing newer device data.</p><div class="nk-cloud-actions">${nkCloudBusy?'<button class="primary-btn nk-cloud-sync-btn" onclick="window.QB.nkCloudSyncNow()" data-nk-label="Sync now" data-nk-state="loading" aria-busy="true" disabled><span class="nk-sb-icon" aria-hidden="true"></span><span class="nk-sb-label">Syncing</span></button>':'<button class="primary-btn nk-cloud-sync-btn" onclick="window.QB.nkCloudSyncNow()">Sync now</button>'}<button onclick="window.QB.nkCloudSignOut()">Sign out</button><button class="nk-reset-account-btn" onclick="window.QB.resetProgress()">Reset account progress</button></div><div class="nk-cloud-pwa">${esc(pwa)}</div></div></section>`;
+    return `<section class="nk-settings-group"><div class="nk-kicker">Cross-device</div><div class="card pad nk-cloud-card"><div class="nk-cloud-user"><span class="nk-cloud-dot ${nkSyncMeta.status==='error'?'is-error':navigator.onLine?'is-online':''}"></span><div><strong>${esc(nkAuth.email||'QBank account')}</strong><small data-nk-cloud-status>${esc(nkCloudStatusCopy())}</small></div></div><details class="nk-cloud-error" ${nkSyncMeta.lastError?'':'hidden'}><summary>Sync error details</summary><p>${esc(nkSyncMeta.lastError||'')}</p></details><p class="small-muted">Attempts, bookmarks, tests, modules, active sessions, review eligibility and study preferences merge without replacing newer device data.</p><div class="nk-cloud-actions">${nkCloudBusy?'<button class="primary-btn nk-cloud-sync-btn" onclick="window.QB.nkCloudSyncNow()" data-nk-label="Sync now" data-nk-state="loading" aria-busy="true" disabled><span class="nk-sb-icon" aria-hidden="true"></span><span class="nk-sb-label">Syncing</span></button>':'<button class="primary-btn nk-cloud-sync-btn" onclick="window.QB.nkCloudSyncNow()">Sync now</button>'}<button onclick="window.QB.nkCloudSignOut()">Sign out</button><button class="nk-reset-account-btn" onclick="window.QB.resetProgress()">Reset account progress</button></div></div></section>${install}`;
   }
   function nkCloudAutoSync(){
     if(!nkAuth||!nkCloudConfigured()||!navigator.onLine||nkCloudBusy||nkCloudResetting)return;

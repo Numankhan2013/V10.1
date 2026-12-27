@@ -81,6 +81,11 @@ commit/run when useful and tell the next agent to resolve live HEAD from Git.
 - Motto: **we do not break anything while we build something**.
 - Core study flows are complete; work is refinement, polish, and hardening.
 - One narrow, deterministic change per milestone.
+- **Every repair carries its tests.** Before pushing, search `tools/` for each
+  question ID, count, label, selector or marker you changed, including the
+  `verify_*_browser.py` files that normally run only in CI. Update what they
+  expect in the same change and run the ones that match. Never skip or weaken a
+  check. (Owner rule, 2026-12-26: agents forget this most often.)
 - `app/src/main/assets/index.html` is source: edit its markup and scripts
   directly. Never add a build step that patches it (the 62 old
   `apply_*`/`install_*`/`fix_*` patch scripts were baked in and removed on

@@ -50,7 +50,7 @@
       var moved = [];
       for (var i = 0; i < bars.length; i++) {
         var bar = bars[i];
-        if (bar.__nkgDockPin || bar.style.translate || getComputedStyle(bar).translate !== 'none') continue;
+        if (bar.style.translate || getComputedStyle(bar).translate !== 'none') continue;
         bar.style.translate = '0 0.01px'; moved.push(bar);
       }
       if (moved.length) window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
@@ -126,7 +126,7 @@
     pharmacology: 'hi-pills-2', pathology: 'hi-microscope', endocrine: 'hi-thyroid', psychiatry: 'brain', cardiovascular: 'hi-heart-organ',
     renal: 'hi-kidneys', gastrointestinal: 'hi-stomach', rheumatology: 'hi-joints', pulmonary: 'hi-lungs',
     uworld: 'books', back: 'arrow-left', chevron: 'caret-right', check: 'check', close: 'x', pause: 'pause',
-    menu: 'list', more: 'dots-three', grid: 'squares-four', minus: 'minus', edit: 'pencil-simple', stopwatch: 'timer'
+    menu: 'list', more: 'dots-three', grid: 'squares-four', minus: 'minus', edit: 'pencil-simple', stopwatch: 'timer', settings: 'gear'
   };
   function iconSvg(name, size, cls) {
     var body = (window.NKQ_ICONS || {})[name] || '';
@@ -154,6 +154,9 @@
       if (legacy === 'bookmark' && list[i].closest('.bookmark-toggle') && (window.NKQ_ICONS || {})['bookmark-simple-fill']) {
         list[i].innerHTML = '<g class="nkg-off">' + list[i].innerHTML + '</g><g class="nkg-on">' + window.NKQ_ICONS['bookmark-simple-fill'] + '</g>';
       }
+      // The dock's open tab wears the filled shape, the others the outline.
+      var solid = list[i].closest('.bottom-nav .nav-item') && (window.NKQ_ICONS || {})[ICON_MAP[legacy] + '-fill'];
+      if (solid) list[i].innerHTML = '<g class="nkg-off">' + list[i].innerHTML + '</g><g class="nkg-on">' + solid + '</g>';
     }
     var flames = root.querySelectorAll('.nk-flame-svg:not([data-nkg-icon]), .nk-streak-flame-svg:not([data-nkg-icon])');
     for (var j = 0; j < flames.length; j++) swapIcon(flames[j], 'fire-fill');
@@ -262,7 +265,7 @@
     tests: 'Tests', 'test-builder': 'New test', analytics: 'Insights', more: 'More', profile: 'Profile',
     topics: 'Topics', chapter: 'Topic', banks: 'Question banks', uworld: 'My UWorld', 'uworld-create': 'Create Test', 'study-library': 'Library',
     'question-search': 'Find a question', notes: 'My notes', bookmarks: 'Bookmarks', wrong: 'Mistakes', review: 'Review',
-    'module-builder': 'Study module', result: 'Result'
+    'module-builder': 'Study set', result: 'Result'
   };
   var topbar = null;
   function buildTopbar() {
@@ -404,6 +407,8 @@
     var rest = Object.keys(m.subjects).filter(function (k) { return order.indexOf(k) < 0; }).sort();
     order.splice(order.length - 2, 0, rest);
     order = [].concat.apply([], order);
+    var life = null;
+    try { life = window.QB.nkLearningLifetime(); } catch (e) { /* the app is still starting */ }
     var subjRows = order.filter(function (k) { return m.subjects[k]; }).map(function (k) {
       var r = m.subjects[k], acc = r.answered ? Math.round(r.correct / r.answered * 100) : 0;
       var key = k.toLowerCase().replace(/[^a-z]/g, '');
@@ -429,8 +434,8 @@
       '<section aria-labelledby="nkg-life-title"><h2 class="nkg-group-title" id="nkg-life-title">Lifetime</h2><div class="nkg-stats">' +
       stat('Answers', fmt(m.total)) +
       stat('Accuracy', m.accuracy == null ? '\u2014' : Math.round(m.accuracy) + '%', fmt(m.correct) + ' correct') +
-      stat('Study time', fmtDuration(m.studyMs)) +
-      stat('Reviews', fmt(m.reviews)) +
+      stat('Study time', life ? window.QB.nkLearningTime(life.time) : fmtDuration(m.studyMs)) +
+      stat('Reviews done', fmt(life ? life.reviews : m.reviews)) +
       stat('Timed tests', fmt(m.tests)) +
       stat('Best streak', fmt(m.best) + (m.best === 1 ? ' day' : ' days')) +
       '</div></section>' +
@@ -442,7 +447,7 @@
       '</div></section>' +
       '<section aria-labelledby="nkg-short-title"><h2 class="nkg-group-title" id="nkg-short-title">Shortcuts</h2><div class="nkg-list">' +
       short('bookmarks', 'bookmark-simple', 'Bookmarks', fmt(m.bookmarks) + ' saved') +
-      short('wrong', 'x-circle', 'Mistakes') +
+      short('wrong', 'x-circle', 'Mistakes', life ? fmt(life.mistakes) + (life.mistakes === 1 ? ' question' : ' questions') : '') +
       short('notes', 'note-pencil', 'My notes', fmt(m.notes) + (m.notes === 1 ? ' note' : ' notes')) +
       short('fsrs-settings', 'gear', 'Revision settings') +
       '</div></section>' +
@@ -714,7 +719,7 @@
   }
   function start() {
     var app = document.getElementById('app');
-    if (!app) return;
+    if (!app || observers.length) return;
     observers = [new MutationObserver(schedule), new MutationObserver(schedule)];
     observers[0].observe(app, { childList: true, subtree: true });
     observers[1].observe(document.body, { childList: true });
@@ -723,5 +728,8 @@
     window.addEventListener('hashchange', function () { window.setTimeout(function () { if (decoratedRoute !== route()) onRender(); }, 0); });
     onRender();
   }
+  /* start: for a page still waiting on a stuck file. refresh: for nk-feel.js arriving late. */
+  window.NKQ_UI.start = start;
+  window.NKQ_UI.refresh = function () { if (observers.length) onRender(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -72,7 +72,16 @@ def main():
                 # Home carries the make-up until it is sat.
                 page.evaluate("window.QB.nav('dashboard')")
                 expect(page.locator('.nk-sched-makeup')).to_have_count(1)
-                page.locator('.nk-sched-makeup button').click()
+                # The other missed paper is booked for another day from Tests: same questions, nothing owed for it.
+                page.evaluate("window.QB.nav('tests')")
+                page.locator('.nk-sched-ticket.is-missed .nk-sched-again').first.click()
+                expect(page.locator('#nk-sched-sheet')).to_contain_text('Pick another day')
+                page.locator('#nk-sched-confirm').click()
+                expect(page.locator('.nk-sched-ticket.is-upcoming')).to_have_count(1)
+                booked = page.evaluate("window.QB.getState().scheduledMocks.filter(m=>m.fromId).map(m=>m.questionIds.length)")
+                assert booked == [len(ids)], booked
+                page.evaluate("window.QB.nav('dashboard')")
+                page.locator('.nk-sched-makeup .nk-sched-go').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 session = page.evaluate("(()=>{const s=window.QB.getState().activeSession;return {makeup:s.makeupFor,n:s.questionIds.length,marking:s.marking}})()")
                 assert session['makeup'] in ('late-1', 'missed-1') and session['n'] == len(ids), session
@@ -91,13 +100,13 @@ def main():
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='review'")
                 assert page.evaluate("(()=>{const s=window.QB.getState().activeSession;return String(s.questionIds[s.index])})()") == ids[4]
                 page.evaluate("window.QB.endReview?window.QB.endReview():window.QB.nav('tests')")
-                # Mock insights: a point per timed test (missed ones included), readable by keyboard, four readings.
+                # Mock insights: a point per timed test (a miss too, until it is made up), readable by keyboard, four readings.
                 page.evaluate("window.QB.nav('analytics')")
                 chart = page.locator('.nk-mt-plot')
                 expect(chart).to_be_visible()
                 n = page.evaluate("document.querySelectorAll('.nk-mt-dots i').length")
-                assert n == page.evaluate("window.QB.getState().tests.filter(t=>t.kind!=='practice'&&t.total>0).length"), n
-                assert page.locator('.nk-mt-dots i.is-missed').count() == 2
+                assert n == page.evaluate("window.QB.getState().tests.filter(t=>t.kind!=='practice'&&t.total>0).length-1"), n  # the made-up mock's zero is gone
+                assert page.locator('.nk-mt-dots i.is-missed').count() == 1
                 expect(page.locator('.nk-mt-readout')).to_contain_text('Average score')
                 chart.focus(); page.keyboard.press('ArrowLeft')
                 expect(page.locator('.nk-mt-readout.is-pinned')).to_contain_text('%')
@@ -130,7 +139,7 @@ def main():
             page = context.new_page()
             page.goto(origin + '/index.html#dashboard', wait_until='domcontentloaded')
             page.wait_for_function('window.QB && window.__nkPlan')
-            page.evaluate("""()=>{const qs=window.__nkPlan.questions().filter(q=>q.subject==='Anatomy').slice(0,3);window.QB.getState().tests=[];window.QB.saveState();window.QB.openMultiSubjectTestBuilder();window.QB.nkCbtSetStep(2);window.QB.nkCbtSetStep(3);window.QB.nkCbtSetCount(3);window.QB.nkCbtStart();}""")
+            page.evaluate("""()=>{const qs=window.__nkPlan.questions().filter(q=>q.subject==='Anatomy').slice(0,3);window.QB.getState().tests=[];window.QB.saveState();window.QB.openMultiSubjectTestBuilder();window.QB.nkCbtSetBanks(true);window.QB.nkCbtSetStep(2);window.QB.nkCbtSetStep(3);window.QB.nkCbtSetCount(3);window.QB.nkCbtStart();}""")
             page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
             page.evaluate("window.QB.selectExam(1)")
             page.evaluate("window.QB.openSessionReview()")

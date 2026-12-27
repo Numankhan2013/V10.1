@@ -214,6 +214,7 @@ def main() -> None:
               s.questionIds=[current];
               s.index=0;
             }""", {"current": current_id})
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='active'")
             repaired = page.evaluate("""() => {
@@ -247,6 +248,7 @@ def main() -> None:
             topic_sessions = [next((cp for cp in saved_topics if cp["topicId"] == topic["chapterId"]), None) for topic in topic_pair]
             if any(cp is None for cp in topic_sessions) or topic_sessions[0]["id"] == topic_sessions[1]["id"]:
                 raise SystemExit(f"Paused checkpoints for both chapters were not retained: {saved_topics}")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             chooser = page.locator("#nk-practice-sessions")
             chooser.wait_for(state="visible")
@@ -259,12 +261,51 @@ def main() -> None:
                 page.evaluate("window.QB.openSessionReview()")
                 page.locator("#nk-session-review").get_by_role("button", name="Pause", exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='paused'")
+                page.evaluate("window.QB.nav('dashboard')")
                 page.locator("button.nk-home-focus-action").click()
                 chooser = page.locator("#nk-practice-sessions")
                 chooser.wait_for(state="visible")
             print("MULTIPLE_PAUSED_CHAPTERS_OK: both saved sessions resumed independently")
 
             context.close()
+
+            # Leaving by Back or a link skips the Pause button: the last right answer,
+            # still waiting for its recall rating, counts all the same.
+            context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block", reduced_motion="reduce")
+            page = context.new_page()
+            page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+            page.on("dialog", lambda dialog: dialog.accept())
+            page.goto(origin + "/#dashboard", wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && window.QB.getState")
+            page.evaluate("window.QB.practiceOne('1-1')")
+            page.locator(".nk-session-footer").wait_for(state="visible")
+            page.evaluate("""() => {
+              const all=(window.NK_DATA_MARROW_DATA?.records||[]).flatMap(x=>x.questions||[]);
+              window.QB.selectPractice('1-1',Number(all.find(q=>String(q.id)==='1-1').correctOption));
+              if(!window.QB.getState().activeSession.submitted['1-1'])window.QB.submitPractice();
+            }""")
+            page.wait_for_function("window.QB.getState().activeSession.pendingRating?.['1-1']!=null")
+            page.evaluate("location.hash='#tests'")
+            page.wait_for_function("(window.QB.getState().attempts['1-1']||[]).length===1")
+            # The same answer still waiting inside a saved session (as left by an app
+            # that was closed) is counted once when the app opens again.
+            page.evaluate("""() => {
+              const st=window.QB.getState(),at=st.attempts['1-1'][0],cp=st.normalPracticeCheckpoints.find(c=>c.sessionQuestionIds.includes('1-1'));
+              cp.pendingFsrsRatings={'1-1':{id:at.id,selected:at.selected,timeSpent:900,source:'practice',reviewedAt:at.reviewedAt}};
+              cp.lifecycle='paused';st.normalPracticeCheckpoint=cp;st.attempts={};st.reviews={};st.activeSession=null;
+            }""")
+            page.evaluate("window.QB.toggleBookmark('1-1')")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && (window.QB.getState().attempts['1-1']||[]).length>0")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("window.QB && window.QB.getState && !!window.QB.getState().attempts")
+            page.wait_for_timeout(500)
+            recovered = page.evaluate("""() => {const st=window.QB.getState();
+              return [st.attempts['1-1']?.length,Object.keys(st.normalPracticeCheckpoints[0].pendingFsrsRatings||{}).length,st.activeSession];}""")
+            if recovered != [1, 0, None]:
+                raise SystemExit(f"An answer waiting in a saved session was not counted once: {recovered}")
+            context.close()
+            print("LEFT_BY_LINK_OK: the last answer is counted")
 
             # Three genuine chapter sessions exercise the complete collection:
             # answer, pause, reload, choose B, enter a special mode, finish A,
@@ -326,6 +367,7 @@ def main() -> None:
 
             page.reload(wait_until="domcontentloaded")
             page.wait_for_function("window.QB && window.QB.getState().normalPracticeCheckpoints?.length>=3")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             chooser = page.locator("#nk-practice-sessions")
             chooser.wait_for(state="visible")
@@ -380,6 +422,7 @@ def main() -> None:
             double_pause = page.evaluate("""() => {const first=window.QB.nkPausePractice(),before=JSON.stringify(window.QB.getState().normalPracticeCheckpoints);const second=window.QB.nkPausePractice();return {first,second,unchanged:before===JSON.stringify(window.QB.getState().normalPracticeCheckpoints)};}""")
             if double_pause != {"first": True, "second": True, "unchanged": True}:
                 raise SystemExit(f"Double Pause was not idempotent: {double_pause}")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             discard_row = page.locator(f'#nk-practice-sessions .nk-saved-practice-row[data-session-id="{snapshots["B"]["checkpoint"]["sessionId"]}"]')
             # Discard asks once inside the row before anything is thrown away.
@@ -414,6 +457,7 @@ def main() -> None:
                 page.evaluate("window.QB.openSessionReview()")
                 page.locator("#nk-session-review").get_by_role("button", name="Pause", exact=True).click()
                 page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='paused'")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.locator(f'#nk-practice-sessions .nk-saved-practice-row[data-session-id="{two_ids[0]}"]').get_by_role("button", name="Resume", exact=True).click()
             page.wait_for_function("id => window.QB.getState().activeSession?.id===id", arg=two_ids[0])
@@ -495,6 +539,7 @@ def main() -> None:
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
             page.goto(origin + "/#dashboard", wait_until="domcontentloaded")
             page.wait_for_function("window.QB && window.QB.getState().activeSession?.lifecycle==='paused'")
+            page.evaluate("window.QB.nav('dashboard')")
             page.locator("button.nk-home-focus-action").click()
             page.wait_for_function("window.QB.getState().activeSession?.lifecycle==='active'")
             restored = page.evaluate("""id => {

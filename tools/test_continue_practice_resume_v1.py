@@ -27,6 +27,7 @@ global.document={getElementById:()=>null,visibilityState:'visible',addEventListe
 global.setTimeout=fn=>fn();
 
 let route={page:'practice'},saved=0,failSaves=false,oldContinueCalls=0,legacyHomeContinueCalls=0,opened=null,started=null;
+let nkSessionEntry=null,CHAPTER_BY_ID;
 let navigatorCalls=0,reviewCalls=0,moduleStartId=null;
 const startStudyModule=id=>{moduleStartId=id;return true};
 const make=(topic,count,start=1)=>Array.from({length:count},(_,i)=>({id:`q${start+i}`,subject:'Anatomy',bank:'Marrow',chapterId:topic,chapter:({t1:'Topic One',t2:'Topic Two',t3:'Topic Three'})[topic]}));
@@ -35,7 +36,7 @@ const SUBJECTS=[{subject:'Anatomy',bank:'Marrow',topics:[{id:'t1',title:'Topic O
 let state={attempts:{},tests:[],activeSession:null,fsrsReviewEligible:{}};
 const activeSubject='Anatomy',nkFindStudyQuestion=id=>BY_ID[id]||null,nkTopicTitleForQuestion=q=>q.chapter;
 const nkBankRecords=subject=>SUBJECTS.filter(r=>r.subject===subject),qAttempts=id=>state.attempts[id]||[];
-const saveState=()=>{saved++;return !failSaves},navigate=page=>{route.page=page},openBank=()=>{},openSubjectTopics=()=>{};
+const saveState=()=>{saved++;return !failSaves},navigate=(page,id='')=>{route.page=page;route.id=id},openBank=()=>{},openSubjectTopics=()=>{};
 const showToast=()=>{};
 const saveExamElapsed=()=>{},recordAttempt=()=>{};let submitExam=()=>true;
 const nkOpenSubjectChapter=(subject,bank,topicId)=>{opened={subject,bank,topicId}};
@@ -111,6 +112,18 @@ global.document.getElementById=()=>null;
 assert.equal(nkPausePractice(),true);
 assert.equal(route.page,'dashboard');
 assert.equal(state.activeSession.lifecycle,'paused');
+// Pause goes back to the page the session was opened from; after a reload, to its topic; else Home.
+{const one={questionIds:['q1','q2'],originRoute:'topics'},mixed={questionIds:['q1','q21'],originRoute:'topics'};
+assert.deepEqual(nkPracticePausePlace(one),['dashboard']);
+CHAPTER_BY_ID={t1:{},t2:{}};assert.deepEqual(nkPracticePausePlace(one),['chapter','t1']);assert.deepEqual(nkPracticePausePlace(mixed),['dashboard']);
+assert.deepEqual(nkPracticePausePlace({...one,originRoute:'dashboard'}),['dashboard']);
+nkSessionEntry={from:'topics'};assert.deepEqual(nkPracticePausePlace(one),['topics','']);
+nkSessionEntry={from:'chapter/t%201'};assert.deepEqual(nkPracticePausePlace(one),['chapter','t 1']);
+nkSessionEntry={from:'practice'};assert.deepEqual(nkPracticePausePlace(one),['dashboard']);
+nkSessionEntry=null;CHAPTER_BY_ID=undefined;}
+// Resume opens a question still to answer, wrapping round; a finished set keeps its place.
+assert.equal(nkPracticeOpenIndex(['a','b','c'],1,{b:true}),2);assert.equal(nkPracticeOpenIndex(['a','b','c'],2,{c:true}),0);
+assert.equal(nkPracticeOpenIndex(['a','b','c'],1,{}),1);assert.equal(nkPracticeOpenIndex(['a','b'],1,{a:true,b:true}),1);
 assert.equal(state.fsrsReviewEligible.q5,undefined);
 assert.equal(state.activeSession.id,'same-session');
 assert.deepEqual(state.activeSession.sessionQuestionIds,full);
@@ -207,7 +220,7 @@ assert.equal(nkResumePracticeById(firstId),true);
 assert.equal(state.activeSession.id,firstId);assert.equal(state.activeSession.index,6);
 assert.equal(nkPracticeCheckpoints(false).length,3,'resuming one chapter must keep the others paused');
 assert.equal(nkPracticeContinuation().kind,'choices','Home must still offer every saved session while A is active');
-assert.equal(nkLatestPracticeContext().topic,'3 saved Practices','Home must indicate the saved session count');
+assert.equal(nkLatestPracticeContext().topic,'3 paused sessions','Home must indicate the saved session count');
 const secondBefore=JSON.stringify(state.normalPracticeCheckpoints.find(cp=>cp.sessionId===secondSaved.sessionId));
 assert.equal(nkSubmitPracticeSession(),true);
 assert.equal(JSON.stringify(state.normalPracticeCheckpoints.find(cp=>cp.sessionId===secondSaved.sessionId)),secondBefore,'completing A must leave B intact');
