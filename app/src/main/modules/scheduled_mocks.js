@@ -14,6 +14,13 @@
   // A sitting beats a miss: another device may have recorded a zero before this booking's sitting synced in.
   function nkSchedTest(m){const list=(state.tests||[]).filter(t=>String(t.scheduledMockId||'')===String(m.id));return (m.takenTestId&&list.find(t=>String(t.id)===String(m.takenTestId)))||list.find(t=>!t.missed)||list[0]||null;}
   function nkSchedMakeup(m){return (state.tests||[]).find(t=>String(t.makeupFor||'')===String(m.id))||null;}
+  // The sitting that replaces a missed mock's zero: its make-up, or the paper sat after moving it to another day.
+  function nkSchedReplacement(m,seen=new Set()){
+    if(!m||seen.has(String(m.id)))return null;seen.add(String(m.id));
+    const sat=t=>t&&!t.missed&&!t.noResult&&Number(t.total)>0,makeup=nkSchedMakeup(m);if(sat(makeup))return makeup;
+    for(const x of nkSchedList().filter(x=>String(x.fromId||'')===String(m.id)&&Number(x.at)>Number(m.at))){const test=nkSchedTest(x);if(sat(test))return test;const later=nkSchedReplacement(x,seen);if(later)return later;}
+    return null;
+  }
   function nkSchedRebooked(m){return nkSchedList().filter(x=>String(x.fromId||'')===String(m.id)).sort((a,b)=>b.at-a.at)[0]||null;}
   // The outcome is also stamped on the booking, because the test list keeps only the latest 100 results.
   function nkSchedNoteTaken(session,test){
@@ -65,7 +72,8 @@
     if(now<Number(m.at)+nkSchedDoorMs(m))return 'open';
     return 'missed';
   }
-  // A missed mock is written into your test history as a zero: it counts, like a skipped exam would.
+  // A missed mock is written into your test history as a zero: it counts, like a skipped exam would,
+  // until the paper is made up; then that score takes the zero's place in the average (nkSchedReplacement).
   function nkSchedRecordMisses(){
     const now=Date.now(),priorTests=state.tests;let tests=Array.isArray(state.tests)?[...state.tests]:[],added=0;const marked=[];
     // A zero recorded on a device that had not yet heard of the sitting is withdrawn once the sitting syncs in.
@@ -120,7 +128,7 @@
       :status==='open'?`Doors close ${nkSchedWhen(doors,false)} · ${nkSchedIn(doors-now)} to start`
       :status==='live'?`In progress · ends ${nkSchedWhen(closes,false)}`
       :status==='taken'?`Taken ${nkSchedOn(m.at)}${test?.total?` · ${score(test)}%`:''}`
-      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:movedTest?`Missed · scored 0 · taken later${movedTest.total?` · ${score(movedTest)}%`:''}`:moved?`Missed · ${nkSchedStatus(moved)==='missed'?'moved to':'booked again for'} ${nkSchedOn(moved.at)}${nkSchedStatus(moved)==='missed'?', missed again':''}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
+      :madeUp?`Missed · ${makeup?.noResult?'scored 0 · made up · not studied':`made up${makeup?` ${score(makeup)}%`:''}`}`:movedTest?`Missed · ${movedTest.total?`taken later · ${score(movedTest)}%`:'scored 0 · taken later'}`:moved?`Missed · ${nkSchedStatus(moved)==='missed'?'moved to':'booked again for'} ${nkSchedOn(moved.at)}${nkSchedStatus(moved)==='missed'?', missed again':''}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
     const arg=esc(JSON.stringify(String(m.id)));
     const action=status==='open'?`<button type="button" class="nk-sched-go" data-sched-id="${esc(m.id)}" onclick="window.QB.nkSchedStart(this.getAttribute('data-sched-id'))">Start ${navIcon('chevron',16)}</button>`
       :status==='live'?`<button type="button" class="nk-sched-go" onclick="window.QB.nav('exam')">Resume ${navIcon('chevron',16)}</button>`

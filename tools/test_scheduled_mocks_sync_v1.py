@@ -28,12 +28,13 @@ from app_page import app_page
 ROOT = Path(__file__).resolve().parents[1]
 SYNC = ROOT / "app/src/main/modules/cross_device_sync.js"
 SCHED = ROOT / "app/src/main/modules/scheduled_mocks.js"
+INSIGHTS = ROOT / "app/src/main/modules/mock_insights.js"
 
 PRELUDE = r'''
 const storage={};
 var localStorage={getItem:k=>Object.prototype.hasOwnProperty.call(storage,k)?storage[k]:null,setItem:(k,v)=>storage[k]=String(v),removeItem:k=>delete storage[k]};
 var window={NK_QBANK_FIREBASE_CONFIG:{}};var navigator={onLine:true};var location={hostname:'qbank.local'};
-var document={querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[]};
+var document={addEventListener:()=>{},querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[]};
 var setTimeout=()=>0,clearTimeout=()=>{};
 const T0=Date.UTC(2026,10,21,6,30);let NOW=T0;Date.now=()=>NOW;
 const LS_KEY='qbank_state_v1';let state={};let activeSubject='Anatomy';const SUBJECT_BY_NAME={Anatomy:{}};
@@ -187,6 +188,23 @@ scenario('booking-sheet time is read as local time without engine-specific Date 
   assert(ipad("Number.isNaN(nkSchedParseLocal('2026-11-18T12:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T12:59:60'))&&Number.isNaN(nkSchedParseLocal('2026-11-18T25:00'))"));
 });
 
+scenario('a made-up score replaces the zero in the average; a miss never made up stays 0',()=>{
+  const dev=device('avg'),avg=()=>dev("nkMiSummary(nkMiRows(),'score').avg"),n=()=>dev("nkMiSummary(nkMiRows(),'score').count");
+  const mock=(id,h,extra='')=>`{id:'${id}',name:'${id}',questionIds:['q1'],at:NOW-${h}*${H},createdAt:NOW-99*${H},missedAt:NOW-${h}*${H},marking:{correct:1,wrong:0,blank:0},seconds:60${extra}}`;
+  const zero=(id,h)=>`{id:'missed_${id}',missed:true,scheduledMockId:'${id}',correct:0,incorrect:0,total:10,createdAt:NOW-${h}*${H}}`;
+  dev(`state={...defaultState(),scheduledMocks:[${mock('a',90)},${mock('b',80)}],tests:[${zero('a',90)},${zero('b',80)},{id:'t',correct:6,incorrect:4,total:10,createdAt:NOW-70*${H}}]}`);
+  assert.strictEqual(avg(),20);assert.strictEqual(n(),3);
+  dev(`state.tests.push({id:'mk',makeupFor:'a',correct:9,incorrect:1,total:10,createdAt:NOW-60*${H}})`);
+  assert.strictEqual(avg(),50,'90, 0 and 60: the made-up score stands in for its zero');assert.strictEqual(n(),3);
+  assert(!dev('nkSchedTicket(state.scheduledMocks[0])').includes('scored 0'));
+  assert(dev('nkSchedTicket(state.scheduledMocks[1])').includes('scored 0'));
+  // Moved to another day, missed again, moved again and finally sat: one paper, one score.
+  dev(`state.scheduledMocks.push(${mock('b2',50,",fromId:'b'")},${mock('b3',40,",fromId:'b2'")});state.tests.push(${zero('b2',50)},{id:'late',scheduledMockId:'b3',correct:3,incorrect:7,total:10,createdAt:NOW-40*${H}})`);
+  assert.strictEqual(avg(),60);assert.strictEqual(n(),3);
+  // A make-up with every question marked not studied has no score, so the zero stays.
+  dev(`state.tests=state.tests.map(t=>t.id==='mk'?{...t,noResult:true,total:0,correct:0,incorrect:0}:t)`);
+  assert.strictEqual(avg(),30);assert.strictEqual(n(),3);
+});
 scenario('D8/D12/D13/D14/D15/D21: rollback, makeup stamp, custom score, deadline, disabled button and door text',()=>{
   // D8: nkSchedRecordMisses rolls back both state.tests and m.missedAt when saveState returns false.
   const dev=device('d8');
@@ -269,7 +287,7 @@ def test_install_contract() -> None:
 
 
 def main() -> None:
-    src = PRELUDE + SYNC.read_text(encoding="utf-8") + "\n" + SCHED.read_text(encoding="utf-8")
+    src = PRELUDE + SYNC.read_text(encoding="utf-8") + "\n" + SCHED.read_text(encoding="utf-8") + "\n" + INSIGHTS.read_text(encoding="utf-8")
     print(run(SCENARIO % {"src": json.dumps(src)}))
     test_install_contract()
 

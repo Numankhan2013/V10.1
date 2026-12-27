@@ -100,13 +100,13 @@ def main():
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='review'")
                 assert page.evaluate("(()=>{const s=window.QB.getState().activeSession;return String(s.questionIds[s.index])})()") == ids[4]
                 page.evaluate("window.QB.endReview?window.QB.endReview():window.QB.nav('tests')")
-                # Mock insights: a point per timed test (missed ones included), readable by keyboard, four readings.
+                # Mock insights: a point per timed test (a miss too, until it is made up), readable by keyboard, four readings.
                 page.evaluate("window.QB.nav('analytics')")
                 chart = page.locator('.nk-mt-plot')
                 expect(chart).to_be_visible()
                 n = page.evaluate("document.querySelectorAll('.nk-mt-dots i').length")
-                assert n == page.evaluate("window.QB.getState().tests.filter(t=>t.kind!=='practice'&&t.total>0).length"), n
-                assert page.locator('.nk-mt-dots i.is-missed').count() == 2
+                assert n == page.evaluate("window.QB.getState().tests.filter(t=>t.kind!=='practice'&&t.total>0).length-1"), n  # the made-up mock's zero is gone
+                assert page.locator('.nk-mt-dots i.is-missed').count() == 1
                 expect(page.locator('.nk-mt-readout')).to_contain_text('Average score')
                 chart.focus(); page.keyboard.press('ArrowLeft')
                 expect(page.locator('.nk-mt-readout.is-pinned')).to_contain_text('%')

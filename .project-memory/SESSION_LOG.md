@@ -3359,3 +3359,5 @@ Moved from STATE.md at the pause:
 - Second full read of the 2,686 augmented Marrow questions, shuffled, with 100 new planted mistakes (91 caught): 109 further edits on 87 questions, most of them slips in the book's own text. Judged by the parent, one by one. Where a printed key follows one book and others disagree, the note says so; keys stay.
 - UWorld has its own `chapterStats` and never got the latest-answer percentage, so its topic pages would have read "0% correct" on the previous branch build; fixed with a test.
 - Create Test starts with nothing ticked (checks must call `nkCbtSetBanks(true)`). `verify_insights_focus_browser.py` is not in CI and has failed since the Insights redesign.
+
+- 2026-12-27: Preview run 52055613517 (`63743f34`) failed only `verify_glass_dock_browser.py` (320 px: "Save mock" clipped after "Start" became "Start test"); the bar's text is tighter below 360 px. Owner's answer on missed mocks: a made-up score replaces the 0 in the average (also when the paper was moved and sat later); a miss never made up stays 0; upcoming tests cannot be moved (`nkSchedReplacement`).
