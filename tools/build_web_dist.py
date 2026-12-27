@@ -21,6 +21,7 @@ DEFAULT_OUT = ROOT / "build/web"
 # only a template with data tokens.
 BUILT_PAGE = ROOT / "build/app/index.html"
 PAGES_FILE_LIMIT = 25 * 1024 * 1024
+PAGES_FILE_COUNT_LIMIT = 20_000
 ROBOTS_DIRECTIVES = "noindex, nofollow, noarchive, nosnippet, noimageindex"
 
 
@@ -193,6 +194,21 @@ def stamp_shell(worker: str, stamped: dict[str, str]) -> str:
     return worker[:start] + shell + worker[end:]
 
 
+def drop_unused_pictures(out: Path) -> int:
+    """Leave out pictures no shipped file names, such as originals replaced by sharper copies.
+
+    A picture's file name is its content hash, so any use of it spells that hash out.
+    """
+    named: set[str] = set()
+    for path in out.rglob("*"):
+        if path.is_file() and path.name != "sw.js" and path.suffix in {".js", ".mjs", ".html", ".css", ".json"}:
+            named.update(re.findall(r"[0-9a-f]{40,}", path.read_text(encoding="utf-8", errors="ignore")))
+    unused = [p for p in (out / "marrow_visuals").glob("*") if re.fullmatch(r"[0-9a-f]{40,}", p.stem) and p.stem not in named]
+    for path in unused:
+        path.unlink()
+    return len(unused)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -245,6 +261,7 @@ def main() -> None:
     page = page.replace('</head>', '<script>window.NK_DETAIL_PACKS='+json.dumps(packs.write())+';</script>\n</head>', 1)
     page, stamped = stamp_assets(page.replace('</head>', '<meta name="robots" content="'+ROBOTS_DIRECTIVES+'">\n</head>', 1), out, args.version)
     html.write_text(page, encoding="utf-8")
+    print(f"UNUSED_PICTURES_DROPPED files={drop_unused_pictures(out)}")
     sw = out / "sw.js"
     sw_text=sw.read_text(encoding="utf-8").replace("const BUILD_VERSION='dev';", f"const BUILD_VERSION={args.version!r};", 1)
     data_shell=(
@@ -289,7 +306,10 @@ def main() -> None:
     oversize = [p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file() and p.stat().st_size > PAGES_FILE_LIMIT]
     if oversize:
         raise SystemExit(f"Files over the Cloudflare Pages 25 MiB limit: {oversize}")
-    print(f"WEB_DIST_OK files={sum(1 for p in out.rglob('*') if p.is_file())} skipped_oversize={','.join(skipped)}")
+    count = sum(1 for p in out.rglob("*") if p.is_file())
+    if count > PAGES_FILE_COUNT_LIMIT:
+        raise SystemExit(f"{count} files are over the Cloudflare Pages limit of {PAGES_FILE_COUNT_LIMIT} per deployment")
+    print(f"WEB_DIST_OK files={count} skipped_oversize={','.join(skipped)}")
 
 
 if __name__ == "__main__":
