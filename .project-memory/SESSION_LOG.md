@@ -3343,3 +3343,7 @@ Moved from STATE.md at the pause:
 ## 2026-12-27 — Claude Code (parent agent): first retest of the interface round on `e64591bf` (branch `fix/uworld-qbank-concrete`)
 - A page sliding in carried its fixed bars along: they sat against the page box (the strip jumped on tablets) and, on a slow open, the space kept free under the list was measured mid-slide (last row hidden). `slideIn` in `nk-feel.js` now moves the content around a fixed bar; the pin animation is gone. `tapped_into` in `verify_glass_dock_browser.py` watches the bar frame by frame, also at a sixth of the speed.
 - Numbered statements now really start on their own lines (`<br>`; plain line breaks collapsed). The topic strip no longer offers a finished session and names the section of a repeated title. A missed test that was moved and taken shows its score. The UWorld Start bar is glass.
+
+## 2026-12-27 — Claude Code (parent agent): interface release promoted
+- `871cd653` was judged ACCEPTABLE by the tester, fast-forwarded to `main` and promoted by run 52039570803 (deployed 02:00 UTC); the deployed copy's build stamp and the tapped-into topic lists were checked. Rollback: `409c6e8f`.
+- Left for a later build: the small items and two owner decisions listed at the top of `STATE.md`.
