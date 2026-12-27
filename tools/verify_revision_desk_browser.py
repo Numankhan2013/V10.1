@@ -81,6 +81,8 @@ def main() -> None:
             assert all(p=='none' for d in dots for p in d['pseudo']),dots
             # Geist's living flame: a slow flicker driven by Motion while the streak is alive.
             flame=page.locator('.nk-home-streak-flame svg')
+            # It must still move after the 1.5 s at which stalled entrance animations are cleared.
+            page.wait_for_timeout(2500)
             before=flame.evaluate('(n)=>n.style.transform')
             # Motion starts a moment after Home renders, later on a busy machine: wait for the first change.
             try:page.wait_for_function('b=>document.querySelector(".nk-home-streak-flame svg").style.transform!==b',arg=before,timeout=8000)

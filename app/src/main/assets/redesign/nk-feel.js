@@ -39,8 +39,8 @@
         var props = Object.keys(kf);
         a.finished.then(function () { window.setTimeout(function () { each(list, function (n) { if (n && n.style) props.forEach(function (p) { n.style[p] = ''; }); }); }, 32); }, function () {});
       }
-      /* A screen that stops drawing frames would leave the first pose (invisible, shifted) on the page: put the content back by the clock. */
-      if (a && !keep) {
+      /* A screen that stops drawing frames would leave the first pose (invisible, shifted) on the page: put the content back by the clock. An endless loop (the streak flame) is not an entrance and keeps running. */
+      if (a && !keep && !opts.repeat) {
         var over = false; if (a.finished) a.finished.then(function () { over = true; }, function () { over = true; });
         window.setTimeout(function () {
           if (over) return;
