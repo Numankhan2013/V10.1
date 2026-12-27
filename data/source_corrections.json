@@ -901,22 +901,38 @@
  {
   "id": "physiology-2-14",
   "kind": "content",
-  "reason": "The '(Option C)' sentence explains why option C (PAG directly releases serotonin) is wrong, but its label repeats option D's text; label corrected to option C's text.",
+  "reason": "The '(Option C)' sentence explains why option C (PAG directly releases serotonin) is wrong, but its label repeats option D's text; label corrected to option C's text. The rostral ventromedial medulla (including raphe magnus) is serotonergic; descending noradrenaline comes from pontine nuclei (table RVM row has the same error).",
   "edits": [
    {
     "find": "Periventricular nucleus neurons - enkephalins in the rostral ventromedial medulla (Option C)",
     "replace": "Periaqueductal grey (PAG) neurons - directly release serotonin in the nucleus raphe magnus (Option C)"
+   },
+   {
+    "find": "and the rostral ventromedial medulla (which releases norepinephrine).",
+    "replace": "and the locus coeruleus in the pons (which releases norepinephrine)."
    }
   ]
  },
  {
   "id": "physiology-23-7",
   "kind": "letter",
-  "reason": "Loop of Henle is option C; 'DCT (Option B)' is correct.",
+  "reason": "Loop of Henle is option C; 'DCT (Option B)' is correct. Fluid leaving the thick ascending limb is hypotonic (about 100 mOsm/kg). Wrong value.",
   "edits": [
    {
     "find": "**Loop of Henle(Option B):** The ascending l",
     "replace": "**Loop of Henle(Option C):** The ascending l"
+   },
+   {
+    "find": "Isotonic (Solute reabsorption, no water reabsorption)",
+    "replace": "Hypotonic (Solute reabsorption, no water reabsorption)"
+   },
+   {
+    "find": "Hypertonic - - - - - > Isotonic",
+    "replace": "Hypertonic - - - - - > Hypotonic"
+   },
+   {
+    "find": "does reabsorb a large amount of water, but this process is independent of ADH.",
+    "replace": "reabsorbs the most water overall (about 65%), with or without ADH. The question asks for the part that depends on ADH."
    }
   ]
  },
@@ -934,11 +950,15 @@
  {
   "id": "physiology-33-3",
   "kind": "letter",
-  "reason": "'Option C: Causalgia' should be B (C, hyperalgesia, is the key).",
+  "reason": "'Option C: Causalgia' should be B (C, hyperalgesia, is the key). Primary hyperalgesia is at the injured site; secondary is in the surrounding area.",
   "edits": [
    {
     "find": "**Option C:** Causalgia is a t",
     "replace": "**Option B:** Causalgia is a t"
+   },
+   {
+    "find": "**Primary Hyperalgesia:** This occurs in the area surrounding the site of tissue injury or inflammation.",
+    "replace": "Primary Hyperalgesia: This occurs at the site of tissue injury or inflammation."
    }
   ]
  },
@@ -4600,7 +4620,7 @@
  },
  {
   "id": "physiology-27-7",
-  "reason": "The export ran the numbered statements into the stem; they are restored as a list.",
+  "reason": "The export ran the numbered statements into the stem; they are restored as a list. Glomus cell dopamine acts locally on the afferent nerve terminals, not in the medulla.",
   "stemEdits": [
    {
     "find": " Depolarisation Calcium influx Reduced K+ conductance Increased ventilation Dopamine release",
@@ -4629,6 +4649,12 @@
       "5. Dopamine release"
      ]
     ]
+   }
+  ],
+  "edits": [
+   {
+    "find": "Dopamine acts on the central nervous system by binding to D2 receptors in the medulla oblongata.",
+    "replace": "Dopamine acts on D2 receptors on the afferent (glossopharyngeal) nerve endings, which signal the medulla."
    }
   ]
  },
@@ -5990,10 +6016,16 @@
  },
  {
   "id": "physiology-2-5",
-  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed).",
+  "reason": "Option 4 repeated another option or was garbled; a different wrong option replaces it (reconstructed). The crossed extensor reflex does not activate nociceptors in the opposite limb.",
   "optionText": {
    "4": "Monosynaptic stretch reflex Polysynaptic flexor reflex"
-  }
+  },
+  "edits": [
+   {
+    "find": "Nociceptors in the contralateral limb are indirectly activated.",
+    "replace": "Nociceptors in the stimulated limb; their signals cross the cord to the contralateral limb."
+   }
+  ]
  },
  {
   "id": "anatomy-q865302",
@@ -7746,5 +7778,2638 @@
   "reason": "The page denied that the ascending and descending colon lie in this space.",
   "rewrite": "The **anterior pararenal space** lies between the posterior parietal peritoneum and the anterior renal fascia. It contains the **pancreas**, the **second to fourth parts of the duodenum**, and the **ascending and descending colon**.\n\n**Option A** is the printed answer. **Option D is also in this space** by standard anatomy, so this question has two defensible answers. Learn both.\n\n**Option B - Adrenal gland, kidney, ureters:** the **perirenal** space, inside the renal fascia.\n\n**Option C - Aorta, inferior vena cava:** the **great vessel** space, in front of the vertebral bodies.\n\nThe **posterior** pararenal space contains only fat.",
   "takeaway": "The anterior pararenal space holds the pancreas, the retroperitoneal duodenum, and the ascending and descending colon."
+ },
+ {
+  "id": "physiology-9-16",
+  "reason": "After hyperpolarization the membrane returns to the resting potential, not to threshold.",
+  "edits": [
+   {
+    "find": "**Recovery:** Gradual return to threshold potential for new action potential generation.",
+    "replace": "Recovery: Gradual return to resting potential for new action potential generation."
+   }
+  ]
+ },
+ {
+  "id": "physiology-9-25",
+  "reason": "Alzheimer neurofibrillary tangles are made of hyperphosphorylated tau, not neurofilaments (the table's 'neurofilaments form neurofibrillary tangles' repeats this). This is said of dendrites, which carry graded potentials; action potentials start at the initial segment.",
+  "edits": [
+   {
+    "find": "Cell body/Soma contain cytoskeletal proteins like neurofilaments, that form characteristic neurofibrillary tangles",
+    "replace": "Cell body/Soma contain cytoskeletal proteins like tau (microtubule-associated), that form characteristic neurofibrillary tangles"
+   },
+   {
+    "find": "involved in generating and conducting action potentials.",
+    "replace": "involved in generating and conducting graded (local) potentials."
+   }
+  ]
+ },
+ {
+  "id": "physiology-9-26",
+  "reason": "The barrier is formed by these cells' tight junctions; it does not lie between the two cell types.",
+  "edits": [
+   {
+    "find": "The BBB is the barrier between capillary endothelial cells in the brain and epithelial cells in the choroid plexus",
+    "replace": "The BBB is the barrier formed by capillary endothelial cells in the brain and epithelial cells in the choroid plexus"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q882159",
+  "reason": "In the relative refractory period Na channels recover from inactivation; they do not open by themselves.",
+  "edits": [
+   {
+    "find": "During this period, the previously inactivated sodium channels open, but the voltage-gated potassium channels are still activated",
+    "replace": "During this period, the previously inactivated sodium channels recover to the closed state, but the voltage-gated potassium channels are still activated"
+   }
+  ]
+ },
+ {
+  "id": "physiology-10-5",
+  "reason": "3.6 um is the length of zero overlap and zero active tension, not of sarcomere rupture. Passive tension is absent at short lengths and appears only as the muscle is stretched.",
+  "edits": [
+   {
+    "find": "**Maximum Stretch:** At lengths around 3.6 µm, the sarcomere can rupture due to excessive stretching.",
+    "replace": "Maximum Stretch: At lengths around 3.6 µm, there is no actin-myosin overlap, so active tension falls to zero."
+   },
+   {
+    "find": "While it is true that passive tension contributes to the total muscle tension at all lengths",
+    "replace": "While it is true that passive tension contributes to the total muscle tension at stretched lengths"
+   }
+  ]
+ },
+ {
+  "id": "physiology-10-13",
+  "reason": "Calreticulin is a ubiquitous ER protein, not specific to smooth muscle.",
+  "edits": [
+   {
+    "find": "**Calreticulin protein:** Located specifically in smooth muscle tissue.",
+    "replace": "Calreticulin protein: A widely distributed ER/SR calcium-binding protein, prominent in smooth muscle."
+   }
+  ]
+ },
+ {
+  "id": "physiology-10-15",
+  "reason": "Skeletal T-tubules are also open to the extracellular space; the difference is the dependence on calcium influx.",
+  "edits": [
+   {
+    "find": "Unlike skeletal muscle, cardiac T-tubules are open to the extracellular space, allowing extracellular calcium influx",
+    "replace": "Cardiac T-tubules are open to the extracellular space and, unlike in skeletal muscle, allow important extracellular calcium influx"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q885063",
+  "reason": "Dystrophin binds beta-dystroglycan directly, not through syntrophins (the dystrophin row's 'via syntrophins' repeats this).",
+  "edits": [
+   {
+    "find": "Link dystrophin to β-dystroglycan",
+    "replace": "Bind dystrophin's C-terminus; signalling scaffold (dystrophin binds β-dystroglycan directly)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-11-1",
+  "reason": "It contradicts the key (B to C) and the text's own statement that tension falls at length D.",
+  "edits": [
+   {
+    "find": "Length C to D: Muscle can maintain full tension, and it allows optimum muscle contraction",
+    "replace": "Length C to D: Tension falls as the sarcomere shortens below 2 micrometres, so contraction is not optimal"
+   }
+  ]
+ },
+ {
+  "id": "physiology-11-14",
+  "reason": "Unfused tetanus is partial fusion with incomplete relaxation, not separate twitches.",
+  "edits": [
+   {
+    "find": "Visible twitching occurs at lower frequencies when each stimulus produces a separate contraction. This is known as unfused tetanus.",
+    "replace": "Separate twitches occur at low frequencies; at intermediate frequencies contractions partly fuse. This is known as unfused tetanus."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q866344",
+  "reason": "3.6 um is the length of zero overlap and zero active tension, not of sarcomere rupture.",
+  "edits": [
+   {
+    "find": "**Maximum Stretch:** At lengths around 3.6 µm, the sarcomere can rupture due to excessive stretching.",
+    "replace": "Maximum Stretch: At lengths around 3.6 µm, there is no actin-myosin overlap, so active tension falls to zero."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q865255",
+  "reason": "40 ms is the contraction time, not the relaxation time.",
+  "edits": [
+   {
+    "find": "the stimuli must be delivered at intervals shorter than or equal to this relaxation time.",
+    "replace": "the stimuli must be delivered at intervals shorter than or equal to this contraction time."
+   }
+  ]
+ },
+ {
+  "id": "physiology-12-22",
+  "reason": "Pi and ADP are released during the power stroke; ATP then binds the empty head.",
+  "edits": [
+   {
+    "find": "After the power stroke (when myosin pulls on actin), ADP and inorganic phosphate (Pi) are still bound to the myosin head.",
+    "replace": "After the power stroke (when myosin pulls on actin), ADP and inorganic phosphate (Pi) have been released from the myosin head."
+   }
+  ]
+ },
+ {
+  "id": "physiology-12-3",
+  "reason": "Extrafusal fibres are not all white; they include red slow and white fast fibres.",
+  "edits": [
+   {
+    "find": "They are white and responsible for generating force and movement.",
+    "replace": "They include both red and white fibres and are responsible for generating force and movement."
+   }
+  ]
+ },
+ {
+  "id": "physiology-12-9",
+  "reason": "Calcium entry into the SR relaxes muscle; it does not initiate contraction.",
+  "edits": [
+   {
+    "find": "The entry of calcium play a crucial role in initiating muscle contraction by binding to troponin",
+    "replace": "Entry of calcium into the sarcoplasmic reticulum causes relaxation; its release from the reticulum initiates contraction by binding to troponin"
+   }
+  ]
+ },
+ {
+  "id": "physiology-12-34",
+  "reason": "Option B is dynein, and describing it as integrin-binding vitronectin makes a wrong option look correct.",
+  "edits": [
+   {
+    "find": "**Option B - Vitronectin:** Interacts with integrins, particularly αvβ3 and αvβ5, facilitating cell adhesion, migration, and signaling in various tissues.",
+    "replace": "Option B - Dynein: A microtubule motor protein for retrograde transport; it is not an extracellular ligand of integrins."
+   }
+  ]
+ },
+ {
+  "id": "physiology-12-8",
+  "reason": "Phosphocreatine is not anaerobic glycolysis. It contradicts the keyed answer, phosphocreatine.",
+  "edits": [
+   {
+    "find": "Phosphocreatine (anaerobic glycolysis) is a high-energy phosphate compound that is stored in skeletal muscles.",
+    "replace": "Phosphocreatine (the phosphagen system) is a high-energy phosphate compound that is stored in skeletal muscles."
+   },
+   {
+    "find": "the demand of ATP is covered by anaerobic glycolysis due to reduced oxygen availability.",
+    "replace": "the demand of ATP is covered first by phosphocreatine, then by anaerobic glycolysis."
+   }
+  ]
+ },
+ {
+  "id": "physiology-13-7",
+  "reason": "During the plateau, K+ permeability falls as the fast K+ channels close, which sustains the plateau.",
+  "edits": [
+   {
+    "find": "Fast Potassium channels remain open",
+    "replace": "Fast Potassium channels close"
+   }
+  ]
+ },
+ {
+  "id": "physiology-13-13",
+  "reason": "The 0.1 s delay is from AV node to bundle of His.",
+  "edits": [
+   {
+    "find": "Apex to the bundle of His (0.1sec).",
+    "replace": "AV node to bundle of His (0.1sec)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-13-17",
+  "reason": "A transplanted heart has no vagal supply, as the table itself says.",
+  "edits": [
+   {
+    "find": "While parasympathetic withdrawal can lead to a slight increase in heart rate, it is not the primary mechanism",
+    "replace": "Parasympathetic withdrawal cannot raise the heart rate in a denervated heart, so it is not the mechanism"
+   }
+  ]
+ },
+ {
+  "id": "physiology-14-5",
+  "reason": "The calculated value is lead I; lead II was given as 1.5 mV.",
+  "edits": [
+   {
+    "find": "Lead II = 1.0 mV",
+    "replace": "Lead I = 1.0 mV"
+   }
+  ]
+ },
+ {
+  "id": "physiology-14-6",
+  "reason": "In lead III the left arm is negative and the left foot positive, as in the other bipolar leads.",
+  "edits": [
+   {
+    "find": "**Lead III:** Left arm Left foot Positive to negative",
+    "replace": "Lead III: Left arm Left foot Negative to positive"
+   }
+  ]
+ },
+ {
+  "id": "physiology-15-4",
+  "reason": "For a cylinder, as the definition states, stress is Pr/w; Pr/2w applies to a sphere.",
+  "edits": [
+   {
+    "find": "T= P.r/ 2w (T= Tension, P= Transmural pressure, r= Radius, w= Wall thickness)",
+    "replace": "T= P.r/w (T= Wall stress, P= Transmural pressure, r= Radius, w= Wall thickness)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-16-1",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-22",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-16-8",
+  "reason": "48% of 140 mL is 67 mL, not 70 mL.",
+  "edits": [
+   {
+    "find": "Stroke volume of 70 mL is within the normal range (70-90 mL)",
+    "replace": "Stroke volume of about 67 mL is at or just below the normal range (70-90 mL)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-16-13",
+  "reason": "S4 is produced by atrial contraction, which follows the P wave. The time just after the P wave and before QRS is the PR interval.",
+  "edits": [
+   {
+    "find": "Late diastole, just before P wave",
+    "replace": "Late diastole, just after P wave"
+   },
+   {
+    "find": "S4 occurs after the P wave, not during the PR interval.",
+    "replace": "S4 occurs after the P wave, during the PR interval."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q865319",
+  "reason": "The explanation labels wrong options (baroreflex, anaemia compensation, cold vasoconstriction) as feed-forward. Compensation for an existing deficit is not feed-forward.",
+  "edits": [
+   {
+    "find": "**Increase in heart rate on standing from a supine position: Feedforward Component:**",
+    "replace": "**Increase in heart rate on standing from a supine position: this is negative feedback (baroreceptor reflex):**"
+   },
+   {
+    "find": "**Increased cardiac output in response to anemia: Feedforward Component:**",
+    "replace": "**Increased cardiac output in response to anemia: this is a feedback compensation:**"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q859677",
+  "reason": "Restrictive cardiomyopathy gives a prominent, rapid y descent. 'Prominent blunted' is self-contradictory; the y descent is lost in tamponade. She had breast surgery, not cardiac surgery.",
+  "edits": [
+   {
+    "find": "with a prominent x descent and a slow y descent, unlike constrictive pericarditis",
+    "replace": "with a rapid y descent, much like constrictive pericarditis"
+   },
+   {
+    "find": "the JVP typically shows a prominent \"blunted\" y descent",
+    "replace": "the JVP typically shows a blunted or absent y descent"
+   },
+   {
+    "find": "after chest irradiation or cardiac surgery, both of which the patient has experienced",
+    "replace": "after chest irradiation or cardiac surgery; the patient has had chest irradiation"
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-10",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-24",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-33",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-9",
+  "reason": "Tricuspid regurgitation obliterates the x descent.",
+  "edits": [
+   {
+    "find": "Prominent X descent is generally seen in conditions like tricuspid regurgitation or right ventricular failure",
+    "replace": "Prominent X descent is generally seen in conditions like cardiac tamponade or constrictive pericarditis"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q859305",
+  "reason": "The explanation opens by describing a late systolic murmur although the key is ejection systolic.",
+  "edits": [
+   {
+    "find": "An end-systolic murmur begins in mid-to-late systole and ends at the second heart sound (S2). These murmurs are typically",
+    "replace": "Do not confuse it with a late systolic murmur, which begins in mid-to-late systole and ends at the second heart sound (S2). Late systolic murmurs are typically"
+   }
+  ]
+ },
+ {
+  "id": "physiology-17-3",
+  "reason": "ABDC means the T wave comes before rapid filling, as the text above says.",
+  "edits": [
+   {
+    "find": "'a' wave, 1 st heart sound, rapid filling of ventricles, and 't' wave.",
+    "replace": "'a' wave, 1 st heart sound, 't' wave, and rapid filling of ventricles."
+   }
+  ]
+ },
+ {
+  "id": "physiology-18-1",
+  "reason": "The listed percentages show classes II (35%) and III (41%) dominate.",
+  "edits": [
+   {
+    "find": "N1 and N3 constitute most neutrophils in peripheral blood.",
+    "replace": "N2 and N3 constitute most neutrophils in peripheral blood."
+   }
+  ]
+ },
+ {
+  "id": "physiology-18-5",
+  "reason": "The Bombay phenotype is defined by absence of H antigen.",
+  "edits": [
+   {
+    "find": "Blood group O with H antigen in plasma or saliva is called the OH group or Bombay",
+    "replace": "Blood group O lacking H antigen (on red cells and in saliva) is called the Oh group or Bombay"
+   }
+  ]
+ },
+ {
+  "id": "physiology-18-6",
+  "reason": "Marrow erythropoiesis begins around the 5th month and is predominant well before term. Keyed 'At birth' conflicts with standard teaching that marrow is the main site from about the 6th-7th month.",
+  "edits": [
+   {
+    "find": "Erythropoiesis starts in bone marrow towards the end of the 3rd trimester, and continues throughout life.",
+    "replace": "Erythropoiesis in bone marrow starts in mid-gestation and dominates by the 3rd trimester, continuing throughout life."
+   },
+   {
+    "find": "Thus bone marrow becomes the primary site for hematopoiesis at birth.",
+    "replace": "Thus bone marrow becomes the only normal site of hematopoiesis at birth; it is already the primary site in late fetal life."
+   }
+  ]
+ },
+ {
+  "id": "physiology-18-7",
+  "reason": "Haematopoietic stem cells give rise to both myeloid and lymphoid lineages.",
+  "edits": [
+   {
+    "find": "Can form only one lineage of cells.",
+    "replace": "Can form several related cell types, usually within one tissue family."
+   }
+  ]
+ },
+ {
+  "id": "physiology-19-14",
+  "reason": "Carbonic acid is H2CO3 (the same wrong formula recurs under Mechanism).",
+  "edits": [
+   {
+    "find": "Increases carbonic acid (H⁺CO₂) formation",
+    "replace": "Increases carbonic acid (H₂CO₃) formation"
+   }
+  ]
+ },
+ {
+  "id": "physiology-19-13",
+  "reason": "Carbonic acid is H2CO3.",
+  "edits": [
+   {
+    "find": "forming H⁺CO₂ → H⁺ + HCO₃⁻.",
+    "replace": "forming H₂CO₃ → H⁺ + HCO₃⁻."
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-3",
+  "reason": "Feedforward inhibition works through an inhibitory interneuron, not directly.",
+  "edits": [
+   {
+    "find": "Inhibition where an excitatory neuron directly inhibits another neuron in response to input.",
+    "replace": "Inhibition where an excitatory neuron inhibits another neuron through an inhibitory interneuron in response to input."
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-7",
+  "reason": "Na+ channel opening gives the fast EPSP; the late slow EPSP is due to reduced K+ conductance.",
+  "edits": [
+   {
+    "find": "**Opening of Na+ channels (Option D):** generates late Slow Excitatory postsynaptic potential",
+    "replace": "Opening of Na+ channels (Option D): generates a fast excitatory postsynaptic potential"
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-9",
+  "reason": "Option B is excessive Na+ influx; the Ca2+ mechanism is the keyed Option C.",
+  "edits": [
+   {
+    "find": "causing a massive influx of Ca2+, leading to neuronal cell death (Option B).",
+    "replace": "causing a massive influx of Ca2+, leading to neuronal cell death (Option C)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-10",
+  "reason": "Sodium ion is monovalent, Na+.",
+  "edits": [
+   {
+    "find": "causing the opening of Na2+ or Ca2+ channels. This results in the influx of Na2+ or Ca2+",
+    "replace": "causing the opening of Na+ or Ca2+ channels. This results in the influx of Na+ or Ca2+"
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-20",
+  "reason": "A chemical synapse has one synaptic cleft between pre- and postsynaptic membranes.",
+  "edits": [
+   {
+    "find": "Pre-synaptic cleft and post-synaptic cleft",
+    "replace": "Pre-synaptic membrane, synaptic cleft and post-synaptic membrane"
+   }
+  ]
+ },
+ {
+  "id": "physiology-1-21",
+  "reason": "Guillain-Barré syndrome is a widespread polyradiculoneuropathy, not a localised disease.",
+  "edits": [
+   {
+    "find": "Localised disease (e.g., Guillain-Barré Syndrome)",
+    "replace": "Peripheral nerve disease (e.g., Guillain-Barré Syndrome)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-6",
+  "reason": "Option D reads Suppressed Golgi tendon organ, the opposite of what the explanation states.",
+  "edits": [
+   {
+    "find": "**Enhanced Golgi tendon organ activation (Option D):**",
+    "replace": "**Suppressed Golgi tendon organ (Option D):**"
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-21",
+  "reason": "TRPV3 and TRPV4 are warm receptors activated well below 52°C.",
+  "edits": [
+   {
+    "find": "TRPV2/V3/V4 - It is activated when temperature is > 52°C.",
+    "replace": "TRPV2 - It is activated when temperature is > 52°C; TRPV3 and TRPV4 respond to warm temperatures."
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-24",
+  "reason": "Meissner corpuscles detect low-frequency vibration (flutter).",
+  "edits": [
+   {
+    "find": "are also rapidly adapting receptors but are sensitive to light touch rather than vibrations.",
+    "replace": "are also rapidly adapting receptors but are sensitive to light touch and low-frequency vibrations rather than high-frequency vibrations."
+   }
+  ]
+ },
+ {
+  "id": "physiology-2-26",
+  "reason": "Option C (Iggo dome, i.e. Merkel discs) is the keyed answer, not ruled out. A wrong value in the table.",
+  "edits": [
+   {
+    "find": "Merkel’s Disc (Option C ruled out)",
+    "replace": "Merkel’s Disc (Option C)"
+   }
+  ],
+  "tables": [
+   {
+    "id": "physiology-2-26-t1",
+    "columns": [
+     "Tactile Receptors",
+     "Location",
+     "Function",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Merkel’s Disc (Option C)",
+      "Underneath the epithelium of the skin",
+      "Detect continuous touch and pressure, Transmit strong initial signal and weaker sustained signal, Localise touch sensations (Two point discrimination), Determine texture",
+      "Transmit initially a strong response but partially adapting, then a continuing weaker response that adapts slowly. Extremely sensitive when grouped in a receptor organ called touch domes"
+     ],
+     [
+      "Ruffini Corpuscles (Option D ruled out)",
+      "Deeper layers of the skin and deeper internal tissues, joint capsules",
+      "Important for signaling continuous states of deformation of tissue such as heavy prolonged touch and pressure Help to signal the degree of joint rotation",
+      "Very slow adapting, providing continuous feedback about deformation and prolonged pressure."
+     ],
+     [
+      "Free Nerve Ending (Option A ruled out)",
+      "Found everywhere in skin",
+      "Detect touch and pressure Can detect even light contact",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-3-7",
+  "reason": "Sensory homunculus size reflects receptor density (mainly cutaneous), not muscle length receptors.",
+  "edits": [
+   {
+    "find": "Proportional to the number of sensory receptors that sense muscle position and changes in muscle length",
+    "replace": "Proportional to the number of specialised sensory receptors in that part of the body"
+   }
+  ]
+ },
+ {
+  "id": "physiology-3-14",
+  "reason": "Pontine reticulospinal and vestibulospinal tracts are excitatory. A spinal nerve root is lower motor neuron, and Option B is a lesion below L4.",
+  "edits": [
+   {
+    "find": "The corticospinal tract is excitatory to lower motor neurons while the extrapyramidal tract is inhibitory.",
+    "replace": "The corticospinal tract is mainly excitatory to lower motor neurons while extrapyramidal tracts may be excitatory or inhibitory."
+   },
+   {
+    "find": "An upper motor neuron lesion at the level of the L4 spinal nerve root would not affect the knee-jerk reflex.",
+    "replace": "A lesion below the L4 segment would not exaggerate the knee-jerk reflex."
+   }
+  ]
+ },
+ {
+  "id": "physiology-3-16",
+  "reason": "Decorticate posture results from lesions above the red nucleus, as the mechanism column says.",
+  "edits": [
+   {
+    "find": "Damage to the upper midbrain",
+    "replace": "Damage above the midbrain (cerebral hemisphere or internal capsule)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-4-2",
+  "reason": "Thalamic inhibition comes from GPi/SNr, not GPe.",
+  "edits": [
+   {
+    "find": "Inhibits movement by increasing inhibitory output from the GPe to the thalamus.",
+    "replace": "Inhibits movement by increasing inhibitory output from the GPi to the thalamus."
+   }
+  ]
+ },
+ {
+  "id": "physiology-4-4",
+  "reason": "The flocculonodular lobe is lobule X.",
+  "edits": [
+   {
+    "find": "**Lobule VIII–IX:** Located in the posterior lobe and flocculonodular lobe.",
+    "replace": "Lobule VIII–IX: Located in the posterior lobe; lobule X forms the flocculonodular lobe."
+   }
+  ]
+ },
+ {
+  "id": "physiology-4-13",
+  "reason": "The SFO/ANP statement is Option D.",
+  "edits": [
+   {
+    "find": "Stimulated osmoreceptors in the SFO increase the secretion of ADH. (Option C)",
+    "replace": "Stimulated osmoreceptors in the SFO increase the secretion of ADH. (Option D)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-4-15",
+  "reason": "The indirect pathway increases GPi/SNr activity through the STN; inhibiting GPi would raise thalamic activity.",
+  "edits": [
+   {
+    "find": "by enhancing the inhibition of the GPi/SNr, thus decreasing thalamic activation.",
+    "replace": "by enhancing the excitation of the GPi/SNr, thus decreasing thalamic activation."
+   }
+  ]
+ },
+ {
+  "id": "physiology-5-10",
+  "reason": "Standard teaching is bipolar first order, ganglion second, LGN third, so the key should be option A, not D. Bipolar cells are the first-order neurons of the visual pathway.",
+  "edits": [
+   {
+    "find": "**First-order neurons:** Photoreceptor cells (rods and cones) in the retina.",
+    "replace": "First-order neurons: Bipolar cells in the retina. The rods and cones are the receptors, before the first-order neuron."
+   }
+  ],
+  "correctOption": 1
+ },
+ {
+  "id": "physiology-5-15",
+  "reason": "Keyed option B describes normal dark physiology and does not explain night blindness; no option clearly does. The funny current channels are the HCN channels of pacemaker cells, not the photoreceptor cGMP-gated channel.",
+  "edits": [
+   {
+    "find": "Depolarised photoreceptors continuously release the neurotransmitter glutamate at their synaptic terminals.",
+    "replace": "Depolarised photoreceptors continuously release the neurotransmitter glutamate at their synaptic terminals. This normal dark response does not explain night blindness, which reflects impaired rod function."
+   },
+   {
+    "find": "cGMP-gated sodium (Na+) channels known as Funny Current Sodium Channels.",
+    "replace": "cGMP-gated sodium (Na+) channels (cyclic nucleotide-gated channels)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-6-4",
+  "reason": "REM dreams are the ones usually recalled; NREM dreams are generally not consolidated.",
+  "edits": [
+   {
+    "find": "Dreams uncertain; memorized if dreams occur",
+    "replace": "Dreams may occur; usually not remembered"
+   },
+   {
+    "find": "Vivid dreams; not memorized",
+    "replace": "Vivid dreams; more often remembered"
+   }
+  ]
+ },
+ {
+  "id": "physiology-6-5",
+  "reason": "The locus coeruleus produces norepinephrine.",
+  "edits": [
+   {
+    "find": "Locus coeruleus (LC), which produce non-epinephrine.",
+    "replace": "Locus coeruleus (LC), which produce norepinephrine."
+   }
+  ]
+ },
+ {
+  "id": "physiology-6-6",
+  "reason": "The key pairs enuresis with stage 2 NREM while the explanation places it in stages 3/4; no option matches the classical answer for both.",
+  "edits": [
+   {
+    "find": "Nocturnal enuresis: Occurs in stages 3/4.",
+    "replace": "Nocturnal enuresis: Keyed here as stage 2 NREM, though classically described in stages 3/4."
+   }
+  ]
+ },
+ {
+  "id": "physiology-6-9",
+  "reason": "Punishment is learned and leads to avoidance, which is the point of operant conditioning.",
+  "edits": [
+   {
+    "find": "Meanwhile, the association with the electric shock stimulus diminishes in the rat's memory.",
+    "replace": "Meanwhile, the rat learns to avoid the switch that delivers the electric shock."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-36",
+  "reason": "Decerebrate rigidity follows a mid-collicular lesion, not a medullary one. Decorticate posture results from lesions above the red nucleus.",
+  "edits": [
+   {
+    "find": "due to damage or dysfunction in the medulla resulting in increased activity",
+    "replace": "due to damage or dysfunction in the midbrain (mid-collicular level) resulting in increased activity"
+   },
+   {
+    "find": "Damage to the upper midbrain",
+    "replace": "Damage above the midbrain (cerebral hemisphere or internal capsule)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q844118",
+  "reason": "Thermal nociceptors and TRPV1 respond from about 43-45°C.",
+  "edits": [
+   {
+    "find": "would typically be activated by high temperatures (>52°C) that are harmful or painful.",
+    "replace": "would typically be activated by high temperatures (above about 43-45°C) that are harmful or painful."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-11",
+  "reason": "A left motor cortex lesion produces right-sided signs.",
+  "edits": [
+   {
+    "find": "UMN lesions typically cause spasticity, hyperreflexia, and a positive Babinski sign on the side of the lesion.",
+    "replace": "Cortical UMN lesions typically cause spasticity, hyperreflexia, and a positive Babinski sign on the side opposite the lesion."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-8",
+  "reason": "Opposition to passive stretch is the definition of muscle tone, not spasticity. Resistance to passive stretch is tone.",
+  "edits": [
+   {
+    "find": "This directly describes the opposition to passive stretching, as spastic muscles resist being stretched quickly.",
+    "replace": "It is an abnormal increase of tone, not the name of the resistance itself. Rigidity (Option C) is increased tone that does not depend on speed, and paratonia (Option D) is resistance that varies with how relaxed the patient is."
+   }
+  ],
+  "correctOption": 1,
+  "lead": "**Tone** is the resistance of a muscle to passive stretch. The source marked spasticity, which is only one abnormal increase of tone; the answer is corrected here."
+ },
+ {
+  "id": "physiology-q866354",
+  "reason": "Pontine reticulospinal and vestibulospinal tracts are excitatory.",
+  "edits": [
+   {
+    "find": "Regulation: Corticospinal tract → Excitatory Extrapyramidal tract → Inhibitory.",
+    "replace": "Regulation: Corticospinal tract → mainly Excitatory; Extrapyramidal tracts → Excitatory or Inhibitory."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-16",
+  "reason": "The right limb was amputated, so reorganisation is in the left cortex; keyed option B naming the right somatosensory area is wrong. The right hand is represented in the left cortex.",
+  "edits": [
+   {
+    "find": "(in this case, the right cortex, which processes left-sided sensations).",
+    "replace": "(in this case, the left cortex, which processes right-sided sensations). The left cortex as a whole does not enlarge: the areas beside the hand area grow into it."
+   }
+  ],
+  "optionText": {
+   "2": "Neighboring fibers of the somatosensory area extending into the right-hand area"
+  }
+ },
+ {
+  "id": "physiology-33-22",
+  "reason": "The trigeminal nerve carries discriminative touch from the face.",
+  "edits": [
+   {
+    "find": "Two-point discrimination is mediated by the dorsal column-medial lemniscus pathway and the dorsal root ganglia, not the trigeminal nerve.",
+    "replace": "Two-point discrimination on the face is mediated by the principal sensory nucleus of the trigeminal nerve, not its spinal nucleus."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-42",
+  "reason": "Lateral medullary infarction spares the dorsal column-medial lemniscus system.",
+  "edits": [
+   {
+    "find": "involving the spinothalamic tract, dorsal column, and nucleus ambiguus",
+    "replace": "involving the spinothalamic tract, spinal trigeminal nucleus, and nucleus ambiguus"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q854830",
+  "reason": "Brodmann area 8 is the frontal eye field.",
+  "edits": [
+   {
+    "find": "Prefrontal Cortex Involved in planning and decision-making.",
+    "replace": "Frontal eye field Involved in voluntary eye movements."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-20",
+  "reason": "It contradicts the keyed 30-300 seconds and the rejection of the 3-6 hour option.",
+  "edits": [
+   {
+    "find": "Short-term memory retains information for durations ranging from seconds to several hours.",
+    "replace": "Short-term memory retains information for durations ranging from seconds to a few minutes."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-32",
+  "reason": "The descending analgesic relay is the rostral ventromedial medulla; RVLM is the vasomotor area.",
+  "edits": [
+   {
+    "find": "RVLM (Rostral Ventrolateral Medullary Region)",
+    "replace": "RVM (Rostral Ventromedial Medulla)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-49",
+  "reason": "In peristalsis the gut relaxes ahead (distal) of the bolus and contracts behind it.",
+  "edits": [
+   {
+    "find": "It acts as a relaxant on smooth muscles in the proximal segment of the segment containing chyme, resulting in relaxation of the proximal segment",
+    "replace": "It acts as a relaxant on smooth muscles in the distal segment ahead of the segment containing chyme, resulting in relaxation of the distal segment"
+   }
+  ]
+ },
+ {
+  "id": "physiology-7-27",
+  "reason": "Change with control is the remaining deviation from baseline, not the correction achieved; the two only coincide here.",
+  "edits": [
+   {
+    "find": "Correction Achieved by the Respiratory Center = Change with control system = (20−16 = 4 breaths/minute)",
+    "replace": "Change with control system = (16−12 = 4 breaths/minute)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-7-28",
+  "reason": "Negative gain reflects opposition to the change, not a falling gain.",
+  "edits": [
+   {
+    "find": "(because an increase in blood glucose results in a decrease in gain)",
+    "replace": "(because the correction opposes the direction of the disturbance)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-30",
+  "reason": "The kidney has high oxygen consumption; the small A-V difference reflects very high blood flow.",
+  "edits": [
+   {
+    "find": "This is due to their lower metabolic demand, as their primary function is to filter waste rather than perform energy-intensive processes.",
+    "replace": "This is due to their very high blood flow relative to their oxygen consumption, which is itself high because of active sodium reabsorption."
+   }
+  ]
+ },
+ {
+  "id": "physiology-19-5",
+  "reason": "As written, warfarin's action appears to be adding the residues.",
+  "edits": [
+   {
+    "find": "Warfarin Mechanism of action: The carboxylation process adds gamma carboxyglutamate residues to these factors",
+    "replace": "Warfarin Mechanism of action: warfarin blocks vitamin K recycling; the carboxylation process normally adds gamma carboxyglutamate residues to these factors"
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-17",
+  "reason": "Lysosomal enzymes are sealed inside lysosomes (made in RER), so keying 'cytosol' is doubtful.",
+  "edits": [
+   {
+    "find": "membrane-bound organelles in the cytosol.",
+    "replace": "membrane-bound organelles in the cytoplasm; the enzymes themselves are not free in the cytosol."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q866356",
+  "reason": "Negative interstitial hydrostatic pressure promotes filtration.",
+  "edits": [
+   {
+    "find": "This negative value reflects a slightly subatmospheric interstitial pressure, which helps pull fluid into capillaries and maintain balance.",
+    "replace": "This negative value reflects a slightly subatmospheric interstitial pressure, which favours fluid movement out of capillaries into the interstitium."
+   }
+  ]
+ },
+ {
+  "id": "physiology-33-30",
+  "reason": "CRH is secreted by the paraventricular nucleus.",
+  "edits": [
+   {
+    "find": "Circadian rhythm and CRH",
+    "replace": "Circadian rhythm"
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-6",
+  "reason": "Thyroid and steroid hormones act through nuclear receptors, not the cAMP pathway.",
+  "edits": [
+   {
+    "find": "Protein phosphorylation, e.g., thyroid hormones, adrenocortical steroids",
+    "replace": "Protein phosphorylation, e.g., actions of TSH and ACTH"
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-28",
+  "reason": "600-800 mL over 24 hours is 25-33 mL/hour.",
+  "edits": [
+   {
+    "find": "600 to 800 mL/day. (~35ml-50ml/hour)",
+    "replace": "600 to 800 mL/day. (~25ml-35ml/hour)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-29",
+  "reason": "2/16 is one eighth, not 8.",
+  "edits": [
+   {
+    "find": "R = 2/(2) 4 R = 2/16 = 8.",
+    "replace": "R = 2/(2) 4 R = 2/16 = 1/8."
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-43",
+  "reason": "Resistance becomes one sixteenth, not 16.",
+  "edits": [
+   {
+    "find": "R = 1/(2) 4. R = 1/16 = 16.",
+    "replace": "R = 1/(2) 4. R = 1/16."
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-10",
+  "reason": "Compensation for respiratory alkalosis lowers bicarbonate.",
+  "edits": [
+   {
+    "find": "but the bicarbonate level would be normal or compensatory high.",
+    "replace": "but the bicarbonate level would be normal or compensatory low."
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-23",
+  "reason": "Gums are soluble dietary fibre, so none of the four options is a true non-fibre and the key is wrong.",
+  "edits": [
+   {
+    "find": "While they may contribute to dietary fiber content, they lack the same health benefits as natural dietary fibers.",
+    "replace": "They are soluble dietary fibres, like pectin, so by the usual definition all four options are fibres. Gums are only the printed answer."
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-13",
+  "reason": "The explanation's 700 mL contradicts the keyed 500-600 mL.",
+  "edits": [
+   {
+    "find": "Normally, 700 ml of water evaporates from our body daily. 350 ml of water is evaporated",
+    "replace": "Normally, 500-600 ml of water evaporates from our body daily. About half is evaporated"
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-12",
+  "reason": "The tracer is radio-iodinated albumin, not labelled iodine.",
+  "edits": [
+   {
+    "find": "I-125 labeled iodine is used to measure the plasma volume.",
+    "replace": "I-125 labeled albumin is used to measure the plasma volume."
+   }
+  ]
+ },
+ {
+  "id": "physiology-19-15",
+  "reason": "BFU-E is a committed erythroid progenitor, not a pluripotent stem cell.",
+  "edits": [
+   {
+    "find": "BFUs are pluripotent stem cells that give rise to erythroid colony-forming units (CFUs).",
+    "replace": "BFUs are committed erythroid progenitor cells that give rise to erythroid colony-forming units (CFUs)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-3",
+  "reason": "ANP rises in congestive heart failure because the atria are stretched.",
+  "edits": [
+   {
+    "find": "its levels are often lower in heart failure due to decreased atrial stretch",
+    "replace": "its levels are often higher in heart failure due to increased atrial stretch"
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-4",
+  "reason": "Only tubular secretion saturates; excretion (filtered plus secreted) keeps rising, so keyed option B is also false as worded. Secretion saturates at Tm; excretion does not, since filtration goes on.",
+  "edits": [
+   {
+    "find": "As a result, the excretion rate reaches a plateau and does not increase further despite increasing plasma concentrations of PAH.",
+    "replace": "As a result, the secretion rate reaches a plateau. The excretion rate still rises, but more slowly, because the filtered load keeps increasing."
+   },
+   {
+    "find": "beyond which they cannot increase the rate of PAH excretion, causing the rate to plateau.",
+    "replace": "beyond which secretion cannot increase, so the excretion rate rises less steeply."
+   },
+   {
+    "find": "The excretion rate should remain at the maximum capacity of the transport mechanisms",
+    "replace": "The excretion rate does not fall, because filtration keeps adding PAH after secretion reaches the maximum capacity of the transport mechanisms"
+   },
+   {
+    "find": "The excretion rate plateaus and remains constant after reaching Tm, without decreasing.",
+    "replace": "After Tm the excretion rate keeps rising, only more slowly."
+   }
+  ],
+  "optionText": {
+   "2": "The excretion rate keeps rising, but more slowly, because tubular secretion has reached a plateau."
+  }
+ },
+ {
+  "id": "physiology-20-6",
+  "reason": "GFR measures filtrate formed from plasma, not blood filtered, and the pronoun appears to refer to creatinine clearance.",
+  "edits": [
+   {
+    "find": "It is the amount of blood filtered by the glomeruli per minute",
+    "replace": "GFR is the amount of plasma filtered by the glomeruli per minute"
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-14",
+  "reason": "A 10% loss per decade after 40 leaves about 40% fewer nephrons, not 40% remaining.",
+  "edits": [
+   {
+    "find": "By age 80, about 40% of nephrons remain functional.",
+    "replace": "By age 80, about 60% of nephrons remain functional."
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-19",
+  "reason": "From blood to Bowman's space, podocytes are the outer layer; endothelium is innermost.",
+  "edits": [
+   {
+    "find": "The foot processes of podocytes form the 3rd and innermost layer of the glomerular filtration barrier.",
+    "replace": "The foot processes of podocytes form the 3rd and outermost layer of the glomerular filtration barrier."
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-24",
+  "reason": "Mitochondrial density is highest in S1 and falls towards S3. The S3 table entry wrongly gives it high mitochondrial density.",
+  "edits": [
+   {
+    "find": "S3 has the highest metabolic rate and density of mitochondria, making it more dependent on oxygen.",
+    "replace": "S3 has fewer mitochondria than S1 but a high oxygen demand with limited capacity for anaerobic glycolysis, making it dependent on oxygen."
+   },
+   {
+    "find": "High mitochondrial density.",
+    "replace": "Fewer mitochondria than S1 and S2."
+   }
+  ]
+ },
+ {
+  "id": "physiology-20-26",
+  "reason": "Cortical nephrons have a macula densa and juxtaglomerular apparatus.",
+  "edits": [
+   {
+    "find": "Typically not present.",
+    "replace": "Present."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889535",
+  "reason": "The plasma concentration is 100, not 10, and the arithmetic is inconsistent.",
+  "edits": [
+   {
+    "find": "**C =** (100 × 2) / 10 = 200/100 = **2 ml/min.**",
+    "replace": "**C = (100 × 2) / 100 = 200/100 = 2 ml/min.**"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889610",
+  "reason": "Excretion stays above filtered load after Tm is reached.",
+  "edits": [
+   {
+    "find": "therefore lying above the filtered line until secretion saturates.",
+    "replace": "therefore lying above the filtered line, and running parallel to it once secretion saturates."
+   }
+  ]
+ },
+ {
+  "id": "physiology-21-3",
+  "reason": "Splay is due to nephron heterogeneity, not neurons.",
+  "edits": [
+   {
+    "find": "It arises because some neurons don’t function properly, and few neurons don’t function equally. Due to improper functioning of neurons,",
+    "replace": "It arises because some nephrons don’t function properly, and few nephrons don’t function equally. Due to improper functioning of nephrons,"
+   }
+  ]
+ },
+ {
+  "id": "physiology-21-15",
+  "reason": "The thin ascending limb is deep in the medulla, not near the juxtaglomerular apparatus.",
+  "edits": [
+   {
+    "find": "except for the ascending thin segment (near the JG apparatus), where only passive reabsorption occurs.",
+    "replace": "except for the thin ascending segment (of the loop of Henle), where only passive reabsorption occurs."
+   }
+  ]
+ },
+ {
+  "id": "physiology-21-16",
+  "reason": "The thin descending limb is not freely permeable to sodium.",
+  "edits": [
+   {
+    "find": "Freely permeable to water and some solutes such as urea and sodium",
+    "replace": "Freely permeable to water, with only limited permeability to solutes such as urea and sodium"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889608",
+  "reason": "Glycosuria starts at a filtered load of about 250 mg/min, before Tm is reached (splay).",
+  "edits": [
+   {
+    "find": "When filtered load exceeds this Tm, glucose begins to appear in urine.",
+    "replace": "Glucose begins to appear in urine once the renal threshold is crossed, at a filtered load below this Tm."
+   }
+  ]
+ },
+ {
+  "id": "physiology-22-3",
+  "reason": "Brush-border CA-IV breaks down luminal H2CO3; hydration of CO2 happens inside the cell.",
+  "edits": [
+   {
+    "find": "CA-4 catalyzes the hydration of CO2 to form carbonic acid (H2CO3), which dissociates into H⁺ and HCO3-.This reaction occurs at the brush border",
+    "replace": "CA-4 catalyzes the dehydration of luminal carbonic acid (H2CO3) into CO2 and water, while intracellular CA-2 hydrates CO2 to H⁺ and HCO3-. The CA-4 reaction occurs at the brush border"
+   }
+  ]
+ },
+ {
+  "id": "physiology-22-5",
+  "reason": "Renal ammoniagenesis occurs in proximal tubular cells, not the liver. A base is buffered by the carbonic acid, producing bicarbonate, not CO2.",
+  "edits": [
+   {
+    "find": "In the liver, Glutamine metabolized to 2NH₄⁺ and 2HCO3−.",
+    "replace": "In the kidney (proximal tubule), glutamine is metabolized to 2NH₄⁺ and 2HCO3−."
+   },
+   {
+    "find": "strong bases by reacting with H+ to form H2O and CO2.",
+    "replace": "strong bases by reacting them with H2CO3 to form HCO3− and water."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q865327",
+  "reason": "The key marks a genuine ADH action as not one, and the explanation itself concludes C. The explanation itself concludes C: ADH increases NaCl absorption in the ascending limb. The keyed option is a true action of ADH.",
+  "edits": [
+   {
+    "find": "However, usually, questions like this have only one definitively incorrect option. Let's re-evaluate more strictly: ADH does increase",
+    "replace": "ADH does increase"
+   }
+  ],
+  "correctOption": 3
+ },
+ {
+  "id": "physiology-23-2",
+  "reason": "Afferent arteriolar constriction lowers glomerular hydrostatic pressure and GFR. Same reversed effect of afferent constriction.",
+  "edits": [
+   {
+    "find": "this constriction helps to maintain the glomerular filtration pressure and prevent a drastic decrease in the glomerular filtration rate (GFR).",
+    "replace": "this constriction lowers the glomerular filtration pressure and reduces the glomerular filtration rate (GFR), conserving fluid."
+   },
+   {
+    "find": "The constriction of the afferent arteriole helps to preserve the glomerular filtration pressure and prevent a significant decline in the GFR.",
+    "replace": "The constriction of the afferent arteriole lowers the glomerular filtration pressure and causes a fall in the GFR."
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-44",
+  "reason": "The PCT reabsorbs most urea; the loop adds urea and the distal tubule is nearly impermeable.",
+  "edits": [
+   {
+    "find": "It is partially reabsorbed in the PCT, but most urea reabsorption occurs in the loop of Henle and distal tubule.",
+    "replace": "It is partially reabsorbed, mostly in the PCT (about 50%), with further reabsorption in the medullary collecting duct."
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-5",
+  "reason": "Free hemoglobin (about 64 kDa) is filtered to some extent, which is why haemoglobinuria occurs.",
+  "edits": [
+   {
+    "find": "Hemoglobin is too large to pass through the filtration barrier, so it is retained within the bloodstream",
+    "replace": "Haptoglobin-bound hemoglobin is too large to pass through the filtration barrier, so it is retained within the bloodstream"
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-41",
+  "reason": "Aquaporins are water channels, not hormones.",
+  "edits": [
+   {
+    "find": "These are ADH independent hormones.",
+    "replace": "These are not the apical water channels that ADH inserts into the membrane."
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-25",
+  "reason": "Water and other electrolytes are lost, not only salt.",
+  "edits": [
+   {
+    "find": "In diarrhea, only salt is lost but sugar is added",
+    "replace": "In diarrhea, salt and water are lost, and sugar is added"
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-24",
+  "reason": "The explanation's range differs from the keyed option.",
+  "edits": [
+   {
+    "find": "The normal anion gap is between 7-16 mEq/L",
+    "replace": "The normal anion gap is about 6-12 mEq/L"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889635",
+  "reason": "Urea is not actively transported out of the thick ascending limb.",
+  "edits": [
+   {
+    "find": "**sodium chloride (NaCl)** and **urea,** which is actively transported out of the **thick ascending limb of the loop of Henle",
+    "replace": "**sodium chloride (NaCl)**, along with urea; NaCl is actively transported out of the thick ascending limb of the loop of Henle"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q855855",
+  "reason": "The initial limb of the cystometrogram is a passive rise as volume enters, not a contraction at constant volume. In humans the external sphincter relaxes during voiding.",
+  "edits": [
+   {
+    "find": "Detrusor muscle contracts, causing initial pressure increase without volume change.",
+    "replace": "The first volume of fluid entering the bladder causes an initial rise in pressure, without detrusor contraction."
+   },
+   {
+    "find": "Characterized by rhythmic external urethral sphincter contractions and increased Pves.",
+    "replace": "Characterized by relaxation of the external urethral sphincter and increased Pves."
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-8",
+  "reason": "Fluid leaving the thick ascending limb is hypotonic (about 100 mOsm/kg).",
+  "edits": [
+   {
+    "find": "Isotonic (Solute reabsorption, no water reabsorption)",
+    "replace": "Hypotonic (Solute reabsorption, no water reabsorption)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-23-13",
+  "reason": "Mammalian lungs have no countercurrent system, so keyed option D including E is wrong.",
+  "edits": [
+   {
+    "find": "**Lungs and Gut:** Countercurrent mechanisms are also relevant, contributing to specific physiological processes in these systems.",
+    "replace": "Gut: countercurrent exchange occurs in the intestinal villi. Lungs: human lungs have no true countercurrent system; they are only part of the printed answer."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889503",
+  "reason": "The second bracket must be the oncotic pressures; as written GFR is zero.",
+  "edits": [
+   {
+    "find": "GFR = K_{f} [(P_{GC}- P_{T}) – (P_{GC} - P_{T})]",
+    "replace": "GFR = K_{f} [(P_{GC}- P_{T}) – (π_{GC} - π_{T})]"
+   }
+  ]
+ },
+ {
+  "id": "physiology-24-1",
+  "reason": "Only generation 16 is the terminal bronchiole.",
+  "edits": [
+   {
+    "find": "Division numbers 11 to 16 are known as terminal bronchioles.",
+    "replace": "Division numbers 11 to 16 are bronchioles, ending in the terminal bronchioles at division 16."
+   }
+  ]
+ },
+ {
+  "id": "physiology-24-16",
+  "reason": "Pleural fluid drains mainly through lymphatic stomata of the parietal pleura. Water is written with a hydrogen ion sign (also repeated as 9 and 10 cm H⁺O).",
+  "edits": [
+   {
+    "find": "absorbed by lymphatics in the visceral pleura",
+    "replace": "absorbed by lymphatics in the parietal pleura"
+   },
+   {
+    "find": "-2.5 mmHg or -5 cm H⁺O",
+    "replace": "-2.5 mmHg or -5 cm H2O"
+   }
+  ]
+ },
+ {
+  "id": "physiology-24-18",
+  "reason": "It contradicts keyed option C and the rest of the explanation.",
+  "edits": [
+   {
+    "find": "In this case, alveolar dead space would not be increased; instead, the problem would be related to low ventilation-perfusion ratio.",
+    "replace": "In this case, alveolar dead space is increased; the problem is related to a high ventilation-perfusion ratio."
+   }
+  ]
+ },
+ {
+  "id": "physiology-25-5",
+  "reason": "The equal pressure point is a location in the airway, not a moment at end expiration.",
+  "edits": [
+   {
+    "find": "At the end of expiration, the pressure inside the bronchioles equals the external pressure, known as the equal pressure point.",
+    "replace": "During forced expiration, the point along the airway where the pressure inside equals the external (pleural) pressure is known as the equal pressure point."
+   }
+  ]
+ },
+ {
+  "id": "physiology-25-6",
+  "reason": "Vital capacity is TLC minus residual volume. An FEV1/FVC of 0.65 indicates obstruction and is not normal.",
+  "edits": [
+   {
+    "find": "Air that can be exhaled after maximal inhalation (FVC minus RV)",
+    "replace": "Air that can be exhaled after maximal inhalation (TLC minus RV)"
+   },
+   {
+    "find": "The other options (A, B, and D) are also within normal ranges for healthy adults",
+    "replace": "The other options (A, B, and D) are below the normal values for healthy adults"
+   }
+  ]
+ },
+ {
+  "id": "physiology-25-7",
+  "reason": "FEV1 is not judged as a percentage of total lung capacity.",
+  "edits": [
+   {
+    "find": "FEV is less than 80% of TLC",
+    "replace": "FEV1 is less than 80% of the predicted value"
+   }
+  ]
+ },
+ {
+  "id": "physiology-25-10",
+  "reason": "FEF 25-75% covers the middle half and is a mean flow.",
+  "edits": [
+   {
+    "find": "Maximum flow achieved during the middle third of the total expired volume.",
+    "replace": "Mean flow achieved during the middle half of the total expired volume."
+   }
+  ]
+ },
+ {
+  "id": "physiology-25-13",
+  "reason": "Variable obstruction flattens only one limb; the box pattern is characteristic of fixed obstruction.",
+  "edits": [
+   {
+    "find": "can occur in both fixed and variable intrathoracic obstructions and is not specific to one.",
+    "replace": "is typical of fixed upper airway obstruction, whereas this loop, with only expiratory flattening, shows variable intrathoracic obstruction."
+   }
+  ]
+ },
+ {
+  "id": "physiology-26-2",
+  "reason": "Carbonic acid is written wrongly.",
+  "edits": [
+   {
+    "find": "forming H⁺CO₂ → H⁺ + HCO₃⁻",
+    "replace": "forming H2CO3 → H⁺ + HCO₃⁻"
+   }
+  ]
+ },
+ {
+  "id": "physiology-26-4",
+  "reason": "Carbonic acid is H2CO3.",
+  "edits": [
+   {
+    "find": "forming carbonic acid (H⁺CO₂)",
+    "replace": "forming carbonic acid (H2CO3)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-26-7",
+  "reason": "Haemoglobin binds four oxygen molecules; the sentence concerns myoglobin.",
+  "edits": [
+   {
+    "find": "one molecule of haemoglobin binds with one molecule of oxygen with high affinity",
+    "replace": "one molecule of myoglobin binds with one molecule of oxygen with high affinity"
+   }
+  ]
+ },
+ {
+  "id": "physiology-26-8",
+  "reason": "The shunt itself does not consume ATP.",
+  "edits": [
+   {
+    "find": "resulting in a net decrease in ATP yield because it consumes ATP.",
+    "replace": "resulting in a net decrease in ATP yield because it bypasses the ATP-generating phosphoglycerate kinase step."
+   }
+  ]
+ },
+ {
+  "id": "physiology-26-9",
+  "reason": "Per gram of haemoglobin it is 1.34 mL; 20.1 mL is per dL of blood (the option units are also wrong). The capacity is per dL of blood, not per gram.",
+  "edits": [
+   {
+    "find": "Oxygen-carrying capacity = 20.1mL O 2 /g Hb",
+    "replace": "Oxygen-carrying capacity = 20.1 mL O2/dL blood"
+   }
+  ],
+  "optionText": {
+   "1": "20.1 mL O2/dL",
+   "2": "22.5 mL O2/dL",
+   "3": "19.8 mL O2/dL",
+   "4": "15.0 mL O2/dL"
+  }
+ },
+ {
+  "id": "physiology-26-15",
+  "reason": "The square root is missing.",
+  "edits": [
+   {
+    "find": "Graham's law states that a gas's diffusion rate is inversely proportional to molecular weight.",
+    "replace": "Graham's law states that a gas's diffusion rate is inversely proportional to the square root of molecular weight."
+   }
+  ]
+ },
+ {
+  "id": "physiology-27-1",
+  "reason": "The down arrow reverses the direction: hypercapnia raises H+.",
+  "edits": [
+   {
+    "find": "↓ H + ions in the brain interstitial fluid increases.",
+    "replace": "H + ions in the brain interstitial fluid increase."
+   }
+  ]
+ },
+ {
+  "id": "physiology-27-4",
+  "reason": "As written it clashes with the next lines saying inflation prolongs expiration.",
+  "edits": [
+   {
+    "find": "lung inflation decreases tidal volume and increases respiratory frequency.",
+    "replace": "lung inflation terminates inspiration and prolongs expiration."
+   }
+  ]
+ },
+ {
+  "id": "physiology-27-5",
+  "reason": "It contradicts keyed option C and the table, which say PCO2 is increased.",
+  "edits": [
+   {
+    "find": "Inhaling 5% CO₂ during hyperventilation only normalizes PCO₂, it does not raise it above normal.",
+    "replace": "Inhaling 5% CO₂ during hyperventilation keeps alveolar and arterial PCO₂ raised, preventing apnea."
+   }
+  ]
+ },
+ {
+  "id": "physiology-27-14",
+  "reason": "Apneusis needs an intact apneustic centre released from inhibition.",
+  "edits": [
+   {
+    "find": "is typically caused by damage to the apneustic centre in the lower pons.",
+    "replace": "is typically caused by damage to the pneumotaxic centre in the upper pons, especially with vagal section, leaving the apneustic centre unopposed."
+   }
+  ]
+ },
+ {
+  "id": "physiology-27-16",
+  "reason": "The Bötzinger complex belongs to the ventral respiratory column.",
+  "edits": [
+   {
+    "find": "Medulla oblongata, dorsal",
+    "replace": "Medulla oblongata, ventrolateral (rostral)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-28-2",
+  "reason": "Supplemental oxygen directly relieves hypoxia and cerebral vasodilation.",
+  "edits": [
+   {
+    "find": "but it does not address the need for reducing cerebral hypoxia and edema.",
+    "replace": "and it reduces cerebral hypoxia, but it does not replace descent."
+   }
+  ]
+ },
+ {
+  "id": "physiology-28-5",
+  "reason": "2,3-DPG lowers haemoglobin's oxygen affinity.",
+  "edits": [
+   {
+    "find": "long-term adaptation involves increased hemoglobin affinity due to higher 2,3-DPG, which facilitates oxygen release in tissues rather than decreasing oxygen affinity",
+    "replace": "long-term adaptation involves decreased hemoglobin affinity due to higher 2,3-DPG, which facilitates oxygen release in tissues rather than increasing oxygen affinity"
+   }
+  ]
+ },
+ {
+  "id": "physiology-28-13",
+  "reason": "The mislabel marks keyed option B as wrong.",
+  "edits": [
+   {
+    "find": "reducing oxygen concentration and administering IV fluids are not the appropriate immediate treatments (Option B).",
+    "replace": "reducing oxygen concentration and administering IV fluids are not the appropriate immediate treatments (Option C)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-4",
+  "reason": "The inflation limb is flat at the start (low compliance). The lower inflection point is where compliance increases as alveoli open; the upper one is where it falls. The upper inflection point marks falling compliance from overdistension, not highest compliance.",
+  "edits": [
+   {
+    "find": "Initially, as the lung volume increases, the compliance of the lungs is high, meaning that the lungs easily expand with minimal changes in pressure.",
+    "replace": "Initially, at low lung volume, the compliance of the lungs is low, meaning that a large change in pressure is needed to expand them."
+   },
+   {
+    "find": "At a certain point, the compliance reaches its lowest value, which is known as the lower inflection point.",
+    "replace": "At a certain point, the compliance rises sharply, which is known as the lower inflection point."
+   },
+   {
+    "find": "At a certain point, the compliance reaches its highest value, which is known as the upper inflection point.",
+    "replace": "Near total lung capacity the curve flattens; the point where compliance falls is known as the upper inflection point."
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-6",
+  "reason": "Ca2+ influx is an essential step in glomus cell oxygen sensing.",
+  "edits": [
+   {
+    "find": "Calcium ions (Ca2+) are not directly involved in peripheral oxygen-sensing chemoreceptors.",
+    "replace": "Calcium ions (Ca2+) enter the glomus cell after the K+ channels close and trigger transmitter release, but Ca2+ channels are not the primary oxygen sensor."
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-1",
+  "reason": "FEV1 is not judged as a percentage of total lung capacity.",
+  "edits": [
+   {
+    "find": "FEV is less than 80% of TLC",
+    "replace": "FEV1 is less than 80% of the predicted value"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889514",
+  "reason": "Mechanoreceptors are classed by stimulus and exteroceptors by location; only pair D shares one basis (location). Only telereceptors and interoceptors share one basis of classification, location.",
+  "edits": [
+   {
+    "find": "**Mechanoreceptors (by stimulus type) and exteroceptors (by location)** both detect external **mechanical stimuli**, so they align in classification.",
+    "replace": "Mechanoreceptors are classified by stimulus type and exteroceptors by location, so option A mixes two bases."
+   },
+   {
+    "find": "Telereceptors detect distant stimuli, interoceptors detect internal stimuli, different anatomical categories.",
+    "replace": "Telereceptors detect distant stimuli and interoceptors detect internal stimuli. Both names come from where the stimulus is, so this pair shares one basis and is the answer."
+   }
+  ],
+  "correctOption": 4
+ },
+ {
+  "id": "physiology-29-36",
+  "reason": "The steep phase column says the curve flattens, the opposite of a steep phase.",
+  "edits": [
+   {
+    "find": "Curve flattens. Small increases in Hb saturation despite PO 2 rise.",
+    "replace": "Allows large amounts of O2 to be unloaded to tissues for a small fall in PO 2."
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-29",
+  "reason": "The Rapoport-Luebering shunt consumes no ATP; it forgoes one ATP-producing step.",
+  "edits": [
+   {
+    "find": "resulting in net decrease in ATP yield because it consumes ATP.",
+    "replace": "resulting in net decrease in ATP yield because it bypasses the ATP-generating phosphoglycerate kinase step."
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-28",
+  "reason": "Haemoglobin binds four O2; it is myoglobin that binds one (the error is repeated in the next paragraph). Haemoglobin binds four oxygen molecules; the sentence concerns myoglobin.",
+  "edits": [
+   {
+    "find": "in the case of myoglobin, one molecule of hemoglobin binds with one molecule of oxygen, and complete saturation",
+    "replace": "in the case of myoglobin, one molecule of myoglobin binds with one molecule of oxygen, and complete saturation"
+   },
+   {
+    "find": "one molecule of haemoglobin binds with one molecule of oxygen with high affinity",
+    "replace": "one molecule of myoglobin binds with one molecule of oxygen with high affinity"
+   }
+  ]
+ },
+ {
+  "id": "physiology-29-11",
+  "reason": "In the CF sweat duct Na+ reabsorption falls, which is why sweat NaCl is high.",
+  "edits": [
+   {
+    "find": "**Sweat Glands:** Defective Cl− reabsorption Increased Na+ reabsorption leads to a more negative transepithelial potential difference",
+    "replace": "Sweat Glands: Defective Cl− reabsorption Decreased Na+ reabsorption, with a more negative transepithelial potential difference"
+   }
+  ]
+ },
+ {
+  "id": "physiology-30-10",
+  "reason": "The two-column table is scrambled so inhibitors and stimulators cannot be told apart.",
+  "edits": [
+   {
+    "find": "Neural Increased vagal discharge via GRP (Gastrin-Releasing Peptide) – Blood burn Calcium Epinephrine Secretin (Option B)",
+    "replace": "Secretin (Option B)"
+   },
+   {
+    "find": "Luminal Peptides and amino acids.",
+    "replace": "Increasing: luminal peptides and amino acids, increased vagal discharge via GRP (gastrin-releasing peptide), blood calcium and epinephrine,"
+   },
+   {
+    "find": "**Stomach distention Acidic pH Somatostatin (Option A):**",
+    "replace": "**stomach distention. Inhibiting: acidic pH, Somatostatin (Option A),**"
+   }
+  ]
+ },
+ {
+  "id": "physiology-30-12",
+  "reason": "Sympathetic stimulation causes vasoconstriction in salivary glands.",
+  "edits": [
+   {
+    "find": "No significant effect.",
+    "replace": "Constricts blood vessels."
+   }
+  ]
+ },
+ {
+  "id": "physiology-30-15",
+  "reason": "Guanylin raises cGMP and is a secretagogue, not an absorptive signal. ST causes diarrhoea by acting like guanylin, not by lowering a secretory peptide. CGRP is mainly a smooth muscle relaxant and vasodilator.",
+  "edits": [
+   {
+    "find": "Guanylin promotes fluid absorption in the small and large intestines.",
+    "replace": "Guanylin promotes chloride and fluid secretion in the small and large intestines."
+   },
+   {
+    "find": "It reduces intestinal guanylin levels. This results in excessive water and electrolyte secretion into the GIT lumen",
+    "replace": "It mimics guanylin at the guanylyl cyclase C receptor. This results in excessive water and electrolyte secretion into the GIT lumen"
+   },
+   {
+    "find": "it also causes smooth muscle contraction",
+    "replace": "it also causes smooth muscle relaxation"
+   }
+  ]
+ },
+ {
+  "id": "physiology-31-3",
+  "reason": "The Hirschsprung gene is the endothelin B receptor (the keyed option D has the same error). Endothelin, not endothelial.",
+  "edits": [
+   {
+    "find": "Endothelial B receptor gene mutation.",
+    "replace": "Endothelin B receptor gene mutation."
+   }
+  ],
+  "optionText": {
+   "4": "Endothelin B receptor gene mutation"
+  }
+ },
+ {
+  "id": "physiology-q855882",
+  "reason": "Cholera toxin itself causes secretory diarrhoea through cAMP, not by disrupting tight junctions.",
+  "edits": [
+   {
+    "find": "In cholera, the toxin disrupts tight junctions, causing increased permeability and massive loss of water and electrolytes",
+    "replace": "In cholera, cholera toxin raises cAMP and drives chloride secretion, while the zonula occludens toxin (Zot) loosens tight junctions, adding to the loss of water and electrolytes"
+   }
+  ]
+ },
+ {
+  "id": "physiology-32-18",
+  "reason": "Small bowel resection causes diarrhoea and steatorrhoea. Pernicious anaemia is a cause of B12 deficiency, not a result of it.",
+  "edits": [
+   {
+    "find": "Constipation is a common issue after small bowel resection, especially with significant loss of the jejunum",
+    "replace": "Diarrhoea, not constipation, is a common issue after small bowel resection, especially with significant loss of the ileum"
+   },
+   {
+    "find": "vitamin B12 deficiency could lead to pernicious anemia, which affects the stomach's ability to secrete intrinsic factor",
+    "replace": "vitamin B12 deficiency leads to megaloblastic anemia; pernicious anemia is a separate autoimmune cause that affects the stomach's ability to secrete intrinsic factor"
+   }
+  ]
+ },
+ {
+  "id": "physiology-32-14",
+  "reason": "Calcium does not activate protein kinase A. Pancreatic secretion and gallbladder contraction are mediated by CCK-A receptors.",
+  "edits": [
+   {
+    "find": "cAMP and calcium activates protein kinase A, which phosphorylates the H+/K+ ATPase pump",
+    "replace": "cAMP activates protein kinase A and calcium activates calmodulin-dependent kinases, which activate the H+/K+ ATPase pump"
+   },
+   {
+    "find": "The CCK-B receptor is involved in the regulation of pancreatic enzyme secretion and gallbladder contraction.",
+    "replace": "The CCK-B receptor is the gastrin receptor on parietal and ECL cells; it is a receptor, not a second messenger."
+   }
+  ]
+ },
+ {
+  "id": "physiology-32-8",
+  "reason": "Secretin S cells sense acid in the duodenum, not the stomach.",
+  "edits": [
+   {
+    "find": "It is released by the duodenum in response to low pH in the stomach.",
+    "replace": "It is released by the duodenum in response to low pH in the duodenum."
+   }
+  ]
+ },
+ {
+  "id": "physiology-32-10",
+  "reason": "It says the diagram shows SIADH, contradicting the keyed adrenal insufficiency. Sweat loss is a classic Darrow-Yannet pattern (hyperosmotic volume contraction).",
+  "edits": [
+   {
+    "find": "leading to water retention and expansion of the extracellular fluid compartment, as shown in the Darrow Yannet diagram.",
+    "replace": "leading to water retention and expansion of both extracellular and intracellular compartments with low osmolality, unlike the diagram shown."
+   },
+   {
+    "find": "involves uncontrollable sweating in specific body areas. However, it's not typically represented in a Darrow Yannet diagram.",
+    "replace": "loses hypotonic fluid. On a Darrow Yannet diagram it shows contraction of both ECF and ICF with raised osmolality."
+   }
+  ]
+ },
+ {
+  "id": "physiology-34-1",
+  "reason": "Suprachiasmatic and descending paraventricular neurons are parvocellular.",
+  "edits": [
+   {
+    "find": "Magnocellular neurons are also found in the suprachiasmatic nuclei and extend from paraventricular nuclei to the brainstem and spinal cord.",
+    "replace": "Parvocellular vasopressin neurons are also found in the suprachiasmatic nuclei and project from paraventricular nuclei to the brainstem and spinal cord."
+   }
+  ]
+ },
+ {
+  "id": "physiology-34-2",
+  "reason": "In diabetes mellitus the osmotic diuresis gives urine near or somewhat above plasma osmolality, not above 1200. A wrong value in the table.",
+  "edits": [
+   {
+    "find": ">1200 mOsm/L (concentrated urine)",
+    "replace": ">300 mOsm/L (glucose-rich urine)"
+   }
+  ],
+  "tables": [
+   {
+    "id": "physiology-34-2-t1",
+    "columns": [
+     "Type",
+     "Description",
+     "Causes",
+     "Key Findings",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Nephrogenic Diabetes Insipidus (DI)",
+      "The kidney fails to respond to ADH despite its normal secretion.",
+      "- Acquired:\n- Due to drugs such as Lithium, demeclocycline, rifampicin, aminoglycosides, cisplatin, amphotericin B\n- Genetic: X-linked recessive (V2 receptor deficiency), autosomal (aquaporin gene deficiency)",
+      "-Polyuria\n-Dilute urine with low osmolality\n-Normal blood glucose levels",
+      "Stop the causing drug if possible; thiazide diuretics, amiloride (for lithium), NSAIDs, low-salt diet"
+     ],
+     [
+      "Neurogenic/ Central Diabetes Insipidus",
+      "Deficiency of ADH secretion due to central issues (hypothalamus or posterior pituitary).",
+      "- Head injury\n- Tumors (craniopharyngioma, pituitary tumors)\n- Infections (meningitis, encephalitis)\n- Vascular lesions (Sheehan’s syndrome, carotid aneurysm)\n- Congenital defects",
+      "- Polyuria\n-Dilute urine with low osmolality\n-Normal blood glucose levels",
+      "DDAVP (synthetic ADH analog), Vasopressin injection, Clofibrate therapy"
+     ],
+     [
+      "Syndrome of Inappropriate ADH Secretion (SIADH)",
+      "Excessive ADH secretion leads to water retention and dilutional hyponatremia.",
+      "-Head injury\n- Ectopic ADH production (e.g., tumors: lung, pancreas, ovary, bladder)\n- Neurologic diseases (multiple sclerosis, Guillain-Barré syndrome, brain abscess, meningitis, encephalitis)\n- Drugs (desmopressin, chlorpropamide, oxytocin, vincristine, phenothiazines, carbamazepine)",
+      "- Hyponatremia (low sodium)\n- Dilute serum osmolality\n- Concentrated urine with high osmolality (Option C)",
+      "- Fluid restriction\n- Sodium replacement\n- Address the underlying cause"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-34-4",
+  "reason": "Herring bodies are axonal swellings, not vesicles.",
+  "edits": [
+   {
+    "find": "**Transport to Posterior Pituitary:** Via secretory vesicles called Herring Bodies (Option D)",
+    "replace": "Transport to Posterior Pituitary: Via secretory granules along axons; they accumulate in Herring bodies (Option D)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-34-22",
+  "reason": "The liver metabolises melatonin; it does not secrete it.",
+  "edits": [
+   {
+    "find": "Melatonin is secreted by the pineal gland and the liver",
+    "replace": "Melatonin is secreted by the pineal gland"
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889387",
+  "reason": "GHRH acts through Gs and cAMP, as the table's own Gs row says.",
+  "edits": [
+   {
+    "find": "α1 receptors, GnRH, GHRH, TRH, Vasopressin (V1), Gastrin, CCK",
+    "replace": "α1 receptors, GnRH, TRH, Vasopressin (V1), Gastrin, CCK"
+   }
+  ]
+ },
+ {
+  "id": "physiology-35-13",
+  "reason": "Vitamin D raises calcium and phosphate, not potassium.",
+  "edits": [
+   {
+    "find": "enhance calcium absorption in the intestines along with potassium reabsorption. This increases the serum calcium and potassium concentration..",
+    "replace": "enhance calcium absorption in the intestines along with phosphate absorption. This increases the serum calcium and phosphate concentration."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q890153",
+  "reason": "Glucocorticoids are well-known inducers of adipocyte differentiation.",
+  "edits": [
+   {
+    "find": "Glucocorticoids influence the redistribution of fat, not the differentiation of fat.",
+    "replace": "Glucocorticoids promote adipocyte differentiation and fat redistribution, but this is not the classic effect seen only at high levels that is asked here."
+   }
+  ]
+ },
+ {
+  "id": "physiology-36-16",
+  "reason": "T4 is about 93% of thyroid hormone output. A wrong value in the table.",
+  "edits": [
+   {
+    "find": "More (35% of total)",
+    "replace": "More (93% of total)"
+   }
+  ],
+  "tables": [
+   {
+    "id": "physiology-36-16-t1",
+    "columns": [
+     "Aspect",
+     "T4",
+     "T3"
+    ],
+    "rows": [
+     [
+      "Secretion",
+      "More (93% of total)",
+      "Less (7% of total)"
+     ],
+     [
+      "Plasma conc.",
+      "8 µg/dL",
+      "0.15 µg/dL"
+     ],
+     [
+      "Protein-bound",
+      "99.8%",
+      "99.8%"
+     ],
+     [
+      "Free concentration in plasma",
+      "2 ng/dL",
+      "0.3 ng/dL"
+     ],
+     [
+      "Half-life (t1/2) (Option B)",
+      "7 days",
+      "1 day"
+     ],
+     [
+      "Action",
+      "Slower",
+      "Faster"
+     ],
+     [
+      "Potency",
+      "Less",
+      "More (3-5 times)"
+     ],
+     [
+      "Binding to thyroid hormone receptors",
+      "Low affinity",
+      "High affinity"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-36-17",
+  "reason": "As written RT3 accounts for 95% of itself, so the meaning is lost.",
+  "edits": [
+   {
+    "find": "RT3 is physiologically inert and accounts for 95% of circulating RT3.",
+    "replace": "RT3 is physiologically inert, and this peripheral conversion accounts for 95% of circulating RT3."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q856735",
+  "reason": "Lithium hyperparathyroidism is hypercalcaemic and not usually classed as secondary.",
+  "edits": [
+   {
+    "find": "Chronic lithium use interferes with calcium sensing in the parathyroid glands, leading to secondary hyperparathyroidism.",
+    "replace": "Chronic lithium use interferes with calcium sensing in the parathyroid glands, causing hypercalcaemic (primary-type) hyperparathyroidism."
+   }
+  ]
+ },
+ {
+  "id": "physiology-q809601",
+  "reason": "Testicular sperm are immotile; motility is acquired in the epididymis.",
+  "edits": [
+   {
+    "find": "The sperms use their long tails to push themselves out of the tubes into the epididymis.",
+    "replace": "The sperms, still immotile, are carried out of the tubes into the epididymis by fluid flow and smooth muscle contraction."
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-9",
+  "reason": "Liver and adipose 11β-HSD1 mainly activates cortisone to cortisol; inactivation is by 11β-HSD2. 3,3'-T2 is not reverse T3; rT3 is 3,3',5'-triiodothyronine made from T4.",
+  "edits": [
+   {
+    "find": "This enzyme, found in certain tissues such as the liver and adipose tissue, converts active glucocorticoids (such as cortisol) into inactive forms",
+    "replace": "The type 2 isoform of this enzyme, found in tissues such as the kidney and placenta, converts active glucocorticoids (such as cortisol) into inactive forms"
+   },
+   {
+    "find": "by converting it into inactive forms like 3,3'-diiodothyronine (reverse T3).",
+    "replace": "by converting it into inactive forms like 3,3'-diiodothyronine (T2)."
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-31",
+  "reason": "D2 is chiefly a brain, pituitary and brown fat enzyme.",
+  "edits": [
+   {
+    "find": "it is primarily expressed in the thyroid gland and pituitary gland.",
+    "replace": "it is primarily expressed in the brain, pituitary, brown fat, skeletal muscle and placenta."
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-36",
+  "reason": "It contradicts the keyed answer; pubic and axillary hair are androgen dependent.",
+  "edits": [
+   {
+    "find": "During puberty, estrogen stimulates the growth of pubic and underarm hair, but it does not directly mediate hair growth",
+    "replace": "During puberty, androgens stimulate the growth of pubic and underarm hair; estrogen does not directly mediate hair growth"
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-30",
+  "reason": "Secretory diarrhoea is common in gastrinoma from acid hypersecretion.",
+  "edits": [
+   {
+    "find": "Zollinger Ellison disease does not typically cause secretory diarrhea.",
+    "replace": "Zollinger Ellison disease often causes secretory diarrhea, but it presents mainly with peptic ulcers."
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-53",
+  "reason": "'It' reads as TRH, which does not regulate pigmentation. Wrong value.",
+  "edits": [
+   {
+    "find": "It is a peptide hormone that regulates pigmentation and is primarily involved in the activation of melanocortin receptors",
+    "replace": "MSH is a peptide hormone that regulates pigmentation and is primarily involved in the activation of melanocortin receptors"
+   },
+   {
+    "find": "Hormones Utilising Receptor Tyrosine Kinase Signalling",
+    "replace": "Hormones Utilising Receptor Tyrosine Kinase Signalling (growth hormone, leptin and prolactin in this list act through cytokine receptors with JAK2, which are not true receptor tyrosine kinases)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-54",
+  "reason": "ACTH is raised in Addison's disease, as the next sentence says.",
+  "edits": [
+   {
+    "find": "In this condition, both ACTH and cortisol levels are decreased.",
+    "replace": "In this condition, cortisol levels are decreased."
+   }
+  ]
+ },
+ {
+  "id": "biochemistry-q860320",
+  "reason": "Cysteine is not a methyl donor.",
+  "edits": [
+   {
+    "find": "methyl transferases using methionine or cysteine as donors.",
+    "replace": "methyl transferases using S-adenosylmethionine (from methionine) as donor."
+   }
+  ]
+ },
+ {
+  "id": "biochemistry-q860059",
+  "reason": "Cysteine is not a methyl donor.",
+  "edits": [
+   {
+    "find": "methyl transferases using methionine or cysteine as donors.",
+    "replace": "methyl transferases using S-adenosylmethionine (from methionine) as donor."
+   }
+  ]
+ },
+ {
+  "id": "23-13",
+  "reason": "The sentence is meaningless and misses the transition state complementarity. Standard enzymology: the active site is complementary to the transition state.",
+  "edits": [
+   {
+    "find": "It is most complimentary to enzyme-substrate",
+    "replace": "It is most complementary to the transition state"
+   }
+  ],
+  "correctOption": 4,
+  "lead": "The active site is most complementary to the **transition state**, not to the substrate. It binds the transition state most tightly, which lowers the activation energy. The source marked the substrate; the answer is corrected here."
+ },
+ {
+  "id": "7-26",
+  "reason": "A pH change does not meaningfully lower water concentration.",
+  "edits": [
+   {
+    "find": "increased H+ ions in the intermembrane space can lead to decreased water concentration due to changes in pH.",
+    "replace": "increased H+ ions in the intermembrane space do not cause water retention."
+   }
+  ]
+ },
+ {
+  "id": "23-29",
+  "reason": "Suicide inhibition is not a synonym for organophosphate inhibition and is a wrong option here.",
+  "edits": [
+   {
+    "find": "**Suicidal inhibition (Option D):** is another term used to describe the irreversible nature of inhibition caused by organophosphorus compounds.",
+    "replace": "Suicidal inhibition (Option D): is mechanism-based inactivation, where the enzyme converts an inactive substrate analogue into the inhibitor; organophosphates do not need this."
+   }
+  ]
+ },
+ {
+  "id": "23-19",
+  "reason": "Intermediates can be low in energy; only the transition state is necessarily a maximum.",
+  "edits": [
+   {
+    "find": "Transition energy intermediate never has lower energy compared to the product.",
+    "replace": "A transition state never has lower energy than the product."
+   }
+  ]
+ },
+ {
+  "id": "biochemistry-q891779",
+  "reason": "ΔG without the double dagger is the overall free energy change, as the text itself says later.",
+  "edits": [
+   {
+    "find": "Activation energy (ΔG) is the energy required to convert substrate",
+    "replace": "Activation energy (ΔG‡) is the energy required to convert substrate"
+   }
+  ]
+ },
+ {
+  "id": "1-1",
+  "reason": "Simple proteins are not made of just two amino acids. Acetyl groups carry no charge. A wrong value in the table.",
+  "edits": [
+   {
+    "find": "simple proteins are made up of just 2- aminoacids which can be linked by peptide linkages.",
+    "replace": "simple proteins are made up of only amino acids linked by peptide linkages."
+   },
+   {
+    "find": "negatively charged due to sulfated or acetylated groups",
+    "replace": "negatively charged due to sulfate and carboxyl groups"
+   }
+  ],
+  "tables": [
+   {
+    "id": "1-1-t1",
+    "columns": [
+     "Property",
+     "Glycoproteins",
+     "Proteoglycans"
+    ],
+    "rows": [
+     [
+      "Carbohydrates content",
+      "Low",
+      "High"
+     ],
+     [
+      "Basic difference",
+      "Oligosaccharide chain",
+      "Mucopolysaccharide chain"
+     ],
+     [
+      "Charge",
+      "Not negatively charged",
+      "Negatively charged (sulfate and carboxyl groups)"
+     ],
+     [
+      "Location",
+      "Plasma proteins (except albumin), cellular receptors",
+      "Extracellular matrix, cell surface"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1-3",
+  "reason": "Galactosaemia causes galactose, not lactose, in urine. Maltosazone has nothing to do with menopause.",
+  "edits": [
+   {
+    "find": "Indicates lactose presence, as seen in galactosemia.",
+    "replace": "Indicates lactose presence, as seen in pregnancy and lactation."
+   },
+   {
+    "find": "Takes longer time to form, associated with menopausal status in women.",
+    "replace": "Maltosazone crystals are sunflower or petal shaped."
+   }
+  ]
+ },
+ {
+  "id": "1-6",
+  "reason": "Benedict's test detects reducing sugars and does not detect sucrose without hydrolysis.",
+  "edits": [
+   {
+    "find": "This is a specific test for detecting sucrose.",
+    "replace": "This is not a specific test for any one sugar."
+   }
+  ]
+ },
+ {
+  "id": "1-9",
+  "reason": "Levorotatory means rotation to the left. Racemism is not a name for enantiomerism.",
+  "edits": [
+   {
+    "find": "The isomer that turns the light to the right side is called Levorotatory (l / -)",
+    "replace": "The isomer that turns the light to the left side is called Levorotatory (l / -)"
+   },
+   {
+    "find": "Another name for enantiomerism is Racemism.",
+    "replace": "An equal mixture of two enantiomers is called a racemic mixture."
+   }
+  ]
+ },
+ {
+  "id": "1-11",
+  "reason": "A GPI anchor glycan is linked to the protein's C-terminal residue.",
+  "edits": [
+   {
+    "find": "Carbohydrates are not attached to any amino acid",
+    "replace": "The glycan is attached to the C-terminal amino acid of the protein through ethanolamine phosphate"
+   }
+  ]
+ },
+ {
+  "id": "prepladder-medicine-q856377",
+  "reason": "The v wave is atrial filling during late ventricular systole.",
+  "edits": [
+   {
+    "find": "Occurs during diastole while the tricuspid valve is still closed.",
+    "replace": "Occurs during ventricular systole while the tricuspid valve is still closed."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-6-36",
+  "reason": "Thalamic inhibition comes from GPi/SNr, not GPe.",
+  "edits": [
+   {
+    "find": "Inhibits movement by increasing inhibitory output from the GPe to the thalamus.",
+    "replace": "Inhibits movement by increasing inhibitory output from the GPi to the thalamus."
+   }
+  ]
+ },
+ {
+  "id": "anatomy-3-15",
+  "reason": "Brodmann area 8 is the frontal eye field.",
+  "edits": [
+   {
+    "find": "Prefrontal Cortex Involved in planning and decision-making.",
+    "replace": "Frontal eye field Involved in voluntary eye movements."
+   }
+  ]
+ },
+ {
+  "id": "physiology-6-10",
+  "reason": "It contradicts the keyed 30-300 seconds and the rejection of the 3-6 hour option.",
+  "edits": [
+   {
+    "find": "Short-term memory retains information for durations ranging from seconds to several hours.",
+    "replace": "Short-term memory retains information for durations ranging from seconds to a few minutes."
+   }
+  ]
+ },
+ {
+  "id": "physiology-7-21",
+  "reason": "Wrong value.",
+  "edits": [
+   {
+    "find": "10% mannitol",
+    "replace": "5% mannitol"
+   },
+   {
+    "find": "20% urea",
+    "replace": "Ringer’s lactate (nearly isotonic)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-34-15",
+  "reason": "Wrong value.",
+  "edits": [
+   {
+    "find": "**Hormones Utilising Receptor Tyrosine Kinase Signalling",
+    "replace": "**Hormones Utilising Receptor Tyrosine Kinase Signalling (growth hormone, leptin and prolactin in this list act through cytokine receptors with JAK2, which are not true receptor tyrosine kinases)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-38-9",
+  "reason": "Wrong value.",
+  "edits": [
+   {
+    "find": "Thermogenic and responsible for the rise in basal body temperature during ovulation",
+    "replace": "The rise in body temperature after ovulation is due to progesterone, not estrogen"
+   },
+   {
+    "find": "Stimulates respiration, and the alveolar PCO2",
+    "replace": "(Progesterone, not estrogen, stimulates respiration and lowers the alveolar PCO2)"
+   }
+  ]
+ },
+ {
+  "id": "physiology-31-7",
+  "reason": "Wrong value.",
+  "edits": [
+   {
+    "find": "Duodenum: 18/min",
+    "replace": "Duodenum: 12/min"
+   },
+   {
+    "find": "Jejunum: 15/min",
+    "replace": "Jejunum: 10/min"
+   },
+   {
+    "find": "Ileum: 12/min",
+    "replace": "Ileum: 8/min"
+   }
+  ]
+ },
+ {
+  "id": "physiology-10-4",
+  "reason": "The keyed option contradicted the explanation: the cardiac optimum is longer.",
+  "optionText": {
+   "2": "Skeletal muscle generates maximal tension at near resting length, while cardiac muscle generates maximal tension at slightly longer lengths."
+  }
+ },
+ {
+  "id": "physiology-15-13",
+  "reason": "Option D as printed was false too, so the question had two answers.",
+  "optionText": {
+   "4": "Once compensation is exhausted, even a small further increase in one component raises ICP sharply"
+  }
+ },
+ {
+  "id": "physiology-37-44",
+  "reason": "Options C and D were the same; the explanation says bulbospongiosus contracts.",
+  "optionText": {
+   "3": "Ischiocavernosus contraction- External urethral sphincter relaxation- Bulbospongiosus contraction"
+  }
+ },
+ {
+  "id": "physiology-q859307",
+  "reason": "The key said posterior third; the explanation and the anatomy say general sensation of the anterior two-thirds.",
+  "correctOption": 4
+ },
+ {
+  "id": "physiology-19-4",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "physiology-19-4-t1",
+    "columns": [
+     "Substance",
+     "Primary Carrier(s)",
+     "Additional Notes"
+    ],
+    "rows": [
+     [
+      "Thyroxine (T4)",
+      "Thyroxine-binding globulin (TBG)",
+      "Also carried by TTR and albumin; uptake via OATPs/MCTs"
+     ],
+     [
+      "Fatty Acids",
+      "Albumin",
+      "Maintains stable levels and supports energy utilization"
+     ],
+     [
+      "Hemoglobin",
+      "Haptoglobin",
+      "Binds free hemoglobin in plasma"
+     ],
+     [
+      "Heme",
+      "Hemopexin",
+      "Protects against oxidative damage, transports to liver"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-8-32",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "physiology-8-32-t1",
+    "columns": [
+     "Fluid Compartment",
+     "Na + (mEq/L)",
+     "K + (mEq/L)",
+     "Ca 2+ (mEq/L)",
+     "Cl - (mEq/L)",
+     "Protein (g/L)",
+     "Glucose (mg/dL)",
+     "pH"
+    ],
+    "rows": [
+     [
+      "Intracellular Fluid",
+      "10-20",
+      "140-150",
+      "<0.0002",
+      "<3",
+      "~160",
+      "Very low",
+      "~7.0-7.2"
+     ],
+     [
+      "Extracellular Fluid (Plasma) (Options C& D ruled out)",
+      "135-145",
+      "3.5-5.5",
+      "1.3",
+      "95-105",
+      "60-80",
+      "100",
+      "7.4"
+     ],
+     [
+      "Extracellular Fluid (Interstitial) (Options A & C ruled out)",
+      "135-145",
+      "4.0",
+      "1.2",
+      "100-115",
+      "~2",
+      "100",
+      "~7.4"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889539",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "PHYSIOLOGY_889539_T1",
+    "columns": [
+     "Condition",
+     "Afferent Arteriole",
+     "Efferent Arteriole",
+     "GFR",
+     "Renal Plasma Flow"
+    ],
+    "rows": [
+     [
+      "**Sympathetic stimulation (Option B)**",
+      "Constriction",
+      "Constriction",
+      "↓",
+      "↓"
+     ],
+     [
+      "**ACE inhibitors / ARBs (↓ Ang II)**",
+      "-",
+      "Dilation",
+      "↓",
+      "↑"
+     ],
+     [
+      "**Prostaglandins (PGE₂, PGI₂)**",
+      "Dilation",
+      "Mild dilation",
+      "↑",
+      "↑"
+     ],
+     [
+      "**NSAIDs (↓ prostaglandins)**",
+      "Constriction",
+      "-",
+      "↓",
+      "↓"
+     ],
+     [
+      "**Afferent arteriolar constriction**",
+      "Constriction",
+      "-",
+      "↓",
+      "↓"
+     ],
+     [
+      "**Afferent arteriolar dilation (Option D ruled out)**",
+      "Dilation",
+      "-",
+      "↑",
+      "↑"
+     ],
+     [
+      "**Efferent arteriolar constriction (Option C ruled out)**",
+      "-",
+      "Constriction",
+      "↑ if mild, ↓ if severe",
+      "↓"
+     ],
+     [
+      "**Efferent arteriolar dilation (Option A ruled out)**",
+      "-",
+      "Dilation",
+      "↓",
+      "↑"
+     ],
+     [
+      "**Urinary tract obstruction (↑ Bowman’s pressure)**",
+      "-",
+      "-",
+      "↓",
+      "↔"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-32-26",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "physiology-32-26-t1",
+    "columns": [
+     "Step",
+     "Description"
+    ],
+    "rows": [
+     [
+      "1.",
+      "Reverse Peristalsis in Small Intestine: pushes intestinal contents back into the stomach."
+     ],
+     [
+      "2.",
+      "Relaxation of Pyloric Sphincter: lets the contents enter the stomach."
+     ],
+     [
+      "3.",
+      "Inspiration Against Closed Glottis: creates negative pressure in the chest."
+     ],
+     [
+      "4.",
+      "Strong Contractions in Stomach: the abdominal muscles and diaphragm push the contents upward."
+     ],
+     [
+      "5.",
+      "Relaxation of LES: contents move into the esophagus."
+     ],
+     [
+      "6.",
+      "Relaxation of UES: vomitus leaves through the mouth."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-35-1",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "physiology-35-1-t1",
+    "columns": [
+     "Feature",
+     "Primary Hyperaldosteronism (Option A)",
+     "Secondary Hyperaldosteronism (Option D)"
+    ],
+    "rows": [
+     [
+      "Cause",
+      "Adrenal gland disorders",
+      "High plasma renin activity conditions"
+     ],
+     [
+      "Examples",
+      "Adenomas, adrenal hyperplasia, carcinoma, Glucocorticoid-Remediable Aldosteronism (Option C)",
+      "Cirrhosis, heart failure, nephrosis, salt-losing adrenogenital syndrome"
+     ],
+     [
+      "Renin Activity",
+      "Suppressed",
+      "Elevated"
+     ],
+     [
+      "GRA Mechanism",
+      "Hybrid gene sensitive to ACTH",
+      "Not applicable"
+     ],
+     [
+      "ECF Volume",
+      "Normal or increased",
+      "Effective arterial volume decreased (total ECF often increased)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889699",
+  "reason": "A wrong value in the table.",
+  "tables": [
+   {
+    "id": "PHYSIOLOGY_889699_T1",
+    "columns": [
+     "Cell Type",
+     "Location in Stomach",
+     "Secretion",
+     "Function"
+    ],
+    "rows": [
+     [
+      "**Parietal cells (Option D)**",
+      "Body & Fundus",
+      "HCl, Intrinsic factor",
+      "Acid secretion; vitamin B12 absorption"
+     ],
+     [
+      "**Chief cells (Option B ruled out)**",
+      "Body & Fundus",
+      "Pepsinogen, Gastric lipase",
+      "Protein & fat digestion"
+     ],
+     [
+      "Enterochromaffin-like (ECL) cells (Option A)",
+      "Body & Fundus",
+      "Histamine",
+      "Stimulates acid secretion"
+     ],
+     [
+      "**G cells**",
+      "Antrum",
+      "Gastrin",
+      "↑ Acid secretion; mucosal growth"
+     ],
+     [
+      "**D cells**",
+      "Antrum",
+      "Somatostatin",
+      "Inhibit gastric secretion"
+     ],
+     [
+      "**Mucous cells (Option C ruled out)**",
+      "Cardia, Antrum, Surface epithelium, Neck of glands",
+      "Mucus, HCO₃⁻, Trefoil peptides",
+      "Protects gastric mucosa"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "physiology-q889520",
+  "reason": "Below 4 nm filtration is free; 4-8 nm is where it falls off.",
+  "stemEdits": [
+   {
+    "find": "is freely permitted across the glomerular filtration barrier?",
+    "replace": "marks the range over which filtration falls from free to almost none?"
+   }
+  ]
+ },
+ {
+  "id": "physiology-37-6",
+  "reason": "Neural crest does not come from the aorta.",
+  "stemEdits": [
+   {
+    "find": "These neural crest cells originate from the dorsal aorta",
+    "replace": "These neural crest cells come from the neural folds and migrate past the dorsal aorta"
+   }
+  ]
  }
 ]
