@@ -17,7 +17,12 @@ def main():
     released=[x for x in expected['assets'] if x['status'] in {'PASS','SOURCE_LIMITED'}]
     expected_pairs={(x['id'],b['questionId'],b['role']) for x in released for b in x['bindings'] if binding_is_released(x,b)}
     actual_pairs={(x['id'],qid,x['role']) for qid,rows in manifest.items() for x in rows}
-    assert actual_pairs==expected_pairs
+    assert not actual_pairs-expected_pairs, sorted(actual_pairs-expected_pairs)[:5]
+    # One picture shows once per question: a pair may only be absent when the same file already shows there.
+    files={x['id']:x['production']['sha256'] for x in released}
+    for asset,qid,role in expected_pairs-actual_pairs:
+        shown=[r for r in manifest.get(qid,[]) if Path(r['src']).stem==files[asset]]
+        assert len(shown)==1 and shown[0]['role'] in {'question',role}, (asset,qid,role)
     for qid,rows in manifest.items():
         for row in rows:
             content=read(row['src'])
