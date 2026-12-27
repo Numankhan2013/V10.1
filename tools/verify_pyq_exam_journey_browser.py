@@ -107,6 +107,7 @@ def main() -> None:
                 expect(page.locator('.nk-cbt-pyq-empty')).to_contain_text('no previous-year questions')
 
                 open_builder()
+                page.get_by_role('button', name='Select all').click()
                 page.get_by_role('button', name='Continue to topics').click()
                 expect(page.locator('#nk-cbt-pyq-toggle small')).to_have_text(f'{ALL_TOPICS} topics · {ALL_PYQ:,} Q')
                 page.locator('#nk-cbt-pyq-toggle').click()
@@ -115,7 +116,7 @@ def main() -> None:
                 page.screenshot(path=str(output / f'pyq-topics-{width}.png'), full_page=True)
                 page.get_by_role('button', name='Continue to questions').click()
                 page.locator('#nk-cbt-custom-count').fill('2')
-                page.get_by_role('button', name='Start timed CBT').click()
+                page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 session = page.evaluate('window.QB.getState().activeSession')
                 assert session['title'] == 'PYQ CBT' and len(session['questionIds']) == 2, session
@@ -163,7 +164,7 @@ def main() -> None:
                 page.get_by_role('button', name='Continue to questions').click()
                 pool = int(page.locator('.nk-cbt-summary > div').nth(1).locator('strong').inner_text().split()[0].replace(',', ''))
                 page.locator('#nk-cbt-custom-count').fill(str(pool))
-                page.get_by_role('button', name='Start timed CBT').click()
+                page.get_by_role('button', name='Start test').click()
                 page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
                 mixed = page.evaluate('window.QB.getState().activeSession')
                 assert mixed['title'] != 'PYQ CBT' and len(mixed['questionIds']) == pool

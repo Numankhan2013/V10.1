@@ -118,7 +118,7 @@ def main() -> None:
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered .nk-explain-refs", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             explanation = page.locator(".nk-marrow-ordered")
             text = explanation.inner_text()

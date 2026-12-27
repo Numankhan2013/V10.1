@@ -78,7 +78,7 @@
     return `<section class="nk-na-card nk-na-time nk-pace"><header><h2>Time per question</h2></header>
       <p class="nk-pace-facts">${facts}</p>
       <div class="nk-pace-chart" style="--line:${(limit/top*100).toFixed(1)}%"><div class="nk-pace-bars${rows.length>40?' is-dense':''}" role="group" aria-label="Time on each question, in order. The line marks ${fmt(limit)}.">${bars}</div><em class="nk-pace-line" aria-hidden="true"><span>${fmt(limit)}</span></em></div>
-      <div class="nk-pace-axis" aria-hidden="true"><span>Q${rows[0].i+1}</span><span>Q${rows[rows.length-1].i+1}</span></div>
+      <div class="nk-pace-axis" aria-hidden="true"><span>Q${rows[0].i+1}</span>${rows.length>1?`<span>Q${rows[rows.length-1].i+1}</span>`:''}</div>
       <ul class="nk-pace-key">${tones.map(k=>`<li><i class="is-${k}"></i>${label[k]}</li>`).join('')}</ul>
       ${missing?`<p class="nk-na-note">${fmtNum(missing)} question${missing===1?' has':'s have'} no saved time.</p>`:''}</section>`;
   }

@@ -77,7 +77,7 @@ def main():
                 page.locator('.nk-grid-trigger').tap();page.wait_for_selector('#nk-session-review');assert page.evaluate("document.body.style.overflow==='hidden'")
                 page.keyboard.press('Shift+Tab');assert page.evaluate("document.querySelector('#nk-session-review').contains(document.activeElement)")
                 page.get_by_role('button',name='Pause',exact=True).tap();page.wait_for_url('**/#dashboard');page.wait_for_function("document.body.style.overflow!=='hidden'")
-                page.evaluate('QB.openTestBuilder();QB.nkCbtSetStep(2);QB.nkCbtSelectVerifiedPyqs();QB.nkCbtSetStep(3);QB.nkCbtSetCount(10);QB.nkCbtStart()');page.wait_for_selector('.is-exam .option-list button')
+                page.evaluate('QB.openTestBuilder();QB.nkCbtSetBanks(true);QB.nkCbtSetStep(2);QB.nkCbtSelectVerifiedPyqs();QB.nkCbtSetStep(3);QB.nkCbtSetCount(10);QB.nkCbtStart()');page.wait_for_selector('.is-exam .option-list button')
                 page.evaluate("window.__stem=document.querySelector('.question-text')")
                 choices=page.locator('.is-exam .option-list button');choices.nth(0).tap();choices.nth(1).tap();assert page.evaluate("__stem===document.querySelector('.question-text')");assert choices.nth(1).get_attribute('aria-pressed')=='true'
                 # Geist marks the committed exam choice with an inset ring (box-shadow) that is

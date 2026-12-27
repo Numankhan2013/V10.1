@@ -136,7 +136,7 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
         expect(page.locator('.nk-cbt-topic')).to_have_count(len(counts))
         page.get_by_role('button', name='Continue to questions', exact=True).click()
         page.locator('#nk-cbt-custom-count').fill('10')
-        page.get_by_role('button', name='Start timed CBT', exact=True).click()
+        page.get_by_role('button', name='Start test', exact=True).click()
         page.wait_for_function('QB.getState().activeSession?.mode==="exam"')
         exam = page.evaluate('QB.getState().activeSession')
         assert len(exam['questionIds']) == 10 and set(exam['questionIds']) <= {q['id'] for q in eligible}

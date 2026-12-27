@@ -55,7 +55,7 @@ def main() -> None:
             page.wait_for_function("() => !document.querySelector('[data-nk-details-pending]')", timeout=30000)
             support = page.locator(".nk-study-support").inner_text().lower()
             for marker in (
-                "key takeaway", "detailed explanation", "structured text",
+                "key takeaway", "detailed explanation",
                 "why the other options are wrong", "pancreas divisum",
                 "dorsal and ventral", "duct systems", "annular pancreas",
             ):

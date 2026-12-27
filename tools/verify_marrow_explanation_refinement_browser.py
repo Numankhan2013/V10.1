@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 from test_marrow_explanation_refinement_wave import load_wave
 from marrow_bank_data import apply_explanation_source_cleanup, canonical_source_questions, merged_explanations
 from app_page import built_page
+from table_fills import fill
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,6 +61,7 @@ def main():
     # (data/marrow/explanation_source_cleanup_v1.json); compare against that.
     cleaned = apply_explanation_source_cleanup(merged_explanations(canonical_source_questions()))
     wave = {qid: cleaned[qid] for qid in wave}
+    completed = json.loads((ROOT / 'data/table_fills_v1.json').read_text(encoding='utf-8'))['tables']
     web = ROOT / 'build/web'
     html = built_page(web)
     marker = 'getState:()=>state,'
@@ -130,7 +132,7 @@ def main():
                             support.wait_for(state='visible')
                             text = support.inner_text()
                             require('[object Object]' not in text and 'undefined' not in text, f'{qid}: broken explanation')
-                            for label in ('Key Takeaway', 'Detailed explanation', 'Structured text', 'other options'):
+                            for label in ('Key Takeaway', 'Detailed explanation', 'other options'):
                                 require(label.lower() in text.lower(), f'{qid}: missing {label}')
                             rows = page.locator('.nk-gold-wrong-row')
                             require(rows.count() == 3, f'{qid}: distractor row count')
@@ -144,6 +146,9 @@ def main():
                             tables = page.locator('.nk-gold-explanation .nk-marrow-table')
                             require(tables.count() == len(native_tables), f'{qid}: native table lost')
                             for i, native in enumerate(native_tables):
+                                if f'{qid}#{i}' in completed:  # blanks the printed table left open
+                                    native = dict(native)
+                                    fill(native, completed[f'{qid}#{i}'])
                                 labels, cells = table_cells(native)
                                 headers = tables.nth(i).locator('th').all_inner_texts()
                                 body = tables.nth(i).locator('td').all_inner_texts()

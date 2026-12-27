@@ -183,7 +183,7 @@ def check(page, width, output):
     page.get_by_role('button', name='Continue to topics', exact=True).click()
     page.get_by_role('button', name='Continue to questions', exact=True).click()
     page.locator('#nk-cbt-custom-count').fill('5')
-    page.get_by_role('button', name='Start timed CBT', exact=True).click()
+    page.get_by_role('button', name='Start test', exact=True).click()
     page.wait_for_function('QB.getState().activeSession?.mode==="exam"')
     options.first.wait_for()
     assert submit(page).count() == 0

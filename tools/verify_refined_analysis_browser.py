@@ -162,7 +162,7 @@ def main():
                 page.wait_for_function("location.hash.startsWith('#result')")
                 assert page.get_by_role('heading',name='Initial test vs retake').count()==1
                 # A named builder draft can be saved without starting a session.
-                page.evaluate("window.QB.nav('tests');window.QB.openTestBuilder();window.QB.nkCbtSetStep(3)")
+                page.evaluate("window.QB.nav('tests');window.QB.openTestBuilder();window.QB.nkCbtSetBanks(true);window.QB.nkCbtSetStep(3)")
                 page.get_by_label('Mock name Optional',exact=True).fill('Weekend mock')
                 # A real tap (this context prefers reduced motion): the dock must not move under the finger.
                 page.get_by_role('button',name='Save mock',exact=True).click()

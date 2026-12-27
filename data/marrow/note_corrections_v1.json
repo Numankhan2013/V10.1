@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "purpose": "Reviewed fact corrections to Marrow takeaways, option notes and explanation text (full read of all 2,686 augmented questions, 2026-12-27). Approved batches and source shards stay unchanged.",
+ "purpose": "Reviewed fact corrections to Marrow takeaways, option notes and explanation text (two full reads of all 2,686 augmented questions, 2026-12-27). Approved batches and source shards stay unchanged.",
  "questions": {
   "marrow__ANAT_CH05_Q006": {
    "notes": {
@@ -64,6 +64,14 @@
     "c": {
      "replacesSha256": "d815dd899ea904a91113c9550199b41e11899b8d51863c267e7edbc1d6f53656",
      "text": "This puts the sinus venosus (2) before the primitive atrium (3), but the sinus venosus is the most caudal part."
+    }
+   }
+  },
+  "marrow__ANAT_CH06_Q012": {
+   "notes": {
+    "d": {
+     "replacesSha256": "5d9aa7b31f51082dfa78cd47ba3c3fdcd432262be4077d91bae742633e6aacb0",
+     "text": "No embryonic structure has this name. The bulbus cordis forms the outflow tracts and the sinus venosus joins the right atrium; neither gives the membranous septum the way the endocardial cushions do."
     }
    }
   },
@@ -159,6 +167,31 @@
     }
    }
   },
+  "marrow__ANAT_CH10_Q005": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "fb95ff8d2d883ac4b5cfaaeb732683a1b3832a0da39fc46622c06cff3df875c8",
+     "text": "Horseshoe kidney is the most common renal fusion anomaly and the keyed answer here."
+    },
+    "b": {
+     "replacesSha256": "f1db1be394378116ad4f6c4291811dcec63e3793d0798ec988470b9bb56b7dbb",
+     "text": "A duplicated collecting system is in fact found more often (about 1 in 100), but it affects the ureter and pelvis; the source counts horseshoe kidney as the most common anomaly of the kidney itself."
+    }
+   },
+   "displayText": [
+    {
+     "find": "The horseshoe kidney is the most common congenital anomaly of the kidney.",
+     "replace": "Horseshoe kidney is the most common renal fusion anomaly and the keyed answer here."
+    },
+    {
+     "find": "Horseshoe kidney is the most common congenital renal anomaly among these options. Current references more specifically describe it as the most common congenital abnormality of the upper urinary tract.",
+     "replace": "The source keys horseshoe kidney (about 1 in 500) as the most common congenital anomaly. Current references find a duplicated collecting system more often (about 1 in 100), and call horseshoe kidney the most common fusion anomaly."
+    }
+   ],
+   "emphasis": [
+    "kidneys ascend"
+   ]
+  },
   "marrow__ANAT_CH10_Q017": {
    "notes": {
     "a": {
@@ -193,6 +226,15 @@
     }
    ]
   },
+  "marrow__ANAT_CH11_Q016": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Tubular epithelial cells grow progressively taller through the nephron segment until cells in the collecting duct form a simple columnar epithelium.",
+     "replace": "The cells of the collecting ducts grow progressively taller, from cuboidal to a simple columnar epithelium."
+    }
+   ]
+  },
   "marrow__ANAT_CH11_Q017": {
    "notes": {},
    "displayText": [
@@ -217,6 +259,15 @@
      "text": "Mast cells are the best answer: they live in connective tissue but come from the bone marrow, so they count as immune cells rather than intrinsic connective-tissue cells."
     }
    }
+  },
+  "marrow__ANAT_CH12_Q003": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Osteonectin and osteocalcin are the predominant bone glycoproteins",
+     "replace": "Osteonectin and osteocalcin are the predominant non-collagen proteins of bone"
+    }
+   ]
   },
   "marrow__ANAT_CH13_Q006": {
    "notes": {
@@ -279,6 +330,15 @@
     "prostatic parts"
    ]
   },
+  "marrow__ANAT_CH15_Q022": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The image is a histological section of epididymis showing",
+     "replace": "The image shown with this explanation is a section of epididymis, for comparison, showing"
+    }
+   ]
+  },
   "marrow__ANAT_CH16_Q001": {
    "notes": {
     "b": {
@@ -290,6 +350,23 @@
      "text": "All four pairs are wrong here; the correct match is A-2, B-1, C-3, D-4."
     }
    }
+  },
+  "marrow__ANAT_CH16_Q014": {
+   "notes": {
+    "a": {
+     "replacesSha256": "19f1ae14aba93e16540a23fe89632ec08bdaec0138b95e81e2b0f508d115f139",
+     "text": "The marked layers are the endothelium, at the back of the cornea, and Bowman's membrane; the corneal epithelium is not one of them."
+    }
+   }
+  },
+  "marrow__ANAT_CH17_Q020": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "squamotympanic fissure",
+     "replace": "tympanomastoid suture"
+    }
+   ]
   },
   "marrow__ANAT_CH18_Q010": {
    "notes": {
@@ -364,12 +441,40 @@
     }
    ]
   },
+  "marrow__ANAT_CH22_Q001": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "9c25a4c0ceae2ac2c062f5149befffc8131d960db738a88cd5aa5832e7188c1f",
+     "text": "Sydenham chorea is caused by antibodies that disturb striatal neurons; the neostriatum consists of caudate nucleus and putamen."
+    }
+   },
+   "displayText": [
+    {
+     "find": "The choreic movements are caused by destruction of D2 neurons of the striatum.",
+     "replace": "The choreic movements come from antibodies that disturb the neurons of the striatum, including their D2 receptors; the change is usually reversible."
+    }
+   ],
+   "emphasis": [
+    "Sydenham's chorea",
+    "neostriatum",
+    "caudate nucleus and putamen"
+   ]
+  },
   "marrow__ANAT_CH24_Q001": {
    "notes": {},
    "displayText": [
     {
      "find": "superior colliculus, substantia nigra, trochlear and oculomotor nuclei,",
      "replace": "superior colliculus, substantia nigra, oculomotor nucleus,"
+    }
+   ]
+  },
+  "marrow__ANAT_CH24_Q007": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "pierced by posterior cerebral arteries",
+     "replace": "pierced by central branches of the posterior cerebral arteries"
     }
    ]
   },
@@ -381,6 +486,14 @@
      "replace": "In the lower (closed) medulla, they decussate"
     }
    ]
+  },
+  "marrow__ANAT_CH24_Q010": {
+   "notes": {
+    "b": {
+     "replacesSha256": "905d182444f9ef3b7cb00103ccf89e66f87f4fb81e4a4334df6521aee16e5c62",
+     "text": "The pons has transverse pontine fibers and the basilar sulcus; the olive lies just below it, in the upper medulla."
+    }
+   }
   },
   "marrow__ANAT_CH26_Q007": {
    "notes": {
@@ -448,6 +561,15 @@
     }
    ]
   },
+  "marrow__ANAT_CH27_Q013": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "except the dorsal and rostral spinocerebellar tracts",
+     "replace": "except the dorsal and rostral spinocerebellar and cuneocerebellar tracts"
+    }
+   ]
+  },
   "marrow__ANAT_CH28_Q013": {
    "notes": {
     "takeaway": {
@@ -467,6 +589,46 @@
      "text": "Point D is too far medial; the supratrochlear nerve leaves the orbit there."
     }
    }
+  },
+  "marrow__ANAT_CH28_Q019": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "5bc3e2473cafe5bd12816689192274e353afdfdddf5341da3d0229a99718e0a6",
+     "text": "The lesser occipital nerve (C2) supplies the scalp behind the ear; the greater occipital nerve supplies the back of the scalp up to the vertex."
+    }
+   }
+  },
+  "marrow__ANAT_CH28_Q021": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "because of low venous pressure in the erect posture and because",
+     "replace": "because of the rich arterial supply and because"
+    }
+   ]
+  },
+  "marrow__ANAT_CH29_Q002": {
+   "notes": {
+    "a": {
+     "replacesSha256": "487ca3a5206ab924f3bf8a1557598770a25cb9dc2e6476c52008419e133915a2",
+     "text": "The lesser occipital nerve is a cutaneous branch of the cervical plexus that runs along sternocleidomastoid in the roof of the triangle."
+    },
+    "b": {
+     "replacesSha256": "91a4995698a721c22cd5ed326ce197fdcb0d975ac15703fd192112ada4dc2210",
+     "text": "The supraclavicular nerves are cutaneous branches of the cervical plexus that pierce the roof of the triangle."
+    }
+   },
+   "displayText": [
+    {
+     "find": "Lesser occipital, supraclavicular and great auricular nerves form part of the cutaneous nerve contents of the posterior triangle.",
+     "replace": "The lesser occipital, supraclavicular and great auricular nerves are cutaneous branches of the cervical plexus and are related to the roof. The question is loosely worded: read strictly, all four nerves are related to the triangle, and the suprascapular nerve is the one that takes no part in the roof."
+    }
+   ],
+   "emphasis": [
+    "suprascapular nerve",
+    "content of the lower part",
+    "does not contribute to its roof"
+   ]
   },
   "marrow__ANAT_CH29_Q005": {
    "notes": {
@@ -589,6 +751,14 @@
     }
    ]
   },
+  "marrow__ANAT_CH31_Q015": {
+   "notes": {
+    "a": {
+     "replacesSha256": "016dd383f8c431caab406dc4be6de68cee4a55849ed4f0cbff7a644cd8cda1ac",
+     "text": "B–D starts too low and leaves out the upper part of the gland (A to B, from C5)."
+    }
+   }
+  },
   "marrow__ANAT_CH31_Q017": {
    "notes": {
     "takeaway": {
@@ -611,6 +781,14 @@
      "replace": "The air can reach the brain by crossing to the arterial side through a shunt such as a patent foramen ovale, or by passing back up the internal jugular vein."
     }
    ]
+  },
+  "marrow__ANAT_CH31_Q022": {
+   "notes": {
+    "b": {
+     "replacesSha256": "9f90c8fc55a2bc4d46f176341800f74d0cd90bd332709be4ff608c636c61fbb0",
+     "text": "The posterior branch of the superior thyroid artery only joins the inferior thyroid artery and gives a minor share; the main parathyroid supply is from the inferior thyroid artery."
+    }
+   }
   },
   "marrow__ANAT_CH31_Q023": {
    "notes": {},
@@ -636,6 +814,29 @@
      "text": "The facial nerve carries taste from the palate through the greater petrosal and lesser palatine nerves, so it does supply the palate."
     }
    }
+  },
+  "marrow__ANAT_CH32_Q011": {
+   "notes": {
+    "a": {
+     "replacesSha256": "b860d3865d6c5ae750b1cd22b20d18ed27625e3ba1046b25c470be849ac7ab7d",
+     "text": "The facial nerve does carry this taste centrally, through the greater petrosal nerve. The keyed answer refers to the first part of the route, the palatine branches of V2, so the question is loosely worded."
+    }
+   },
+   "displayText": [
+    {
+     "find": "The sensory fibres from taste buds in the hard and soft palate travel along the trigeminal nerve.",
+     "replace": "The taste fibres of the hard and soft palate first run along the palatine branches of the trigeminal nerve (V2), which is the route the question asks about. The fibres themselves belong to the facial nerve."
+    },
+    {
+     "find": "The taste fibres initially travel in the greater petrosal nerve, a branch of the facial nerve, and pass through the pterygopalatine ganglion without synapsing.",
+     "replace": "The taste fibres pass through the pterygopalatine ganglion without synapsing and then join the greater petrosal nerve, a branch of the facial nerve, to reach the geniculate ganglion."
+    }
+   ],
+   "emphasis": [
+    "hard and soft palate",
+    "trigeminal nerve",
+    "greater petrosal nerve"
+   ]
   },
   "marrow__ANAT_CH33_Q007": {
    "notes": {
@@ -812,6 +1013,39 @@
     "The anterior circumflex humeral artery is a branch of the axillary artery and therefore is not expected to show decreased flow from a brachial-artery blockage"
    ]
   },
+  "marrow__ANAT_CH40_Q008": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "044ee157e0ae5957696e364d40d88494879c2b6ae7e985f8e174c16e46efe531",
+     "text": "The ulnar artery contributes to superficial and deep palmar arches and passes through Guyon's canal, superficial to the flexor retinaculum, at the wrist."
+    }
+   },
+   "displayText": [
+    {
+     "find": "it passes deep to Guyon's canal at the wrist",
+     "replace": "it passes through Guyon's canal at the wrist"
+    }
+   ],
+   "emphasis": [
+    "The marked structure is the ulnar artery, shown contributing to the superficial palmar arch"
+   ]
+  },
+  "marrow__ANAT_CH41_Q001": {
+   "notes": {
+    "c": {
+     "replacesSha256": "335e7fd367097e38d4fc6dd02564336af6c5e96a0f6231618bedb7544d262f19",
+     "text": "The seventh rib is the lowest true rib: its cartilage joins the sternum directly."
+    }
+   }
+  },
+  "marrow__ANAT_CH41_Q003": {
+   "notes": {
+    "a": {
+     "replacesSha256": "acd792af0aa48cc288510c49f85cc8b44ceab5f65f80f47607c951c480a38d10",
+     "text": "This is also true structurally: the first rib joins the sternum through cartilage. The source asks for the functional class, which is synarthrosis."
+    }
+   }
+  },
   "marrow__ANAT_CH41_Q004": {
    "notes": {},
    "displayText": [
@@ -847,6 +1081,20 @@
     "The source contrasts the vagus nerve, which passes posterior to the hilum, and notes that recurrent laryngeal nerves are not related to the lung surface in this way"
    ]
   },
+  "marrow__ANAT_CH42_Q011": {
+   "notes": {
+    "c": {
+     "replacesSha256": "9d943950fb8589ab38d6924f44615b3aaee977893dd08efbe2ddd300e91db405",
+     "text": "The nerve crosses in front of the subclavian artery, not behind it, and passes behind the subclavian vein."
+    }
+   },
+   "displayText": [
+    {
+     "find": "anterior to the second part of the subclavian artery",
+     "replace": "anterior to the subclavian artery (its first part on the left)"
+    }
+   ]
+  },
   "marrow__ANAT_CH42_Q013": {
    "notes": {
     "d": {
@@ -871,6 +1119,14 @@
    "emphasis": [
     "In IVC obstruction, collateral routes use azygos/hemiazygos veins and vertebral venous plexuses; communications also involve iliac channels and tributaries of the IVC, inferior/superior epigastric veins, internal thoracic veins, brachiocephalic veins and the superior vena cava"
    ]
+  },
+  "marrow__ANAT_CH42_Q021": {
+   "notes": {
+    "d": {
+     "replacesSha256": "ea17a996946d0ab1d97f1832ec244ca40795baa0efe9659680ed6884ef75edb8",
+     "text": "The accessory hemiazygos vein crosses at about T7; neither vein usually crosses at T6."
+    }
+   }
   },
   "marrow__ANAT_CH43_Q005": {
    "notes": {
@@ -927,6 +1183,14 @@
    "emphasis": [
     "The circumflex artery arises from the left coronary artery, so a block in the right coronary artery does not affect its flow"
    ]
+  },
+  "marrow__ANAT_CH45_Q033": {
+   "notes": {
+    "d": {
+     "replacesSha256": "ad313448f1291f6b3bf97d72f06b4cc4b71bfdec5f2ada36ba87dd08d6059391",
+     "text": "It lies to the right of the ligament, under the arch, not behind it."
+    }
+   }
   },
   "marrow__ANAT_CH46_Q001": {
    "notes": {},
@@ -1056,6 +1320,15 @@
     }
    ]
   },
+  "marrow__ANAT_CH50_Q011": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "the main source of blood supply to the biliary system",
+     "replace": "the main source of blood supply to the gallbladder"
+    }
+   ]
+  },
   "marrow__ANAT_CH50_Q014": {
    "notes": {},
    "displayText": [
@@ -1082,6 +1355,23 @@
     "d": {
      "replacesSha256": "d9563df7e3b2b32af01546a8fe829211a3c8866166451c537cdbc1d63de2b65f",
      "text": "Label D is the accessory pancreatic duct."
+    }
+   }
+  },
+  "marrow__ANAT_CH50_Q023": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "25-28% of these patients may experience recurrent pancreatitis that may progress to chronic pancreatitis",
+     "replace": "a small minority (about 5%) develop recurrent pancreatitis that may progress to chronic pancreatitis"
+    }
+   ]
+  },
+  "marrow__ANAT_CH51_Q002": {
+   "notes": {
+    "d": {
+     "replacesSha256": "f80f8e30321f70587a551b759d1c326981d91a8ce95e65dbc73fecb6331c9e6c",
+     "text": "This is not a recognised surface landmark. The angle shown lies between the 12th rib and the vertebral column."
     }
    }
   },
@@ -1165,6 +1455,15 @@
     }
    }
   },
+  "marrow__ANAT_CH52_Q014": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "drain into the internal iliac lymph nodes through the superior rectal lymphatics",
+     "replace": "drain into the internal iliac lymph nodes, and into the inferior mesenteric nodes through the superior rectal lymphatics"
+    }
+   ]
+  },
   "marrow__ANAT_CH52_Q020": {
    "notes": {},
    "displayText": [
@@ -1193,6 +1492,15 @@
     }
    }
   },
+  "marrow__ANAT_CH53_Q015": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "laterally to the ischiopubic rami and fascia lata along Holden's line, preventing",
+     "replace": "laterally to the ischiopubic rami, preventing"
+    }
+   ]
+  },
   "marrow__ANAT_CH54_Q004": {
    "notes": {
     "a": {
@@ -1207,6 +1515,15 @@
     {
      "find": "and posterior surface to flexor muscles.",
      "replace": "and posterior surface to flexor muscles.\n\nPicture: redrawn from the BodyParts3D model (© DBCLS, CC BY-SA 2.1 JP) because the book's own picture was damaged."
+    }
+   ]
+  },
+  "marrow__ANAT_CH55_Q008": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "refer to the tibial attachment of the medial meniscus",
+     "replace": "attach the outer edges of both menisci to the tibial plateau"
     }
    ]
   },
@@ -1246,6 +1563,15 @@
     }
    }
   },
+  "marrow__ANAT_CH57_Q012": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "extensor digitorum brevis, first two dorsal interossei and the first web space",
+     "replace": "extensor digitorum brevis and the skin of the first web space"
+    }
+   ]
+  },
   "marrow__ANAT_CH58_Q002": {
    "notes": {
     "a": {
@@ -1280,6 +1606,23 @@
     }
    ]
   },
+  "marrow__ANAT_CH59_Q011": {
+   "notes": {
+    "c": {
+     "replacesSha256": "a2f55dd96c4acece6ca9534bcfc89faa005576be86a1f74f0d612cd50e23661c",
+     "text": "The azygos vein arches over the root of the right lung and joins the SVC at about T4–T5, so the source counts this as true."
+    }
+   }
+  },
+  "marrow__ANAT_CH59_Q013": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The floor includes the 5th and 7th ribs, 6th intercostal space and rhomboid major.",
+     "replace": "The floor includes the 6th and 7th ribs, the 6th intercostal space and rhomboid major."
+    }
+   ]
+  },
   "marrow__ANAT_CH60_Q002": {
    "notes": {},
    "displayText": [
@@ -1307,6 +1650,15 @@
     }
    ]
   },
+  "marrow__ANAT_CH60_Q014": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "because the growing bone might pull and rupture the artery",
+     "replace": "because the faster growth at that end slants the nutrient canal away from it"
+    }
+   ]
+  },
   "marrow__ANAT_CH62_Q001": {
    "notes": {},
    "displayText": [
@@ -1314,6 +1666,17 @@
      "find": "Fenestrated capillaries contain gaps between endothelial cells",
      "replace": "Fenestrated capillaries contain pores through the endothelial cells"
     }
+   ]
+  },
+  "marrow__ANAT_CH62_Q008": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "4a3e1c7233d578d85c88b3bda8920df3239eef2617f38192faff095e1cc04a21",
+     "text": "Parotid glands contain ordinary capillaries, not sinusoids; sinusoids are found in organs such as liver, spleen and endocrine tissues."
+    }
+   },
+   "emphasis": [
+    "Parotid glands contain ordinary capillaries, not sinusoids; sinusoids are found in organs such as liver, spleen and endocrine tissues"
    ]
   },
   "marrow__ANAT_CH62_Q011": {
@@ -1351,6 +1714,23 @@
     {
      "find": "The source answer key is therefore preserved as option B.",
      "replace": "So in practice it works on glucose alone, and option B is the false statement."
+    }
+   ]
+  },
+  "marrow__BIOCHEM_CH05_Q016": {
+   "notes": {
+    "d": {
+     "replacesSha256": "ef73ff726bb2cad83bc31f8e3607fab1282c5f77a7df6c042708cea271bd6e37",
+     "text": "Succinate dehydrogenase (ETC complex II) is classed as an FAD-containing iron–sulfur flavoprotein; the part that oxidizes succinate has no haem."
+    }
+   }
+  },
+  "marrow__BIOCHEM_CH08_Q009": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "so excess 5-hydroxytryptamine is the metabolite in this presentation",
+     "replace": "so excess 5-hydroxytryptamine is the cause of this presentation"
     }
    ]
   },
@@ -1393,6 +1773,14 @@
     "d": {
      "replacesSha256": "041772c0f025ca1993842f90be72f7c1c53ee99578d7054be43067eb5017f887",
      "text": "This is true as well, because the amino acid sequence decides how a protein folds; the book wants option A, the plain definition of tertiary structure."
+    }
+   }
+  },
+  "marrow__BIOCHEM_CH11_Q004": {
+   "notes": {
+    "c": {
+     "replacesSha256": "6129036cc2665fb3739abec1b7ac5b528031b3ef5fcab44651d7641b9d601e4b",
+     "text": "Argininosuccinate synthase deficiency (citrullinemia) can also raise orotic acid, but its hallmark is a very high blood citrulline."
     }
    }
   },
@@ -1586,6 +1974,15 @@
     }
    ]
   },
+  "marrow__BIOCHEM_CH19_Q017": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "even when purine nucleotide (CTP) levels",
+     "replace": "even when pyrimidine nucleotide (CTP) levels"
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH20_Q016": {
    "notes": {},
    "displayText": [
@@ -1634,15 +2031,16 @@
    }
   },
   "marrow__BIOCHEM_CH22_Q010": {
-   "notes": {},
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "cd4e6ab22038f603d2b7fabc6b40f77ccd112611e4d6cfc5fb6d0953c3d403ed",
+     "text": "The TCA cycle uses TPP, FAD, NAD⁺ and CoA derivatives; pyridoxine is not the listed direct coenzyme requirement."
+    }
+   },
    "displayText": [
     {
      "find": "Riboflavin as FAD and FMN, for succinate dehydrogenase",
      "replace": "Riboflavin as FAD, for succinate dehydrogenase and the α-ketoglutarate dehydrogenase complex"
-    },
-    {
-     "find": "FAD/FMN, NAD⁺",
-     "replace": "FAD, NAD⁺"
     }
    ],
    "emphasis": [
@@ -1655,6 +2053,10 @@
     {
      "find": "hydroxyl radical (OH-)",
      "replace": "hydroxyl radical (•OH)"
+    },
+    {
+     "find": "the lysosomes are unable to produce hydrogen peroxide",
+     "replace": "the phagocytes are unable to produce hydrogen peroxide"
     }
    ]
   },
@@ -1686,6 +2088,15 @@
     {
      "find": "doesn't occur in the brain, bone marrow, erythrocytes, and leucocytes",
      "replace": "doesn't occur in erythrocytes and is limited in the brain and leucocytes, which rely on salvage"
+    }
+   ]
+  },
+  "marrow__BIOCHEM_CH24_Q008": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "This pathway involves the conversion of purines to nucleosides and later to mononucleotides.",
+     "replace": "This pathway converts free purine bases to mononucleotides, mostly in one step by adding ribose 5-phosphate from PRPP."
     }
    ]
   },
@@ -1733,6 +2144,15 @@
     }
    ]
   },
+  "marrow__BIOCHEM_CH26_Q009": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Termination of transcription can be:",
+     "replace": "In bacteria, termination of transcription can be:"
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH26_Q010": {
    "notes": {
     "a": {
@@ -1751,6 +2171,15 @@
     }
    ]
   },
+  "marrow__BIOCHEM_CH26_Q011": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The primary transcripts are generated by RNA polymerase II.",
+     "replace": "In eukaryotes, the primary transcripts of mRNA are generated by RNA polymerase II."
+    }
+   ]
+  },
   "marrow__BIOCHEM_CH26_Q013": {
    "notes": {},
    "displayText": [
@@ -1761,7 +2190,12 @@
    ]
   },
   "marrow__BIOCHEM_CH26_Q015": {
-   "notes": {},
+   "notes": {
+    "d": {
+     "replacesSha256": "daac22d049b6eb5fc9765a64cb1037715e92f345b7aaa9d5689b79223582eb73",
+     "text": "siRNA strands carry a 5′ phosphate, not a cap, so this option is also strictly true. tRNA is the expected answer because it is the classic uncapped RNA."
+    }
+   },
    "displayText": [
     {
      "find": "All mRNA, snRNA, and siRNA undergo this process, but tRNAs are",
@@ -1788,7 +2222,12 @@
    ]
   },
   "marrow__BIOCHEM_CH26_Q022": {
-   "notes": {},
+   "notes": {
+    "b": {
+     "replacesSha256": "6f202a1b1cae7acd174c3fa9706c447a5d5e49452d22cd9b34ceda156c81ec5a",
+     "text": "W with Z leaves out segment 3, which product A needs; Z only starts at segment 4, which Y already covers."
+    }
+   },
    "displayText": [
     {
      "find": "They help direct transcription of only the desired exons of a gene to yield a product. Alternative splicing utilizes different promoters to code slightly different products from the same gene.",
@@ -1846,6 +2285,10 @@
     {
      "find": "In emphysema, overall compliance rises but specific compliance can fall because FRC is greatly elevated.",
      "replace": "In emphysema, overall compliance rises, but specific compliance rises less because FRC is increased too."
+    },
+    {
+     "find": " (the source notes it is maximal in medium-sized bronchi)",
+     "replace": " (airflow resistance is highest in the medium-sized bronchi)"
     }
    ]
   },
@@ -1866,12 +2309,33 @@
     }
    }
   },
+  "marrow__PHYSIO_CH22_Q001": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "pressure multiplied by volume for a gas remains constant: PV=nRT (ideal gas law form, with n amount of gas, R the gas constant, and T absolute temperature).",
+     "replace": "pressure multiplied by volume for a gas remains constant (P₁V₁ = P₂V₂). The ideal gas law extends it: PV = nRT, where n is the amount of gas, R the gas constant and T the absolute temperature."
+    }
+   ],
+   "emphasis": [
+    "Boyle’s law states that, at constant temperature, pressure multiplied by volume for a gas remains constant (P₁V₁ = P₂V₂)"
+   ]
+  },
   "marrow__PHYSIO_CH22_Q015": {
    "notes": {},
    "displayText": [
     {
      "find": "3-phosphoglycerate",
      "replace": "1,3-bisphosphoglycerate"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH22_Q016": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "fetal PaO₂ of only about 40 mmHg",
+     "replace": "fetal PaO₂ of only about 20–30 mmHg"
     }
    ]
   },
@@ -1882,6 +2346,24 @@
      "text": "The air that can be breathed out after a normal inspiration is the tidal volume plus the expiratory reserve volume. It leaves out the residual volume, which FRC includes."
     }
    }
+  },
+  "marrow__PHYSIO_CH24_Q002": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "which eventually can lower the PaO2 detectable by chemoreceptors",
+     "replace": "which lowers the PO2 inside the chemoreceptors themselves even though the PaO2 is normal"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH24_Q004": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "In such conditions, administering intravenous fluids can improve the patient's condition because it is the circulation that is affected.",
+     "replace": "In such conditions it is the circulation that has to be restored: fluids or blood when volume is lost, and support of the heart (not extra fluid) in heart failure."
+    }
+   ]
   },
   "marrow__PHYSIO_CH24_Q005": {
    "notes": {},
@@ -1924,6 +2406,24 @@
     }
    }
   },
+  "marrow__PHYSIO_CH25_Q016": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "f8e85cd48622482fac99b549b6baedfe43a828ec3e0fe44bab3bb026a95a15d6",
+     "text": "A fall in arterial pressure can raise ventilation through both chemoreceptors: poor blood flow makes the peripheral ones hypoxic and lets CO₂ and H⁺ build up around the central ones."
+    }
+   },
+   "displayText": [
+    {
+     "find": "Reduced pressure can cause CO₂ retention, increasing arterial PCO₂ and CSF H⁺ to activate central chemoreceptors;",
+     "replace": "Reduced blood flow to the brain lets CO₂ and H⁺ build up in the brain tissue and activate central chemoreceptors;"
+    }
+   ],
+   "emphasis": [
+    "Both peripheral and central chemoreceptors can increase ventilation when arterial pressure falls.",
+    "A fall in PCO₂ or H⁺ would reduce rather than increase chemoreceptor drive."
+   ]
+  },
   "marrow__PHYSIO_CH25_Q023": {
    "notes": {
     "d": {
@@ -1931,6 +2431,19 @@
      "text": "The slowly adapting stretch receptors cause the opposite response, the Hering–Breuer reflex, which stops inspiration. Head's reflex is attributed to rapidly adapting vagal receptors."
     }
    }
+  },
+  "marrow__PHYSIO_CH25_Q026": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "psychic tical and\nafferent impulses from proprioceptors in muscles, tendons, » and joints",
+     "replace": "psychic stimuli and\nafferent impulses from proprioceptors in muscles, tendons and joints"
+    }
+   ],
+   "emphasis": [
+    "present in carotid bodies.",
+    "produced liberates more CO₂, and this further increases ventilation."
+   ]
   },
   "marrow__PHYSIO_CH27_Q020": {
    "notes": {},
@@ -1959,6 +2472,18 @@
     }
    ]
   },
+  "marrow__PHYSIO_CH28_Q014": {
+   "notes": {
+    "a": {
+     "replacesSha256": "9e55363508b06574e245241d2d92bc1dea85e3ff5d6f35cfffda4ccfc752558a",
+     "text": "This is the moment the AV valves open and filling starts; the aortic valve stays closed."
+    },
+    "b": {
+     "replacesSha256": "d4b322c8efb38885a99a0424a4d7e5d8e7b58d3394d2cbcecfe112142c9ea337",
+     "text": "This is the moment the aortic valve closes, not opens, at the end of ejection."
+    }
+   }
+  },
   "marrow__PHYSIO_CH28_Q026": {
    "notes": {
     "c": {
@@ -1966,6 +2491,23 @@
      "text": "Starting with rapid filling puts an early-diastolic event before atrial contraction, but the a wave follows the P wave at once."
     }
    }
+  },
+  "marrow__PHYSIO_CH28_Q027": {
+   "notes": {
+    "c": {
+     "replacesSha256": "e0d83f8794e221de6f32066b5774b971944b7bafa0820468990f717b43b957eb",
+     "text": "Sitting up from lying down lowers cardiac output slightly, because blood pools in the legs and venous return falls."
+    }
+   }
+  },
+  "marrow__PHYSIO_CH29_Q010": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "leading to an influx of both Na+ and K+",
+     "replace": "and more Na+ enters than K+ leaves"
+    }
+   ]
   },
   "marrow__PHYSIO_CH30_Q021": {
    "notes": {},
@@ -1983,6 +2525,44 @@
      "text": "CVLM neurons do not project to the IML. They send GABA to the RVLM, and it is the RVLM that sends glutamate to the IML."
     }
    }
+  },
+  "marrow__PHYSIO_CH31_Q007": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "a47fa6544e53fd419bc331d2fa74881f5fa50ae344819e65c281e93a1b701612",
+     "text": "Rennin (chymosin), the milk-curdling enzyme of newborn calves, is found in gastric juice."
+    }
+   },
+   "emphasis": [
+    "Rennin (chymosin), the milk-curdling enzyme of newborn calves, is found in gastric juice"
+   ]
+  },
+  "marrow__PHYSIO_CH32_Q001": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "They hydrolyze internal 1:4° linkages but spare 1:6° linkages and terminal 1:4° linkages in starch.",
+     "replace": "They hydrolyze internal α-1,4 linkages but spare α-1,6 linkages and terminal α-1,4 linkages in starch."
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH32_Q009": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "they hydrolyze the amino acids at the carboxyl ends of the polypeptides, one at a time. Ex- carboxypeptidase, aminopeptidase.",
+     "replace": "they remove amino acids one at a time from the ends of the polypeptides. Ex- carboxypeptidase (carboxyl end), aminopeptidase (amino end)."
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH32_Q019": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "This results in decreased iron absorption and decreased circulating iron levels which reduces ferritin synthesis.",
+     "replace": "This results in decreased iron absorption and lower circulating iron. Hepcidin does not act on ferritin synthesis directly; the iron it traps inside cells is what is stored as ferritin."
+    }
+   ]
   },
   "marrow__PHYSIO_CH33_Q002": {
    "notes": {
@@ -2015,6 +2595,12 @@
    },
    "emphasis": [
     "VIP relaxes the intestine ahead of a peristaltic bolus (anterograde, or descending, relaxation) through enteric inhibitory neurons"
+   ],
+   "displayText": [
+    {
+     "find": "Cholinergic neurons passing in anterograde direction produce NO and VIP which cause relaxation",
+     "replace": "Cholinergic neurons passing in anterograde direction activate inhibitory neurons that release NO and VIP, which cause relaxation"
+    }
    ]
   },
   "marrow__PHYSIO_CH34_Q013": {
@@ -2030,6 +2616,39 @@
     "a": {
      "replacesSha256": "f5d1d384b9c83b35fca6b0c5b50694ecff27023ef8b7e7044f8c611903b9d444",
      "text": "0.2 mL/min turns the ratio upside down (plasma ÷ urine instead of urine ÷ plasma)."
+    }
+   }
+  },
+  "marrow__PHYSIO_CH34_Q021": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "c6a2cd0acf8509ef0198b97fd8808f7c6c3c21b4d558cf1f8c6e35e9f14f0049",
+     "text": "In this question's source (as in Ganong), renal prostaglandins increase cortical blood flow and decrease medullary blood flow."
+    },
+    "a": {
+     "replacesSha256": "f3600b0e454b3478e0768ce8715bf35ec5c80edb02ea4ad82c228f62682f400c",
+     "text": "Some texts do teach this, because PGE₂ and PGI₂ also dilate medullary vessels. The keyed answer follows Ganong, where medullary flow falls."
+    }
+   },
+   "displayText": [
+    {
+     "find": "Prostaglandins increase blood flow in the renal cortex and decrease blood flow in the renal medulla.",
+     "replace": "Prostaglandins increase blood flow in the renal cortex and decrease blood flow in the renal medulla. Other texts describe PGE₂ and PGI₂ as dilating medullary vessels too, which is why NSAIDs can injure the renal papilla."
+    }
+   ],
+   "emphasis": [
+    "In this question's source (as in Ganong), renal prostaglandins increase cortical blood flow and decrease medullary blood flow"
+   ]
+  },
+  "marrow__PHYSIO_CH34_Q027": {
+   "notes": {
+    "b": {
+     "replacesSha256": "823a0e087e3ee3e944c5e6003a54887825e5ca40449891ab07793535a968349d",
+     "text": "The sensor is the macula densa, not the thick ascending limb in general."
+    },
+    "d": {
+     "replacesSha256": "3b8c94fa2c2d37995249ab9d6f5880a6649d4d68a7a95772f5f30fbc36a2b022",
+     "text": "The macula densa takes up Na⁺ and Cl⁻ together through NKCC2, and many texts name Cl⁻ as the limiting ion. This source keys Na⁺, because the Na⁺ entering the cells raises Na⁺-K⁺ ATPase activity and triggers the feedback."
     }
    }
   },
@@ -2053,6 +2672,28 @@
     }
    ]
   },
+  "marrow__PHYSIO_CH35_Q003": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Inulin is completely filtered and never reabsorbed.",
+     "replace": "Inulin is freely filtered and is neither reabsorbed nor secreted."
+    },
+    {
+     "find": "at low plasma concentrations is completely filtered and secreted. Hence",
+     "replace": "at low plasma concentrations is freely filtered, and almost all of the rest is secreted, so it is nearly completely cleared in one pass. Hence"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH35_Q007": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "\n\nIt is the only electrolyte to be reabsorbed as well as secreted.",
+     "replace": "\n\nIt is both reabsorbed and secreted along the nephron."
+    }
+   ]
+  },
   "marrow__PHYSIO_CH35_Q027": {
    "notes": {
     "takeaway": {
@@ -2071,6 +2712,15 @@
      "text": "The villi of the small intestine do have countercurrent blood flow, so this is not the exception."
     }
    }
+  },
+  "marrow__PHYSIO_CH35_Q029": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Thin ascending limb is not a component of the countercurrent mechanism.",
+     "replace": "Sodium outflow in the thin ascending limb is not an active component of the countercurrent mechanism."
+    }
+   ]
   },
   "marrow__PHYSIO_CH35_Q032": {
    "notes": {},
@@ -2117,6 +2767,33 @@
     }
    ]
   },
+  "marrow__PHYSIO_CH37_Q014": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "downregulation of aquaporin-2 receptors",
+     "replace": "downregulation of aquaporin-2 channels"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH38_Q003": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "Insulin is composed of two chains A and B, and a connecting peptide called C peptide.",
+     "replace": "Proinsulin has two chains, A and B, joined by a connecting peptide called C peptide, which is cut off to give insulin (A and B chains only)."
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH38_Q006": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "GLUT-4 receptors translocate",
+     "replace": "GLUT-4 transporters move from inside the cell"
+    }
+   ]
+  },
   "marrow__PHYSIO_CH38_Q025": {
    "notes": {},
    "displayText": [
@@ -2132,6 +2809,15 @@
     {
      "find": "Phospholipase A2 is a precursor of arachidonic acid.",
      "replace": "Phospholipase A2 is the enzyme that releases arachidonic acid from membrane phospholipids."
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH40_Q013": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "into the cell membrane as opposed to the sealing zone and acidify the area into pH 4.0",
+     "replace": "into the part of the cell membrane that faces the sealed-off bone and acidify the area to about pH 4.0"
     }
    ]
   },
@@ -2153,6 +2839,15 @@
     }
    ]
   },
+  "marrow__PHYSIO_CH41_Q022": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": ">40 million/per ejaculate",
+     "replace": ">39 million per ejaculate"
+    }
+   ]
+  },
   "marrow__PHYSIO_CH42_Q002": {
    "notes": {
     "b": {
@@ -2168,6 +2863,24 @@
     {
      "find": "i.e. on day 22 of a 35-day cycle",
      "replace": "i.e. on about day 21 of a 35-day cycle"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH42_Q005": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "in a 35-day cycle, ovulation occurs on day 22",
+     "replace": "in a 35-day cycle, ovulation occurs on day 21"
+    }
+   ]
+  },
+  "marrow__PHYSIO_CH42_Q007": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "• Completion of meiosis of ovum",
+     "replace": "• Completion of meiosis I (meiosis II is completed only at fertilization)"
     }
    ]
   },
@@ -2197,11 +2910,60 @@
     "peripheral proteins"
    ]
   },
+  "marrow__PHYS_CH02_Q019": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "• Catalyze phosphorylation of tyrosine or serine residues in proteins.\n• Examples include protein kinase A, protein kinase C and Ca2+/calmodulin kinase.",
+     "replace": "• Catalyze phosphorylation of serine, threonine or tyrosine residues in proteins.\n• Protein kinase A, protein kinase C and Ca2+/calmodulin kinase are serine/threonine kinases."
+    },
+    {
+     "find": "dephosphorylation of tyrosine or serine residues",
+     "replace": "dephosphorylation of serine, threonine or tyrosine residues"
+    }
+   ]
+  },
+  "marrow__PHYS_CH02_Q021": {
+   "notes": {
+    "a": {
+     "replacesSha256": "54bb3d97e7d9381229b7fb5c6c2fec1db9c93338419ce1954848140dbd51267e",
+     "text": "Caveolins sit in the plasma membrane and gather signalling molecules there. Strictly they are not a nuclear pathway, but the source groups them with the signalling proteins, whereas \"rat proteins\" is not a signalling group at all."
+    }
+   },
+   "emphasis": [
+    "Rat proteins"
+   ]
+  },
+  "marrow__PHYS_CH03_Q010": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "• Absorption of bile acids in the distal ileum.",
+     "replace": "• Passive absorption of unconjugated bile acids in the intestine (conjugated bile salts are absorbed in the distal ileum by Na+ cotransport)."
+    }
+   ],
+   "emphasis": [
+    "aspirin",
+    "weak acid"
+   ]
+  },
   "marrow__PHYS_CH05_Q004": {
    "notes": {
     "d": {
      "replacesSha256": "6ef2223612cb1b8423fd82680107fd0fc21d4ba3da1f3116ac06eab2f9d04856",
      "text": "200–250 mL/kg is about three times the real blood volume."
+    }
+   }
+  },
+  "marrow__PHYS_CH05_Q017": {
+   "notes": {
+    "b": {
+     "replacesSha256": "2d5403b7fe947decf4aebaec33471aef411d881685306e7f5ce09ad845a08879",
+     "text": "300 mmol/L mannitol is about isotonic, and mannitol stays outside the cell, so RBC volume hardly changes and there is no lysis."
+    },
+    "c": {
+     "replacesSha256": "77e89463b439f2eb9f818e65a61fe0e4257a21b385eb34131aad0f185632f392",
+     "text": "350 mmol/L mannitol is mildly hypertonic and would shrink RBCs, not lyse them."
     }
    }
   },
@@ -2352,6 +3114,14 @@
     }
    }
   },
+  "marrow__PHYS_CH09_Q024": {
+   "notes": {
+    "b": {
+     "replacesSha256": "8acf8d6f1467b524d38900378179f1af235604852b58651ad6d0a0a662806f3b",
+     "text": "Dynorphins act preferentially at κ receptors, not μ receptors."
+    }
+   }
+  },
   "marrow__PHYS_CH11_Q020": {
    "notes": {
     "takeaway": {
@@ -2410,6 +3180,26 @@
     }
    ]
   },
+  "marrow__PHYS_CH13_Q007": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "c551751c54416a09982d932b0f738364cc5e09c277f545f1e556e436cb1fde5d",
+     "text": "Retinal response polarity distinguishes these cells: rods, cones, and horizontal cells respond with hyperpolarizing potentials; bipolar-cell responses may be either hyperpolarizing or depolarizing. Amacrine cells produce purely depolarizing potentials in the source's classification."
+    }
+   }
+  },
+  "marrow__PHYS_CH13_Q009": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "d62eb0e20450d731db273de0f2984de37519f5e6728de0ee6bae8097bdf4d19f",
+     "text": "Ganglion cells are the output neurons of the retina, and their action potentials travel along the optic nerve. Photoreceptors, horizontal cells and bipolar cells signal with graded potentials."
+    },
+    "c": {
+     "replacesSha256": "671d736e7972fea4ac165db300f6939010b7032802108cacc5138729f474745d",
+     "text": "Amacrine cells mainly show local depolarizing potentials. Recordings do find some spikes in them, but the source counts only ganglion cells, whose spikes leave the eye."
+    }
+   }
+  },
   "marrow__PHYS_CH13_Q013": {
    "notes": {},
    "displayText": [
@@ -2419,6 +3209,79 @@
     }
    ]
   },
+  "marrow__PHYS_CH14_Q011": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "and roles in regulating contraction velocity, muscle length, and force",
+     "replace": "and a role in regulating muscle force (muscle spindles sense length and velocity)"
+    }
+   ]
+  },
+  "marrow__PHYS_CH14_Q018": {
+   "notes": {
+    "c": {
+     "replacesSha256": "baa6106f86b7db3fa63ec4d2982f35730b436d954fc30073f163793af77236f6",
+     "text": "The interstitial cells of Cajal are the pacemaker cells of the gut. The similarly named interstitial nucleus of Cajal, in the midbrain, controls vertical gaze. Neither forms the pyramids."
+    }
+   }
+  },
+  "marrow__PHYS_CH14_Q024": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "leaving excitatory and inhibitory reticulospinal pathways active;",
+     "replace": "leaving the excitatory (pontine) reticulospinal and vestibulospinal pathways active, while the inhibitory (medullary) reticulospinal area loses its cortical drive;"
+    }
+   ]
+  },
+  "marrow__PHYS_CH14_Q035": {
+   "notes": {
+    "b": {
+     "replacesSha256": "09fa5772cb2b8c3353faec45d58a7fdfc127714740f6273a232cda0ff41b0cd7",
+     "text": "Mastication sits at the lower end of the map and has a smaller area than vocalization."
+    },
+    "c": {
+     "replacesSha256": "99e6648a3b275b5660d14526ca5c65c4fc89cea5d35f13980ee46dccc73ccc5b",
+     "text": "Salivation also sits at the lower end of the map and has a smaller area than vocalization."
+    },
+    "d": {
+     "replacesSha256": "4ff66f1d81e28b3f41927d45e2f3cfd026f9897faee837ebdd8453373f21f9e5",
+     "text": "The thumb and hand also have a very large area because of their fine movements, but the source keys vocalization as the larger."
+    }
+   },
+   "displayText": [
+    {
+     "find": "places vocalization above salivation, mastication, and thumb representation in the source figure",
+     "replace": "gives the face and the muscles of vocalization (lips, jaw, tongue and larynx) a very large area, and the source keys vocalization as the largest of these four"
+    }
+   ]
+  },
+  "marrow__PHYS_CH14_Q038": {
+   "notes": {},
+   "displayText": [
+    {
+     "find": "The false option substitutes extensor for flexor spasm.",
+     "replace": "The false option substitutes extensor for flexor spasm. In practice the patient is sat up, not laid flat, because sitting lowers the blood pressure, and the trigger is removed."
+    }
+   ]
+  },
+  "marrow__PHYS_CH16_Q011": {
+   "notes": {
+    "b": {
+     "replacesSha256": "9126a9149d553011a2d4ba33dd086841ddf2ac4d3bf92d14916e61e798e046c8",
+     "text": "The spinocerebellum is the vermis with the medial (intermediate) part of each hemisphere; the lateral part belongs to the cerebrocerebellum."
+    }
+   }
+  },
+  "marrow__PHYS_CH17_Q006": {
+   "notes": {
+    "a": {
+     "replacesSha256": "53c5e92b0017dc702b92319d64bd1a3bd8b2333a5bafeb0f713b6b543b299eae",
+     "text": "The preoptic area lies just in front of the anterior hypothalamus and is best known for temperature regulation. The osmoreceptors are placed in the anterior hypothalamus, around the organum vasculosum of the lamina terminalis."
+    }
+   }
+  },
   "marrow__PHYS_CH17_Q012": {
    "notes": {},
    "displayText": [
@@ -2427,6 +3290,14 @@
      "replace": "in the brainstem section; it surrounds the cerebral aqueduct in the midbrain"
     }
    ]
+  },
+  "marrow__PHYS_CH18_Q006": {
+   "notes": {
+    "takeaway": {
+     "replacesSha256": "5dbacaa0f258a9de56116e24f3aad0abe0a06c0102443390d117a7dd52237f17",
+     "text": "As sleep sets in, norepinephrine, serotonin and histamine activity falls, while acetylcholine activity in the pontine reticular formation rises and peaks in REM sleep."
+    }
+   }
   }
  }
 }

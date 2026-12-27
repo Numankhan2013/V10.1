@@ -38,7 +38,7 @@
     markup=markup.replace(/<small>(?:Scheduled for now|You’re up to date|Ready for another pass|No mistakes to revisit)<\/small>/g,'');
     markup=markup.replace(/<section class="nk-home-quote">[\s\S]*?<\/section>/g,'');
     markup=markup.replace('<small>Your Personal Study App</small>','');
-    markup=markup.replace('<h1>Your review rhythm</h1>','<h1>Review settings</h1>');
+    markup=markup.replace('<h1>Your review rhythm</h1>','<h1>Revision settings</h1>');
     markup=markup.replace(/<div class="nk-kicker">(?:[^<]+ · Personal QBank|TIMED CBT · STEP [^<]+|CUSTOM STUDY · STEP [^<]+)<\/div>/g,'');
     markup=markup.replace('<strong>Build your first focused module</strong>','<strong>No study sets yet</strong>');
     markup=markup.replace(/<p class="nk-fsrs-settings-note">([\s\S]*?)<\/p>/g,'<details class="nk-clarity-help"><summary>Review scheduling</summary><p>$1</p></details>');

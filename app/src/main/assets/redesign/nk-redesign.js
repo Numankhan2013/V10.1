@@ -265,7 +265,7 @@
     tests: 'Tests', 'test-builder': 'New test', analytics: 'Insights', more: 'More', profile: 'Profile',
     topics: 'Topics', chapter: 'Topic', banks: 'Question banks', uworld: 'My UWorld', 'uworld-create': 'Create Test', 'study-library': 'Library',
     'question-search': 'Find a question', notes: 'My notes', bookmarks: 'Bookmarks', wrong: 'Mistakes', review: 'Review',
-    'module-builder': 'Study module', result: 'Result'
+    'module-builder': 'Study set', result: 'Result'
   };
   var topbar = null;
   function buildTopbar() {

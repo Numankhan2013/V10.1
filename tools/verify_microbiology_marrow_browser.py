@@ -189,7 +189,7 @@ def main() -> None:
             support = page.locator(".nk-study-support").inner_text()
             if "Key takeaway".lower() not in support.lower():
                 fail("Key takeaway missing")
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("Marrow explanation surface label wrong")
             explanation = page.locator(".nk-marrow-ordered")
             text = explanation.inner_text()

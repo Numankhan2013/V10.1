@@ -1304,15 +1304,12 @@
   function practiceScreen(app) {
     var card = app.querySelector('.qbank-session-page .question-card');
     if (!card) return;
-    var count = app.querySelector('.nk-session-count');
-    var m = count && count.textContent.replace(/\s+/g, ' ').match(/(\d+)\s*\/\s*(\d+)/);
+    var text = card.querySelector('.question-text[data-question-ref]');
     var eb = card.querySelector(':scope > .nkg-q-eyebrow');
-    var label = m ? 'Question ' + m[1] + ' of ' + m[2] : '';
+    var label = text ? text.getAttribute('data-question-ref') : '';
     if (label && (!eb || eb.getAttribute('data-l') !== label)) {
       if (!eb) { eb = el('div', 'nkg-q-eyebrow'); card.insertBefore(eb, card.firstChild); }
       eb.setAttribute('data-l', label); eb.textContent = label;
-      var bank = app.querySelector('.nk-uworld-stem') ? 'UWorld' : '';
-      if (bank) eb.insertAdjacentHTML('beforeend', '<i>' + bank + '</i>');
     }
     var list = card.querySelector('.option-list');
     if (list) list.classList.toggle('nkg-answered', !!list.querySelector('.option.correct, .option.wrong'));

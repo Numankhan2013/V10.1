@@ -108,7 +108,7 @@ def verify_poisoning(page, output, width, reset_practice, open_question):
     assert '33 questions' in page.locator('#nk-cbt-footer-count').inner_text()
     page.get_by_role('button', name='Continue to questions', exact=True).click()
     page.locator('#nk-cbt-custom-count').fill('10')
-    page.get_by_role('button', name='Start timed CBT', exact=True).click()
+    page.get_by_role('button', name='Start test', exact=True).click()
     page.wait_for_function('QB.getState().activeSession?.mode==="exam"')
     exam = page.evaluate('QB.getState().activeSession')
     assert len(exam['questionIds']) == 10 and all(qid.startswith('UWORLD_') for qid in exam['questionIds'])

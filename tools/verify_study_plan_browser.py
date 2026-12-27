@@ -139,7 +139,7 @@ def main():
             page = context.new_page()
             page.goto(origin + '/index.html#dashboard', wait_until='domcontentloaded')
             page.wait_for_function('window.QB && window.__nkPlan')
-            page.evaluate("""()=>{const qs=window.__nkPlan.questions().filter(q=>q.subject==='Anatomy').slice(0,3);window.QB.getState().tests=[];window.QB.saveState();window.QB.openMultiSubjectTestBuilder();window.QB.nkCbtSetStep(2);window.QB.nkCbtSetStep(3);window.QB.nkCbtSetCount(3);window.QB.nkCbtStart();}""")
+            page.evaluate("""()=>{const qs=window.__nkPlan.questions().filter(q=>q.subject==='Anatomy').slice(0,3);window.QB.getState().tests=[];window.QB.saveState();window.QB.openMultiSubjectTestBuilder();window.QB.nkCbtSetBanks(true);window.QB.nkCbtSetStep(2);window.QB.nkCbtSetStep(3);window.QB.nkCbtSetCount(3);window.QB.nkCbtStart();}""")
             page.wait_for_function("window.QB.getState().activeSession?.mode==='exam'")
             page.evaluate("window.QB.selectExam(1)")
             page.evaluate("window.QB.openSessionReview()")

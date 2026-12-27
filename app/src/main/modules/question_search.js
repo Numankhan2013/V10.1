@@ -86,7 +86,7 @@
     if(short)return `<div class="nk-question-search-empty">Type at least two characters to search all questions.</div>`;
     if(!rows.length)return `<div class="nk-question-search-empty">No questions match. Try a different phrase or clear a filter.</div>`;
     const shown=rows.slice(0,nkQuestionSearchState.limit),batch=Math.min(20,rows.filter(entry=>!nkQuestionSearchReferenceOnly(entry.q)).length);
-    return `<div class="nk-question-search-summary"><span role="status">${fmtNum(rows.length)} matching question${rows.length===1?'':'s'} · showing ${fmtNum(shown.length)}</span>${batch?`<button type="button" onclick="window.QB.nkQuestionSearchPracticeMatches()">Practice first ${batch} match${batch===1?'':'es'}</button>`:''}</div><div class="nk-question-search-list">${shown.map(nkQuestionSearchRow).join('')}</div>${shown.length<rows.length?`<button type="button" class="nk-question-search-more" onclick="window.QB.nkQuestionSearchMore()">Show more questions</button>`:''}`;
+    return `<div class="nk-question-search-summary"><span role="status">${fmtNum(rows.length)} matching question${rows.length===1?'':'s'} · showing ${fmtNum(shown.length)}</span>${batch?`<button type="button" onclick="window.QB.nkQuestionSearchPracticeMatches()">${batch===1?'Practice this question':batch===rows.length?`Practice all ${batch}`:`Practice first ${batch}`}</button>`:''}</div><div class="nk-question-search-list">${shown.map(nkQuestionSearchRow).join('')}</div>${shown.length<rows.length?`<button type="button" class="nk-question-search-more" onclick="window.QB.nkQuestionSearchMore()">Show more questions</button>`:''}`;
   }
   function nkQuestionSearchPage(){
     const subjects=[...new Set(nkQuestionSearchIndex().map(entry=>entry.q.subject).filter(Boolean))].sort();
@@ -122,7 +122,9 @@
   // UWorld items go by their question ID; their number in a source block means nothing to the reader.
   function nkQuestionTitle(q){
     if(q?.bank==='UWorld'&&typeof nkUwQuestionNumber==='function')return `UWorld question ${nkUwQuestionNumber(q)}`;
-    return q?.questionNumber!=null?`Question ${q.questionNumber}`:'Question';
+    // A saved session is listed by this name, so it says which question 6 it was.
+    const topic=String(q?.topicTitle||q?.topic||q?.chapterTitle||q?.chapter||'').trim().slice(0,60),name=q?.questionNumber!=null?`Question ${q.questionNumber}`:'Question';
+    return topic?`${topic} · ${name}`:name;
   }
   function nkQuestionSearchStart(rows,title){
     if(!rows.length)return false;

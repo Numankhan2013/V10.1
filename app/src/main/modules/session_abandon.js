@@ -223,7 +223,7 @@
     if(typeof closeSessionReview==='function')closeSessionReview();
     if(options.navigate!==false){
       navigate(nkAbDestination(s));
-      showToast(s.mode==='exam'?'Test abandoned. Nothing from it was saved.':'Session abandoned. Nothing from it was saved.');
+      showToast(s.mode==='exam'?'Test abandoned. Its answers don’t count anywhere.':'Session abandoned. Its answers don’t count anywhere.');
     }
     return true;
   }

@@ -25,7 +25,7 @@ const bp=nkQuestionPresentationFor(broken);assert.equal(bp.options.length,4);ass
 const table=nkQuestionStemMarkup(broken);assert(table.includes('nk-match-table'));assert(table.includes('Acetylcholine'));assert(table.includes('Raphe nuclei'));assert(!table.includes('A-2, B-1'));
 const alternate={id:'alternate-match',question:'Match the ion with its equilibrium potential in a normal mammalian cell. Ion Equilibrium Potential (mV) 1. Sodium A. -70 2. Chloride B. +63 3. Potassium C. +132 4. Calcium D. -90 Ion Equilibrium Potential (mV) 1. Sodium A. -70 2. Chloride B. +63 3. Potassium C. +132 4. Calcium D. -90',correctOption:1,options:[
  {letter:'A',text:'1-B, 2-A, 3-D, 4-C'},{letter:'B',text:'1-D, 2-C, 3-B, 4-A'},{letter:'C',text:'1-C, 2-D, 3-A, 4-B'},{letter:'D',text:'1-A, 2-B, 3-C, 4-D'}]};
-const alternateMarkup=nkQuestionStemMarkup(alternate);assert(alternateMarkup.includes('nk-match-table'));for(const expected of ['Sodium','Chloride','Potassium','Calcium','-70','+63','+132','-90'])assert(alternateMarkup.includes(expected));assert.equal((alternateMarkup.match(/Ion Equilibrium Potential \(mV\)/g)||[]).length,1);assert(!alternateMarkup.includes('-90 Ion Equilibrium'));
+const alternateMarkup=nkQuestionStemMarkup(alternate);assert(alternateMarkup.includes('nk-match-table'));for(const expected of ['Sodium','Chloride','Potassium','Calcium','-70','+63','+132','-90'])assert(alternateMarkup.includes(expected));assert.equal((alternateMarkup.match(/<th scope="col">Ion<\/th><th scope="col">Equilibrium Potential \(mV\)<\/th>/g)||[]).length,1);assert(!alternateMarkup.includes('-90 Ion Equilibrium'));
 const nerveRows=[['1','Aα','a','Preganglionic autonomic'],['2','Aβ','b','Touch'],['3','Aδ','c','Temperature'],['4','B','d','Proprioception']];
 const nerveOptions=[{letter:'A',text:'1-d, 2-b, 3-c, 4-a'},{letter:'B',text:'1-a, 2-b, 3-d, 4-c'},{letter:'C',text:'1-b, 2-a, 3-c, 4-d'},{letter:'D',text:'1-c, 2-d, 3-b, 4-a'}];
 const nerveBlock='Fibre type Property 1. Aα a. Preganglionic autonomic 2. Aβ b. Touch 3. Aδ c. Temperature 4. B d. Proprioception';
@@ -90,6 +90,11 @@ assert.deepEqual(barePrefix.rows.map(row=>row.map(cell=>cell.value)),[['Alpha','
 const startupContext={SUBJECTS:[{questions:malformed.map(source=>({question:'Match the following: '+source,correctOption:1,options:nerveOptions}))}]};
 vm.createContext(startupContext);vm.runInContext(fs.readFileSync('app/src/main/modules/question_presentation.js','utf8'),startupContext);
 for(const q of startupContext.SUBJECTS[0].questions){assert.equal(q.__nkQuestionPresentation.valid,false);assert.equal(q.__nkQuestionPresentation.table,null);}
+// Column names the export ran onto the prompt head their own columns, whichever list was printed first.
+const named=nkQuestionMatchingTable('Match the following nerve fibre type with its respective property. Fibre type Property 1. Aα a. Touch 2. Aβ b. Pain');
+assert.equal(named.prompt,'Match the following nerve fibre type with its respective property.');assert.deepEqual(named.headers,['Fibre type','Property']);
+const turned=nkQuestionMatchingTable('Match the following: Muscle Action a. Deltoid 1. Abduction b. Teres minor 2. Rotation');
+assert.deepEqual([turned.prompt,turned.headers,turned.rows[0].map(cell=>cell.value)],['Match the following:',['Action','Muscle'],['Abduction','Deltoid']]);
 const single=nkQuestionMatchingTable('Choose statements: A. Liver B. Kidney C. Muscle D. Heart',true);assert.equal(single.groups.length,1);assert.equal(single.rows.length,4);
 const five={question:'Assertion and reason',correctOption:5,options:'ABCDE'.split('').map(letter=>({letter,text:'Choice '+letter}))};assert.equal(nkQuestionPresentationFor(five).options.length,5);assert(nkQuestionPresentationFor(five).valid);
 const leaked={question:'Which statements are correct?',correctOption:1,options:[...['A','B','C','D'].map(letter=>({letter,text:'Choice '+letter})),{letter:'E',text:'Fig: source. The other options B, C and D are incorrect.'}]};assert.equal(nkQuestionPresentationFor(leaked).options.length,4);
@@ -535,11 +540,12 @@ for(const id of ['anatomy-14-5','anatomy-40-10']){
   assert(nkQuestionStemMarkup(byId[id]).includes('nk-match-table'),id+' reconstructed labels must render as a table');
 }
 for(const id of ['physiology-1-13','physiology-6-6','physiology-9-17','anatomy-5-6','anatomy-7-9','5-8','22-18']){
-  const markup=nkQuestionStemMarkup(byId[id]);assert(markup.includes('nk-match-table'),id+' should render structured matching data');assert(markup.includes('List I')&&markup.includes('List II'),id+' should retain both matching lists');
+  const markup=nkQuestionStemMarkup(byId[id]);assert(markup.includes('nk-match-table'),id+' should render structured matching data');const heads=[...markup.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(hit=>hit[1]);assert(heads.length===2&&new Set(heads).size===2,id+' should retain both matching lists');
 }
 const ionMarkup=nkQuestionStemMarkup(byId['physiology-9-17']);
 for(const expected of ['Sodium','Chloride','Potassium','Calcium','-70','+63','+132','-90'])assert(ionMarkup.includes(expected),'equilibrium-potential table lost '+expected);
-assert.equal((ionMarkup.match(/Ion Equilibrium Potential \(mV\)/g)||[]).length,1,'duplicated equilibrium-potential source block leaked into learner markup');
+assert.equal((ionMarkup.match(/<th scope="col">Ion<\/th><th scope="col">Equilibrium Potential \(mV\)<\/th>/g)||[]).length,1,'duplicated equilibrium-potential source block leaked into learner markup');
+assert(!ionMarkup.includes('Ion Equilibrium'),'the column names are still on the prompt');
 const transportMarkup=nkQuestionStemMarkup(byId['physiology-9-22']);
 for(const expected of ['Statement','Type','Direction','Mediator','Anterograde','Retrograde','Cell body to axon terminal','Axon terminal to cell body','Dynein','Kinesin'])assert(transportMarkup.includes(expected),'axonal-transport table lost '+expected);
 assert.equal((transportMarkup.match(/Anterograde/g)||[]).length,2,'duplicated anterograde source rows leaked into learner markup');

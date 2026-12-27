@@ -83,7 +83,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
     expect(page.locator('.nk-cbt-topic')).to_have_count(1)
     page.get_by_role('button', name='Continue to questions', exact=True).click()
     page.locator('#nk-cbt-custom-count').fill('10')
-    page.get_by_role('button', name='Start timed CBT', exact=True).click()
+    page.get_by_role('button', name='Start test', exact=True).click()
     page.wait_for_function('QB.getState().activeSession?.mode==="exam"')
     exam = page.evaluate('QB.getState().activeSession')
     members = page.evaluate('__uworldTest.questions().filter(q=>q.collection==="Ophthalmology").map(q=>q.id)')

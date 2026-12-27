@@ -59,7 +59,7 @@ def main():
             if page.locator('.option-list .option.wrong .option-letter').evaluate("el=>getComputedStyle(el).backgroundColor")!='rgb(201, 75, 87)':
                 raise SystemExit('Existing Marrow selected wrong option is not visually red')
             bsupport=page.locator('.nk-study-support').inner_text().lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong','erythrose','ketose'):
+            for marker in ('key takeaway','detailed explanation','why the other options are wrong','erythrose','ketose'):
                 if marker not in bsupport: raise SystemExit(f'Marrow Biochemistry Chapter 1 rollout explanation missing {marker}')
             if page.locator('.nk-gold-wrong-row').count()!=3:
                 raise SystemExit('Marrow Biochemistry Chapter 1 Q1 must render exactly three distractor rationales')
@@ -95,7 +95,7 @@ def main():
             page.locator('.option-list button').nth(1).click();page.wait_for_timeout(120)
             bgold=page.locator('.nk-study-support').inner_text()
             bgold_lc=bgold.lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong','glucocerebrosidase','crumpled tissue paper'):
+            for marker in ('key takeaway','detailed explanation','why the other options are wrong','glucocerebrosidase','crumpled tissue paper'):
                 if marker not in bgold_lc:
                     raise SystemExit(f'Biochemistry gold-sample explanation missing {marker}: {bgold!r}')
             if page.locator('.nk-gold-wrong-row').count()!=3:
@@ -163,7 +163,7 @@ def main():
             page.locator('.option-list button').nth(3).click();page.wait_for_timeout(120)
             psupport=page.locator('.nk-study-support').inner_text()
             psupport_lc=psupport.lower()
-            for marker in ('key takeaway','detailed explanation','structured text','why the other options are wrong'):
+            for marker in ('key takeaway','detailed explanation','why the other options are wrong'):
                 if marker not in psupport_lc: raise SystemExit(f'Marrow Physiology enhanced explanation missing {marker}: {psupport!r}')
             if 'original pdf' in psupport_lc: raise SystemExit('Marrow Physiology incorrectly used Original PDF')
             takeaway_segment=psupport_lc.split('key takeaway',1)[1].split('detailed explanation',1)[0]
@@ -275,7 +275,7 @@ def main():
             page.locator('.option-list button').nth(3).click();page.wait_for_timeout(120)
             support=page.locator('.nk-study-support').inner_text()
             support_lc=support.lower()
-            if 'key takeaway' not in support_lc or 'detailed explanation' not in support_lc or 'structured text' not in support_lc: raise SystemExit('Structured Marrow explanation surface did not render: '+repr(support))
+            if 'key takeaway' not in support_lc or 'detailed explanation' not in support_lc: raise SystemExit('Structured Marrow explanation surface did not render: '+repr(support))
             if 'original pdf' in support_lc: raise SystemExit('Marrow explanation incorrectly fell back to Original PDF')
             if 'why the other options are wrong' not in support_lc: raise SystemExit('Gold pilot distractor section did not render')
             if page.locator('.nk-gold-wrong-row').count()!=3: raise SystemExit('Gold pilot must render exactly three wrong-option rationales')

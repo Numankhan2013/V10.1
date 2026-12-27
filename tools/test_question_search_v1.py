@@ -104,7 +104,7 @@ assert.equal(run('nkQuestionSearchMatches().rows.length'),25);
 assert(!run('nkQuestionSearchPage()').includes('value="Marrow"'));
 run("nkQuestionSearchQuery('uw-0')");
 assert(run('nkQuestionSearchResultsMarkup()').includes('Read reference'));
-assert(!run('nkQuestionSearchResultsMarkup()').includes('Practice first'));
+assert(!/Practice (?:first|all|this)/.test(run('nkQuestionSearchResultsMarkup()')));
 const savedBefore=saved,openedBefore=opened,startedBefore=started;
 run("nkQuestionSearchOpen('uw-0')");
 assert.equal(referenceRead,'uw-0');assert.equal(state.activeSession,null);

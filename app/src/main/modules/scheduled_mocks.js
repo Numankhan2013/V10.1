@@ -131,7 +131,7 @@
       :status==='upcoming'?`<span class="nk-sched-lock">${navIcon('clock',15)} Locked</span>`:'';
     const saved=typeof nkMockList==='function'&&nkMockList().some(x=>x.questionIds.length===m.questionIds.length&&x.questionIds.every((id,i)=>String(id)===String(m.questionIds[i])));
     const save=place==='tests'&&status!=='live'?`<button type="button" class="nk-sched-save${saved?' is-saved':''}" ${saved?'disabled':''} onclick="window.QB.nkSchedSaveMock(${arg})">${navIcon(saved?'check':'bookmark',13)}${saved?'Saved as mock':'Save as mock'}</button>`:'';
-    const again=place==='tests'&&status==='taken'?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('refresh',13)}Retake</button>`
+    const again=place==='tests'&&(status==='taken'||movedTest)?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('refresh',13)}Retake</button>`
       :place==='tests'&&status==='missed'&&!moved?`<button type="button" class="nk-sched-save nk-sched-again" onclick="window.QB.nkSchedAgain(${arg})">${navIcon('clock',13)}${madeUp?'Retake':'Pick another day'}</button>`:'';
     const soon=status==='upcoming'&&Number(m.at)-now<15*60000?' is-soon':'';
     return `<article data-sched-ticket="${esc(m.id)}" data-sched-place="${place==='home'?'home':'tests'}" class="nk-sched-ticket is-${status}${soon}${place==='home'?' is-home':''}" aria-label="${esc(m.name)}, ${esc(line)}">
@@ -328,7 +328,7 @@
     const original=nkMockOpen;
     nkMockOpen=function(id){
       const out=original.apply(this,arguments),foot=document.querySelector('#nk-mock-sheet .nk-mock-sheet-foot'),start=foot?.querySelector('.nk-mock-start'),blocked=Boolean(start?.disabled);
-      if(start&&!foot.querySelector('.nk-sched-open'))start.insertAdjacentHTML('beforebegin',`<button type="button" class="nk-mock-icon-btn nk-sched-open" aria-label="Schedule this mock" data-mock-id="${esc(id)}"${blocked?' disabled':''} onclick="window.QB.nkSchedOpen(this.getAttribute('data-mock-id'))">${navIcon('clock',18)}</button>`);
+      if(start&&!foot.querySelector('.nk-sched-open'))start.insertAdjacentHTML('beforebegin',`<button type="button" class="nk-mock-icon-btn nk-sched-open" aria-label="Schedule this mock" data-mock-id="${esc(id)}"${blocked?' disabled':''} onclick="window.QB.nkSchedOpen(this.getAttribute('data-mock-id'))">${navIcon('clock',18)}<span>Schedule</span></button>`);
       return out;
     };
   }

@@ -70,7 +70,7 @@ def main() -> None:
                 assert page.locator(".nk-question-search-item").count() == 0, "Bank filter leaked a PrepLadder question"
                 page.locator(".nk-question-search-filters select").nth(1).select_option("PrepLadder")
                 assert page.locator(".nk-question-search-item").count() == 1
-                page.get_by_role("button", name="Practice first 1 match").click()
+                page.get_by_role("button", name="Practice this question").click()
                 page.wait_for_function("id => location.hash==='#practice' && window.QB.getState().activeSession?.questionIds?.[0]===id", arg=PREP_ID)
 
                 page.evaluate("window.QB.nav('question-search')")
@@ -115,7 +115,7 @@ def main() -> None:
                 assert banks.locator('option').evaluate_all('nodes=>nodes.map(n=>n.value)')==['','UWorld']
                 assert page.locator('.nk-question-search-item').count()==30
                 assert '33 matching' in page.locator('.nk-question-search-summary').inner_text()
-                page.get_by_role('button',name='Practice first 20 matches',exact=True).click()
+                page.get_by_role('button',name='Practice first 20',exact=True).click()
                 page.wait_for_function("QB.getState().activeSession?.questionIds.length===20")
                 assert page.evaluate("QB.getState().activeSession.questionIds.every(id=>id.startsWith('UWORLD_'))")
                 assert page.evaluate("QB.getState().activeSession.originRoute==='question-search'")

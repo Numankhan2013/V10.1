@@ -50,6 +50,8 @@ const context={BANKS_BY_SUBJECT:{Anatomy:[prep,marrow],Physiology:[phys]},
 vm.createContext(context);vm.runInContext(SOURCE,context);
 const call=code=>vm.runInContext(code,context),ids=()=>Array.from(call('nkCbtPool()'),q=>q.id);
 call('openTestBuilder()');assert.equal(route,'test-builder');
+assert.deepEqual(ids(),[],'a new test starts with nothing ticked');assert(/nk-cbt-banks-continue"[^>]*disabled/.test(call('nkCbtBuilderPage()')));
+call('nkCbtSetBanks(true)');
 assert.deepEqual(ids().sort(),['marrow1','marrow2','phys1','prep1','prep2']);
 assert(call('nkCbtBuilderPage()').includes('Only verified PYQ topics')===false);
 assert(call('nkCbtBuilderPage()').includes('<!--resume:builder-->'),'builder shows the active timed test card');

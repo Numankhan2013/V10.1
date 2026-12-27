@@ -95,7 +95,7 @@ def main() -> None:
             answer(page)
             page.wait_for_selector(".nk-marrow-ordered .nk-explain-refs", timeout=8000)
             support = page.locator(".nk-study-support").inner_text()
-            if "Structured text" not in support or "Original PDF" in support:
+            if "Detailed explanation" not in support or "Original PDF" in support:
                 fail("explanation surface label wrong")
             text = page.locator(".nk-marrow-ordered").inner_text()
             # No key takeaway is shown here, so the opening line must stay in the explanation.

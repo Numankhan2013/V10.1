@@ -315,6 +315,17 @@
     return {prompt:prelude||'Match the following.',groups:list,rows};
   }
 
+  // The export runs a printed table's column names onto the end of its prompt ("… property. Fibre type Property").
+  // They head the columns instead, in the order the columns were printed. "printed=shown" where the two differ.
+  const NK_MATCH_COLUMN_HEADS='Motility|Organism;Sterilisation technique|Control method;Organism|Incubation Period;Disease|Vector;Vector/agent|Diseases caused;Organism|Features;Nematode|Characteristics;Parasite|Organ of Locomotion;Parasite|Host;Cells|Locations;Disease|Trinucleotide repeats;Proto-oncogene|Malignancy;Cells|Markers;Process|Regulators;Types of Emphysema|Characteristic Features;Renal Cast Type|Condition Associated;Column A (Tumor Markers) Column B (Testicular Tumor Types)=Tumour markers|Testicular tumour types;Tumors|Genetic Mutation;Thyroid Carcinoma|Risk Factors:;Category|Diseases/disorders;Cell Type|Associated Malignancy;Lymphoma/leukaemia|Cell of origin;Neoplasia|Genetic mutation;Defect|Syndrome;Tumor|Translocation;Medication|Schedule;CYP450 Enzyme|Drug;Drug|Mechanisms of Action;Antiarrhythmic Drugs|Mechanisms of Action;Drug|Receptor;DISEASES DRUGS OF CHOICE=Diseases|Drugs of choice;Stages of malaria|Drugs;DISEASES DRUG OF CHOICE=Diseases|Drug of choice;Diseases|Drugs of Choice;FUNGAL INFECTION TOPICAL DRUG=Fungal infection|Topical drug;Bacteria|Drug of Choice;Drugs|Mechanism of action;Types of Insulin|Onset and Duration;Types of Insulin|Characteristics;BIOLOGICALS MOA=Biologicals|Mechanism of action;Anticoagulants|Antidote;Poisoning|Chelators;Drug|Primary Use;Cytotoxic Drugs|Primary Use;Drug|Clinical Use;Conditions|Drugs;Inhaled anaesthetic|B/G partition coefficient;Glycogen Storage Disorders:|Enzyme Defects:;Lipoprotein|Function;Urinary Odour|Diagnosis;Neurotransmitter|Enzyme;Enzyme defect|Disorder;Enzyme Class|Example;Regulation mechanisms|Enzymatic reactions;Part of Papez Circuit|Function;Type of Taste|Mechanism;Type of Wave|Frequency Range (Hz)|Activity During;Sleep Disorder|Stage of Sleep;Cell marker|Cell;Body fluids|Indicators used to measure it;Transporter Organic Substance=Organic substance|Transporter;Fibre type|Property;Ion|Equilibrium Potential (mV);Components|Functions;Zone|Pressure Relationship|Blood Flow Characteristic;Brodmann Area|Function;Pharyngeal arch|Nerve;Pharyngeal arch|Artery;Wall|Bone;Function|Muscle;Spaces|Structures;Wall|Structure forming;Muscle|Action'.split(';').map(entry=>{
+    const [printed,shown]=entry.split('=');
+    return {tail:' '+printed.replace(/\|/g,' '),heads:(shown||printed).split('|').map(head=>head.replace(/:$/,''))};
+  });
+  function nkQuestionMatchingHeads(prompt,printed){
+    const found=NK_MATCH_COLUMN_HEADS.find(entry=>entry.heads.length===printed.length&&prompt.endsWith(entry.tail));
+    return found?{prompt:prompt.slice(0,-found.tail.length).trim(),heads:found.heads}:null;
+  }
+
   function nkQuestionMatchingTable(source,allowSingle=false,allowUnequal=false){
     if(!source)return null;
     const marker=/(?:^|\s)([1-9]\d*|[A-Ha-h]|viii|vii|vi|iv|iii|ii|i|v)(?:([.)])(?=\s|[A-Z]|$)|(?=\s+[A-Ha-h][.)]))/g;
@@ -362,6 +373,8 @@
     const rows=Array.from({length:Math.max(...groups.map(group=>group.length))},(_,index)=>groups.map(group=>group[index]||null));
     let prompt=prelude;
     prompt=prompt.replace(/\b(?:Column|List)\s+[A-CI1-3](?:\s+(?:Column|List)\s+[A-CII1-3]){1,2}\s*$/i,'').trim();
+    const printed=[...new Set(accepted.map(entry=>families[entry.family]))].filter(group=>groups.includes(group)),named=nkQuestionMatchingHeads(prompt,printed);
+    if(named)return {prompt:named.prompt,groups,rows,headers:groups.map(group=>named.heads[printed.indexOf(group)])};
     return {prompt:prompt||'Match the following.',groups,rows};
   }
 
@@ -404,7 +417,7 @@
       if(groups[0].some(cell=>cell.value))return {valid:false};
       groups[0]=groups[0].map(cell=>({label:'',value:cell.label}));
     }else if(!nkQuestionPairedTableValid(groups))return {valid:false};
-    return nkQuestionOverrideGrid(table.prompt,groups,spec.headers);
+    return nkQuestionOverrideGrid(table.prompt,groups,spec.headers||(table.headers&&groups.map(group=>table.headers[table.groups.indexOf(group)])));
   }
 
   function nkQuestionMatchingOverride(q){

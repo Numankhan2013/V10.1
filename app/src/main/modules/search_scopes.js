@@ -9,7 +9,7 @@
     if(depth>6||value==null)return '';
     if(typeof value==='string')return value;
     if(Array.isArray(value))return value.map(item=>nkSearchPlainText(item,depth+1)).join(' ');
-    if(typeof value==='object')return Object.entries(value).filter(([key])=>!/^(src|image|images|url|href|asset|id|type|style|width|height|page|pages)$/i.test(key)).map(([,item])=>nkSearchPlainText(item,depth+1)).join(' ');
+    if(typeof value==='object')return Object.entries(value).filter(([key])=>!/^(src|image|images|url|href|asset|id|type|style|width|height|page|pages|layout|role|spans|table_id|table_index|pearl_id|review_status|source_\w+|raw_source\w+)$/i.test(key)).map(([,item])=>nkSearchPlainText(item,depth+1)).join(' ');
     return '';
   }
   function nkSearchClean(text){

@@ -259,7 +259,7 @@
   nkStudySupport=function(q,timeMs,unattempted=false,renderedSource=''){
     if(q?.bank!=='UWorld')return nkUworldOriginalSupport(q,timeMs,unattempted,renderedSource);
     const time=unattempted?'<span>Not answered in this test</span>':`<span>Answered in <strong>${esc(nkFormatQuestionTime(timeMs||0))}</strong></span>`;
-    return `<div class="nk-study-support is-uworld"><div class="nk-answer-time">${navIcon('clock',19)}${time}</div>${nkUworldStatistics(q)}<section class="nk-source-section nk-uworld-explanation"><header><div>${navIcon('book',19)}<strong>Explanation</strong></div><span>UWorld 2024${q.uworldDocument?(q.uworldDocument.reconstructed?' · Partly reconstructed':' · Source reviewed'):' · Source pending'}</span></header>${nkUworldReading(q)}</section></div>`;
+    return `<div class="nk-study-support is-uworld"><div class="nk-answer-time">${navIcon('clock',19)}${time}</div>${nkUworldStatistics(q)}<section class="nk-source-section nk-uworld-explanation"><header><div>${navIcon('book',19)}<strong>Explanation</strong></div><span>UWorld 2024${q.uworldDocument?(q.uworldDocument.reconstructed?' · Partly reconstructed':''):' · Source pending'}</span></header>${nkUworldReading(q)}</section></div>`;
   };
   function nkUworldRequiredAssets(q){return [...(q?.uworldDocument?.question_blocks||[]).filter(n=>n.type==='figure'&&n.role==='question'),...(q?.options||[]).map(o=>o.figure).filter(Boolean)].map(n=>n.asset);}
   function nkUworldImgAsset(img){
@@ -324,7 +324,8 @@
     const qs=chapterQuestions(cid).filter(nkUworldEligible);
     const attempts=qs.flatMap(q=>qAttempts(q.id)||[]).filter(a=>a&&!a.isUndo&&!a.isRatingRevision&&!a.learningRound&&typeof a.correct==='boolean');
     const correct=attempts.filter(a=>a.correct).length,incorrect=attempts.filter(a=>!a.correct).length;
-    return {total:qs.length,attempted:qs.filter(q=>qAttempts(q.id).length).length,correct,incorrect,accuracy:correct+incorrect?correct/(correct+incorrect)*100:0};
+    const latest=qs.map(q=>qAttempts(q.id).at(-1)).filter(Boolean),latestCorrect=latest.filter(a=>a.correct).length;
+    return {total:qs.length,attempted:latest.length,correct,incorrect,latestAccuracy:latest.length?latestCorrect/latest.length*100:0,accuracy:correct+incorrect?correct/(correct+incorrect)*100:0};
   };
   if(typeof nkMemoByState==='function')chapterStats=nkMemoByState(chapterStats,cid=>`${typeof activeBank!=='undefined'?activeBank:''}|${activeSubject}|${cid}`,stats=>({...stats}));
   // Tests draw only answerable questions, so the builder's counts match the topic rows.

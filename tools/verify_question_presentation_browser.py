@@ -108,7 +108,7 @@ def main() -> None:
             nerve_table.wait_for(state="visible")
             page.screenshot(path=str(output / "prepladder-nerve-fibre-matching.png"), full_page=True)
             nerve_headers = [" ".join(value.split()).upper() for value in nerve_table.locator("thead th").all_inner_texts()]
-            if nerve_headers != ["LIST I", "LIST II"]:
+            if nerve_headers != ["FIBRE TYPE", "PROPERTY"]:
                 raise SystemExit(f"Nerve-fibre table must contain exactly two lists: {nerve_headers!r}")
             nerve_rows = nerve_table.locator("tbody tr")
             if nerve_rows.count() != 4:
@@ -181,14 +181,14 @@ def main() -> None:
             ion_table = page.locator(".question-text .nk-match-table")
             ion_table.wait_for(state="visible")
             ion_headers = ion_table.locator("th").all_inner_texts()
-            if [" ".join(value.split()).upper() for value in ion_headers] != ["LIST I", "LIST II"]:
+            if [" ".join(value.split()).upper() for value in ion_headers] != ["ION", "EQUILIBRIUM POTENTIAL (MV)"]:
                 raise SystemExit(f"Equilibrium-potential matching table headers are wrong: {ion_headers!r}")
             ion_visible = ion_table.inner_text()
             for expected in ("Sodium", "Chloride", "Potassium", "Calcium", "-70", "+63", "+132", "-90"):
                 if expected not in ion_visible:
                     raise SystemExit(f"Equilibrium-potential matching table lost source cell {expected!r}: {ion_visible!r}")
             ion_question = page.locator(".question-text").inner_text()
-            if ion_question.count("Ion Equilibrium Potential (mV)") != 1:
+            if ion_question.upper().count("EQUILIBRIUM POTENTIAL (MV)") != 1:
                 raise SystemExit(f"Duplicated source table leaked into equilibrium-potential question: {ion_question!r}")
             if page.locator(".option-list button").count() != 4:
                 raise SystemExit("Equilibrium-potential matching question does not expose exactly four canonical choices")

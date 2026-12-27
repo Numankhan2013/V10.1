@@ -119,7 +119,7 @@ def main():
                     assert not hidden, (width, theme, route, hidden)
                     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), (width, route)
                 # The test builder's bar floats on every screen in the same glass, with its words whole.
-                page.evaluate('window.QB.openMultiSubjectTestBuilder()')
+                page.evaluate('window.QB.openMultiSubjectTestBuilder();window.QB.nkCbtSetBanks(true)')  # a new test starts with nothing ticked
                 for step in ('banks', 'topics', 'questions'):
                     bar = page.locator('.nkg-builder :is(.nk-cbt-main-actions,.nk-cbt-actions)')
                     bar.wait_for()

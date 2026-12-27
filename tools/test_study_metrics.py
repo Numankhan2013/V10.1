@@ -26,6 +26,7 @@ match = re.search(r"const x=chapterStats\(c.id\),pct=(.*?),status=", page)
 if not match:
     raise SystemExit("Topics completion expression not found")
 expression = match.group(1)
+uworld_stats = section("chapterStats=function(cid){", "\n  };").removeprefix("chapterStats=") + "\n  }"
 
 js = r"""
 const assert = require('node:assert/strict');
@@ -96,8 +97,13 @@ assert.equal(completion(vm.runInContext('chapterStats("t")',ctx)),100);
 attempts['bio-1']=[{correct:false}];attempts['bio-2']=[{correct:true},{correct:true}];
 const latest=vm.runInContext('chapterStats("t")',ctx);
 assert.equal(latest.latestAccuracy,50);assert.equal(Math.round(latest.accuracy),67);
+// UWorld counts only questions it can show, but by the same rule (not a missing field printed as 0%).
+vm.runInContext('activeBank="UWorld";nkUworldEligible=()=>true;nkUworldOriginalChapterStats=chapterStats;chapterStats='+UWORLD_STATS,ctx);
+const uworld=vm.runInContext('chapterStats("t")',ctx);
+assert.deepEqual([uworld.attempted,uworld.latestAccuracy,Math.round(uworld.accuracy)],[2,50,67]);
 console.log('STUDY_METRICS_OK: arrays, subject isolation, unique attempts, wrong answers, empty data, bounds, read-only state');
 """
 program = ("const HOME=" + json.dumps(home) + ";\n"
-           + "const EXPRESSION=" + json.dumps(expression) + ";\n" + js)
+           + "const EXPRESSION=" + json.dumps(expression) + ";\n"
+           + "const UWORLD_STATS=" + json.dumps(uworld_stats) + ";\n" + js)
 subprocess.run(["node", "-"], input=program, text=True, check=True)
