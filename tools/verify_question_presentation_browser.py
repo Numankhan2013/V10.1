@@ -284,7 +284,7 @@ def main() -> None:
             answer_canonical("10-10", "Match the apolipoproteins with their respective functions in lipid metabolism:",
                              ["1-c, 2-d, 3-a, 4-b", "1-b, 2-c, 3-d, 4-a", "1-c, 2-d, 3-d, 4-a", "1-d, 2-a, 3-c, 4-b"], 1,
                              ["1) Apolipoprotein A-I a. Enhances lipoprotein lipase activity, facilitating triglyceride hydrolysis.",
-                              "2) Apolipoprotein B-100 b. Involved in the transport of dietary lipids from the intestine to other tissues.",
+                              "2) Apolipoprotein B-100 b. Mediates liver uptake of the remnants of chylomicrons and VLDL.",
                               "3) Apolipoprotein C-II c. Helps in reverse cholesterol transport, removing excess cholesterol from tissue back to liver.",
                               "4) Apolipoprotein E d. Essential for binding to LDL receptors on various tissues."])
             answer_canonical("10-4", "Match the following contributing factors with their corresponding effects on fatty liver:",

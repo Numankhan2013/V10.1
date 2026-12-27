@@ -30,6 +30,7 @@ def verify_ophthalmology(page, output, width, reset_practice, open_question):
     page.evaluate('QB.openSessionReview()')
     page.locator('#nk-session-review').get_by_role('button', name='Pause', exact=True).click()
     page.wait_for_function('QB.getState().activeSession?.lifecycle==="paused"')
+    page.evaluate('QB.nav(\"dashboard\")')  # Pause returns to the opening page
     page.locator('button.nk-home-focus-action').click()
     page.locator('.option-list button').first.wait_for()
     resumed = page.evaluate('QB.getState().activeSession')

@@ -49,6 +49,7 @@ def verify_imported_collections(page, output, width, reset_practice, open_questi
             page.evaluate('QB.openSessionReview()')
             page.locator('#nk-session-review').get_by_role('button', name='Pause', exact=True).click()
             page.wait_for_function('QB.getState().activeSession?.lifecycle==="paused"')
+            page.evaluate('QB.nav(\"dashboard\")')  # Pause returns to the opening page
             page.locator('.nk-home-focus-action').click()
             resumed = page.evaluate('QB.getState().activeSession')
             assert resumed['id'] == original['id'] and resumed['questionIds'] == original['questionIds']

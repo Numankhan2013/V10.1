@@ -168,6 +168,7 @@ def check(page, width, output):
     assert page.locator('#nk-abandon-confirm').count() == 0, 'Stay opened the Abandon sheet'
     assert page.evaluate('location.hash') == '#practice' and page.evaluate(NOW)['id'] == held['id']
     page.evaluate('QB.nkPausePractice()')
+    page.evaluate('QB.nav(\"dashboard\")')  # Pause returns to the opening page
     page.locator('.nk-home-focus-action').click()
     page.locator('.nk-uw-session').wait_for()
     back = page.evaluate(NOW)
