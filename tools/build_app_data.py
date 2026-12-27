@@ -99,10 +99,12 @@ def marrow_data() -> str:
 
 ROMAN = re.compile(r"\b(?:Ii|Iii|Iv|Vi|Vii|Viii|Ix)\b")
 
+PYQ_TITLE = "Previous Year Questions"
+
 
 def titled(record: dict) -> dict:
     """PrepLadder lesson titles a learner can tell apart: "Part II" not "Part Ii", and a section's repeated
-    "Previous Year Questions" lessons numbered ", Part 1", ", Part 2" in their order."""
+    "Previous Year Questions" lessons named after it and numbered ", Part 1", ", Part 2" in their order."""
     topics = record.get("topics") or []
     before = {str(t["id"]): t["title"] for t in topics}
     names = {str(t["id"]): ROMAN.sub(lambda m: m.group(0).upper(), t["title"]) for t in topics}
@@ -113,6 +115,8 @@ def titled(record: dict) -> dict:
         if seen[key] > 1:
             part[key] += 1
             names[str(t["id"])] = f"{key[1]}, Part {part[key]}"
+        if names[str(t["id"])].startswith(PYQ_TITLE) and t.get("section"):
+            names[str(t["id"])] = names[str(t["id"])].replace(PYQ_TITLE, f"{PYQ_TITLE}: {t['section']}", 1)
         t["title"] = names[str(t["id"])]
     for q in record.get("questions") or []:
         cid = str(q.get("chapterId"))

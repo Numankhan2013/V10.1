@@ -3347,3 +3347,9 @@ Moved from STATE.md at the pause:
 ## 2026-12-27 — Claude Code (parent agent): interface release promoted
 - `871cd653` was judged ACCEPTABLE by the tester, fast-forwarded to `main` and promoted by run 52039570803 (deployed 02:00 UTC); the deployed copy's build stamp and the tapped-into topic lists were checked. Rollback: `409c6e8f`.
 - Left for a later build: the small items and two owner decisions listed at the top of `STATE.md`.
+
+## 2026-12-27 — Claude Code (parent agent): small interface items and the Marrow notes review (branch `fix/uworld-qbank-concrete`)
+- Owner asked to fix the six small leftovers, the 67% mismatch and the wrong Marrow option notes. The topic page counted every attempt beside tiles that count the latest answer; it now uses the latest answer per question (`latestAccuracy`).
+- Every takeaway, option note and explanation of the 2,686 augmented Marrow questions was read (ten packs, Sonnet readers; 100 planted mistakes, 93 caught) and each finding judged by the parent. 332 edits on 215 questions in `note_corrections_v1.json`: wrong facts, false statements in Marrow's own text, notes written before a missing list was rebuilt, and five explanations that printed a paragraph twice.
+- Pictures: all 239 questions whose answer depends on a picture were checked by eye. One printed key was wrong (`ANAT_CH29_Q005`: carotid triangle is area 1, the book keys 4); two option labels swap so the keyed letter stays. The damaged fibula picture in `ANAT_CH54_Q011` is replaced by a render of the open BodyParts3D model in the same view (owner request; original kept).
+- Guard: `test_explanation_source_cleanup_v1.py` checks that each correction reaches the learner and that no note predates a rebuilt question. Reading catches most, not all, mistakes.

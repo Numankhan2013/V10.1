@@ -226,7 +226,7 @@ def main() -> None:
                 "Muscle Physiology I",
                 34,
                 1,
-                "the explanation identifies statement 3 as correct",
+                "Statement 3 is the correct one: Ca2+ is released from the sarcoplasmic reticulum",
             )
             page.screenshot(
                 path=str(OUT / "physiology-ch05-ch07-content-hygiene.png"),

@@ -30439,8 +30439,8 @@
           "reviewBatch": "wave2-anatomy-ch45-63",
           "qa": {
             "sourceCompared": true,
-            "notes": "Compared the exact 300-DPI Ubuntu CI render of Anatomy page 1025 region [162.0, 56.0, 450.0, 272.0] with its masked source image xref 2876. Blue corruption patches and cropped adjacent material are present in the source; the fibula remains recognizable. The source region is retained without repair and released as SOURCE_LIMITED.",
-            "evidence": "Source Anatomy_ed8.pdf page 1025, xref 2876, region [162.0, 56.0, 450.0, 272.0]; CI render from run 36431980518; production SHA-256 e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455."
+            "notes": "The book's picture (Anatomy page 1025) is a low-resolution fibula behind blue corruption patches. At the owner's request it is replaced by a render of the right fibula from the BodyParts3D atlas (FMA24480, (c) DBCLS, CC BY-SA 2.1 JP), standing upright and turned to the same view. The question only asks the learner to recognise the bone; head, facet and lower end were compared with the original.",
+            "evidence": "Model: github.com/Kevin-Mattheus-Moerman/BodyParts3D assets/BodyParts3D_data/stl/FMA24480.stl; original SHA-256 e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455; production SHA-256 9d8ce85b091c32d8d741239c3288694e9259e8dda2f13c417946a102f17a958b."
           },
           "source": {
             "page": 1025,
@@ -30461,19 +30461,19 @@
         "height": 901
       },
       "production": {
-        "path": "data/marrow/images/originals/e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455.png",
-        "sha256": "e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455",
-        "width": 1200,
-        "height": 901
+        "path": "data/marrow/images/production/9d8ce85b091c32d8d741239c3288694e9259e8dda2f13c417946a102f17a958b.png",
+        "sha256": "9d8ce85b091c32d8d741239c3288694e9259e8dda2f13c417946a102f17a958b",
+        "width": 1080,
+        "height": 1350
       },
-      "method": "region-render",
-      "status": "SOURCE_LIMITED",
+      "method": "open-model-replacement",
+      "status": "PASS",
       "qa": {
         "sourceCompared": true,
-        "notes": "Compared the exact 300-DPI Ubuntu CI render of Anatomy page 1025 region [162.0, 56.0, 450.0, 272.0] with its masked source image xref 2876. Blue corruption patches and cropped adjacent material are present in the source; the fibula remains recognizable. The source region is retained without repair and released as SOURCE_LIMITED.",
-        "evidence": "Source Anatomy_ed8.pdf page 1025, xref 2876, region [162.0, 56.0, 450.0, 272.0]; CI render from run 36431980518; production SHA-256 e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455.",
+        "notes": "The book's picture (Anatomy page 1025) is a low-resolution fibula behind blue corruption patches. At the owner's request it is replaced by a render of the right fibula from the BodyParts3D atlas (FMA24480, (c) DBCLS, CC BY-SA 2.1 JP), standing upright and turned to the same view. The question only asks the learner to recognise the bone; head, facet and lower end were compared with the original.",
+        "evidence": "Model: github.com/Kevin-Mattheus-Moerman/BodyParts3D assets/BodyParts3D_data/stl/FMA24480.stl; original SHA-256 e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455; production SHA-256 9d8ce85b091c32d8d741239c3288694e9259e8dda2f13c417946a102f17a958b.",
         "originalSha256": "e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455",
-        "productionSha256": "e558dd14345be0ed7cc4ade94d1a2eb3010c0f8247c48d31fe4867b7e1234455"
+        "productionSha256": "9d8ce85b091c32d8d741239c3288694e9259e8dda2f13c417946a102f17a958b"
       }
     },
     {

@@ -3642,6 +3642,7 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-topic-map .nk-topic-cell.i
 @media (hover: hover) and (pointer: fine) { html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-topic-map .nk-topic-cell.is-u:hover { background: var(--nkg-hover) !important; } }
 html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-topic-map .nk-topic-cell:focus-visible { outline: 2px solid var(--nkg-focus); outline-offset: 2px; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-topic-options .nk-topic-option.is-primary { background: transparent !important; color: var(--nkg-fg) !important; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) #app .nk-topic-options .nk-topic-option.is-primary > small { color: var(--nkg-fg-3) !important; }
 
 /* ================================================================== Toasts
    Native toast: inverse card above the bottom bar, drawn status icon, spring in,

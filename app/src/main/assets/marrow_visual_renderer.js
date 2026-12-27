@@ -42,7 +42,7 @@ function mount(){
       button.addEventListener('click',()=>{
         if(failed){retry();return;}
         if(held){held=false;button.classList.remove('is-held');button.style.aspectRatio='';button.textContent='';button.setAttribute('aria-label','Expand '+figure.alt);img.loading='eager';img.src=url(figure.src);button.append(img);caption.textContent=label;return;}
-        window.NKSourceVisualViewer?.({type:'asset',source:figure.src},'Source figure '+(index+1));
+        window.NKSourceVisualViewer?.({type:'asset',source:figure.src},figures.length>1?'Figure '+(index+1)+' of '+figures.length:'Figure');
       });
       item.append(button,caption);
       const slot=slotOf(figure);

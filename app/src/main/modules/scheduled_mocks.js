@@ -120,7 +120,7 @@
       :status==='open'?`Doors close ${nkSchedWhen(doors,false)} · ${nkSchedIn(doors-now)} to start`
       :status==='live'?`In progress · ends ${nkSchedWhen(closes,false)}`
       :status==='taken'?`Taken ${nkSchedOn(m.at)}${test?.total?` · ${score(test)}%`:''}`
-      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:movedTest?`Missed · scored 0 · taken ${nkSchedOn(moved.at)}${movedTest.total?` · ${score(movedTest)}%`:''}`:moved?`Missed · ${nkSchedStatus(moved)==='missed'?'moved to':'booked again for'} ${nkSchedOn(moved.at)}${nkSchedStatus(moved)==='missed'?', missed again':''}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
+      :madeUp?`Missed · scored 0 · made up${makeup?(makeup.noResult?' · not studied':` ${score(makeup)}%`):''}`:movedTest?`Missed · scored 0 · taken later${movedTest.total?` · ${score(movedTest)}%`:''}`:moved?`Missed · ${nkSchedStatus(moved)==='missed'?'moved to':'booked again for'} ${nkSchedOn(moved.at)}${nkSchedStatus(moved)==='missed'?', missed again':''}`:`Missed ${nkSchedOn(m.at)} · scored 0`;
     const arg=esc(JSON.stringify(String(m.id)));
     const action=status==='open'?`<button type="button" class="nk-sched-go" data-sched-id="${esc(m.id)}" onclick="window.QB.nkSchedStart(this.getAttribute('data-sched-id'))">Start ${navIcon('chevron',16)}</button>`
       :status==='live'?`<button type="button" class="nk-sched-go" onclick="window.QB.nav('exam')">Resume ${navIcon('chevron',16)}</button>`
