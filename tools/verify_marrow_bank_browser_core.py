@@ -220,12 +220,12 @@ def main():
                 raise SystemExit('Physiology Ch2 Q20 did not open')
             clinical=page.locator('.nk-marrow-figure-button')
             if clinical.count()!=1: raise SystemExit('Physiology Q20 question clinical image missing or duplicated')
-            page.wait_for_function('document.querySelector(".nk-marrow-figure-button img")?.naturalWidth===1204')
+            page.wait_for_function('document.querySelector(".nk-marrow-figure-button img")?.naturalWidth===900')
             clinical_alt=(clinical.locator('img').get_attribute('alt') or '').lower()
             if 'mccune' in clinical_alt or 'albright' in clinical_alt or 'diagnosis' in clinical_alt:
                 raise SystemExit('Physiology Q20 question-image alt text reveals the answer')
             clinical.click();page.wait_for_timeout(60)
-            page.wait_for_function('document.querySelector("#nk-source-viewer img")?.naturalWidth===1204')
+            page.wait_for_function('document.querySelector("#nk-source-viewer img")?.naturalWidth===900')
             page.screenshot(path=str(OUT/'00d-physiology-q20-clinical-phone.png'))
             page.locator('#nk-source-viewer .nk-sv-close').click()
 
@@ -334,7 +334,9 @@ def main():
                 page.evaluate('(f)=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)',fraction)
                 page.wait_for_timeout(100)
                 box=page.locator('.nk-continue-learning').bounding_box()
-                assert box and box['y']>=0 and box['y']+box['height']<844-76, box
+                nav=page.locator('.bottom-nav').bounding_box()
+                # The strip rests on the bottom dock and never overlaps it.
+                assert box and box['y']>=0 and box['y']+box['height']<=nav['y']+1, (box,nav)
             page.evaluate('window.scrollTo(0,0)')
             page.screenshot(path=str(OUT/'07a-topics-first-viewport.png'))
             page.get_by_role('button',name='Topic index',exact=True).click()

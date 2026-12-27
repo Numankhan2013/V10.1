@@ -7,7 +7,7 @@ sections, 16 PYQ lessons -> Pharmacokinetics Q14: stem figure ->
 Pharmacodynamics Q1: answer, ordered text explanation with option analysis in
 bold, a figure, then the references with the book title in italics -> a
 five-option PYQ question -> a question the PDF prints no explanation for shows
-the plain note.
+the one written for the app.
 
   python3 tools/verify_prepladder_pharmacology_browser.py [--web build/web]
 """
@@ -161,13 +161,15 @@ def main() -> None:
             if page.locator(".question-text .nk-match-table tbody tr").count() < 4:
                 fail("drug-trial phases are not laid out as a table")
 
-            # Renal PYQs (lesson 16): Q13 prints only references.
+            # Renal PYQs (lesson 16): Q13 prints only references, so its explanation was written for the app.
             open_lesson(page, "Previous Year Questions", pyq_order.index(16))
             open_question(page, 12, "road traffic accident")
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
-            if "The source PDF prints no explanation for this question." not in page.locator(".nk-marrow-ordered").inner_text():
-                fail("missing explanation is not marked")
+            # The source prints none; one was written for the app (data/source_corrections.json).
+            written = page.locator(".nk-marrow-ordered").inner_text()
+            if "prints no explanation" in written or "osmotic diuretic" not in written:
+                fail("the written explanation is not shown")
 
             if errors:
                 fail("page errors: " + " | ".join(errors[:5]))

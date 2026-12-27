@@ -5,7 +5,7 @@ Home: Pathology sits in Second Prof beside Microbiology -> Pathology ->
 PrepLadder bank -> 90 lessons in the 22 sections of the study index, 27 PYQ
 lessons -> Cell Death Q3: stem figure -> Acute Inflammation Q3: answer, ordered
 text explanation with option analysis in bold and an explanation figure -> a
-PYQ question the source PDF prints no explanation for shows the plain note.
+PYQ question the source PDF prints no explanation for shows the one written for the app.
 
   python3 tools/verify_prepladder_pathology_browser.py [--web build/web]
 """
@@ -159,8 +159,10 @@ def main() -> None:
             open_question(page, 30, "calcification")
             page.locator(".option-list button").first.click()
             page.wait_for_selector(".nk-marrow-ordered", timeout=8000)
-            if "The source PDF prints no explanation for this question." not in page.locator(".nk-marrow-ordered").inner_text():
-                fail("missing explanation is not marked")
+            # The source prints none; one was written for the app (data/source_corrections.json).
+            written = page.locator(".nk-marrow-ordered").inner_text()
+            if "prints no explanation" in written or "myocardial infarction" not in written:
+                fail("the written explanation is not shown")
 
             if errors:
                 fail("page errors: " + " | ".join(errors[:5]))

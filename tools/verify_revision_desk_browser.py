@@ -82,9 +82,9 @@ def main() -> None:
             # Geist's living flame: a slow flicker driven by Motion while the streak is alive.
             flame=page.locator('.nk-home-streak-flame svg')
             before=flame.evaluate('(n)=>n.style.transform')
-            page.wait_for_timeout(350)
-            after=flame.evaluate('(n)=>n.style.transform')
-            assert before!=after,'living flame should flicker while a streak is alive'
+            # Motion starts a moment after Home renders, later on a busy machine: wait for the first change.
+            try:page.wait_for_function('b=>document.querySelector(".nk-home-streak-flame svg").style.transform!==b',arg=before,timeout=8000)
+            except Exception as exc:raise AssertionError('living flame should flicker while a streak is alive') from exc
             page.emulate_media(reduced_motion='reduce')
             # Motion is decided when Home renders, so re-open Home under reduced motion.
             page.evaluate("window.QB.nav('more')")
