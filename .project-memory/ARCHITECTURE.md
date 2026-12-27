@@ -106,12 +106,10 @@ closed. Raw question bundles and audit metadata remain unchanged.
   checkpoint/sync model. Original results are immutable.
 - Timed-test recovery occupies Home Today's Focus through the existing
   timed-resume core. The Home command-center owner composes `nkHomeStreakMarkup` from existing
-  `currentStreak`/`studyDayKeys`, connects only adjacent studied days in the
-  current local calendar week, and applies CSS-only milestone flame motion.
-  The violet linked rail flows continuously; today’s completed marker has
-  an animated liquid frontier that reaches toward the next neutral dot
-  without changing its studied state. Reduced motion disables trail/frontier,
-  fire flicker, aura and sparks. No new persistence or animation timers.
+  `currentStreak`/`studyDayKeys` and applies CSS-only milestone flame motion.
+  The Geist layer shows studied days as separate ink dots and hides the older
+  violet linked rail, liquid frontier and sparks. Reduced motion disables the
+  flame flicker. No new persistence or animation timers.
   Home period counts use unique answered IDs, answer
   accuracy, and study time; result score/accuracy expose their denominators.
   Result actions retain repeated-tap guards without the 900 ms delay.

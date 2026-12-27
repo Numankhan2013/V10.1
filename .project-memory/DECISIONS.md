@@ -567,6 +567,15 @@ during the session keeps that answer out (Practice withdraws already-recorded
 attempts with FSRS undo events, which already sync). Results are sanitized once
 at creation (`notStudiedIds` marker) and never rewritten later.
 
+## Current look accepted for refinement; DESIGN.md follows it (2026-12-26)
+
+The owner likes the black-and-white Geist look on `main` and wants it refined,
+not redesigned. They declined a bold question line. `DESIGN.md` had still described
+the violet, warm-paper direction of 2026-10-03, which the Geist layer replaced
+from 2026-10-08, so design agents were told to preserve colours the app no longer
+shows. `DESIGN.md` now records the rendered look, and the `--nkg-*` tokens in
+`app.css` are the source of truth for values. Dated design docs stay as history.
+
 ## 2026-12-23 — UWorld-only workspace scoping, excluded UI-chrome ledger, and static Lab Values removal
 
 - UWorld workspace overhaul is strictly isolated to `bank === 'UWorld'` via `html.nk-uw-active` (keeping `nk-uworld-workspace-v1` before `nk-visual-refinement-v1`, using higher specificity against Geist rules, and never modifying PrepLadder or Marrow). A guarded `MutationObserver` on `#app` keeps chrome intact across closure-local `nkInteractionRender()` swaps without touching `question_interaction.js`.
