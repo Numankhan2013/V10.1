@@ -29,3 +29,13 @@ Append the findings of each file to `review/bank_read/out/finalNN.jsonl` **befor
 - `drop` is only for the cross-check of an older reading: every finding of `outNN.jsonl` gets at least one line.
 
 Finish with `python3 review/bank_read/check.py final NN` and fix what it prints. Change no other file and do not commit.
+
+## Cross-check of an older reading
+The worksheet gives, for each question, the stem, options, the explanation (`- ` paragraph or bullet, `= ` table cell) and the older reader's findings. Nothing in it is planted.
+Judge each finding as if it were wrong: most are right, some are not. Write `finalNN.jsonl` in the format above, at least one line per finding:
+- `apply` with your own minimal wording. The proposals are often too long, hedge, or carry notes to an editor: rewrite them. `find` must lie inside one `- ` or `= ` item.
+- `ask` as above. `drop` when textbooks disagree, or it is mere simplification; `find` is then the quote and `replace` is empty.
+Also fix any other clear error you notice in the same question. Do not run check.py; run `python3 review/bank_read/apply.py /tmp/claude-0/s/676930961063/scratchpad/run/bank.json /dev/null <your final file>` and repair every line it prints.
+
+## Status
+Second year: read by Sonnet, medium effort (12 of 12 planted errors caught; Haiku caught 1 of 7 and is not used).
