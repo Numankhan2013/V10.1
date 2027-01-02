@@ -22,7 +22,9 @@
     const t0=nkTodayStart();let reviewed=0,mistakes=0,fresh=0,answered=0;
     const hasById=typeof nkBankQuestionById==='function';
     const bankIds=!hasById&&typeof nkAllStudyQuestions==='function'?new Set(nkAllStudyQuestions().map(q=>String(q.id))):null;
-    Object.keys(state.attempts||{}).forEach(qid=>{
+    // Most questions were not answered today; leave before any lookup.
+    const answeredToday=[];for(const qid in state.attempts||{}){const all=state.attempts[qid];for(let i=(all?.length||0)-1;i>=0;i--)if(all[i]?.at>=t0){answeredToday.push(qid);break;}}
+    answeredToday.forEach(qid=>{
       if(hasById?!nkBankQuestionById(qid):bankIds&&!bankIds.has(String(qid)))return;
       const list=nkTodayAttempts(qid),today=list.filter(a=>Number(a.at)>=t0);if(!today.length)return;
       answered++;

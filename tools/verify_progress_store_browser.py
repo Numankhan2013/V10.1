@@ -91,6 +91,33 @@ with sync_playwright() as p:
     check('seed-q' in st and 'after-q' not in st, f'restored to the migration point {st}')
     d = page.evaluate(IDB_DUMP)
     check(any(m['reason'] == 'before-restore' for m in d['metas']), 'current progress kept as a point before restoring')
+    # A backup file leaves the app and comes back on a device that lost everything.
+    page.evaluate("()=>{const s=QB.getState();s.attempts['physiology-1-1']=[{id:'kept',selected:1,correct:true,at:5,reviewedAt:5,source:'practice'}];QB.saveState();location.hash='more'}")
+    page.wait_for_selector('[data-nkg-act="restore"]', timeout=8000)
+    page.click('[data-nkg-act="restore"]')
+    page.wait_for_selector('#nk-restore-sheet .nkg-restore-list li', timeout=8000)
+    with page.expect_download() as download:
+        page.click('[data-nkg-act="backup-save"]')
+    backup = OUT / 'backup.json'
+    download.value.save_as(str(backup))
+    page.screenshot(path=str(OUT / 'backup.png'))
+    check(json.loads(backup.read_text(encoding='utf-8'))['state']['attempts']['physiology-1-1'][0]['id'] == 'kept', 'backup file holds the answers')
+    page.evaluate("()=>{const s=QB.getState();s.attempts={};s.bookmarks={};QB.saveState()}")
+    (OUT / 'other.json').write_text('{"state":{"attempts":{}}}', encoding='utf-8')
+    (OUT / 'damaged.json').write_text('{"format":"nk-qbank-backup","version":1,"state":{"attempts":[]}}', encoding='utf-8')
+    for name in ('other.json', 'damaged.json'):
+        with page.expect_file_chooser() as chooser:
+            page.click('[data-nkg-act="backup-open"]')
+        chooser.value.set_files(str(OUT / name))
+        page.wait_for_function("document.querySelector('.nkg-restore-status').textContent.startsWith('Nothing was changed')", timeout=8000)
+    with page.expect_navigation(timeout=10000):
+        with page.expect_file_chooser() as chooser:
+            page.click('[data-nkg-act="backup-open"]')
+        chooser.value.set_files(str(backup))
+    page.wait_for_function('window.NKStore && NKStore.backend === "indexeddb" && window.QB', timeout=10000)
+    page.wait_for_timeout(300)
+    st = page.evaluate("QB.getState()")
+    check(st['attempts'].get('physiology-1-1', [{}])[0].get('id') == 'kept' and 'seed-q' in st['bookmarks'], 'the backup file brings everything back')
     check(not errors, 'no page errors ' + json.dumps(errors[:5]))
     print('boot+tests', round(time.time() - t0, 1), 's')
     b.close()

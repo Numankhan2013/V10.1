@@ -49,6 +49,8 @@
     const out={};let compacted=false;
     Object.entries(winners&&typeof winners==='object'&&!Array.isArray(winners)?winners:{}).forEach(([key,value])=>{
       if(!value||typeof value!=='object')return;
+      // Answers never change, so no version of one can win over another: keeping a record each only grew this file.
+      if(key.startsWith('attempts/')){compacted=true;return;}
       if(value.payload!==undefined||value.kind!==undefined||value.entityId!==undefined||value.schemaVersion!==undefined)compacted=true;
       out[key]=nkCompactWinner(value);
     });
@@ -280,8 +282,12 @@
   }
 
   function nkEnvelope(kind,entityId,payload,updatedAt,deleted=false){return {kind,entityId:String(entityId),ownerDevice:nkSyncMeta.deviceId,updatedAt:Math.max(1,Number(updatedAt||Date.now())),deleted:Boolean(deleted),payload:deleted?'':JSON.stringify(payload),schemaVersion:1};}
+  // Saves walk every record. Only text that differs from the last walk is hashed again.
+  const nkSeenPayloads=new Map();
   function nkQueueEnvelope(envelope){
-    const key=`${envelope.kind}/${envelope.entityId}`,signature=nkHash({deleted:envelope.deleted,payload:envelope.payload});
+    const key=`${envelope.kind}/${envelope.entityId}`,seen=nkSeenPayloads.get(key),text=envelope.deleted?null:envelope.payload;
+    const signature=seen&&seen.text===text?seen.signature:nkHash({deleted:envelope.deleted,payload:envelope.payload});
+    if(envelope.kind!=='attempts'&&signature!==seen?.signature)nkSeenPayloads.set(key,{text,signature});
     if(nkSyncMeta.localHashes[key]===signature)return;
     nkSyncMeta.localHashes[key]=signature;envelope.updatedAt=Math.max(Date.now(),Number(envelope.updatedAt||0),Number(nkSyncMeta.winners?.[key]?.updatedAt||0)+1);nkSyncMeta.outbox[key]=envelope;nkCloudRevision++;
   }
@@ -291,8 +297,9 @@
     // The empty boot state would read as deletions of everything synced before.
     if(window.NKStore?.recovering)return;
     const revision=nkCloudRevision;
-    const current={bookmarks:new Set(),modules:new Set(),savedMocks:new Set()};
-    Object.entries(state.attempts||{}).forEach(([qid,list])=>(Array.isArray(list)?list:[]).forEach(attempt=>{if(attempt?.id)nkQueueEnvelope(nkEnvelope('attempts',attempt.id,{qid:String(qid),attempt},Number(attempt.at||0)));}));
+    const current={bookmarks:new Set(),modules:new Set(),savedMocks:new Set()},known=nkSyncMeta.localHashes;
+    // An answer is never edited, so one that was queued before is not looked at again. (An undo may still gain its session.)
+    for(const qid in state.attempts||{}){const list=state.attempts[qid];if(Array.isArray(list))for(const attempt of list)if(attempt?.id&&(attempt.isUndo||known['attempts/'+attempt.id]===undefined))nkQueueEnvelope(nkEnvelope('attempts',attempt.id,{qid,attempt},Number(attempt.at||0)));}
     Object.entries(state.fsrsRatingRevisions||{}).forEach(([qid,list])=>(Array.isArray(list)?list:[]).forEach(attempt=>{if(attempt?.isRatingRevision&&attempt.id)nkQueueEnvelope(nkEnvelope('attempts',attempt.id,{qid:String(qid),attempt},Number(attempt.at||0)));}));
     Object.entries(state.bookmarks||{}).forEach(([qid,value])=>{current.bookmarks.add(String(qid));nkQueueEnvelope(nkEnvelope('bookmarks',qid,{qid:String(qid),active:true},Number(value?.updatedAt||value?.addedAt||0)));});
     if(typeof nkNoteVoiceEnvelopes==='function')nkNoteVoiceEnvelopes(key=>Boolean(nkSyncMeta.localHashes[key])).forEach(([qid,payload,at])=>nkQueueEnvelope(nkEnvelope('noteVoice',qid,payload,at)));
@@ -374,7 +381,7 @@
     try{
       state=defaultState();if(saveState()===false)throw new Error('Local progress could not be saved as cleared.');
       if(typeof nkNoteAssetsForgetAccount==='function')nkNoteAssetsForgetAccount(nkAuth?.uid||'');
-      nkSyncMeta.outbox={};nkSyncMeta.localHashes={};nkSyncMeta.known={};nkSyncMeta.winners={};nkSyncMeta.cursors={};nkSyncMeta.accountGeneration=String(generation||nkSyncMeta.accountGeneration||'legacy');nkSyncMeta.lastSyncAt=null;nkSyncMeta.status='synced';nkSyncMeta.lastError='';nkCloudRevision++;
+      nkSyncMeta.outbox={};nkSyncMeta.localHashes={};nkSyncMeta.known={};nkSyncMeta.winners={};nkSyncMeta.cursors={};delete nkSyncMeta.pullResume;nkSyncMeta.accountGeneration=String(generation||nkSyncMeta.accountGeneration||'legacy');nkSyncMeta.lastSyncAt=null;nkSyncMeta.status='synced';nkSyncMeta.lastError='';nkCloudRevision++;
       if(!nkSaveSyncMeta())throw new Error('Local sync metadata could not be saved as cleared.');
       localStorage.removeItem(NK_PRE_CLOUD_BACKUP);localStorage.removeItem(NK_RESET_PENDING_KEY);
       if(nkSyncMeta.boundUid)localStorage.removeItem(nkAccountSnapshotKey(nkSyncMeta.boundUid));
@@ -428,7 +435,7 @@
         catch(error){const wrapped=new Error(`${envelope.kind} PATCH: ${error.message}`);wrapped.status=error.status;throw wrapped;}
         // A save during the request may have queued a newer revision of this entity.
         if(nkSyncMeta.outbox[key]===envelope)delete nkSyncMeta.outbox[key];
-        nkChooseWinner(envelope);
+        if(envelope.kind!=='attempts')nkChooseWinner(envelope);
         sent++;batchSent++;
       }));
       if(batchSent)nkSaveSyncMeta();
@@ -439,28 +446,38 @@
     if(refused)throw refused;
     return sent;
   }
-  // A pull is billed per document read. Reading the whole account every few minutes can use up a
-  // day's allowance, and then nothing syncs. So automatic pulls read only recent edits, with an
-  // overlap for a device that studied offline; the whole account is read once a day, on Sync now,
-  // on sign-in, and whenever this device's progress is older than what it last pulled into.
-  const NK_PULL_FULL_EVERY=86400000,NK_PULL_OVERLAP=7200000,NK_PULL_BOOT_OVERLAP=3*86400000;
+  // A pull is billed per document read, 50,000 a day for the whole account. So automatic pulls read
+  // only recent edits, with an overlap for a device that studied offline. The whole account is read on
+  // sign-in, whenever this device's progress is older than what it last pulled into, and now and then
+  // as a check: daily while the history is small, up to monthly once it is large. Sync now reads
+  // everything too, until the history is so large that a few taps would use up the day's reads.
+  const NK_PULL_DAY=86400000,NK_PULL_OVERLAP=7200000,NK_PULL_BOOT_OVERLAP=3*NK_PULL_DAY,NK_PULL_PAGE=2000,NK_PULL_RESUME_FOR=7*NK_PULL_DAY;
   function nkPullSince(initial,silent){
-    const now=Date.now(),m=nkSyncMeta,last=Number(m.lastPullAt||0),full=Number(m.fullPullAt||0);
-    if((!initial&&!silent)||m.needsInitialPull||!last||!full||last>now||full>now||now-full>=NK_PULL_FULL_EVERY)return 0;
+    const now=Date.now(),m=nkSyncMeta,last=Number(m.lastPullAt||0),full=Number(m.fullPullAt||0),size=Object.keys(m.localHashes||{}).length;
+    const every=NK_PULL_DAY*(initial||silent?Math.min(30,Math.max(1,Math.ceil(size/2000))):size<5000?0:size/10000);
+    if(m.needsInitialPull||!last||!full||last>now||full>now||now-full>=every)return 0;
     if(m.pullKinds!==NK_SYNC_KINDS.join()||Number(state.stateRevision||0)<Number(m.pulledRevision||0))return 0;
-    return Math.max(0,last-(initial?NK_PULL_BOOT_OVERLAP:NK_PULL_OVERLAP));
+    return Math.max(0,last-(silent&&!initial?NK_PULL_OVERLAP:NK_PULL_BOOT_OVERLAP));
   }
-  async function nkPullKind(kind,token,since=0){
-    const cursor=Math.max(0,Number(nkSyncMeta.cursors[kind]||0)),structuredQuery={from:[{collectionId:kind}],orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'}]};
-    if(since>0)structuredQuery.where={fieldFilter:{field:{fieldPath:'updatedAt'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(Math.trunc(since))}}};
-    // updatedAt is a client clock, not an upload cursor: an offline device can upload a revision
-    // older than the last downloaded timestamp. nkPullSince allows for that.
-    let rows;
-    try{rows=await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}:runQuery`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery})});}
-    catch(error){throw new Error(`${kind} runQuery: ${error.message}`);}
-    const docs=(Array.isArray(rows)?rows:[]).map(row=>row.document).filter(Boolean).map(nkDecodeDocument).filter(e=>e.schemaVersion===1&&e.kind===kind);
-    if(docs.length)nkSyncMeta.cursors[kind]=Math.max(cursor,...docs.map(e=>e.updatedAt));
-    return docs;
+  // Reads one kind, oldest first, a page at a time. `onPage` gets each page and where it ended.
+  async function nkPullKind(kind,token,since=0,after=null,onPage=null){
+    const all=[];
+    for(;;){
+      const cursor=Math.max(0,Number(nkSyncMeta.cursors[kind]||0)),structuredQuery={from:[{collectionId:kind}],orderBy:[{field:{fieldPath:'updatedAt'},direction:'ASCENDING'},{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:NK_PULL_PAGE};
+      if(since>0)structuredQuery.where={fieldFilter:{field:{fieldPath:'updatedAt'},op:'GREATER_THAN_OR_EQUAL',value:{integerValue:String(Math.trunc(since))}}};
+      if(after)structuredQuery.startAt={values:[{integerValue:String(after.at)},{referenceValue:after.name}],before:false};
+      // updatedAt is a client clock, not an upload cursor: an offline device can upload a revision
+      // older than the last downloaded timestamp. nkPullSince allows for that.
+      let rows;
+      try{rows=await nkFetchJson(`${nkFirestoreRoot()}/users/${encodeURIComponent(nkAuth.uid)}:runQuery`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery})});}
+      catch(error){throw new Error(`${kind} runQuery: ${error.message}`);}
+      const found=(Array.isArray(rows)?rows:[]).map(row=>row.document).filter(Boolean),last=found.at(-1);
+      const docs=found.map(nkDecodeDocument).filter(e=>e.schemaVersion===1&&e.kind===kind);
+      if(docs.length)nkSyncMeta.cursors[kind]=docs.reduce((max,e)=>Math.max(max,e.updatedAt),cursor);
+      after=found.length>=NK_PULL_PAGE&&last?.name?{at:nkDecodeDocument(last).updatedAt,name:String(last.name)}:null;
+      if(onPage)await onPage(docs,after);else docs.forEach(doc=>all.push(doc));
+      if(!after)return all;
+    }
   }
   function nkWinnerKey(e){return `${e.kind}/${e.entityId}`;}
   function nkChooseWinner(remote){
@@ -468,7 +485,10 @@
     candidates.sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0)||String(b.ownerDevice||'').localeCompare(String(a.ownerDevice||'')));
     const winner=candidates[0];nkSyncMeta.winners[key]=nkCompactWinner(winner);return winner;
   }
-  function nkRebuildReviews(){
+  // Questions whose answers changed in this pull.
+  let nkPullTouched=new Set();
+  function nkRebuildReviews(only=null){
+    if(only&&typeof nkFsrsReplay==='function'){only.forEach(qid=>nkFsrsReplay(qid,false));return;}
     if(typeof nkFsrsRebuildAll==='function')return nkFsrsRebuildAll(false);
     const intervals=[0.0069,0.04,1,3,7,14,30],reviews={};
     Object.entries(state.attempts||{}).forEach(([qid,list])=>{
@@ -510,6 +530,8 @@
   function nkPracticeConflict(local,remote,type){state.normalPracticeConflict={type,local,remote,detectedAt:Date.now()};nkSyncMeta.lastError='A saved Practice session has mismatched question membership and needs attention on this device.';return local;}
   function nkMergePracticeCheckpoint(incoming){
     const remote=nkSyncPracticeCheckpoint(incoming);if(!remote)return null;
+    // Both copies are closed markers of the same long-finished session: nothing to merge.
+    if(typeof nkClosedCheckpoints!=='undefined'&&nkClosedCheckpoints.has(remote)){const mine=(state.normalPracticeCheckpoints||[]).find(item=>String(item?.sessionId)===remote.sessionId);if(mine&&nkClosedCheckpoints.has(mine)&&mine.membershipHash===remote.membershipHash)return mine;}
     const checkpoints=typeof nkNormalizePracticeCheckpoints==='function'?nkNormalizePracticeCheckpoints(state.normalPracticeCheckpoints,state.normalPracticeCheckpoint):[...(state.normalPracticeCheckpoints||[]),state.normalPracticeCheckpoint].filter(Boolean);
     const local=nkSyncPracticeCheckpoint(checkpoints.find(item=>String(item.sessionId)===String(remote.sessionId)));
     if(!local){checkpoints.push(remote);state.normalPracticeCheckpoints=checkpoints;state.normalPracticeCheckpoint=typeof nkLatestPracticeCheckpoint==='function'?nkLatestPracticeCheckpoint(checkpoints):remote;return remote;}
@@ -571,9 +593,9 @@
     if(typeof value==='object')return Object.entries(value).every(([k,v])=>!NK_UNSAFE_KEY.test(k)&&!NK_SYNC_UNSAFE.test(k)&&nkSyncIdsSafe(v,k,depth+1));
     return true;
   }
-  function nkTrimSyncedList(list,stampOf){
+  function nkTrimSyncedList(list,stampOf,keep=sorted=>sorted.slice(-100)){
     if(!Array.isArray(list)||list.length<=100)return Array.isArray(list)?list:[];
-    return [...list].sort((a,b)=>(stampOf(a)-stampOf(b))||String(a?.id||'').localeCompare(String(b?.id||''))).slice(-100);
+    return keep([...list].sort((a,b)=>(stampOf(a)-stampOf(b))||String(a?.id||'').localeCompare(String(b?.id||''))));
   }
   function nkApplyCloudEnvelope(remote){
     // Highlights, preferences, and modules merge across devices so concurrent edits survive.
@@ -590,7 +612,7 @@
       if(attempt.isRatingRevision&&(!attempt.ratingOf||![2,3,4].includes(Number(attempt.rating))))return false;
       const bucket=attempt.isRatingRevision?(state.fsrsRatingRevisions=state.fsrsRatingRevisions||{}):state.attempts;
       const list=Array.isArray(bucket[qid])?bucket[qid]:[];
-      if(!list.some(a=>String(a.id)===String(attempt.id)))bucket[qid]=[...list,attempt].sort((a,b)=>Number(a.at||0)-Number(b.at||0));
+      if(!list.some(a=>String(a.id)===String(attempt.id))){bucket[qid]=[...list,typeof nkSlimAttempt==='function'?nkSlimAttempt(attempt):attempt].sort((a,b)=>Number(a.at||0)-Number(b.at||0));nkPullTouched.add(qid);}
     }
     else if(active.kind==='bookmarks'){if(active.deleted||!payload?.active)delete state.bookmarks[id];else state.bookmarks[id]={addedAt:Number(active.updatedAt),updatedAt:Number(active.updatedAt)};}
     else if(active.kind==='notes'&&payload&&typeof payload.text==='string'){
@@ -635,8 +657,11 @@
       const prior=state.questionHighlights[id];
       state.questionHighlights[id]={items:nkHlMergeItems(prior?.items,payload.items)};
     }
-    else if(active.kind==='notStudied'&&payload&&typeof nkNsMergeEntry==='function')nkNsMergeEntry(id,payload);
-    else if(active.kind==='abandoned'&&payload&&typeof nkAbMergeEntry==='function')nkAbMergeEntry(payload);
+    else if(active.kind==='notStudied'&&payload&&typeof nkNsMergeEntry==='function'){if(nkNsMergeEntry(id,payload))nkPullTouched.add(String(id));}
+    else if(active.kind==='abandoned'&&payload&&typeof nkAbMergeEntry==='function'){
+      // Leaving a session takes its answers out of their cards.
+      if(nkAbMergeEntry(payload))Object.entries(state.attempts||{}).forEach(([qid,list])=>{if(Array.isArray(list)&&list.some(a=>String(a?.sessionId||'')===id))nkPullTouched.add(qid);});
+    }
     else if(active.kind==='scheduledMocks'&&payload&&typeof nkSchedMergeEntry==='function')nkSchedMergeEntry(payload);
     else if(active.kind==='sessions'){
       const legacy=nkCheckpointFromLegacyCloudSession(payload,active.updatedAt);
@@ -650,24 +675,53 @@
     if(isLatest)nkSyncMeta.localHashes[nkWinnerKey(active)]=nkHash({deleted:active.deleted,payload:active.payload});
     return true;
   }
+  // What a pull can change, without the answers and the review cards built from them: those are
+  // tracked one by one in nkPullTouched, because years of them are too much to compare on every pull.
+  function nkMergeView(){return nkStable({state:{...state,attempts:0,reviews:0},activeSubject});}
   async function nkPullCloud(token,since=0){
-    let count=0;nkCloudMergeChanged=false;
+    let count=0;nkCloudMergeChanged=false;nkPullTouched=new Set();
     const apply=callback=>{
-      const before=nkStable({state,activeSubject});nkCloudApplying=true;
+      const before=nkMergeView();nkCloudApplying=true;
       try{callback();}finally{nkCloudApplying=false;}
-      if(before!==nkStable({state,activeSubject}))nkCloudMergeChanged=true;
+      if(before!==nkMergeView())nkCloudMergeChanged=true;
     };
-    for(const kind of NK_SYNC_KINDS){
-      const docs=await nkPullKind(kind,token,since);
-      if(since>0&&!docs.length)continue;
-      apply(()=>{
-        docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;});
-        if(kind==='tests')state.tests=nkTrimSyncedList(state.tests,x=>Number(x?.createdAt||0));
-        else if(kind==='savedMocks')state.savedMocks=nkTrimSyncedList(state.savedMocks,nkEntityTimestamp);
-        else if(kind==='modules')state.studyModules=nkTrimSyncedList(state.studyModules,nkEntityTimestamp);
+    const rebuild=()=>{
+      if(!nkPullTouched.size)return;
+      nkCloudMergeChanged=true;nkRebuildReviews(nkPullTouched);nkPullTouched=new Set();
+    };
+    // A pull of recent edits mostly returns what this device already has, its own uploads included.
+    const fresh=doc=>{
+      if(!since||nkSyncMeta.localHashes[nkWinnerKey(doc)]!==nkHash({deleted:doc.deleted,payload:doc.payload}))return true;
+      if(doc.kind!=='attempts')nkChooseWinner(doc);return false;
+    };
+    // A full download can outlast one visit or the day's read allowance, so each page is saved with
+    // its place and the next pull goes on from there.
+    let resume=since?null:nkSyncMeta.pullResume;
+    if(!since&&(!resume||resume.uid!==nkAuth.uid||resume.kinds!==NK_SYNC_KINDS.join()||Date.now()-Number(resume.startedAt||0)>NK_PULL_RESUME_FOR||Number(state.stateRevision||0)<Number(resume.revision||0)))
+      resume={uid:nkAuth.uid,kinds:NK_SYNC_KINDS.join(),startedAt:Date.now(),index:0,after:null};
+    for(const [index,kind] of NK_SYNC_KINDS.entries()){
+      if(resume&&index<resume.index)continue;
+      await nkPullKind(kind,token,since,resume&&index===resume.index?resume.after:null,(page,after)=>{
+        const docs=page.filter(fresh);
+        if(docs.length||!since)apply(()=>{
+          docs.forEach(doc=>{nkApplyCloudEnvelope(doc);count++;});
+          if(kind==='tests')state.tests=nkTrimSyncedList(state.tests,x=>Number(x?.createdAt||0),typeof nkKeepTests==='function'?nkKeepTests:undefined);
+          else if(kind==='savedMocks')state.savedMocks=nkTrimSyncedList(state.savedMocks,nkEntityTimestamp);
+          else if(kind==='modules')state.studyModules=nkTrimSyncedList(state.studyModules,nkEntityTimestamp);
+        });
+        if(!resume||!after)return;
+        rebuild();nkCloudApplying=true;
+        try{if(saveState()===false)throw new Error('downloaded progress could not be saved locally');}finally{nkCloudApplying=false;}
+        nkSyncMeta.pullResume=resume={...resume,index,after,revision:Number(state.stateRevision||0)};nkSaveSyncMeta();
       });
     }
-    if(count||!since)apply(()=>{nkRebuildReviews();if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
+    if(resume){
+      nkSyncMeta.pullResume=resume;
+      // The full read is also the check that every answered question has its card.
+      Object.keys(state.attempts||{}).forEach(qid=>{if(!state.reviews?.[qid]&&(typeof nkFsrsActiveAttempts!=='function'||nkFsrsActiveAttempts(qid).length))nkPullTouched.add(qid);});
+    }
+    rebuild();
+    if(count||!since)apply(()=>{if(typeof nkNormalizeStudyModules==='function')nkNormalizeStudyModules();});
     nkSyncMeta.known.bookmarks=Object.keys(state.bookmarks||{});
     nkSyncMeta.known.modules=(state.studyModules||[]).map(module=>String(module.id));
     nkSyncMeta.known.savedMocks=(state.savedMocks||[]).map(mock=>String(mock.id));
@@ -707,7 +761,7 @@
       const changed=resetCleared||(!pushOnly&&nkCloudMergeChanged);
       if(saveState()===false)throw new Error('merged state could not be saved locally');
       // Only once the merged progress is saved: a pull that was lost must be read again.
-      if(!pushOnly){nkSyncMeta.lastPullAt=pullStarted;nkSyncMeta.pulledRevision=Number(state.stateRevision||0);nkSyncMeta.pullKinds=NK_SYNC_KINDS.join();if(!since)nkSyncMeta.fullPullAt=pullStarted;}
+      if(!pushOnly){const began=since?pullStarted:Number(nkSyncMeta.pullResume?.startedAt||pullStarted);delete nkSyncMeta.pullResume;nkSyncMeta.lastPullAt=began;nkSyncMeta.pulledRevision=Number(state.stateRevision||0);nkSyncMeta.pullKinds=NK_SYNC_KINDS.join();if(!since)nkSyncMeta.fullPullAt=began;}
       if(initial)nkCloudReady=true;
       const firstPull=Boolean(nkSyncMeta.needsInitialPull);
       if(firstPull)nkSyncMeta.needsInitialPull=false;

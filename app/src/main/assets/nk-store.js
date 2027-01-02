@@ -190,7 +190,8 @@
     catch (_) { try { nativeRemove.call(local, SYNC_PRIMARY); nativeSet.call(local, SYNC_UNMIRRORED, '1'); } catch (__) {} }
   }
   function announce(raw) {
-    try { var revision = revisionOf(raw); if (channel && revision >= 0) channel.postMessage({ type: 'state', revision: revision }); } catch (_) {}
+    // A whole parse of the progress only to read one number would cost as much as the save.
+    try { var found = /"stateRevision":(\d+)/.exec(raw), revision = found ? Number(found[1]) : revisionOf(raw); if (channel && revision >= 0) channel.postMessage({ type: 'state', revision: revision }); } catch (_) {}
   }
   function flushNow() { if (frozen || !dirty.size) return; flush(); }
   window.addEventListener('pagehide', flushNow);
@@ -252,7 +253,24 @@
   function restore(id) {
     return snapshot('before-restore').then(function () {
       return req(db.transaction('snapshotData').objectStore('snapshotData').get(Number(id)));
-    }).then(function (raw) {
+    }).then(restoreRaw);
+  }
+  // A backup file holds the whole progress, so it outlives this device and the account.
+  function exportText() {
+    var raw = mem.get(PRIMARY);
+    if (raw == null) return null;
+    return '{"format":"nk-qbank-backup","version":1,"savedAt":' + Date.now() + ',"state":' + raw + '}';
+  }
+  function importText(text) {
+    var file, state;
+    try { file = JSON.parse(text); } catch (_) { return Promise.reject(new Error('this is not a QBank backup file')); }
+    if (!file || file.format !== 'nk-qbank-backup' || !file.state) return Promise.reject(new Error('this is not a QBank backup file'));
+    state = file.state;
+    try { window.NKQBankStorage.validate(state); } catch (error) { return Promise.reject(new Error('the backup file is damaged (' + error.message + ')')); }
+    return snapshot('before-restore').then(function () { return restoreRaw(JSON.stringify(state)); });
+  }
+  function restoreRaw(raw) {
+    return Promise.resolve().then(function () {
       if (raw == null) throw new Error('That restore point no longer exists');
       if (!db) throw new Error('On-device storage is unavailable');
       var state = JSON.parse(raw), current = revisionOf(mem.get(PRIMARY) || '{}');
@@ -265,7 +283,7 @@
       kv.delete('qbank_state_pending_v2');
       // The restored copy lacks what was pulled since: the next sync must read the whole account.
       var meta = null;
-      try { meta = JSON.parse(mem.get(SYNC_PRIMARY)); meta.fullPullAt = 0; meta.metaRevision = (Number(meta.metaRevision) || 0) + 1; meta = JSON.stringify(meta); } catch (_) { meta = null; }
+      try { meta = JSON.parse(mem.get(SYNC_PRIMARY)); meta.fullPullAt = 0; delete meta.pullResume; meta.metaRevision = (Number(meta.metaRevision) || 0) + 1; meta = JSON.stringify(meta); } catch (_) { meta = null; }
       if (meta) kv.put(meta, SYNC_PRIMARY);
       return done(tx).then(function () {
         mem.set(PRIMARY, next);
@@ -399,6 +417,8 @@
     snapshot: snapshot,
     snapshots: snapshots,
     restore: restore,
+    exportText: exportText,
+    importText: importText,
     usage: usage,
     flush: flush,
     onChange: function (fn) { listeners.push(fn); }

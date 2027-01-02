@@ -12,10 +12,26 @@
   let nkStorageLastError='';
 
   function nkStorageAdapter(){return window.__NK_STORAGE_ADAPTER||localStorage;}
-  function nkStateClone(value){return JSON.parse(JSON.stringify(value));}
+  // The copy a question action rolls back to. Answers and review cards are replaced,
+  // never edited in place, so the copy shares them: with years of history, copying
+  // each one on every tap took longer than the tap itself.
+  function nkStateClone(value){
+    if(!nkStateObject(value))return JSON.parse(JSON.stringify(value));
+    const {attempts,reviews,...rest}=value,copy=JSON.parse(JSON.stringify(rest));
+    if(nkStateObject(attempts)){copy.attempts={};for(const id in attempts)copy.attempts[id]=Array.isArray(attempts[id])?attempts[id].slice():attempts[id];}
+    else if(attempts!==undefined)copy.attempts=attempts;
+    if(nkStateObject(reviews))copy.reviews={...reviews};else if(reviews!==undefined)copy.reviews=reviews;
+    return copy;
+  }
   function nkStateObject(value){return Boolean(value)&&typeof value==='object'&&!Array.isArray(value);}
   function nkStateRevision(value){const n=Number(value?.stateRevision||0);return Number.isSafeInteger(n)&&n>=0?n:0;}
   function nkCheckpointMembership(ids){let h=2166136261;for(const char of (ids||[]).map(String).join('\u001f')){h^=char.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
+  // Every mock stays in the history for good; finished practice sets, which are far more
+  // frequent, keep the newest 100 so they can no longer push old mocks out.
+  function nkKeepTests(list){
+    const practice=list.filter(t=>t?.kind==='practice');if(practice.length<=100)return list;
+    const old=new Set(practice.slice(0,-100));return list.filter(t=>!old.has(t));
+  }
   function nkNormalPracticeSession(s){
     if(!s||s.mode!=='practice'||s.studyModuleId)return false;
     const origin=[s.originRoute,s.context].filter(Boolean).join(' ').toLowerCase();
@@ -40,10 +56,20 @@
     return out;
   }
   function nkCheckpointRounds(roundHistory,id){return Array.isArray(roundHistory?.[id])?roundHistory[id].length:0;}
+  // A finished session only has to stop an old paused copy from reopening it. After a
+  // month its answers (already in the attempt history) are dropped and the marker stays.
+  const NK_CHECKPOINT_DETAIL_MS=30*86400000,nkClosedCheckpoints=new WeakSet();
   function nkNormalizeCheckpoint(raw){
+    if(nkStateObject(raw)&&nkClosedCheckpoints.has(raw))return raw;
     if(!nkStateObject(raw)||Number(raw.version)!==NK_PRACTICE_CHECKPOINT_VERSION||!raw.sessionId)return null;
     const ids=[...new Set((Array.isArray(raw.sessionQuestionIds)?raw.sessionQuestionIds:[]).map(String).filter(Boolean))];
     if(!ids.length||!NK_PRACTICE_LIFECYCLES.has(String(raw.lifecycle||'')))return null;
+    const endedAt=Number(raw.terminalAt||raw.updatedAt||0);
+    if(NK_PRACTICE_TERMINAL.has(String(raw.lifecycle))&&endedAt>0&&endedAt<Date.now()-NK_CHECKPOINT_DETAIL_MS){
+      const closed={version:NK_PRACTICE_CHECKPOINT_VERSION,sessionId:String(raw.sessionId),sessionQuestionIds:ids,membershipHash:nkCheckpointMembership(ids),context:{},position:{index:0,currentQuestionId:ids[0]},
+        answers:{},submitted:{},questionTimes:{},pendingFsrsRatings:{},questionUpdates:{},lifecycle:String(raw.lifecycle),createdAt:Number(raw.createdAt||endedAt),updatedAt:Math.max(1,Number(raw.updatedAt||endedAt)),terminalAt:endedAt};
+      nkClosedCheckpoints.add(closed);return closed;
+    }
     const position=nkStateObject(raw.position)?raw.position:{};
     const base={...raw};delete base.learningQueue;delete base.roundHistory;delete base.learningReturnIndex;delete base.roundPass;
     return {...base,...nkCheckpointLearning(raw,ids),version:NK_PRACTICE_CHECKPOINT_VERSION,sessionId:String(raw.sessionId),sessionQuestionIds:ids,
@@ -90,12 +116,50 @@
     out.normalPracticeCheckpoint=nkLatestPracticeCheckpoint(out.normalPracticeCheckpoints);
     return out;
   }
-  function nkReadStateCandidate(key){
+  // Older answers carry two full copies of their review card. The card is always
+  // rebuilt from the answers; only the old due date is ever read back.
+  function nkSlimAttempts(value){
+    Object.values(nkStateObject(value?.attempts)?value.attempts:{}).forEach(list=>{if(Array.isArray(list))list.forEach(nkSlimAttempt);});
+    return value;
+  }
+  function nkSlimAttempt(a){
+    if(!a||typeof a!=='object')return a;
+    if('schedulerAfter' in a)delete a.schedulerAfter;
+    const before=a.schedulerBefore;if(before&&typeof before==='object'&&'stability' in before)a.schedulerBefore={due:Number(before.due||before.nextReviewAt||0)};
+    return a;
+  }
+  // The state as text. Answers and cards are most of it and a save changes one of them, so
+  // each question's text is kept and reused while its entries are the very same objects.
+  // An undo can gain its session after it is added, so it is always written out afresh.
+  const nkAttemptText=new Map(),nkReviewText=new Map();
+  function nkStateText(value){
+    const {attempts,reviews,...rest}=value,answers=[],cards=[];
+    for(const id in attempts){
+      const list=attempts[id];if(list===undefined)continue;
+      const kept=nkAttemptText.get(id);let same=Array.isArray(list)&&kept?.list.length===list.length;
+      for(let i=0;same&&i<list.length;i++)same=kept.list[i]===list[i]&&!list[i]?.isUndo;
+      if(same){answers.push(kept.text);continue;}
+      const text=JSON.stringify(id)+':'+JSON.stringify(list);answers.push(text);
+      if(Array.isArray(list))nkAttemptText.set(id,{list:list.slice(),text});
+    }
+    for(const id in reviews){
+      const card=reviews[id];if(card===undefined)continue;
+      const kept=nkReviewText.get(id);if(kept&&kept.card===card){cards.push(kept.text);continue;}
+      const text=JSON.stringify(id)+':'+JSON.stringify(card);cards.push(text);nkReviewText.set(id,{card,text});
+    }
+    return '{"attempts":{'+answers.join(',')+'},"reviews":{'+cards.join(',')+'},'+JSON.stringify(rest).slice(1);
+  }
+  // The last state text read or written here, so a save need not parse its own previous save.
+  let nkPersisted={raw:null,revision:0};
+  function nkReadStateCandidate(key,same){
     const raw=nkStorageAdapter().getItem(key);if(!raw)return null;
-    try{const value=JSON.parse(raw);return {key,value:nkNormalizeState(value),revision:nkStateRevision(value)};}catch(error){return {key,error};}
+    // The backup normally equals the main copy: reading it again would double the start-up time.
+    if(same?.value&&same.raw===raw)return {...same,key};
+    try{const value=JSON.parse(raw);return {key,raw,value:nkNormalizeState(nkSlimAttempts(value)),revision:nkStateRevision(value)};}catch(error){return {key,error};}
   }
   function nkDurableLoadState(){
-    const primary=nkReadStateCandidate(LS_KEY),pending=nkReadStateCandidate(NK_STATE_PENDING_KEY),lkg=nkReadStateCandidate(NK_STATE_LKG_KEY);
+    const primary=nkReadStateCandidate(LS_KEY),pending=nkReadStateCandidate(NK_STATE_PENDING_KEY,primary),lkg=nkReadStateCandidate(NK_STATE_LKG_KEY,primary);
+    if(primary?.value)nkPersisted={raw:primary.raw,revision:primary.revision};
     const valid=[primary,pending,lkg].filter(item=>item&&!item.error).sort((a,b)=>b.revision-a.revision||([LS_KEY,NK_STATE_PENDING_KEY,NK_STATE_LKG_KEY].indexOf(a.key)-[LS_KEY,NK_STATE_PENDING_KEY,NK_STATE_LKG_KEY].indexOf(b.key)));
     if(valid.length){
       const chosen=valid[0];
@@ -193,16 +257,18 @@
       // second full-state clone and the checkpoint normalization done by a
       // redundant primary read on every question tap.
       const next=nkNormalizeState(candidate);
-      let storedRevision=0;
-      if(previousPrimary){try{storedRevision=nkStateRevision(JSON.parse(previousPrimary));}catch(_){}}
+      let storedRevision=0,raw='';
+      if(previousPrimary){if(previousPrimary===nkPersisted.raw)storedRevision=nkPersisted.revision;else try{storedRevision=nkStateRevision(JSON.parse(previousPrimary));}catch(_){}}
       // A save that changes nothing (a tab closed or hidden without studying) writes
       // nothing, so other open tabs are not told their copy is stale.
-      if(previousPrimary&&nkStateRevision(candidate)===storedRevision){next.stateRevision=storedRevision;if(JSON.stringify(next)===previousPrimary){nkStorageClearError();return true;}}
+      if(previousPrimary&&nkStateRevision(candidate)===storedRevision){next.stateRevision=storedRevision;raw=nkStateText(next);if(raw===previousPrimary){nkStorageClearError();return true;}}
       next.stateRevision=Math.max(nkStateRevision(candidate),storedRevision)+1;
-      const raw=JSON.stringify(next);
+      // Text already built for that comparison differs only in its revision number.
+      const mark=`"stateRevision":${storedRevision}`,at=raw.indexOf(mark);
+      raw=at>=0&&raw.indexOf('"stateRevision":',at+mark.length)<0?raw.slice(0,at)+`"stateRevision":${next.stateRevision}`+raw.slice(at+mark.length):nkStateText(next);
       store.setItem(NK_STATE_PENDING_KEY,raw);store.setItem(LS_KEY,raw);
       const check=store.getItem(LS_KEY);if(check!==raw)throw new Error('primary verification failed');
-      store.setItem(NK_STATE_LKG_KEY,raw);store.removeItem(NK_STATE_PENDING_KEY);
+      store.setItem(NK_STATE_LKG_KEY,raw);store.removeItem(NK_STATE_PENDING_KEY);nkPersisted={raw,revision:next.stateRevision};
       candidate.stateSchemaVersion=next.stateSchemaVersion;candidate.stateRevision=next.stateRevision;candidate.normalPracticeCheckpoints=next.normalPracticeCheckpoints;candidate.normalPracticeCheckpoint=next.normalPracticeCheckpoint;
       nkStorageClearError();return true;
     }catch(error){
@@ -224,5 +290,5 @@
     else if(s?.mode==='exam'&&typeof saveExamElapsed==='function')saveExamElapsed();
     const ok=saveState();if(typeof nkCaptureCloudChanges==='function')nkCaptureCloudChanges();return ok;
   }
-  window.NKQBankStorage={persistExternalState:nkDurablePersistExternal,getLastError:()=>nkStorageLastError};
+  window.NKQBankStorage={validate:nkValidateState,persistExternalState:nkDurablePersistExternal,getLastError:()=>nkStorageLastError};
   /* NK_DURABLE_PERSISTENCE_V2_END */

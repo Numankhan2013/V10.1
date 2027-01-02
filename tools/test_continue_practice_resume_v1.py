@@ -27,6 +27,7 @@ global.document={getElementById:()=>null,visibilityState:'visible',addEventListe
 global.setTimeout=fn=>fn();
 
 let route={page:'practice'},saved=0,failSaves=false,oldContinueCalls=0,legacyHomeContinueCalls=0,opened=null,started=null;
+function nkKeepTests(list){return list;}
 let nkSessionEntry=null,CHAPTER_BY_ID;
 let navigatorCalls=0,reviewCalls=0,moduleStartId=null;
 const startStudyModule=id=>{moduleStartId=id;return true};

@@ -68,7 +68,7 @@
     }
     if(ids.length&&!state.tests.some(t=>String(t.id)===resultId)){
       state.tests.push({id:resultId,sessionId:String(s.id),title:s.title,kind:'practice',questionIds:ids,answers,questionTimes:times,correct,incorrect:ids.length-correct,unattempted:0,total:ids.length,attempted:ids.length,totalTimeMs:Object.values(times).reduce((a,b)=>a+b,0),createdAt:now,autoSubmitted:false,originRoute:'quick-revision',revisionQueueKind:kind});
-      state.tests=state.tests.slice(-100);
+      state.tests=nkKeepTests(state.tests);
     }
     // Ending a revision pass never records skipped attempts, and never touches questions after the last one answered.
     nkFsrsSessionOrigin=null;state.activeSession=null;if(saveState()===false)return false;

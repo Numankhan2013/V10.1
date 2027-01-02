@@ -147,7 +147,13 @@
   // Screens ask this for every question of every bank; most were never answered, so those leave at once.
   function nkFsrsActiveAttempts(qid){
     if(!state.attempts?.[qid]?.length)return [];
-    const list=Array.isArray(state.attempts?.[qid])?state.attempts[qid]:[],events=[...list,...(state.fsrsRatingRevisions?.[qid]||[])];
+    const list=Array.isArray(state.attempts?.[qid])?state.attempts[qid]:[],edits=state.fsrsRatingRevisions?.[qid]||[];
+    const order=(a,b)=>Number(a.reviewedAt||a.at||0)-Number(b.reviewedAt||b.at||0)||String(a.id||'').localeCompare(String(b.id||''));
+    // Almost every question has plain answers only: no undo, no changed rating, nothing to resolve.
+    let plain=!edits.length,sorted=true;
+    for(let i=0;plain&&i<list.length;i++){const a=list[i];if(!a||a.isUndo||a.isRatingRevision)plain=false;else if(i&&sorted&&order(list[i-1],a)>0)sorted=false;}
+    if(plain)return sorted?list.slice():[...list].sort(order);
+    const events=[...list,...edits];
     const abandoned=typeof nkAbIds==='function'?nkAbIds():new Set((Array.isArray(state?.abandonedSessions)?state.abandonedSessions:[]).map(e=>String(e?.sessionId||'')).filter(Boolean));
     const undone=new Set(events.filter(a=>a?.isUndo&&a.undoOf&&!(a.reason==='not-studied'&&a.sessionId&&abandoned.has(String(a.sessionId)))).map(a=>String(a.undoOf)));
     const revisions=new Map();
@@ -158,7 +164,7 @@
     return list.filter(a=>a&&!a.isUndo&&!a.isRatingRevision&&!undone.has(String(a.id))).map(a=>{
       const revision=a.correct?revisions.get(String(a.id)):null;
       return revision?{...a,rating:Number(revision.rating),ratingLabel:['','Again','Hard','Good','Easy'][Number(revision.rating)],ratingRevisionId:revision.id}:a;
-    }).sort((a,b)=>Number(a.reviewedAt||a.at||0)-Number(b.reviewedAt||b.at||0)||String(a.id||'').localeCompare(String(b.id||'')));
+    }).sort(order);
   }
   function nkFsrsUnresolvedMistake(qid){return nkFsrsActiveAttempts(String(qid)).at(-1)?.correct===false;}
   // A scheduled-review lapse changes FSRS, but never creates a Practice mistake.
@@ -230,7 +236,7 @@
     // stored attempts so this rating extends the true chain, not an empty card.
     if(!state.reviews[qid]&&nkFsrsActiveAttempts(qid).length)nkFsrsReplay(qid,false);
     const before=nkFsrsCardFromReview(state.reviews[qid],now),out=nkFsrsEngine().next(before,new Date(now),grade),after=nkFsrsCardSnapshot(out.card);
-    const entry={id:attemptId||`${now}_${Math.random().toString(16).slice(2)}`,sessionId:state.activeSession?.id||null,selected:Number(selected),correct,timeSpent:Math.max(0,Number(timeSpent||0)),at:now,reviewedAt:now,source,rating:grade,ratingLabel:['','Again','Hard','Good','Easy'][grade],schedulerVersion:NK_FSRS_VERSION,schedulerPreferences:nkFsrsSchedulingPreferences(),schedulerBefore:nkFsrsCardSnapshot(before),schedulerAfter:after};
+    const entry={id:attemptId||`${now}_${Math.random().toString(16).slice(2)}`,sessionId:state.activeSession?.id||null,selected:Number(selected),correct,timeSpent:Math.max(0,Number(timeSpent||0)),at:now,reviewedAt:now,source,rating:grade,ratingLabel:['','Again','Hard','Good','Easy'][grade],schedulerVersion:NK_FSRS_VERSION,schedulerPreferences:nkFsrsSchedulingPreferences(),schedulerBefore:{due:new Date(before.due).getTime()}};
     // A repeat of a learning card inside the same due-review session (round 2+).
     const round=Array.isArray(state.activeSession?.roundHistory?.[qid])?state.activeSession.roundHistory[qid].length+1:1;if(round>1)entry.learningRound=round;
     if(!state.attempts[qid])state.attempts[qid]=[];state.attempts[qid].push(entry);

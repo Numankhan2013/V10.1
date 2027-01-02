@@ -328,7 +328,7 @@ def sync_script() -> str:
     sync = (MODULES / "cross_device_sync.js").read_text(encoding="utf-8")
     names = [(durable, n) for n in ("nkStateObject", "nkCheckpointMembership", "nkCheckpointLearning", "nkCheckpointRounds", "nkNormalizeCheckpoint", "nkNormalizePracticeCheckpoints", "nkLatestPracticeCheckpoint", "nkCheckpointQuestionUpdate", "nkCheckpointFromSession")]
     names += [(sync, n) for n in ("nkSyncPracticeCheckpoint", "nkSyncTerminalLifecycle", "nkSyncMembership", "nkPracticeConflict", "nkMergePracticeCheckpoint", "nkMergeFsrsPreferences")]
-    return SYNC_CASES.replace("FUNCTIONS", "\n".join(extract_function(text, name).strip() for text, name in names))
+    return SYNC_CASES.replace("FUNCTIONS", "const NK_CHECKPOINT_DETAIL_MS=30*86400000,nkClosedCheckpoints=new WeakSet();\n" + "\n".join(extract_function(text, name).strip() for text, name in names))
 
 
 def test_install_contract() -> None:

@@ -9,7 +9,7 @@ def main():
     script=r'''
 const assert=require('node:assert/strict'),vm=require('node:vm');
 const questions=Array.from({length:27},(_,i)=>({id:'q'+i,correctOption:2}));
-const context={state:{activeSession:null,tests:[]},Date,esc:String,fmtNum:String,nkRevisionScope:{subject:'Biochemistry',bank:'UWorld',topic:''},
+const context={nkKeepTests:list=>list,state:{activeSession:null,tests:[]},Date,esc:String,fmtNum:String,nkRevisionScope:{subject:'Biochemistry',bank:'UWorld',topic:''},
  document:{getElementById:()=>null},saveState:()=>true,navigate:(...args)=>{context.destination=args;},
  nkPracticeResumeEligible:s=>s?.mode==='practice'&&s.context==='normal',nkNormalPracticeSession:s=>s?.context==='normal',
  nkPracticeTerminal:s=>['submitted','completed','discarded'].includes(s?.lifecycle),
@@ -52,7 +52,7 @@ console.log('REVISION_SESSION_SOURCE_OK fullSnapshot=true taggedOnly=true restor
     sa_source=(ROOT/'app/src/main/modules/practice_submit_attempted.js').read_text()
     c1_script=r'''
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const ctx={state:{activeSession:null,tests:[]},Date,Set,Object,Array,String,Boolean,
+const ctx={nkKeepTests:list=>list,state:{activeSession:null,tests:[]},Date,Set,Object,Array,String,Boolean,
   nkPracticeResumeEligible:()=>true,nkPracticeSessionIds:s=>s.questionIds,
   nkRevisionSessionKind:s=>['wrong','bookmarks','due'].includes(s?.revisionQueueKind)?s.revisionQueueKind:'',
   nkNsIsFlagged:()=>false,openSessionReview:()=>'',chapterPage:()=>'',resultPage:()=>'<section class="nk-na-card nk-na-summary"></section>',

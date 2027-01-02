@@ -50,6 +50,7 @@ function nkTopicTitleForQuestion(q){return q.chapter;}
 let state={};
 let route={page:'practice'},routes=[],toasts=[],renders=0,started=null;
 let BY_ID=Object.fromEntries(questions.map(q=>[q.id,q])),dashboard=()=>'<main></main>',morePage=()=>'<main></main>',practicePage=()=>'<main></main>',practiceActionBar=()=>'<div class="fixed-actions nk-session-footer"><div class="fixed-actions-inner"></div></div>',nextQ=()=>{},prevQ=()=>{},goIndex=()=>{},retryCurrent=()=>{},endSession=()=>{},navigate=(page,id)=>{routes.push([page,id]);route={page,id};},recordAttempt=()=>{},qAttempts=()=>[],nkRebuildReviews=()=>{};
+function nkKeepTests(list){return list;}
 function nkQuestionPresentationFor(){return {valid:true};}
 let saveState=()=>{localStorage.setItem(LS_KEY,JSON.stringify(state));return true;};const render=()=>{renders++;},showToast=m=>toasts.push(m),savePracticeElapsed=()=>{},saveExamElapsed=()=>{},haptic=()=>{},closeQuestionNavigator=()=>{},esc=x=>String(x).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'})[c]),shell=x=>x,fmtNum=n=>String(n),navIcon=n=>'<svg data-icon="'+n+'"></svg>';
 let startSession=(ids,mode,title)=>{started={ids,mode,title};return true;};

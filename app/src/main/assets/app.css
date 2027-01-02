@@ -4352,6 +4352,7 @@ html[data-nk-ui="geist"] :is(body,#nkg-root) .nkg-restore-empty { margin: 16px 0
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nkg-restore-rows[aria-busy="true"] { min-height: 120px; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nkg-restore-meta { margin: 24px 0 0 !important; font: 400 var(--nkg-t-xs)/1.4 var(--nkg-font-sans) !important; color: var(--nkg-fg-3) !important; }
 html[data-nk-ui="geist"] :is(body,#nkg-root) .nkg-restore-meta:empty { display: none; }
+html[data-nk-ui="geist"] :is(body,#nkg-root) .nkg-backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 
 /* Text fields stay at 16px: below that iOS Safari zooms the page on focus. */
 html[data-nk-ui="geist"] :is(body,#nkg-root) :is(#app, body) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select) { font-size: 16px !important; }

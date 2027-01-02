@@ -501,6 +501,9 @@
       '<button type="button" class="nk-modal-close" aria-label="Close" data-nkg-act="restore-close">' + iconSvg('x', 20) + '</button></header>' +
       '<div class="nk-mock-sheet-body"><p class="nkg-restore-lede">Saved automatically on this device while you study. Restoring keeps your current progress as a point too, so you can undo it.</p>' +
       '<p class="nkg-restore-status" role="status" aria-live="polite"></p><div class="nkg-restore-rows" aria-busy="true"></div>' +
+      '<h3 class="nkg-restore-day">Backup file</h3><p class="nkg-restore-lede">Keep one somewhere safe, such as Files or Drive, every few months. It holds your answers, reviews, tests and written notes. Photos and recordings in notes stay in your account.</p>' +
+      '<div class="nkg-backup-actions">' + (window.QBankShell ? '' : '<button type="button" class="nkg-btn nkg-btn-secondary nkg-btn-sm" data-nkg-act="backup-save">Save backup file</button>') +
+      '<button type="button" class="nkg-btn nkg-btn-secondary nkg-btn-sm" data-nkg-act="backup-open">Restore from file</button></div>' +
       '<p class="nkg-restore-meta"></p></div></section></div>');
     var sheet = document.getElementById('nk-restore-sheet');
     window.NKStore.snapshots().then(function (list) {
@@ -511,6 +514,38 @@
       var meta = sheet.querySelector('.nkg-restore-meta');
       if (meta) meta.textContent = (window.NKStore.backend === 'indexeddb' ? 'On-device database' : 'Browser storage') + ' · progress ' + bytesLabel(u.progressBytes || 0);
     });
+  }
+  function restoreStatus(text) { var s = document.querySelector('#nk-restore-sheet .nkg-restore-status'); if (s) { s.textContent = text; s.scrollIntoView({ block: 'nearest' }); } }
+  function saveBackup() {
+    var text = window.NKStore.exportText(), now = new Date();
+    if (!text) { restoreStatus('There is no progress to save yet.'); return; }
+    var name = 'QBank backup ' + now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + '.json';
+    var file = new File([text], name, { type: 'application/json' });
+    var download = function () {
+      var url = URL.createObjectURL(file), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      restoreStatus('Backup file saved: ' + bytesLabel(file.size) + '.');
+    };
+    // An installed iPad app has no downloads list; its share sheet offers Save to Files.
+    if (coarsePointer() && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(function () { restoreStatus('Backup file shared: ' + bytesLabel(file.size) + '.'); }, function (error) { if (!error || error.name !== 'AbortError') download(); });
+    } else download();
+  }
+  function coarsePointer() { return Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); }
+  function openBackup() {
+    var input = document.createElement('input');
+    input.type = 'file'; input.accept = '.json,application/json'; input.hidden = true; input.id = 'nk-backup-input';
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0]; input.remove();
+      if (!file) return;
+      restoreStatus('Reading the backup file…');
+      file.text().then(window.NKStore.importText).then(function () {
+        restoreStatus('Restored. Reopening…');
+        window.setTimeout(function () { location.reload(); }, 450);
+      }, function (error) { restoreStatus('Nothing was changed: ' + (error && error.message || 'the file could not be read') + '.'); });
+    });
+    document.body.appendChild(input); input.click();
   }
   function closeRestore() { var s = document.getElementById('nk-restore-sheet'); if (s) s.remove(); }
   var restoreArmed = null;
@@ -572,6 +607,8 @@
     else if (act === 'restore') openRestore();
     else if (act === 'restore-close') closeRestore();
     else if (act === 'restore-pick') pickRestore(t);
+    else if (act === 'backup-save') saveBackup();
+    else if (act === 'backup-open') openBackup();
     else if (act === 'edit-name' || act === 'cancel-name') {
       var form = document.querySelector('.nkg-name-form'), btn = document.querySelector('[data-nkg-act="edit-name"]');
       if (!form) return;

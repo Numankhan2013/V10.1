@@ -232,8 +232,13 @@ __NK_DATA_UWORLD_SCRIPTS__<script>(() => {
   // question list changes; per-question lookups used to rebuild it every call.
   let nkAllBankQuestionsCache=null;
   function nkAllBankQuestionsBuild(){
-    const sources=Object.values(BANKS_BY_SUBJECT).flatMap(records=>records),c=nkAllBankQuestionsCache;
-    if(c&&c.sources.length===sources.length&&sources.every((r,i)=>r===c.sources[i]&&r.questions===c.lists[i]&&(r.questions||[]).length===c.lengths[i]))return c;
+    // This check runs for every question lookup, so it walks the records without building a list.
+    const c=nkAllBankQuestionsCache;
+    if(c){let i=0,same=true;
+      for(const key in BANKS_BY_SUBJECT){for(const r of BANKS_BY_SUBJECT[key]){if(r!==c.sources[i]||r.questions!==c.lists[i]||(r.questions?r.questions.length:0)!==c.lengths[i]){same=false;break;}i++;}if(!same)break;}
+      if(same&&i===c.sources.length)return c;
+    }
+    const sources=Object.values(BANKS_BY_SUBJECT).flatMap(records=>records);
     const all=sources.flatMap(record=>(record.questions||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
     // Printed-twice questions (tools/question_repeats.py) are offered nowhere, but past work still opens them by ID.
     const repeats=sources.flatMap(record=>(record.repeats||[]).map(q=>({...q,subject:q.subject||record.subject,bank:q.bank||record.bank||'PrepLadder'})));
@@ -2229,7 +2234,7 @@ function dashboard(){
       totalTimeMs, createdAt:Date.now(), autoSubmitted:false
     };
     state.tests.push(test);
-    state.tests=state.tests.slice(-100);
+    state.tests=nkKeepTests(state.tests);
     if(s.studyModuleId) nkCompleteStudyModule(s.studyModuleId,test);
     state.activeSession=null;
     saveState();
@@ -2412,7 +2417,7 @@ function dashboard(){
   function prevQ(){ const s=state.activeSession;if(!s)return;if(s.mode==='practice')savePracticeElapsed();else if(s.mode==='exam')saveExamElapsed();if(s.index>0){s.index--;s.questionEnteredAt=Date.now();saveState();render();}}
   function selectExam(n){const s=state.activeSession;if(!s||s.mode!=='exam')return;const q=s.questionIds[s.index];s.answers[q]=n;haptic(7);saveState();render();}
   function toggleBookmark(qid){if(state.bookmarks[qid]){delete state.bookmarks[qid];showToast('Bookmark removed.');}else{state.bookmarks[qid]={addedAt:Date.now()};showToast('Bookmarked for later.','good');}saveState();render();}
-  function submitExam(auto=false){closeQuestionNavigator();const s=state.activeSession;if(!s||s.mode!=='exam')return;if(s.timerMode==='per-question')nkStrictCommitCurrent();saveExamElapsed();const qt=s.questionTimes||{},strict=s.timerMode==='per-question';let correct=0,incorrect=0,attempted=0;Object.entries(s.answers||{}).forEach(([id,sel])=>{if(!sel)return;attempted++;const q=BY_ID[id]||nkFindStudyQuestion(id),ok=q&&Number(q.correctOption)===Number(sel);if(ok)correct++;else incorrect++;recordAttempt(id,sel,qt[id]||0,'exam');});const unattempted=s.questionIds.length-attempted;nkMarkSkippedFromSession(s);const raw=Date.now()-s.startedAt,totalTimeMs=strict?s.questionIds.reduce((n,id)=>n+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,nkExamTotalSeconds(s)*1000);const test={id:`t_${Date.now()}_${Math.random().toString(16).slice(2)}`,title:s.title,sessionId:s.id,questionIds:[...s.questionIds],answers:{...s.answers},questionTimes:{...qt},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:Date.now(),autoSubmitted:auto,timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{}),...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);state.tests.push(test);state.tests=state.tests.slice(-100);state.activeSession=null;saveState();document.querySelectorAll('#toast-root .toast').forEach(e=>e.remove());navigate('result',test.id);}
+  function submitExam(auto=false){closeQuestionNavigator();const s=state.activeSession;if(!s||s.mode!=='exam')return;if(s.timerMode==='per-question')nkStrictCommitCurrent();saveExamElapsed();const qt=s.questionTimes||{},strict=s.timerMode==='per-question';let correct=0,incorrect=0,attempted=0;Object.entries(s.answers||{}).forEach(([id,sel])=>{if(!sel)return;attempted++;const q=BY_ID[id]||nkFindStudyQuestion(id),ok=q&&Number(q.correctOption)===Number(sel);if(ok)correct++;else incorrect++;recordAttempt(id,sel,qt[id]||0,'exam');});const unattempted=s.questionIds.length-attempted;nkMarkSkippedFromSession(s);const raw=Date.now()-s.startedAt,totalTimeMs=strict?s.questionIds.reduce((n,id)=>n+Math.min(60000,Math.max(Number(qt[id]||0),Number(s.strictQuestionTime?.[id]||0))),0):Math.min(raw,nkExamTotalSeconds(s)*1000);const test={id:`t_${Date.now()}_${Math.random().toString(16).slice(2)}`,title:s.title,sessionId:s.id,questionIds:[...s.questionIds],answers:{...s.answers},questionTimes:{...qt},correct,incorrect,unattempted,total:s.questionIds.length,attempted,totalTimeMs,createdAt:Date.now(),autoSubmitted:auto,timerEnabled:true,timerMode:s.timerMode||'global',originRoute:s.originRoute,...(s.uworldTestMeta?{uworldTestMeta:JSON.parse(JSON.stringify(s.uworldTestMeta))}:{}),...(s.marking?{marking:{...s.marking}}:{}),...(s.secondsPerQuestion?{secondsPerQuestion:nkExamSecondsPer(s)}:{}),...(s.scheduledMockId?{scheduledMockId:s.scheduledMockId}:{}),...(s.makeupFor?{makeupFor:String(s.makeupFor)}:{}),...(strict?{expired:Object.fromEntries(Object.keys(s.strictExpired||{}).filter(id=>!s.answers?.[id]).map(id=>[id,true]))}:{})};if(typeof nkSchedNoteTaken==='function')nkSchedNoteTaken(s,test);state.tests.push(test);state.tests=nkKeepTests(state.tests);state.activeSession=null;saveState();document.querySelectorAll('#toast-root .toast').forEach(e=>e.remove());navigate('result',test.id);}
 
   function resetProgress(){return nkResetProgress();}
   function openTest(id){ navigate('result',id); }

@@ -58,7 +58,7 @@ const saveState=()=>localStorage.setItem(LS_KEY,JSON.stringify(state)),startSess
 {core}
 nkFsrsInit();assert.equal(state.reviews.q0.schemaVersion,2);assert.equal(state.reviews.q0.nextReviewAt,now+123456,'legacy due date preserved');assert(nkFsrsAllQuestions().some(q=>q.id==='marrow-extra'),'FSRS question universe must include dynamically integrated bank questions');
 const before=JSON.stringify(state.reviews.q0);nkFsrsReplay('q0',true);assert.equal(JSON.stringify(state.reviews.q0),before,'replay deterministic');
-nkFsrsRecordAttempt('q0',1,1000,'practice',4);const latest=state.attempts.q0.at(-1);assert.equal(latest.rating,4);assert.equal(latest.schedulerVersion,'fsrs6');assert(latest.schedulerBefore&&latest.schedulerAfter);assert.equal(state.reviews.q0.legacyDueOverride,null);assert.equal(nkFsrsEligibility(questions[0]),'attempted','correct-only attempts must remain in the FSRS pool');
+nkFsrsRecordAttempt('q0',1,1000,'practice',4);const latest=state.attempts.q0.at(-1);assert.equal(latest.rating,4);assert.equal(latest.schedulerVersion,'fsrs6');assert(latest.schedulerBefore.due>0&&!('schedulerAfter' in latest),'an answer keeps the old due date, not copies of its card');assert.equal(state.reviews.q0.legacyDueOverride,null);assert.equal(nkFsrsEligibility(questions[0]),'attempted','correct-only attempts must remain in the FSRS pool');
 state.attempts.q1=[{{id:'binary-wrong',selected:2,correct:false,at:now-2000}},{{id:'binary-good',selected:1,correct:true,at:now-1000}}];nkFsrsReplay('q1');assert.equal(state.reviews.q1.repetitions,2,'legacy binary attempts replay');assert.equal(nkFsrsEligibility(questions[1]),'wrong');
 const empty=window.FSRS.createEmptyCard(new Date(now)),preview=nkFsrsEngine().repeat(empty,new Date(now));[1,2,3,4].forEach(r=>assert(preview[r].card.due instanceof Date));
 for(let i=2;i<162;i++){{state.attempts['q'+i]=[{{id:'a'+i,selected:2,correct:false,at:now-i}}];state.reviews['q'+i]={{schemaVersion:2,due:now-1,nextReviewAt:now-1,state:i===2?1:2,stability:2,difficulty:5,repetitions:1,lapses:1,elapsedDays:0,scheduledDays:1,lastReview:now-86400000}};}}
@@ -93,7 +93,7 @@ assert.equal(state.attempts.q184.length,1,'rating edits do not add attempts');
 assert.equal(state.reviews.q184.repetitions,1,'rating edits do not inflate FSRS reviews');
 assert.equal(nkFsrsActiveAttempts('q184')[0].reviewedAt,ratedAt);
 assert.equal(nkFsrsActiveAttempts('q184')[0].rating,4);
-const expected=nkFsrsEngine(rated.schedulerPreferences).next(nkFsrsCardFromReview(rated.schedulerBefore,ratedAt),new Date(ratedAt),4).card;
+const expected=nkFsrsEngine(rated.schedulerPreferences).next(window.FSRS.createEmptyCard(new Date(ratedAt)),new Date(ratedAt),4).card;
 assert.equal(state.reviews.q184.due,new Date(expected.due).getTime(),'amended schedule is computed from the original pre-review card');
 const revisionCount=state.fsrsRatingRevisions.q184.length;nkRateCurrent(4,'q184','rating-session');
 assert.equal(state.fsrsRatingRevisions.q184.length,revisionCount,'repeated grade is idempotent');

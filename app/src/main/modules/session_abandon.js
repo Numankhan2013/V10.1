@@ -29,11 +29,12 @@
       total:num(raw.total),answered:num(raw.answered),startedAt:num(raw.startedAt),abandonedAt:at,updatedAt:Math.max(at,num(raw.updatedAt))};
   }
   // Abandoned session IDs, cached per list (the list only ever grows or is replaced).
-  let nkAbCache={list:null,sig:'',ids:new Set()};
+  let nkAbCache={list:null,size:0,first:'',last:'',ids:new Set()};
   function nkAbIds(){
     const list=Array.isArray(state?.abandonedSessions)?state.abandonedSessions:[];
-    const sig=list.length+':'+(list[0]?.sessionId||'')+':'+(list[list.length-1]?.sessionId||'');
-    if(nkAbCache.list!==list||nkAbCache.sig!==sig)nkAbCache={list,sig,ids:new Set(list.map(e=>String(e?.sessionId||'')).filter(Boolean))};
+    // Compared field by field: every answer on every screen asks this.
+    const c=nkAbCache,size=list.length,first=list[0]?.sessionId||'',last=list[size-1]?.sessionId||'';
+    if(c.list!==state?.abandonedSessions||c.size!==size||c.first!==first||c.last!==last)nkAbCache={list:state?.abandonedSessions,size,first,last,ids:new Set(list.map(e=>String(e?.sessionId||'')).filter(Boolean))};
     return nkAbCache.ids;
   }
   function nkAbIsAbandoned(sessionId){return Boolean(sessionId)&&nkAbIds().has(String(sessionId));}

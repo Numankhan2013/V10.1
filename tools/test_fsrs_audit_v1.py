@@ -223,12 +223,12 @@ for(const r of [2,3,4]){
 const qid=r===2?'q23':r===3?'q24':'q25';
 const pv=nkFsrsPreview(qid,T,'');
 nkFsrsRecordAttempt(qid,1,0,'practice',r,T);
-CHECK('S8 preview==record grade '+r,()=>{const a=state.attempts[qid][0];assert.equal(a.schedulerAfter.due,new Date(pv[r].card.due).getTime(),'due');assert.equal(a.schedulerAfter.stability,Number(pv[r].card.stability));});}
+CHECK('S8 preview==record grade '+r,()=>{const a=state.reviews[qid];assert.equal(a.due,new Date(pv[r].card.due).getTime(),'due');assert.equal(a.stability,Number(pv[r].card.stability));});}
 const qid='q26';
 nkFsrsRecordAttempt(qid,2,0,'practice',1,T-10*60000); // wrong -> Again
 const pv2=nkFsrsPreview(qid,T,'');
 nkFsrsRecordAttempt(qid,1,0,'practice',3,T);
-CHECK('S8b relearning preview==record',()=>{const a=state.attempts[qid][1];assert.equal(a.schedulerAfter.due,new Date(pv2[3].card.due).getTime());});
+CHECK('S8b relearning preview==record',()=>{const a=state.reviews[qid];assert.equal(a.due,new Date(pv2[3].card.due).getTime());});
 }
 
 // ---------- S9 settings changes don't rewrite history; cache==replay ----------

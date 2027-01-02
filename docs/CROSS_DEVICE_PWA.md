@@ -186,8 +186,13 @@ Uploads acknowledge only the revision sent, preserving edits made while a reques
 is in flight. All requests in a parallel batch settle before retry; failed entries
 remain pending. Downloads reconcile all user revisions rather than filtering by
 client timestamps, which can miss old revisions uploaded after offline study.
-This increases reads as history grows; a future incremental implementation needs
-a server-assigned cursor.
+Since 2027-01-02 this stays inside Firestore's free 50,000 reads a day however
+long the history gets: automatic pulls read recent edits with an overlap, and the
+whole account is read on sign-in, after a restore, and then daily (small history)
+to monthly (large). Sync now reads everything until the history passes 5,000
+records, then at most every size/10,000 days. A full read comes in pages of 2,000;
+each page is saved with its place (`pullResume`), so a download cut short by the
+day's allowance continues later. `tools/test_long_history_v1.py` covers this.
 
 PWA updates wait for the Update button. Controller changes reload the page only
 following that action, once per page. HTTP errors retain backend reason codes and
