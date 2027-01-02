@@ -65,6 +65,10 @@ def main() -> None:
     assert q["question"].endswith("urine pH 6.5")
     assert q["options"][1]["text"] == "Middle" and q["correctOption"] == 1 and q["correctAnswerText"] == "Anterior"
 
+    emptied = {"questions": [question()]}
+    apply_corrections([emptied], [{"id": "q1", "reason": "test", "edits": [{"find": "a p**ale waxy disc** here", "replace": ""}]}])
+    assert emptied["questions"][0]["structuredExplanation"]["blocks"][2]["items"] == ["plain string item"]
+
     def fails(records: list[dict], ledger_: list[dict], why: str) -> None:
         try:
             apply_corrections(records, ledger_)

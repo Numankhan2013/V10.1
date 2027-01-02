@@ -159,6 +159,15 @@ def _written_blocks(text: str) -> list[dict]:
     return blocks
 
 
+def _drop_emptied(node: dict, name: str) -> None:
+    """A paragraph or bullet whose whole text was taken out leaves no empty line behind."""
+    for part in node.get(name) or []:
+        if isinstance(part, dict):
+            _drop_emptied(part, "items")
+    if node.get(name):
+        node[name] = [p for p in node[name] if not (isinstance(p, dict) and p.get("text") == "" and not p.get("items"))]
+
+
 def correct_question(q: dict, entry: dict) -> None:
     for edit in entry.get("edits") or []:
         find, replace, hits = edit["find"], edit["replace"], 0
@@ -168,6 +177,8 @@ def correct_question(q: dict, entry: dict) -> None:
                 hits += shown
         if not hits:
             raise CorrectionError(f"{q['id']}: correction text not found: {find[:80]!r}")
+        if not replace and isinstance(q.get("structuredExplanation"), dict):
+            _drop_emptied(q["structuredExplanation"], "blocks")
     for fix in entry.get("tables") or []:
         body = q.get("structuredExplanation") or {}
         if fix.get("place"):
