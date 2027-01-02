@@ -51,14 +51,15 @@ def main():
     ledger, bad, work = {}, 0, {}
     rulings = json.loads((Path(__file__).parent / "rulings.json").read_text(encoding="utf-8"))
 
-    def land(where, qid, find, replace, why):
+    def land(where, qid, find, replace, why, place=None, quiet=False):
         nonlocal bad
         find, replace = (re.sub(r"^• *", "", t) for t in (find, replace))
         q = work.setdefault(qid, copy.deepcopy(bank[qid]))
         entry = ledger.setdefault(qid, {"id": qid, "reason": ""})
         made = None
-        for a, b in ((find, replace), (find.replace("; ", "\n"), replace.replace("; ", "\n"))):  # packs show a cell's lines joined by "; "
-            made = made or next(filter(None, (edit(node[key], a, b) for node, key, shown in _fields(q) if shown)), None)
+        # Packs join a cell's lines by "; " and number the lines of a list.
+        for a, b in ((find, replace), (find.replace("; ", "\n"), replace.replace("; ", "\n")), (re.sub(r"^\d+\. ", "", find), re.sub(r"^\d+\. ", "", replace))):
+            made = made or next(filter(None, (edit(node[key], a, b) for node, key, shown in _fields(q) if shown and place in (None, plain(node[key])[0]))), None)
         option = next((n for n, o in enumerate(q["options"], 1) if find in str(o["text"])), None)
         if not made and (find in q["question"] or option):
             if find in q["question"]:
@@ -69,29 +70,37 @@ def main():
                 entry.setdefault("optionText", {}).update(change["optionText"])
             correct_question(q, change)
             entry["reason"] = f"{entry['reason']} {why}".strip()
-            return
+            return True
         if not made or made[0] == made[1]:
-            bad += 1
             if not entry["reason"]:
                 del ledger[qid]
+            if quiet:
+                return False
+            bad += 1
             print(f"{where} {qid}: {'not found' if not made else 'no change'}: {find[:90]!r}")
             return
         one = {"find": made[0], "replace": made[1]}
+        if place:
+            one["in"] = next(node[key] for node, key, shown in _fields(q) if shown and plain(node[key])[0] == place)
         correct_question(q, {"edits": [one]})
         if why not in entry["reason"]:
             entry["reason"] = f"{entry['reason']} {why}".strip()
         entry.setdefault("edits", []).append(one)
+        return True
 
+    # A ruling goes before the readers' lines; one that quotes a line's wording goes after them.
+    later = [(e["id"], t, e["reason"]) for e in rulings["questions"] for t in e.get("text", []) if not land("ruling", e["id"], *t[:2], e["reason"], *t[2:], quiet=True)]
+    ruled = {e["id"] for e in rulings["questions"] if e.get("text")}
     for name in sys.argv[3:]:
         mine = rulings["lines"].get(re.sub(r"\D", "", Path(name).name), {})
         for n, line in enumerate(filter(str.strip, Path(name).read_text(encoding="utf-8").splitlines())):
             f = json.loads(line)
             if n in mine.get("drop", []) or f["verdict"] != "apply" and n not in mine.get("apply", []):
                 continue
-            land(f"{Path(name).name}:{n}", f["id"], f["find"], mine.get("reword", {}).get(str(n), f["replace"]), f["why"])
+            land(f"{Path(name).name}:{n}", f["id"], f["find"], mine.get("reword", {}).get(str(n), f["replace"]), f["why"], quiet=f["id"] in ruled)
+    for qid, (find, replace, *place), why in later:  # a third text names the one paragraph or cell meant
+        land("ruling", qid, find, replace, why, *place)
     for e in rulings["questions"]:
-        for find, replace in e.get("text", []):
-            land("ruling", e["id"], find, replace, e["reason"])
         entry = ledger.setdefault(e["id"], {"id": e["id"], "reason": e["reason"]})
         rest = {k: v for k, v in e.items() if k not in ("id", "reason", "text")}
         correct_question(copy.deepcopy(bank[e["id"]]), {k: v for k, v in rest.items()})

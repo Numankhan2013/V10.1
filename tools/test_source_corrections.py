@@ -69,6 +69,13 @@ def main() -> None:
     apply_corrections([emptied], [{"id": "q1", "reason": "test", "edits": [{"find": "a p**ale waxy disc** here", "replace": ""}]}])
     assert emptied["questions"][0]["structuredExplanation"]["blocks"][2]["items"] == ["plain string item"]
 
+    one_place = {"questions": [question()]}
+    body = one_place["questions"][0]["structuredExplanation"]
+    body["blocks"] = [{"type": "paragraph", "text": t} for t in ("PAS+", "Diffuse PAS+, CD71")]
+    apply_corrections([one_place], [{"id": "q1", "reason": "test", "edits": [{"find": "PAS+", "replace": "MPO+", "in": "PAS+"}]}])
+    assert [b["text"] for b in body["blocks"]] == ["MPO+", "Diffuse PAS+, CD71"]
+    assert "MPO+" in one_place["questions"][0]["explanation"] and "Diffuse PAS+, CD71" in one_place["questions"][0]["explanation"]
+
     def fails(records: list[dict], ledger_: list[dict], why: str) -> None:
         try:
             apply_corrections(records, ledger_)

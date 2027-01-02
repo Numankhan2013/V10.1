@@ -159,6 +159,12 @@ def _written_blocks(text: str) -> list[dict]:
     return blocks
 
 
+def _flatten(q: dict) -> None:
+    from explanation_layout import flat
+    body = q["structuredExplanation"]
+    q["explanation"] = flat(body["blocks"], {t.get("table_id"): t for t in body.get("tables") or []})
+
+
 def _drop_emptied(node: dict, name: str) -> None:
     """A paragraph or bullet whose whole text was taken out leaves no empty line behind."""
     for part in node.get(name) or []:
@@ -172,13 +178,15 @@ def correct_question(q: dict, entry: dict) -> None:
     for edit in entry.get("edits") or []:
         find, replace, hits = edit["find"], edit["replace"], 0
         for node, key, shown in _fields(q):
-            if find in node[key]:
+            if find in node[key] and ("in" not in edit or shown and node[key] == edit["in"]):
                 node[key] = node[key].replace(find, replace)
                 hits += shown
         if not hits:
             raise CorrectionError(f"{q['id']}: correction text not found: {find[:80]!r}")
         if not replace and isinstance(q.get("structuredExplanation"), dict):
             _drop_emptied(q["structuredExplanation"], "blocks")
+        if "in" in edit:  # one paragraph, bullet or cell only: the flat copies follow the blocks
+            _flatten(q)
     for fix in entry.get("tables") or []:
         body = q.get("structuredExplanation") or {}
         if fix.get("place"):
@@ -193,8 +201,7 @@ def correct_question(q: dict, entry: dict) -> None:
             body["blocks"].remove(loose[0])
         table["columns"], table["rows"] = fix["columns"], fix["rows"]
         # The flat copy (search, key takeaway) follows the blocks.
-        from explanation_layout import flat
-        q["explanation"] = flat(body["blocks"], {t.get("table_id"): t for t in body["tables"]})
+        _flatten(q)
     if entry.get("explanation"):
         if any(node[key].strip() for node, key, _shown in _fields(q)):
             raise CorrectionError(f"{q['id']}: already has an explanation; use edits")
