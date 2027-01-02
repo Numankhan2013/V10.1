@@ -4,7 +4,11 @@
   apply.py <bank.json> <ledger out> out/final05.jsonl ...
 
 bank.json is the finished bank without this ledger. Every "apply" line must lie inside one
-paragraph, bullet or cell; bold in the unchanged words is kept. Lines that do not land are printed."""
+paragraph, bullet or cell; bold in the unchanged words is kept. Lines that do not land are printed.
+
+rulings.json holds Claude's own decisions: "lines" says per pack which "ask" lines to apply after all
+("apply"), which lines to leave out ("drop") and which to word differently ("reword"); "questions" are
+ledger entries whose "text" pairs are quoted from the explanation as it reads, without bold marks."""
 import copy, json, re, sys
 from pathlib import Path
 
@@ -45,24 +49,40 @@ def edit(raw, find, replace):
 def main():
     bank = {q["id"]: q for q in json.loads(Path(sys.argv[1]).read_text())}
     ledger, bad, work = {}, 0, {}
+    rulings = json.loads((Path(__file__).parent / "rulings.json").read_text(encoding="utf-8"))
+
+    def land(where, qid, find, replace, why):
+        nonlocal bad
+        find, replace = (re.sub(r"^• *", "", t) for t in (find, replace))
+        q = work.setdefault(qid, copy.deepcopy(bank[qid]))
+        made = next(filter(None, (edit(node[key], find, replace) for node, key, shown in _fields(q) if shown)), None)
+        if not made or made[0] == made[1]:
+            bad += 1
+            print(f"{where} {qid}: {'not found' if not made else 'no change'}: {find[:90]!r}")
+            return
+        one = {"find": made[0], "replace": made[1]}
+        correct_question(q, {"edits": [one]})
+        entry = ledger.setdefault(qid, {"id": qid, "reason": ""})
+        if why not in entry["reason"]:
+            entry["reason"] = f"{entry['reason']} {why}".strip()
+        entry.setdefault("edits", []).append(one)
+
     for name in sys.argv[3:]:
-        for n, line in enumerate(filter(str.strip, Path(name).read_text(encoding="utf-8").splitlines()), 1):
+        mine = rulings["lines"].get(re.sub(r"\D", "", Path(name).name), {})
+        for n, line in enumerate(filter(str.strip, Path(name).read_text(encoding="utf-8").splitlines())):
             f = json.loads(line)
-            if f["verdict"] != "apply":
+            if n in mine.get("drop", []) or f["verdict"] != "apply" and n not in mine.get("apply", []):
                 continue
-            q = work.setdefault(f["id"], copy.deepcopy(bank[f["id"]]))
-            made = next(filter(None, (edit(node[key], f["find"], f["replace"]) for node, key, shown in _fields(q) if shown)), None)
-            if not made or made[0] == made[1]:
-                bad += 1
-                print(f"{Path(name).name}:{n} {f['id']}: {'not found' if not made else 'no change'}: {f['find'][:90]!r}")
-                continue
-            one = {"find": made[0], "replace": made[1]}
-            correct_question(q, {"edits": [one]})
-            entry = ledger.setdefault(f["id"], {"id": f["id"], "reason": "", "edits": []})
-            entry["reason"] = f"{entry['reason']} {f['why']}".strip()
-            entry["edits"].append(one)
+            land(f"{Path(name).name}:{n}", f["id"], f["find"], mine.get("reword", {}).get(str(n), f["replace"]), f["why"])
+    for e in rulings["questions"]:
+        for find, replace in e.get("text", []):
+            land("ruling", e["id"], find, replace, e["reason"])
+        entry = ledger.setdefault(e["id"], {"id": e["id"], "reason": e["reason"]})
+        rest = {k: v for k, v in e.items() if k not in ("id", "reason", "text")}
+        correct_question(copy.deepcopy(bank[e["id"]]), {k: v for k, v in rest.items()})
+        entry.update(rest)
     Path(sys.argv[2]).write_text("[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in ledger.values()) + "\n]\n", encoding="utf-8")
-    print(f"questions={len(ledger)} edits={sum(len(e['edits']) for e in ledger.values())} not_landed={bad}")
+    print(f"questions={len(ledger)} edits={sum(len(e.get('edits', [])) for e in ledger.values())} not_landed={bad}")
 
 
 if __name__ == "__main__":
