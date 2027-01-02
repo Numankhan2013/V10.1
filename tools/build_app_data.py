@@ -91,11 +91,12 @@ def marrow_data() -> str:
     # Run-on explanations get their headings, points and tables back (words unchanged).
     from explanation_layout import apply_layouts
     print(f"EXPLANATION_LAYOUTS_OK runs={apply_layouts(shipped)}")
-    from source_corrections import mend_key_labels
+    from source_corrections import FACTS, apply_corrections, load_ledger, mend_key_labels
     print(f"KEY_LABELS_OK mended={mend_key_labels(shipped)}")
     # Tables with cells the source merged, left blank or shifted are made whole.
     from table_fills import apply_fills
     print("TABLE_FILLS_OK tables=%d picture_rows=%d" % apply_fills(shipped))
+    print("FACT_CORRECTIONS_OK " + " ".join(f"{k}={v}" for k, v in apply_corrections(shipped, load_ledger(FACTS)).items()))
     # A question printed twice is offered once; the repeat stays reachable by its ID.
     from question_repeats import fold_repeats
     print(f"QUESTION_REPEATS_OK folded={fold_repeats(shipped)}")

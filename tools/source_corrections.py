@@ -32,6 +32,9 @@ The same pass mends bold that the exports open inside a word ("p**ale waxy
 disc**" reads "**pale waxy disc**"): only an opening marker after one to six
 letters, followed by lowercase letters, moves to the word start.
 
+data/fact_corrections.json holds the corrections of the fact read of the whole bank in the
+same format; it is applied last, to the text the learner sees.
+
 It also mends the exports' "(Option X ruled out)" labels: the correct option is
 never ruled out, so its letter leaves the label.
 """
@@ -43,6 +46,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data/source_corrections.json"
+FACTS = ROOT / "data/fact_corrections.json"  # same format, quoted from the finished text (after layouts and table fills)
 BOLD_SPLIT = re.compile(r"(?<![A-Za-z0-9*])([A-Za-z]{1,6})\*\*(?=[a-z])")
 
 
@@ -107,14 +111,14 @@ def _fields(q: dict):
         if isinstance(table, dict):
             if isinstance(table.get("title"), str):
                 yield table, "title", True
-            for row in table.get("rows") or []:
+            for row in [table.get("columns") or [], *(table.get("rows") or [])]:
                 for i, cell in enumerate(row if isinstance(row, list) else []):
                     if isinstance(cell, str):
                         yield row, i, True
 
 
-def load_ledger() -> list[dict]:
-    entries = json.loads(LEDGER.read_text(encoding="utf-8"))
+def load_ledger(path: Path = LEDGER) -> list[dict]:
+    entries = json.loads(path.read_text(encoding="utf-8"))
     seen = set()
     for e in entries:
         if not e.get("id") or not e.get("reason") or not (e.get("edits") or e.get("stemEdits") or e.get("optionText") or "correctOption" in e or e.get("stemTables") or e.get("tables") or e.get("explanation") or e.get("rewrite") or e.get("lead") or e.get("takeaway")):

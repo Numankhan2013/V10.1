@@ -34,7 +34,7 @@ for n in sys.argv[1 + final:]:
         except Exception as e:
             bad += 1
             print(f"{name}:{i}: {type(e).__name__} {e}")
-    if final:
+    if final and (HERE / "out" / f"out{n}.jsonl").exists():
         left = {json.loads(x)["id"] for x in (HERE / "out" / f"out{n}.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()} - seen
         if left:
             bad += 1

@@ -1,69 +1,31 @@
 # Fact read of the question bank
 
-Goal: find every statement that would teach an MBBS learner something false.
-The same read of the first-year questions corrected 650 of 3,542 and changed 14 wrong keys.
-In the first seven packs about one question in four had a real error, so the clinical subjects are read too.
+Goal: find every statement that would teach an MBBS learner something false, and write the correction so that it can be applied as it stands.
+About one question in four has a real error. Read for the student who will believe every line.
 
-Three parts, in this order. Finish one before starting the next:
+A pack is every `packs/pNN_*.md` file of its number. 01-34 second year, 35-136 clinical.
+`out/outNN.jsonl` is an older first-pass reading (packs 01-04, 08-13, 16-19); `out/finalNN.jsonl` is the finished result of a pack.
 
-1. **Read** the second-year packs 01-34 (8,732 questions).
-2. **Cross-check** their findings (see "Cross-check" below).
-3. **Read, then cross-check** the clinical packs 35-136 (25,372 questions), block by block.
-
-A pack is every `packs/pNN_*.md` file of its number.
-
-| Agent | Packs, in this order |
-|---|---|
-| 1 | 01-07 (Pharmacology), then 22-26 (Pathology, Marrow) |
-| 2 | 08-15 (Pathology), then 27-31 (Pharmacology, Marrow) |
-| 3 | 16-21 (Microbiology), then 32-34 (Microbiology, Marrow) |
-
-| Clinical block | Agent 1 | Agent 2 | Agent 3 |
-|---|---|---|---|
-| A | 35-37, 52-53 (Forensic Medicine), 45-47, 59-60 (ENT) | 38-44, 54-58 (Community Medicine) | 48-51, 61-63 (Ophthalmology) |
-| B | 64-74, 95-101 (Medicine) | 75-83, 102-106 (Surgery) | 84-94, 107-113 (Obstetrics, Paediatrics) |
-| C | 114-118, 128-130 (Radiology, Anaesthesia) | 119-121, 131-132 (Orthopaedics) | 122-127, 133-136 (Psychiatry, Dermatology) |
-
-Three agents at most. If usage runs low, finish the pack you are on, push it and stop.
-To see what is done, list `out/` on `antigravity/bank-read`.
-
-## Rules
-- Read only `packs/`. **Some errors were planted on purpose to measure the reading: never import these files or copy them into the bank, and do not compare them with the bank.**
-- Read every line of every question yourself, tables included. Do not use a keyword search or a script in place of reading.
+## Reading a pack
+- Read only the files of your pack, with the Read tool, one whole file at a time. Read every line of every question yourself, tables included. No keyword search and no script in place of reading.
+- **Some errors were planted on purpose to measure the reading.** Do not look at the question bank, git history, other packs or any other file of the repository.
 - `## <id> stem`, then the options (`*` marks the keyed answer), then the explanation the learner sees.
 - First answer the question yourself, then look at the key.
 - Look hardest at direction words (increase/decrease, inhibits/activates, agonist/antagonist, sensitive/resistant, dominant/recessive, gram-positive/negative), drug classes, mechanisms, antidotes, contraindications, pregnancy safety, receptors, CD markers, translocations and genes, stains and media, toxins, vectors, hosts, incubation periods and numbers, at option letters, and at text that contradicts its own answer or table.
-- Report a wrong fact, a wrong key, an explanation that contradicts the key, or text so garbled that its meaning is lost or reversed.
-- Report a treatment that current guidelines have dropped only if a learner would answer a current exam wrongly because of it.
-- Do not report style, grammar, simplification, short lists, missing pictures, or a value that a standard textbook supports.
-- Check doubtful points against a standard source (Katzung, Goodman & Gilman, KD Tripathi, Robbins, Jawetz, Ananthanarayan, Harrison, CDC, WHO). Guessing is worse than `"sure": 1`.
+- Report a wrong fact, a wrong key, an explanation that contradicts the key, or text so garbled that its meaning is lost or reversed. A symbol lost in extraction (`→ 1 receptor` for β1, `→ LDL` for ↓ LDL) counts.
+- Report a treatment that guidelines have dropped only if a learner would answer a current Indian PG exam wrongly because of it.
+- Do not report style, grammar, simplification, short lists, missing pictures, or anything a standard textbook supports (Katzung, Goodman & Gilman, KD Tripathi, Robbins, Jawetz, Ananthanarayan, Harrison, CDC, WHO).
+- Before writing a finding, argue against it once. Keep it only if it survives. A wrong correction is worse than a missed error.
 
 ## Output
-One file per pack, `review/bank_read/out/out05.jsonl` and so on, one finding per line:
+Append the findings of each file to `review/bank_read/out/finalNN.jsonl` **before** opening the next file. One line each:
 
-    {"id":"...","quote":"<exact wrong words from the pack, 5-25 words>","fix":"<the same words corrected, ready to paste>","why":"<one short sentence>","kind":"fact|key|contradiction|garbled","sure":3}
+    {"id":"...","find":"<exact text>","replace":"<the corrected text>","why":"<one short sentence>","verdict":"apply|ask"}
 
-`sure`: 3 certain and important, 2 confident, 1 doubtful. For a wrong key, use kind `key` and name the right option in `why`.
+- `find` lies inside **one** paragraph, bullet or table cell of the explanation and is copied exactly, 3-30 words. Cells are separated by ` | ` or by two spaces. Never cross a line break or a cell; write one line per cell instead.
+- `replace` is what the learner will read, in the style of the text around it. Change as few words as possible. No notes to an editor, no "(not X)", no "check the graph".
+- After the change the explanation must still lead to the keyed answer and use the right option letters.
+- A wrong **key**, **stem** or **option**, or anything a replacement inside the explanation cannot repair, is `ask`: put the wrong text in `find`, your proposal in `replace`, and say in `why` which answer is right and which textbook says so.
+- `drop` is only for the cross-check of an older reading: every finding of `outNN.jsonl` gets at least one line.
 
-Run `python3 review/bank_read/check.py 05` and fix what it prints. Then commit only `review/bank_read/out/` to the branch **`antigravity/bank-read`** (start it from `claude/eager-feynman-ibjuio`) and push after **each** pack.
-
-## Cross-check
-Each agent takes the findings of the **next** agent (1 checks 2, 2 checks 3, 3 checks 1), pack by pack, and writes `out/final05.jsonl` from `out/out05.jsonl`. Look each claim up again as if it were wrong; a good correction survives that. Every finding gets one line, or several when it touches several places:
-
-    {"id":"...","find":"<exact text>","replace":"<the corrected text>","why":"<one short sentence>","verdict":"apply|drop|ask"}
-
-- `find` lies inside **one** paragraph, bullet or table cell and is copied exactly. Cells are separated by ` | ` or by two spaces. Never cross a line break or a cell; write one line per cell instead.
-- `replace` is the sentence the learner will read, in the style of the text around it. No notes to an editor, no "(not X)", no "check the graph", no law or guideline numbers unless they are the point.
-- After the change the explanation must still lead to the keyed answer and use the right option letters. If it cannot, use `ask`.
-- A wrong **key**, a wrong **stem** or a wrong **option** is always `ask`: say in `why` which answer is right, which textbook says so, and what an Indian PG exam would expect.
-- `drop` what is disputed between standard textbooks, merely simplified, or outdated only in one country.
-- When the same wrong sentence stands in other questions of the packs, add a line for each. You may search for that.
-- A symbol lost in extraction (for example `→ 1 receptor` for β1, or `→ LDL` for ↓ LDL) is always worth a line.
-
-Check with `python3 review/bank_read/check.py final 05`, then push as before.
-
-## Do not
-- push to `main` or to any branch but `antigravity/bank-read`
-- edit any question, app or test file, start a build, or open a pull request
-
-Claude judges every finding, applies the good ones and runs the build.
+Finish with `python3 review/bank_read/check.py final NN` and fix what it prints. Change no other file and do not commit.
