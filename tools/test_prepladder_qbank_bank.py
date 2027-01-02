@@ -60,7 +60,7 @@ def main() -> None:
     assert "release_prepladder_qbank()" in build
     assert "prepladder_qbank_visual_metadata.js" in (ROOT / "tools/build_web_dist.py").read_text(encoding="utf-8")
     renderer = (ROOT / "app/src/main/assets/marrow_visual_renderer.js").read_text(encoding="utf-8")
-    assert "HOLD_BYTES" in renderer and "^https:" in renderer, "renderer must take links and hold very large figures"
+    assert "HOLD_BYTES" in renderer and "figure.copyBytes" in renderer and "^https:" in renderer, "renderer must take links and hold very large figures"
     groups = re.search(r"const NK_PROF_GROUP_BY_SUBJECT=(\{[^;]*\});", page).group(1)
     runtime = bank.runtime_visuals()
     copies = json.loads(bank.COPIES.read_text(encoding="utf-8"))["figures"]
@@ -99,9 +99,9 @@ def main() -> None:
             assert f["questionId"] in own and f["url"].startswith("https://image.prepladder.com/"), f
             assert f["width"] > 0 and f["height"] > 0 and f["bytes"] > 0, f
             assert any(v["src"] == f["url"] for v in runtime[f["questionId"]]), f
-            copy = copies.get(f["url"])
-            if not copy:
-                continue  # still being copied: the app uses PrepLadder's link
+            copy = copies[f["url"]]  # every figure has the app's own copy
+            shown = next(v for v in runtime[f["questionId"]] if v["src"] == f["url"])
+            assert shown.get("copyBytes") == (copy["bytes"] if f["bytes"] > 8e6 else None), shown
             assert copy["name"].rsplit(".", 1)[0] == f["url"].rsplit("/", 1)[1].rsplit(".", 1)[0], copy
             assert copy["name"].rsplit(".", 1)[1] in ("webp", "png", "jpg", "gif") and len(copy["sha256"]) == 64, copy
         totals["figures"] += len(inventory)

@@ -35,11 +35,12 @@ function mount(){
       const label=(figures.length>1?'Figure '+(index+1)+' · ':'')+'Tap to expand'+(figure.status==='SOURCE_LIMITED'?' · Source image has limited detail':'');
       const caption=document.createElement('figcaption');caption.textContent=label;
       /* Very large originals (long animations) wait for a tap instead of downloading on their own. */
-      let held=(figure.bytes||0)>HOLD_BYTES;
+      const weight=(source!==figure.src&&figure.copyBytes)||figure.bytes||0;
+      let held=weight>HOLD_BYTES;
       if(held){
         button.classList.add('is-held');button.style.aspectRatio=figure.width+' / '+figure.height;
-        button.setAttribute('aria-label','Load '+figure.alt+' ('+megabytes(figure.bytes)+')');
-        button.textContent='Tap to load · '+megabytes(figure.bytes);
+        button.setAttribute('aria-label','Load '+figure.alt+' ('+megabytes(weight)+')');
+        button.textContent='Tap to load · '+megabytes(weight);
         caption.textContent=(figures.length>1?'Figure '+(index+1)+' · ':'')+'Large figure';
       }else{img.src=url(source);button.append(img);}
       button.addEventListener('click',()=>{

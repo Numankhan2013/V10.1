@@ -313,7 +313,9 @@ def runtime_visuals() -> dict[str, list[dict]]:
                 "src": f["url"], "alt": f"{cfg['subject']} {f['role']} figure {n}", "status": "PASS",
                 "width": f["width"], "height": f["height"], "bytes": f["bytes"],
                 # The app's own copy is figures/<same name>.<copy>; see prepladder_figure_copies.py.
-                **({"copy": copies[f["url"]]["name"].rsplit(".", 1)[1]} if f["url"] in copies else {})})
+                **({"copy": copies[f["url"]]["name"].rsplit(".", 1)[1]} if f["url"] in copies else {}),
+                # The renderer holds figures over 8 MB; a smaller copy need not wait for a tap.
+                **({"copyBytes": copies[f["url"]]["bytes"]} if f["bytes"] > 8e6 and f["url"] in copies else {})})
     return runtime
 
 
