@@ -3,7 +3,10 @@
 if(window.nkMountFigures)return;
 const mounted=new WeakSet();
 const HOLD_BYTES=8e6;
-/* Figures are bundled files (a relative path) or, for PrepLadder's QBank, links to its image server. */
+/* Figures are bundled files (a relative path) or, for PrepLadder's QBank, links to its image server.
+   The web app first asks for its own lossless copy of a linked figure (tools/prepladder_figure_copies.py)
+   and uses the link only when that copy does not load. */
+const ownCopy=figure=>figure.copy&&location.hostname!=='qbank.local'?'figures/'+figure.src.replace(/^.*\//,'').replace(/\.[^.]*$/,'')+'.'+figure.copy:figure.src;
 const url=src=>/^https:\/\//.test(src)?src:(location.hostname==='qbank.local'?'/app/':'./')+src;
 const megabytes=bytes=>(bytes/1e6).toFixed(bytes<1e7?1:0)+' MB';
 function mount(){
@@ -25,9 +28,9 @@ function mount(){
       img.alt=figure.alt;img.width=figure.width;img.height=figure.height;
       img.loading=role==='question'?'eager':'lazy';img.decoding='async';
       /* A figure that failed offline retries when the connection returns, or on a tap. */
-      let failed=false;
-      const retry=()=>{if(!failed||!img.isConnected)return;caption.textContent='Loading figure…';img.src=url(figure.src);};
-      img.addEventListener('error',()=>{failed=true;button.classList.add('is-failed');caption.textContent='Image unavailable. Tap to retry once you are online.';window.addEventListener('online',retry,{once:true});});
+      let failed=false,source=ownCopy(figure);
+      const retry=()=>{if(!failed||!img.isConnected)return;caption.textContent='Loading figure…';source=ownCopy(figure);img.src=url(source);};
+      img.addEventListener('error',()=>{if(source!==figure.src){source=figure.src;img.src=url(source);return;}failed=true;button.classList.add('is-failed');caption.textContent='Image unavailable. Tap to retry once you are online.';window.addEventListener('online',retry,{once:true});});
       img.addEventListener('load',()=>{if(failed){failed=false;button.classList.remove('is-failed');caption.textContent=label;}});
       const label=(figures.length>1?'Figure '+(index+1)+' · ':'')+'Tap to expand'+(figure.status==='SOURCE_LIMITED'?' · Source image has limited detail':'');
       const caption=document.createElement('figcaption');caption.textContent=label;
@@ -38,11 +41,11 @@ function mount(){
         button.setAttribute('aria-label','Load '+figure.alt+' ('+megabytes(figure.bytes)+')');
         button.textContent='Tap to load · '+megabytes(figure.bytes);
         caption.textContent=(figures.length>1?'Figure '+(index+1)+' · ':'')+'Large figure';
-      }else{img.src=url(figure.src);button.append(img);}
+      }else{img.src=url(source);button.append(img);}
       button.addEventListener('click',()=>{
         if(failed){retry();return;}
-        if(held){held=false;button.classList.remove('is-held');button.style.aspectRatio='';button.textContent='';button.setAttribute('aria-label','Expand '+figure.alt);img.loading='eager';img.src=url(figure.src);button.append(img);caption.textContent=label;return;}
-        window.NKSourceVisualViewer?.({type:'asset',source:figure.src},figures.length>1?'Figure '+(index+1)+' of '+figures.length:'Figure');
+        if(held){held=false;button.classList.remove('is-held');button.style.aspectRatio='';button.textContent='';button.setAttribute('aria-label','Expand '+figure.alt);img.loading='eager';img.src=url(source);button.append(img);caption.textContent=label;return;}
+        window.NKSourceVisualViewer?.({type:'asset',source},figures.length>1?'Figure '+(index+1)+' of '+figures.length:'Figure');
       });
       item.append(button,caption);
       const slot=slotOf(figure);

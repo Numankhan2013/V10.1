@@ -246,9 +246,9 @@ def main() -> None:
     if anatomy_url:
         worker=worker_source(anatomy_url)
         (out / "_worker.js").write_text(worker)
-        # Only the PDF bridge runs the Worker. Every other request is a free static
+        # Only the PDF bridge and the figure copies run the Worker. Every other request is a free static
         # asset hit, so a script hammering the site cannot spend the Workers quota.
-        (out / "_routes.json").write_text(json.dumps({"version":1,"include":["/anatomy-source.pdf"],"exclude":[]}))
+        (out / "_routes.json").write_text(json.dumps({"version":1,"include":["/anatomy-source.pdf","/figures/*"],"exclude":[]}))
         config["anatomyPdfUrl"]="./anatomy-source.pdf"
         config_path.write_text("window.NK_QBANK_FIREBASE_CONFIG = "+json.dumps(config)+";\n")
     html = out / "index.html"

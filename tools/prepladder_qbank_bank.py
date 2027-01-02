@@ -61,6 +61,7 @@ SUBJECTS: dict[str, dict] = {
     "pharmacology": {"folder": "Pharmacology", "subject": "Pharmacology", "prof": "second", "supplement": "build_prepladder_pharmacology_bank"},
 }
 EXPECTED_PATH = QBANK / "expected.json"
+COPIES = QBANK / "figure_copies.json"
 RUNTIME = ROOT / "app/src/main/assets/prepladder_qbank_visual_metadata.js"
 # Typos in the export's stems, fixed by exact match so a changed source fails the build.
 STEM_FIXES = {("biochemistry", "879291"): ("A A 6-year-old", "A 6-year-old")}
@@ -302,6 +303,7 @@ def inventory(slug: str, record: dict) -> dict:
 
 def runtime_visuals() -> dict[str, list[dict]]:
     """window.MARROW_VISUALS entries (marrow_visual_renderer.js) for every subject."""
+    copies = json.loads(COPIES.read_text(encoding="utf-8"))["figures"]
     runtime: dict[str, list[dict]] = {}
     for slug, cfg in SUBJECTS.items():
         for f in json.loads((QBANK / slug / "visuals.json").read_text(encoding="utf-8"))["figures"]:
@@ -309,7 +311,9 @@ def runtime_visuals() -> dict[str, list[dict]]:
             runtime.setdefault(f["questionId"], []).append({
                 "id": f"prepladder-qbank-{f['questionId']}-{f['role'][0]}{n}", "role": f["role"], "order": n,
                 "src": f["url"], "alt": f"{cfg['subject']} {f['role']} figure {n}", "status": "PASS",
-                "width": f["width"], "height": f["height"], "bytes": f["bytes"]})
+                "width": f["width"], "height": f["height"], "bytes": f["bytes"],
+                # The app's own copy is figures/<same name>.<copy>; see prepladder_figure_copies.py.
+                **({"copy": copies[f["url"]]["name"].rsplit(".", 1)[1]} if f["url"] in copies else {})})
     return runtime
 
 

@@ -28,13 +28,14 @@ Per-subject numbers are pinned in `data/Prepladder/qbank/expected.json`.
 
 ## Figures
 
-- 14,015 figures, loaded **at original quality from `image.prepladder.com`**; nothing is recompressed.
+- 14,015 figures (13,543 different ones) at original quality. Since 2027-01-02 the web app loads **our own lossless copies** from the private R2 bucket `nk-qbank-figure-copies` through the site's Worker (`/figures/<name>`, Pages binding `FIGURES`). If a copy does not load, the app uses PrepLadder's link, and the Android shell always does.
+- `tools/prepladder_figure_copies.py` makes, uploads and checks the copies; `figure_copies.json` lists them with size and checksums. Every WebP was compared with its original pixel by pixel.
+- The service worker leaves these figures to the browser's own cache: about 9 GB kept by the app could push its saved progress out of an iPad's storage.
 - Every figure is probed once (type, width, height, bytes; `figures.json`) so the app reserves its space and nothing jumps.
 - Figures over 8 MB (large animated GIFs) show a "Tap to load · N MB" card instead of downloading on their own.
 - **Placement.** The export moved every explanation figure to the very end (after the references) and left an empty `<figure>` with `{{caption_text}}`, or an empty paragraph, where it was. The importer marks those spots (`mark_figure_spots`) and the bank turns them into figure blocks, so each figure shows where the author put it (9,092 of 10,426 PrepLadder explanation figures, 87%; the rest, whose spot the export lost, sit just above the references). A figure lifted out of a table cell follows its table and the emptied cell reads "Figure below"; a few figures the export left in place as broken `<img>` text are recovered too. A handful of typed LaTeX spans ($2 \text{ Hz}$, \times) read as plain text.
 - The audio-explanation block, the caption template and "Explanation:" / answer lines are removed; "Reference(s):" become the app's references block.
 - Ten URLs the server answers empty (HTTP 416) are dropped; SVG URLs are PrepLadder interface icons and are skipped.
-- Planned: move figures to Cloudflare R2 as lossless WebP (pixel-identical, about 57% of the size) once the owner sets up a bucket and token.
 
 ## Known source gaps
 

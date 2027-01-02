@@ -1,4 +1,5 @@
-/* Same-origin streaming bridge for the configured, unchanged Anatomy source. */
+/* Same-origin bridge for the configured, unchanged Anatomy source and for the
+   PrepLadder figure copies in the private R2 bucket bound as FIGURES. */
 const SOURCE_URL=__ANATOMY_SOURCE_URL__;
 const ROBOTS_DIRECTIVES='noindex, nofollow, noarchive, nosnippet, noimageindex';
 const SECURITY_HEADERS=__WEB_SECURITY_HEADERS__;
@@ -8,9 +9,25 @@ function excludeFromSearch(response) {
   for(const [name,value] of Object.entries(SECURITY_HEADERS))headers.set(name,value);
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
 }
+const FIGURE_TYPES={webp:'image/webp',png:'image/png',jpg:'image/jpeg',gif:'image/gif'};
+async function figure(request,env,name) {
+  const type=FIGURE_TYPES[name.split('.').pop()];
+  const object=type&&env.FIGURES?await env.FIGURES.get(name,{onlyIf:request.headers}):null;
+  if(!object)return new Response('Figure not found',{status:404,headers:{'Cache-Control':'no-store'}});
+  // A name is never reused for another picture, so a browser may keep it for good.
+  const headers={'Content-Type':type,ETag:object.httpEtag,'Cache-Control':'private, max-age=31536000, immutable'};
+  if(!object.body)return new Response(null,{status:304,headers});
+  headers['Content-Length']=String(object.size);
+  return new Response(request.method==='HEAD'?null:object.body,{headers});
+}
 export default {
   async fetch(request,env) {
-    if(new URL(request.url).pathname!=='/anatomy-source.pdf')return excludeFromSearch(await env.ASSETS.fetch(request));
+    const path=new URL(request.url).pathname;
+    if(path.startsWith('/figures/')&&['GET','HEAD'].includes(request.method)){
+      try{return excludeFromSearch(await figure(request,env,path.slice(9)));}
+      catch{return excludeFromSearch(new Response('Figure temporarily unavailable',{status:502,headers:{'Cache-Control':'no-store'}}));}
+    }
+    if(path!=='/anatomy-source.pdf')return excludeFromSearch(await env.ASSETS.fetch(request));
     if(!['GET','HEAD'].includes(request.method))return excludeFromSearch(new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}}));
     const headers=new Headers();
     for(const key of ['Range','If-Range','If-None-Match','If-Modified-Since'])if(request.headers.has(key))headers.set(key,request.headers.get(key));

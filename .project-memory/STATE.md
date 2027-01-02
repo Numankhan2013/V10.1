@@ -5,9 +5,9 @@
 ## FINAL RELEASE — branch `claude/eager-feynman-ibjuio` (2027-01-02, read this first)
 - The owner wants this to be the last release: it must hold for the rest of medical school with no further work. Production is `main` = `fa1ea00a` until the owner approves a promotion.
 - **Done:** long-history speed and sync (`test_long_history_v1.py`; 20,000 answers at 4x throttle: tap 0.9 s, was 3.6 s; 60,000: 1.8 s), backup file under More > Restore points, not device-tested.
-- **Open 1:** second-year fact read, `review/bank_read/` (34 packs, 8,732 questions, Antigravity reads, findings on `antigravity/bank-read`). Judge each finding, apply through `data/source_corrections.json` and `data/marrow/note_corrections_v1.json`, then delete the folder. Planted errors are the differences between a pack and the bank: never apply those.
-- **Open 2:** 13,543 PrepLadder figures still load from `image.prepladder.com` (12.6 GB; WebP quality 90 at full size is about 2 GB, R2 has 10 GB free). Needs the owner's go-ahead and an R2 upload token.
-- **Open 3:** the GitHub repository is public; the owner decides.
+- **Open 1:** fact read, `review/bank_read/` (packs 01-34 second year, 35-136 clinical; Antigravity reads and cross-checks, results on `antigravity/bank-read`). Claude rules on `ask` lines and samples the rest, applies through `data/source_corrections.json`, then deletes the folder. Planted errors are the differences between a pack and the bank: never apply those.
+- **Open 2 (in progress):** lossless copies of 13,543 PrepLadder figures go to the private R2 bucket `nk-qbank-figure-copies` (owner agreed 2027-01-02); Pages binding `FIGURES` is set. `figure_copies.json` lists only confirmed uploads, other figures keep PrepLadder's link. When all are listed: make `test_prepladder_qbank_bank.py` demand every copy, run `tools/prepladder_figure_copies.py check`, preview build, look at real figures through the site.
+- **Open 3:** the GitHub repository is public; the owner makes it private once everything is done (free build minutes).
 - Local-only browser failures here: UWorld figures and the Anatomy PDF address exist only in CI, `verify_insights_focus_browser.py` is retired.
 
 ## TOP PRIORITY — PR #186 UWorld Quality + Parent-Agent Handoff (`fix/uworld-qbank-concrete`, 2026-12-25)

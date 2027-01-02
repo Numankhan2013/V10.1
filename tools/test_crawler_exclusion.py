@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as directory:
         assert f'content="{DIRECTIVES}"' in missing and "<script" not in missing
         assert "/data/*\n  Cache-Control: public, max-age=31536000, immutable" in headers
         if anatomy_url:
-            assert json.loads((out / "_routes.json").read_text()) == {"version": 1, "include": ["/anatomy-source.pdf"], "exclude": []}
+            assert json.loads((out / "_routes.json").read_text()) == {"version": 1, "include": ["/anatomy-source.pdf", "/figures/*"], "exclude": []}
             assert '"anatomyPdfUrl": "./anatomy-source.pdf"' in (out / "qbank-config.js").read_text()
             worker_source = (out / "_worker.js").read_text().replace("export default {", "const worker = {", 1)
             harness = r'''
@@ -104,6 +104,19 @@ globalThis.fetch=async()=>new Response(null,{status:304,headers:{ETag:'original'
 response=await worker.fetch(new Request('https://app.example/anatomy-source.pdf'),{});excluded(response);assert(response.status===304,'PDF not modified');
 globalThis.fetch=async()=>{throw Error('offline');};
 response=await worker.fetch(new Request('https://app.example/anatomy-source.pdf'),{});excluded(response);assert(response.status===502,'source error');
+// PrepLadder figure copies come from the private bucket; anything else there is a plain 404.
+const asked=[];
+const FIGURES={get:async(name,options)=>{asked.push(name);if(name==='down.webp')throw Error('R2');if(name!=='a1.webp')return null;
+  return {httpEtag:'"e"',size:4,body:options.onlyIf.get('If-None-Match')==='"e"'?undefined:'WEBP'};}};
+const ask=(path,init,env={FIGURES})=>worker.fetch(new Request('https://app.example/figures/'+path,init),env);
+response=await ask('a1.webp');excluded(response);assert(response.status===200&&await response.text()==='WEBP','figure bytes');
+assert(response.headers.get('Content-Type')==='image/webp'&&response.headers.get('Cache-Control')==='private, max-age=31536000, immutable','figure headers');
+response=await ask('a1.webp',{headers:{'If-None-Match':'"e"'}});excluded(response);assert(response.status===304,'figure not modified');
+response=await ask('a1.webp',{method:'HEAD'});assert(response.status===200&&await response.text()==='','figure head');
+for(const [path,env,status] of [['none.webp',{FIGURES},404],['a1.html',{FIGURES},404],['a1.webp',{},404],['down.webp',{FIGURES},502]]){
+  response=await ask(path,{},env);excluded(response);assert(response.status===status,path+' '+response.status);assert(response.headers.get('Cache-Control')==='no-store','a miss is not cached');
+}
+assert(!asked.includes('a1.html'),'only pictures are looked up');
 console.log('CRAWLER_WORKER_OK static/dynamic/pdf/errors/ranges/validators/head/cache/body');
 '''
             script = base / "worker-test.mjs"

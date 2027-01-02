@@ -63,6 +63,7 @@ def main() -> None:
     assert "HOLD_BYTES" in renderer and "^https:" in renderer, "renderer must take links and hold very large figures"
     groups = re.search(r"const NK_PROF_GROUP_BY_SUBJECT=(\{[^;]*\});", page).group(1)
     runtime = bank.runtime_visuals()
+    copies = json.loads(bank.COPIES.read_text(encoding="utf-8"))["figures"]
     ids, totals = set(), {"bank": 0, "supplement": 0, "figures": 0}
     for slug, cfg in bank.SUBJECTS.items():
         record = bank.stored_record(slug)
@@ -98,6 +99,11 @@ def main() -> None:
             assert f["questionId"] in own and f["url"].startswith("https://image.prepladder.com/"), f
             assert f["width"] > 0 and f["height"] > 0 and f["bytes"] > 0, f
             assert any(v["src"] == f["url"] for v in runtime[f["questionId"]]), f
+            copy = copies.get(f["url"])
+            if not copy:
+                continue  # still being copied: the app uses PrepLadder's link
+            assert copy["name"].rsplit(".", 1)[0] == f["url"].rsplit("/", 1)[1].rsplit(".", 1)[0], copy
+            assert copy["name"].rsplit(".", 1)[1] in ("webp", "png", "jpg", "gif") and len(copy["sha256"]) == 64, copy
         totals["figures"] += len(inventory)
     print(f"PREPLADDER_QBANK_BANK_TEST_OK subjects={len(bank.SUBJECTS)} bank={totals['bank']} "
           f"supplement={totals['supplement']} figures={totals['figures']}")

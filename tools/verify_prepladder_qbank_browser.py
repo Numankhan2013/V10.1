@@ -86,7 +86,12 @@ def main() -> None:
             def pixel(route):
                 requested.append(route.request.url)
                 route.fulfill(status=200, content_type="image/png", body=PIXEL)
+
+            def asked(one):
+                return any(link.endswith("/" + own_copy(one)) or link == one["url"] for link in requested)
             page.route("https://image.prepladder.com/**", pixel)
+            # The app's own copies come from the site's Worker, which this plain server lacks.
+            page.route("**/figures/**", pixel)
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
             page.wait_for_function("() => typeof window.QB?.nkOpenSubjectLibrary === 'function'", polling=200, timeout=30000)
 
@@ -109,15 +114,15 @@ def main() -> None:
                         fail(f"{slug}: lesson row {row!r} is not {topic['title']!r}")
             page.screenshot(path=str(OUT / "prepladder-qbank-01-topics.png"), full_page=True)
 
-            # A stem figure: the image comes from PrepLadder's server, at the probed size.
+            # A stem figure: the image is the app's own copy, at the probed size.
             slug = "ent"
-            figure = next(f for f in figures[slug] if f["role"] == "question")
+            figure = next(f for f in figures[slug] if f["role"] == "question" and has_copy(f))
             question = next(q for q in records[slug]["questions"] if q["id"] == figure["questionId"])
             open_question(page, records[slug], question)
             img = page.locator(".question-text + .nk-marrow-figures img").first
             img.wait_for(timeout=8000)
-            if img.get_attribute("src") != figure["url"]:
-                fail(f"stem figure src {img.get_attribute('src')!r} is not {figure['url']!r}")
+            if img.get_attribute("src") != "./" + own_copy(figure):
+                fail(f"stem figure src {img.get_attribute('src')!r} is not {own_copy(figure)!r}")
             if img.get_attribute("width") != str(figure["width"]) or img.get_attribute("height") != str(figure["height"]):
                 fail("stem figure does not reserve its probed size")
             page.wait_for_function("() => { const f=document.querySelector('.question-text + .nk-marrow-figures img'); return f && f.complete && f.naturalWidth>0; }", timeout=8000)
@@ -132,21 +137,41 @@ def main() -> None:
             page.locator(".option-list button").first.click()
             held = page.locator(".nk-marrow-figure-button.is-held")
             held.wait_for(timeout=8000)
-            if "Tap to load" not in held.inner_text() or big["url"] in requested:
+            if "Tap to load" not in held.inner_text() or asked(big):
                 fail("a figure over 8 MB downloaded on its own")
             held.scroll_into_view_if_needed()
             page.wait_for_timeout(600)
             held.locator("xpath=..").screenshot(path=str(OUT / "prepladder-qbank-03-held-card.png"))
             held.click()
             page.wait_for_function("() => { const f=document.querySelector('.nk-marrow-figures img'); return f && f.complete && f.naturalWidth>0; }", timeout=8000)
-            if big["url"] not in requested:
+            if not asked(big):
                 fail("tapping the held figure did not load it")
             page.screenshot(path=str(OUT / "prepladder-qbank-03-held-figure.png"), full_page=True)
+
+            # When the copy does not load, PrepLadder's link takes over.
+            page.route("**/figures/**", lambda route: route.fulfill(status=404, body="Figure not found"))
+            # Another question: the browser keeps the first figure in memory and would not ask again.
+            figure = next(f for f in figures["ent"] if f["role"] == "question" and has_copy(f) and f["questionId"] != figure["questionId"])
+            open_question(page, records["ent"], next(q for q in records["ent"]["questions"] if q["id"] == figure["questionId"]))
+            page.wait_for_function("src => { const f=document.querySelector('.question-text + .nk-marrow-figures img'); return f && f.src===src && f.complete && f.naturalWidth>0; }", arg=figure["url"], timeout=8000)
 
             if errors:
                 fail("page errors: " + "; ".join(errors[:3]))
             browser.close()
-    print(f"PREPLADDER_QBANK_BROWSER_OK subjects={len(records)} indexes=official stem_figure=remote held_figure=on")
+    print(f"PREPLADDER_QBANK_BROWSER_OK subjects={len(records)} indexes=official stem_figure=own_copy link_fallback=on held_figure=on")
+
+
+def copies() -> dict:
+    import json  # noqa: PLC0415
+    return json.loads(bank.COPIES.read_text(encoding="utf-8"))["figures"]
+
+
+def has_copy(figure: dict) -> bool:
+    return figure["url"] in copies()
+
+
+def own_copy(figure: dict) -> str:
+    return "figures/" + copies()[figure["url"]]["name"] if has_copy(figure) else figure["url"]
 
 
 def json_figures(slug: str) -> list[dict]:

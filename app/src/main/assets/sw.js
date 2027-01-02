@@ -122,6 +122,9 @@ self.addEventListener('fetch',event=>{
     event.respondWith(Promise.race([network,slow]).catch(cachedIndex));return;
   }
   if(url.origin!==self.location.origin)return;
+  // PrepLadder figures total about 9 GB. The browser's own cache holds the recent ones and may
+  // drop them; kept here they could fill the site's storage, which also holds the progress.
+  if(url.pathname.startsWith(new URL('./figures/',self.registration.scope).pathname))return;
   if(event.request.headers.has('range')){event.respondWith(rangeResponse(event.request));return;}
   event.respondWith(matchCurrent(event.request,true).then(cached=>cached||fetch(event.request).catch(()=>new Promise(resolve=>setTimeout(resolve,400)).then(()=>fetch(event.request))).then(response=>{if(storable(response,url)){const copy=response.clone(),media=isMedia(url),image=!media&&isOnDemandImage(url),target=media?MEDIA_CACHE:image?IMAGE_CACHE:RUNTIME_CACHE;caches.open(target).then(cache=>cache.put(event.request,copy)).then(()=>{if(!media&&!image)trimRuntime();});}return response;})));
 });
