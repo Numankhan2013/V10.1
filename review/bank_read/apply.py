@@ -55,14 +55,29 @@ def main():
         nonlocal bad
         find, replace = (re.sub(r"^• *", "", t) for t in (find, replace))
         q = work.setdefault(qid, copy.deepcopy(bank[qid]))
-        made = next(filter(None, (edit(node[key], find, replace) for node, key, shown in _fields(q) if shown)), None)
+        entry = ledger.setdefault(qid, {"id": qid, "reason": ""})
+        made = None
+        for a, b in ((find, replace), (find.replace("; ", "\n"), replace.replace("; ", "\n"))):  # packs show a cell's lines joined by "; "
+            made = made or next(filter(None, (edit(node[key], a, b) for node, key, shown in _fields(q) if shown)), None)
+        option = next((n for n, o in enumerate(q["options"], 1) if find in str(o["text"])), None)
+        if not made and (find in q["question"] or option):
+            if find in q["question"]:
+                change = {"stemEdits": [{"find": find, "replace": replace}]}
+                entry.setdefault("stemEdits", []).extend(change["stemEdits"])
+            else:
+                change = {"optionText": {str(option): q["options"][option - 1]["text"].replace(find, replace)}}
+                entry.setdefault("optionText", {}).update(change["optionText"])
+            correct_question(q, change)
+            entry["reason"] = f"{entry['reason']} {why}".strip()
+            return
         if not made or made[0] == made[1]:
             bad += 1
+            if not entry["reason"]:
+                del ledger[qid]
             print(f"{where} {qid}: {'not found' if not made else 'no change'}: {find[:90]!r}")
             return
         one = {"find": made[0], "replace": made[1]}
         correct_question(q, {"edits": [one]})
-        entry = ledger.setdefault(qid, {"id": qid, "reason": ""})
         if why not in entry["reason"]:
             entry["reason"] = f"{entry['reason']} {why}".strip()
         entry.setdefault("edits", []).append(one)
@@ -80,7 +95,13 @@ def main():
         entry = ledger.setdefault(e["id"], {"id": e["id"], "reason": e["reason"]})
         rest = {k: v for k, v in e.items() if k not in ("id", "reason", "text")}
         correct_question(copy.deepcopy(bank[e["id"]]), {k: v for k, v in rest.items()})
-        entry.update(rest)
+        for key, value in rest.items():
+            if key == "stemEdits":
+                entry[key] = [x for x in entry.get(key, []) if x not in value] + value
+            elif key == "optionText":
+                entry[key] = {**entry.get(key, {}), **value}
+            else:
+                entry[key] = value
     Path(sys.argv[2]).write_text("[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in ledger.values()) + "\n]\n", encoding="utf-8")
     print(f"questions={len(ledger)} edits={sum(len(e.get('edits', [])) for e in ledger.values())} not_landed={bad}")
 
