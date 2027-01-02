@@ -18,9 +18,16 @@ SWAP = {a: b for x, y in PAIRS for a, b in ((x, y), (y, x))}
 WORD = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, SWAP), key=len, reverse=True)) + r")(?![\w-])")
 
 
+def shown_with_stem(q):
+    """The statement tables under the stem, and the reviewed takeaway above the explanation."""
+    tables = " ".join("[under the stem: " + " / ".join(" | ".join(map(str, r)) for r in ([t["columns"]] if t.get("columns") else []) + t["rows"]) + "]" for t in q.get("stemTables") or [])
+    return " ".join(f'{" ".join(q["question"].split())} {" ".join(tables.split())}'.split()), f'[key takeaway: {q["keyTakeaway"]}]' if q.get("keyTakeaway") else ""
+
+
 def text(q):
     options = " ".join(("*" if n == q["correctOption"] else "") + f'{o["letter"]}) {o["text"]}' for n, o in enumerate(q["options"], 1))
-    return " ".join(q["question"].split()), options, re.sub(r"\n{2,}", "\n", re.sub(r"\*\*|__", "", q.get("explanation") or "")).strip()
+    stem, takeaway = shown_with_stem(q)
+    return stem, options + (" " + takeaway if takeaway else ""), re.sub(r"\n{2,}", "\n", re.sub(r"\*\*|__", "", q.get("explanation") or "")).strip()
 
 
 def main():
